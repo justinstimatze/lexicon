@@ -20,6 +20,8 @@ import (
 	"sort"
 	"strings"
 	"time"
+
+	"github.com/justinstimatze/lexicon/render/internal/client"
 )
 
 const (
@@ -154,7 +156,7 @@ func collectDoctorStats(lexDir, renderDir string, window int) doctorStats {
 		"hook_threshold":      fmt.Sprintf("%.2f", resolveHookThreshold()),
 		"hook_top_k":          fmt.Sprintf("%d", resolveHookTopK()),
 		"lens_min_confidence": fmt.Sprintf("%.2f", resolveLensMinConfidence()),
-		"lens_model":          "claude-haiku-4-5-20251001",
+		"lens_model":          client.LensModel,
 		"metrics_enabled":     fmt.Sprintf("%t", !metricsDisabled()),
 	}
 
