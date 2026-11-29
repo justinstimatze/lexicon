@@ -25,13 +25,13 @@ import (
 // Model is the canonical render-function model id (used by narrative,
 // introspection, etc — quality-sensitive paths). Pinned here so per-mode
 // renderers don't each pick a different one.
-const Model = "claude-sonnet-4-6"
+const Model = "claude-sonnet-5-5"
 
 // LensModel is the fast/cheap model used by the production hook's lens
 // layer. Latency-sensitive (sub-second on every UserPromptSubmit), so
 // Haiku not Sonnet. V12: added when the lens layer was wired in to fix
 // token-collision noise per fires-jsonl-analysis-pass-1.md.
-const LensModel = "claude-haiku-4-5-20251001"
+const LensModel = "claude-haiku-5-5"
 
 // MessageRequest is what render modes hand to a Client. Model is
 // optional — empty defaults to Model (Sonnet). Set to LensModel for
@@ -105,35 +105,7 @@ func New() (Client, error) {
 }
 
 func (s *sdkClient) CreateMessage(ctx context.Context, req MessageRequest) (MessageResponse, error) {
-	max := int64(req.MaxTokens)
-	if max == 0 {
-		max = 1024
-	}
-	model := req.Model
-	if model == "" {
-		model = Model
-	}
-	systemBlocks := []anthropic.TextBlockParam{
-		{Text: req.System},
-	}
-	if req.CachedSystem != "" {
-		// Second block carries cache_control: ephemeral. Anthropic caches
-		// the prefix UP TO this block, so [System + CachedSystem] all gets
-		// cached together. Subsequent calls within the 5min TTL with the
-		// same prefix pay cache-read price (~10% of input).
-		systemBlocks = append(systemBlocks, anthropic.TextBlockParam{
-			Text:         req.CachedSystem,
-			CacheControl: anthropic.NewCacheControlEphemeralParam(),
-		})
-	}
-	resp, err := s.inner.Messages.New(ctx, anthropic.MessageNewParams{
-		Model:     anthropic.Model(model),
-		MaxTokens: max,
-		System:    systemBlocks,
-		Messages: []anthropic.MessageParam{
-			anthropic.NewUserMessage(anthropic.NewTextBlock(req.UserText)),
-		},
-	})
+	resp, err := s.inner.Messages.New(ctx, buildParams(req))
 	if err != nil {
 		return MessageResponse{}, fmt.Errorf("client: anthropic: %w", err)
 	}
@@ -183,4 +155,54 @@ func LoadDotEnv(path string) error {
 		}
 	}
 	return nil
+}
+
+// buildParams turns a MessageRequest into the SDK request.
+func buildParams(req MessageRequest) anthropic.MessageNewParams {
+	max := int64(req.MaxTokens)
+	if max == 0 {
+		max = 1024
+	}
+	model := req.Model
+	if model == "" {
+		model = Model
+	}
+	systemBlocks := []anthropic.TextBlockParam{
+		{Text: req.System},
+	}
+	if req.CachedSystem != "" {
+		// Second block carries cache_control: ephemeral. Anthropic caches
+		// the prefix UP TO this block, so [System + CachedSystem] all gets
+		// cached together. Subsequent calls within the 5min TTL with the
+		// same prefix pay cache-read price (~10% of input).
+		systemBlocks = append(systemBlocks, anthropic.TextBlockParam{
+			Text:         req.CachedSystem,
+			CacheControl: anthropic.NewCacheControlEphemeralParam(),
+		})
+	}
+	p := anthropic.MessageNewParams{
+		Model:     anthropic.Model(model),
+		MaxTokens: max,
+		System:    systemBlocks,
+		Messages: []anthropic.MessageParam{
+			anthropic.NewUserMessage(anthropic.NewTextBlock(req.UserText)),
+		},
+	}
+	quietThinking(model, &p)
+	return p
+}
+
+// quietThinking turns thinking off where the model allows it. The 5.5
+// models run adaptive thinking when the field is absent, which spends a
+// small max_tokens budget and adds latency to the hook's lens call.
+// Sonnet 5.5 returns a 400 for "disabled" and takes "between_tools"
+// instead; this SDK version has no type for it, so it goes in as an
+// extra field. Older models get no field.
+func quietThinking(model string, p *anthropic.MessageNewParams) {
+	switch {
+	case strings.HasPrefix(model, "claude-sonnet-5-5"):
+		p.SetExtraFields(map[string]any{"thinking": map[string]any{"type": "between_tools"}})
+	case strings.HasPrefix(model, "claude-haiku-5-5"), strings.HasPrefix(model, "claude-sonnet-5"):
+		p.Thinking = anthropic.ThinkingConfigParamUnion{OfDisabled: &anthropic.ThinkingConfigDisabledParam{}}
+	}
 }

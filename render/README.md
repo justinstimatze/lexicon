@@ -36,7 +36,7 @@ Working modes:
 - `algebraic` — raw YAML pretty-print
 - `meta-explanatory` — what the entry is + type signature + relations
   + lineage + example + status (pure template, default mode)
-- `narrative` — LLM call via anthropic-sdk-go (claude-sonnet-4-6);
+- `narrative` — LLM call via anthropic-sdk-go (claude-sonnet-5-5);
   100-300 word second-person deployment-mode prose; weaves critical-
   questions as defeaters; doesn't surface the entry name
 - `visual` — mermaid template generator (no LLM); flowchart TD for
