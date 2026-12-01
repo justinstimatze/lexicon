@@ -1,0 +1,79 @@
+id: lex-33ajm
+name: a-fixed-learning-rate-schedule-biases-the-fitted-scaling-exponent
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2203.15556'
+  cite: Hoffmann et al., 'Training Compute-Optimal Large Language Models', arXiv 2203.15556, 2022
+  date: 2022-03
+claim: Kaplan et al. reached a much steeper parameter exponent because they held the number of training tokens and the learning-rate schedule fixed across all models, so their intermediate losses overestimate the loss a model would reach if trained with a schedule matched to that token count.
+scope: 'A diagnosis of one prior study''s fitting protocol, not a re-analysis of its data. Supported by a cosine-cycle-length grid at small scale (cycles of 1, 1.1, 1.25, 1.5, 2 and 5 times the target steps) and one head-to-head pair of models at 1e21 FLOPs. A secondary factor named is model-size range: most of the earlier study''s runs are under 100M parameters, while the majority here exceed 500M and reach 16B, where the FLOP-loss frontier shows curvature.'
+falsifier: Train one small model to a fixed token count twice, once with the cosine cycle matched to that count and once by reading the loss off a run whose cycle is set five times longer, and observe the two final losses agreeing to within run-to-run noise. The schedule mismatch is then not a source of bias and the diagnosis fails.
+later:
+- 'Besiroglu, Erdil, Barnett, You 2024, arXiv 2404.10102: an independent re-fit that finds problems in this paper''s own Approach 3 fit, so the methodological critique runs in both directions'
+- 'Porian, Wortsman, Jitsev, Schmidt, Carmon 2024, ''Resolving Discrepancies in Compute-Optimal Scaling of Language Models'' (unverified): attributes the remaining gap to embedding-parameter counting, warmup, and optimizer tuning as well as the schedule'
+bind_hints:
+- a variable held fixed for convenience does not leave the answer alone; it biases it in a predictable direction
+- a reading taken partway through a procedure is not the same as running that procedure to that point
+- when two studies disagree, compare their measurement protocols before comparing their conclusions
+- check whether the range you sampled covers the range you are extrapolating into
+binds:
+- lex-5bufp
+- lex-zjmt6
+- lex-875gz
+agent-instruction: 'Reach for this when two scaling studies disagree and the temptation is to average their exponents or just take the newer one. The paper''s diagnosis is procedural: the earlier study trained every model to the same fixed token count on one fixed learning-rate schedule, then read losses at intermediate points along those runs. A model stopped early on a schedule built for a longer run has not had its learning rate decayed, so its loss at that point is worse than the same model would reach with a schedule sized to that budget, which makes training on less data look weaker than it is and pushes the fit toward growing parameters faster than data. A second, smaller factor is range: most of the earlier runs were under 100M parameters, and the frontier has visible curvature at larger sizes. The general move is to check that each study measured the thing it claims to predict, before comparing what they concluded.'
+evokes:
+- cosine-cycle-length
+- intermediate-loss-overestimate
+- learning-rate-schedule-mismatch
+- kaplan-scaling-laws
+- fitting-protocol-artifact
+- head-to-head-at-1e21-flops
+- curvature-in-the-flop-loss-frontier
+- small-model-extrapolation
+lineage:
+- source: primary
+  text: hoffmann-2022-chinchilla
+  citation: Hoffmann et al., arXiv 2203.15556, Section 2 Related Work, Modelling the scaling behavior, p. 3
+  quote: First, the authors use a fixed number of training tokens and learning rate schedule for all models; this prevents them from modelling the impact of these hyperparameters on the loss.
+- source: primary
+  text: hoffmann-2022-chinchilla
+  citation: Hoffmann et al., arXiv 2203.15556, Section 2 Related Work, p. 3
+  quote: Using these intermediate losses results in underestimating the effectiveness of training models on less data than 130B tokens, and eventually contributes to the conclusion that model size should increase faster than training data size as compute budget increases.
+canonical-instances:
+- At 1e21 FLOPs, Kaplan et al.'s method predicts 4.68B parameters optimal and Approach 1 predicts 2.86B; training a 4.74B and a 2.80B transformer at the same depth-to-width ratio, batch size 0.5M tokens and max learning rate 1.5e-4 decaying 10x, the smaller predicted model ends at lower training loss (Section D.4, Figure A4).
+- A grid over cosine cycle lengths of 1, 1.1, 1.25, 1.5, 2 and 5 times the target number of steps shows clear degradation once the cycle overshoots the training length by more than 25% (Figure A1, Section B, Section D.1).
+- Table 2 lists Kaplan et al. 2020 at a = 0.73 and b = 0.27 against this paper's a between 0.46 and 0.50 and b between 0.50 and 0.54.
+- Approach 1 uses maximum learning rates of 2e-4 for the smallest models and 1.25e-4 for the largest, with a 10x cosine decay whose cycle length is matched to each run's number of steps (Section D.1).
+critical-questions:
+- Is the disagreement being pinned on a single cause? This paper names the schedule and the model-size range; later work attributes part of the gap to how embedding parameters are counted and to optimizer hyperparameters.
+- Does your own sweep read intermediate losses off longer runs? If so it inherits exactly this bias, and the exponent it produces will lean the same way.
+- How much evidence backs the head-to-head? One pair of runs at one budget, 1e21 FLOPs, with depth-to-width held constant to limit confounds.
+bind_detail:
+- id: lex-5bufp
+  name: loss-power-law-scaling-makes-optimal-compute-split-empirically-discoverable
+  tier: atomic
+  confidence: 0.87
+  why: The passage explains how a flawed experimental setup distorts the empirical scaling exponent, directly instantiating the claim that optimal compute splits are discoverable only via properly controlled experiments.
+  evidence: they held the number of training tokens and the learning-rate schedule fixed across all models, so their intermediate losses overestimate the loss a model would reach if trained with a schedule matched to that token count
+  gate_rank: 1
+  passages: 2
+- id: lex-zjmt6
+  name: replication-failure-tracking-a-known-structural-difference-validates-both-findings
+  tier: atomic
+  confidence: 0.82
+  why: The passage diagnoses why two scaling studies disagree by tracing the disagreement to a structural procedural difference in how each study measured losses, validating both findings.
+  evidence: check that each study measured the thing it claims to predict, before comparing what they concluded
+  gate_rank: 22
+  passages: 1
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.7
+  why: A procedural artifact in measurement—undecayed learning rates—creates a spurious apparent signal about how capability scales with model size versus data.
+  evidence: makes training on less data look weaker than it is and pushes the fit toward growing parameters faster than data
+  gate_rank: 4
+  passages: 1

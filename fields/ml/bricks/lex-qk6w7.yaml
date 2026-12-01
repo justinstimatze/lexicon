@@ -1,0 +1,74 @@
+name: sft-rft-dpo-ppo-and-grpo-are-one-gradient-with-three-knobs
+type-in: composition
+type-out: typology
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2402.03300'
+  cite: 'Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu, Guo, ''DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models'', arXiv 2024'
+  date: 2024-02
+claim: 'The parameter gradient of supervised fine-tuning, rejection-sampling fine-tuning (offline and online), DPO, PPO, and GRPO can each be written as an expectation over (prompt, output) pairs of a per-token scalar gradient coefficient times the gradient of the token log-probability, so the methods differ only in three settings: where the (prompt, output) data comes from, what produces the reward signal, and how the algorithm turns that signal into the coefficient.'
+scope: A derivation (Eq. 5, Table 10, Appendix A.1) over six methods, assuming for PPO and GRPO a single policy update per exploration stage so the old policy equals the current policy and the min/clip operation drops out; exact under that assumption, a simplification of PPO and GRPO otherwise.
+falsifier: Exhibit a fine-tuning method in this family whose gradient cannot be written as an expectation over sampled (prompt, output) pairs of a scalar times the token log-probability gradient, or show one of the six derivations in Appendix A.1 is wrong. A two-page argument.
+bind_hints:
+- many named methods are one gradient with three knobs
+- a taxonomy that reduces rival techniques to settings of one form
+- separate where the data comes from, what scores it, and how the score becomes a step
+- rivals that differ only in a coefficient are not rivals
+agent-instruction: 'Recognize this when a discussion treats SFT, rejection sampling, preference optimization, and RL as different kinds of training and argues about which kind to use. The paper''s reduction says they are the same update with three knobs. Data source: is the output drawn from a fixed human dataset, from a frozen SFT model, or from the live policy. Reward function: none (human selection counted as coefficient 1), a rule such as answer correctness, or a trained reward model. Gradient coefficient: 1 for SFT, a 0/1 correctness indicator for RFT, a sigmoid of the beta-scaled log-ratio difference for DPO, the GAE advantage for PPO, and the group-normalized reward plus a KL term for GRPO. Use it to convert a method argument into a knob argument, which is what the paper''s own ablations then do. It stops being exact when PPO or GRPO take several updates per batch, where the clipping the reduction drops is doing real work, and it is a description of the gradient, not a claim that
+  any two settings behave alike in practice.'
+evokes:
+- unified-paradigm
+- gradient-coefficient
+- policy-gradient
+- sft
+- rejection-sampling-fine-tuning
+- dpo
+- ppo
+- grpo
+- data-source
+- reward-function
+lineage:
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 5.2.3 and Eq. 5
+  quote: 'Within this paradigm, all methods are conceptualized as either direct or simplified RL techniques. As summarized in Equation 5, there exist three key components: Data Source, Algorithm, and Reward Function. (Sec. 5.2.3)'
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Appendix A.1.1
+  quote: 'Data Source: The dataset employed for SFT. Reward Function: This can be regarded as human selection. Gradient Coefficient: always set to 1. (Appendix A.1.1)'
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 5.2.3
+  quote: Based on Equation 5, to some extent, all methods now fully TRUST the signal of the reward function to increase or decrease the conditional probability of a certain token. (Sec. 5.2.3)
+canonical-instances:
+- 'Table 10: six rows (SFT, RFT, DPO, Online RFT, PPO, GRPO) by three columns, data source (SFT distribution, SFT-model samples, or live-policy samples), reward function (none, rule, or model), and gradient coefficient (1, Eq. 10, Eq. 14, Eq. 10, Eq. 18, Eq. 21).'
+- 'Appendix A.1.2, Eq. 10: the RFT coefficient is the indicator I(o), 1 when the sampled answer is correct and 0 otherwise; Online RFT (Eq. 11) keeps the coefficient and changes only the sampling policy.'
+- 'Appendix A.1.4, Eq. 14: the DPO coefficient is a sigmoid of beta times the rejected output''s log-ratio minus beta times the chosen output''s log-ratio, applied with opposite signs to the two outputs.'
+- 'Appendix A.1.5, Eq. 16-18: with one update per exploration stage the PPO min/clip is removed and the coefficient reduces to the GAE advantage A_t.'
+critical-questions:
+- The reduction drops PPO's min/clip by assuming one update per exploration stage; how much of PPO's real behavior lives in the part the simplification removes?
+- 'Is the decomposition explanatory or notational: does it predict anything about a method not in the table, or only relabel the six that are?'
+- DPO's coefficient depends on the policy's own log-ratios and a paired output rather than on a scored reward; does putting it in the same reward-function column hide a difference in what the coefficient can express?
+id: lex-qk6w7
+binds:
+- lex-gg87u
+- lex-x6sbv
+bind_detail:
+- id: lex-gg87u
+  name: mechanistic-heterogeneity-can-hide-behind-causally-homogeneous-cases
+  tier: atomic
+  confidence: 0.82
+  why: The passage reveals that methods appearing causally distinct (SFT, DPO, PPO, GRPO) share one mechanism, differing only in three parameter settings — mechanistic heterogeneity hiding behind apparent categorical diversity.
+  evidence: 'the methods differ only in three settings: where the (prompt, output) data comes from, what produces the reward signal, and how the algorithm turns that signal into the coefficient'
+  gate_rank: 28
+  passages: 1
+- id: lex-x6sbv
+  name: dualist-reduction-as-cue
+  tier: atomic
+  confidence: 0.82
+  why: The passage identifies a false dichotomy framing and dissolves it by showing all methods are one unified gradient update with three knobs.
+  evidence: treats SFT, rejection sampling, preference optimization, and RL as different kinds of training and argues about which kind to use
+  gate_rank: 48
+  passages: 1

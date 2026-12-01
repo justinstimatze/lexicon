@@ -1,0 +1,78 @@
+id: lex-hy4rs
+name: emergent-abilities-are-an-artifact-of-nonlinear-or-discontinuous-metrics
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2304.15004'
+  cite: Schaeffer, Miranda, Koyejo, 'Are Emergent Abilities of Large Language Models a Mirage?', NeurIPS 2023
+  date: 2023-04
+claim: For a fixed task and model family, and holding the model outputs fixed, emergent abilities appear because of the researcher's choice of metric rather than because of fundamental changes in model behavior with scale, since nonlinear or discontinuous metrics deform a smoothly falling per-token error rate into a sharp jump while linear or continuous metrics leave it smooth.
+scope: 'Shown by re-scoring already-generated outputs, never by retraining: the InstructGPT/GPT-3 family (350M, 1.3B, 6.7B, 175B parameters) on 2-shot 2-integer 2-digit multiplication and 2-shot 2-integer 4-digit addition, and the LaMDA family on the BIG-Bench tasks where it is claimed to emerge. The mathematical model assumes per-token cross entropy falls smoothly with parameter count (a power law is used illustratively) and that per-token errors are independent, an assumption the paper states is false but qualitatively adequate.'
+falsifier: Take a published emergent curve whose raw model outputs are available (LaMDA on BIG-Bench is, through the released benchmark data) and re-score those identical fixed outputs under a linear or continuous metric such as token edit distance, Brier score, or mean per-token log-likelihood. If the sharp jump survives at the same scale, the metric is not what is creating it.
+later:
+- 'Du et al. 2024, ''Understanding Emergent Abilities of Language Models from the Loss Perspective'': sharp transitions persist under continuous metrics when performance is plotted against pre-training loss instead of parameter count, which contests the metric-only account'
+- 'Hu et al. 2024, ''Predicting Emergent Abilities with Infinite Resolution Evaluation'', ICLR: a high-resolution evaluation built from repeated sampling recovers smooth, extrapolable curves on tasks previously called emergent'
+- 'Lu et al. 2024, ''Are Emergent Abilities in Large Language Models just In-Context Learning?'', ACL: attributes much of the remaining emergence to in-context learning rather than a scale-driven capability jump (unverified)'
+bind_hints:
+- the shape of the measuring instrument can manufacture the phenomenon it appears to measure
+- an all-or-nothing scoring rule laid over a smoothly changing quantity produces an apparent jump
+- before explaining a discontinuity, ask whether it sits in the subject or in the scoring rule
+binds:
+- lex-875gz
+- lex-pp5wq
+- lex-8yzhg
+agent-instruction: 'Recognize this when someone points at a scaling plot where performance jumps from near zero to high between two model sizes and reads that jump as a change in what the model can do. Ask what metric drew the curve. If it is accuracy over a multi-token answer, exact string match, or multiple choice grade, the metric is scoring a conjunction or a threshold over per-token predictions, so a per-token error rate improving smoothly will still show a sharp rise once it crosses the point where whole sequences start coming out right. The paper''s test is cheap and specific: keep the model outputs fixed and re-score them under a continuous metric. It predicts the jump flattens; it does not predict the model is secretly good at the task, and it does not rule out that some other family or task has a genuine transition.'
+evokes:
+- emergence-is-a-mirage
+- metric-induced-emergence
+- sharpness-and-unpredictability
+- per-token-error-rate
+- token-edit-distance
+- brier-score
+- multiple-choice-grade
+- more-is-different
+- re-score-the-same-outputs
+lineage:
+- source: primary
+  text: schaeffer-2023-emergence-mirage
+  citation: Schaeffer, Miranda, Koyejo, NeurIPS 2023, Abstract
+  quote: emergent abilities appear due the researcher’s choice of metric rather than due to fundamental changes in model behavior with scale
+- source: primary
+  text: schaeffer-2023-emergence-mirage
+  citation: Schaeffer, Miranda, Koyejo, NeurIPS 2023, Fig. 2 caption
+  quote: emergent abilities are created by the researcher’s choice of metrics, not fundamental changes in model family behavior on specific tasks with scale
+canonical-instances:
+- 'InstructGPT/GPT-3 on 2-shot 2-digit multiplication and 2-shot 4-digit addition: under Accuracy the family shows emergence when the target string is 4 or 5 digits long, but re-scoring the identical outputs under Token Edit Distance gives smooth, continuous, predictable improvement with scale, and target lengths 1 to 5 degrade quasilinearly rather than sharply (Fig. 3).'
+- 'LaMDA on the BIG-Bench tasks where it displays emergence under the discontinuous Multiple Choice Grade: the emergence disappears on the same tasks under the continuous Brier Score (Fig. 6).'
+critical-questions:
+- Are the model outputs genuinely held fixed across the two metrics? The claim is about re-scoring one set of generations, not about re-running or retraining a family.
+- Does the continuous metric measure something anyone cares about? Token edit distance improving smoothly does not make a model that gets 4-digit addition wrong usable for 4-digit addition, and the paper does not claim otherwise.
+- Has the per-token cross entropy of this family actually been measured as smooth over the scale range in question, or is the smooth-underlying-curve premise being assumed?
+bind_detail:
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.97
+  why: The passage directly describes how metric nonlinearity converts smooth capability improvement into apparent sudden emergence, which is exactly this pattern's mechanism.
+  evidence: nonlinear or discontinuous metrics deform a smoothly falling per-token error rate into a sharp jump while linear or continuous metrics leave it smooth
+  gate_rank: 1
+  passages: 2
+- id: lex-pp5wq
+  name: binarized-metric-makes-smooth-capability-look-like-sudden-emergence
+  tier: atomic
+  confidence: 0.9
+  why: The passage warns that apparent capability jumps are artifacts of binarized or nonlinear metrics, not real discontinuities in the underlying model.
+  evidence: emergent abilities appear because of the researcher's choice of metric rather than because of fundamental changes in model behavior with scale
+  gate_rank: 2
+  passages: 2
+- id: lex-8yzhg
+  name: a-rescue-is-legitimate-only-if-it-predicts-something-new
+  tier: atomic
+  confidence: 0.68
+  why: The paper's rescue via re-scoring under a continuous metric is evaluated by what new predictions it makes and what it does not claim, matching the 'legitimate only if it predicts something new' standard.
+  evidence: it does not predict the model is secretly good at the task, and it does not rule out that some other family or task has a genuine transition
+  gate_rank: 5
+  passages: 1

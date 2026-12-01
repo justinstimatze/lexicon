@@ -1,0 +1,78 @@
+name: open-32b-model-ties-haiku-at-the-specific-recipe-rung
+type-in: state
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: docs/NEXT.md
+  cite: crystal, 'Working priorities (rolling)' (NEXT.md, reranked 2026-06-30)
+  date: 2026-06
+claim: Given the exact same crystallized recipe, an open, self-hostable Qwen2.5-32B-Instruct model reaches the same 71% score as the closed cheap tier's (Haiku's) best rung on an entity-to-Go-struct transfer chore, and its score rises monotonically with rung specificity (43% to 57% to 71% to 71%) where Haiku instead dips at the vague plan rung (57% to 43% to 71%).
+scope: n=7 per rung, one chore (entity to Go struct), one open model (Qwen2.5-32B-Instruct) served via a throwaway Modal vLLM deployment behind an OpenAI-compatible endpoint; a separate 7B smoke run scored flat at 71% across all rungs, with its no-recipe score sitting within 2-unit noise of the 32B's, which the source explicitly says is not evidence that the 7B beats the 32B.
+falsifier: Re-run the same four rungs on the same chore at a larger n; if the 32B's no-recipe score no longer trails its recipe/pseudocode score, or Haiku's best rung moves above 71%, the tie claim doesn't hold up past the n=7 sample.
+open_question: 'The source foregrounds this itself: ''n=7 -- suggestive, not conclusive,'' and separately warns against over-reading the 7B/32B no-recipe scores (43% vs 71%, within 2-unit noise) as a capability ordering; the measurement is disk-cached specifically so it reruns free, implying a larger-n rerun is the named next step rather than a completed one.'
+bind_hints:
+- an open substitute reaches parity with a paid tier only once given the identical scaffolding, not the same task alone
+- a monotonic response curve on one arm versus a dip on another is itself evidence about scaffolding quality
+- foregrounding a small sample size next to a headline tie so it isn't read as a settled capability claim
+agent-instruction: 'Recognize this when comparing an open or self-hostable model against a closed paid tier on the same task: the comparison is only meaningful once both are given the identical crystallized recipe (the same specific instructions), since an open model catching up at a vague rung and a paid model at a specific one isn''t a fair tie. Foreground n prominently next to any headline tie or gap number. It stops applying past small-n smoke tests -- treat any single n=7 comparison as a candidate for a larger rerun before citing the tie as a settled capability claim.'
+evokes:
+- open-model-transfer
+- Qwen2.5-32B-Instruct
+- transfer --open-model
+- recipe-ladder
+- rung-specificity
+- n=7-caveat
+- tie-not-gap
+- monotonic-transfer
+lineage:
+- source: primary
+  text: crystal-next
+  citation: crystal, 'Working priorities (rolling)', item 2
+  quote: '**The open ~32B TIES the closed cheap tier''s best rung** (Haiku 71% at recipe/pseudocode).'
+canonical-instances:
+- 'Qwen2.5-32B-Instruct on the entity-to-Go-struct chore (n=7): none 43% -> plan 57% -> recipe 71% -> pseudocode 71%, rising monotonically with rung specificity.'
+- A 7B smoke run scored flat at 71% across every rung, with its no-recipe score (71%) sitting above the 32B's no-recipe score (43%) -- within 2-unit noise, explicitly flagged as not evidence that the 7B beats the 32B.
+critical-questions:
+- Does the tie hold at a larger n, or does it collapse once sample noise (already visible in the 7B/32B no-recipe comparison) is controlled for?
+- Is 'ties Haiku' actually a claim about the open model's capability, or about how well-specified the recipe/pseudocode rung is regardless of which model executes it?
+id: lex-2t8b2
+binds:
+- lex-946cq
+- lex-tj7ma
+- lex-yuduw
+- lex-mr4nb
+bind_detail:
+- id: lex-946cq
+  name: reversing-identical-components-can-flip-the-whole-outcome
+  tier: atomic
+  confidence: 0.82
+  why: Two models built from different substrates but given identical recipes produce divergent outcome patterns despite sharing the same peak score.
+  evidence: an open, self-hostable Qwen2.5-32B-Instruct model reaches the same 71% score as the closed cheap tier's (Haiku's) best rung on an entity-to-Go-struct transfer chore
+  gate_rank: 21
+  passages: 1
+- id: lex-tj7ma
+  name: name-a-comparisons-goal-and-procedure-before-running-it
+  tier: atomic
+  confidence: 0.82
+  why: The passage mandates fixing the comparison procedure (identical recipe) before any open-vs-closed model comparison can be considered valid.
+  evidence: the comparison is only meaningful once both are given the identical crystallized recipe (the same specific instructions)
+  gate_rank: 5
+  passages: 1
+- id: lex-yuduw
+  name: coarse-win-threshold-hides-real-skill-differences
+  tier: atomic
+  confidence: 0.78
+  why: The passage shows a reported tie conceals a real gap because the scoring rule's granularity (vague vs. specific rung) masks the actual difference.
+  evidence: an open model catching up at a vague rung and a paid model at a specific one isn't a fair tie
+  gate_rank: 16
+  passages: 1
+- id: lex-mr4nb
+  name: standing-refusal-to-accept-any-claim-without-a-blind-comparative-test
+  tier: atomic
+  confidence: 0.7
+  why: The passage adopts a standing posture of refusing to accept small-n comparison results as settled until replicated at adequate scale.
+  evidence: treat any single n=7 comparison as a candidate for a larger rerun before citing the tie as a settled capability claim
+  gate_rank: 19
+  passages: 1

@@ -1,0 +1,75 @@
+id: lex-d3ftc
+name: emergence-can-be-induced-on-purpose-in-vision-models
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2304.15004'
+  cite: Schaeffer, Miranda, Koyejo, 'Are Emergent Abilities of Large Language Models a Mirage?', NeurIPS 2023
+  date: 2023-04
+claim: Intentionally choosing a thresholded or all-or-nothing metric produces never-before-seen, seemingly emergent abilities in deep networks of fully connected, convolutional and self-attentional architectures on vision tasks, a domain where abrupt capability transitions had not been observed.
+scope: 'Three small-scale demonstrations, all on families whose ordinary metric improves smoothly: shallow single-hidden-layer nonlinear autoencoders on CIFAR100 scored by an indicator that squared reconstruction error falls below a threshold c; decoder-only causal transformers classifying Omniglot characters scored by subset accuracy over sequences of length 1 to 5; and LeNet convolutional networks on MNIST scored by K-of-K subset accuracy for K from 1 to 5. Parameter counts run roughly 1e4 to 1e6, far below the LLM regime the claim is aimed at.'
+falsifier: Train a LeNet family on MNIST across a parameter sweep, confirm test accuracy rises smoothly, then re-score the same stored predictions with K-of-K subset accuracy for K up to 5. If the curve stays smooth and no sharp, seemingly unpredictable jump appears, the induction does not work. A few hours on one GPU, no new data needed.
+bind_hints:
+- manufacture the phenomenon on purpose to show the proposed mechanism is sufficient
+- build an existence proof in a domain where nobody had claimed the effect
+- if you can produce it at will, its appearance elsewhere stops being evidence of anything deep
+binds:
+- lex-875gz
+- lex-pp5wq
+- lex-cpjma
+agent-instruction: 'This is the constructive half of the paper''s argument and it is what makes the metric explanation hard to wave off. Rather than only removing emergence from published LLM curves, the authors add it to vision models that nobody had ever described as emergent, by defining a metric that scores a conjunction or a threshold instead of a graded quantity. In each case the underlying quantity, reconstruction error or per-image accuracy, keeps improving smoothly, and only the re-scored curve jumps. Treat it as sufficiency, not as proof about any specific published claim: it shows the mechanism can produce the appearance unaided. The MNIST case also stacks sparse sampling of model sizes on top of the metric, so the two effects are combined there rather than isolated.'
+evokes:
+- induced-emergence
+- subset-accuracy
+- k-of-k-accuracy
+- thresholded-reconstruction-metric
+- omniglot-classification
+- cifar100-autoencoder
+- lenet-mnist
+- sparse-sampling-of-model-sizes
+- manufacture-the-effect-to-prove-the-mechanism
+lineage:
+- source: primary
+  text: schaeffer-2023-emergence-mirage
+  citation: Schaeffer, Miranda, Koyejo, NeurIPS 2023, Sec. 5
+  quote: 'show how to produce emergent abilities in deep networks of various architectures: fully connected, convolutional, self-attentional'
+- source: primary
+  text: schaeffer-2023-emergence-mirage
+  citation: Schaeffer, Miranda, Koyejo, NeurIPS 2023, Fig. 8 caption
+  quote: When accuracy is redefined as classifying all images correctly, a seemingly emergent ability appears.
+canonical-instances:
+- Shallow nonlinear autoencoders on CIFAR100 show smoothly decreasing test mean squared reconstruction error as bottleneck units grow from about 1e4 to 1e6 parameters, but under the newly defined Reconstruction-below-threshold-c metric the same family shows a sharp, seemingly unpredictable jump that qualitatively matches the published BIG-Bench Periodic Elements curve (Fig. 7B versus 7C).
+- Causal decoder-only transformers classifying Omniglot handwritten characters improve smoothly in test accuracy with scale, but when accuracy is redefined as getting all L images in a sequence right for L in 1 to 5, a seemingly emergent ability appears that qualitatively matches the published MMLU emergence curve (Fig. 8B versus 8C).
+- LeNet on MNIST shows a predictable, commonplace sigmoidal rise in test accuracy with parameter count, but K-of-K subset accuracy for K from 1 to 5, especially combined with sparse sampling of model sizes, induces a seemingly unpredictable change matching the BIG-Bench Grounded Mappings curve (Fig. 10B versus 10C, App. B.1).
+critical-questions:
+- Is the induced metric one anyone would plausibly have chosen? The demonstration establishes that the mechanism suffices, not that a particular published benchmark actually made this mistake.
+- How much of the induced sharpness is the metric and how much is sparse sampling of model sizes? The MNIST case deliberately combines both and does not separate them.
+- In the case you are examining, has the underlying quantity being thresholded actually been measured as smooth, or is that the unmeasured part?
+bind_detail:
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.97
+  why: The passage directly demonstrates that metric choice (thresholded/binary) manufactures apparent emergence from smoothly improving capability.
+  evidence: Intentionally choosing a thresholded or all-or-nothing metric produces never-before-seen, seemingly emergent abilities in deep networks
+  gate_rank: 1
+  passages: 2
+- id: lex-pp5wq
+  name: binarized-metric-makes-smooth-capability-look-like-sudden-emergence
+  tier: atomic
+  confidence: 0.92
+  why: The passage warns that binarized metrics make smooth capability look like sudden emergence, the core mechanism of this pattern.
+  evidence: Intentionally choosing a thresholded or all-or-nothing metric produces never-before-seen, seemingly emergent abilities
+  gate_rank: 2
+  passages: 2
+- id: lex-cpjma
+  name: triangulation-of-independent-methods
+  tier: atomic
+  confidence: 0.7
+  why: The authors triangulate by both removing apparent emergence from LLMs and inducing it in vision models, strengthening the mechanistic claim via independent demonstrations.
+  evidence: Rather than only removing emergence from published LLM curves, the authors add it to vision models that nobody had ever described as emergent
+  gate_rank: 16
+  passages: 1

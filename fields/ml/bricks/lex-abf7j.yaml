@@ -1,0 +1,65 @@
+name: put-the-kl-penalty-in-the-loss-not-the-reward
+type-in: process
+type-out: structure
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2402.03300'
+  cite: 'Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu, Guo, ''DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models'', arXiv 2024'
+  date: 2024-02
+claim: Regularizing toward the reference policy by adding a per-token KL estimate directly to the objective, rather than subtracting a per-token KL penalty from the reward as PPO-for-LLMs does, keeps the advantage a pure function of the group rewards; with the unbiased estimator ratio minus log-ratio minus one, the KL term contributes exactly beta times (reference-over-policy ratio minus one) to the gradient coefficient, separate from the advantage.
+scope: A design choice and exact derivation in GRPO (Eq. 3-4 and Eq. 19-21) as trained on DeepSeekMath-Instruct 7B with beta = 0.04; the choice is stated and derived, not ablated against the KL-in-reward alternative.
+falsifier: Differentiate the Eq. 4 estimator with respect to the policy parameters and show the Eq. 21 coefficient does not follow, one page of calculus; or, empirically, move the KL back into the per-token reward on the 1.3B setup of Fig. 5 and find it matches or beats the loss-term form, a day on one node.
+bind_hints:
+- move a penalty from the signal into the objective so the signal stays clean
+- a regularizer placed where it cannot contaminate the estimate it sits beside
+- an estimator chosen to be non-negative sample by sample
+- separate the anchor to the starting point from the score of the move
+agent-instruction: 'Recognize this when a pipeline folds a regularization term into the reward before the advantage is computed, so that every downstream statistic (baseline, normalization, credit assignment) sees a mixture of task reward and drift penalty. The paper''s move is to keep the reward and its group-normalized advantage about the task only, and to add the KL anchor as its own term in the loss, estimated per token by the ratio of reference to policy probability minus its log minus one, which is non-negative for every sample. The consequence in the unified gradient form is additive: the coefficient is advantage plus beta times (ratio minus one), so the anchor''s pull on a token is visible and tunable on its own. It stops applying where the reference is reset to the current policy every iteration, as Algorithm 1 does, which turns the anchor into a trust region around a moving point rather than a tether to the SFT model; and the paper offers no measurement that the loss placement
+  beats the reward placement.'
+evokes:
+- kl-penalty
+- reference-model
+- kl-divergence
+- k3-estimator
+- unbiased-kl-estimator
+- reward-shaping
+- grpo-objective
+- beta-coefficient
+- trust-region
+- rlhf-kl-regularization
+lineage:
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 4.1.1
+  quote: Also note that, instead of adding KL penalty in the reward, GRPO regularizes by directly adding the KL divergence between the trained policy and the reference policy to the loss (Sec. 4.1.1)
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 4.1.1, Eq. 4
+  quote: we estimate the KL divergence with the following unbiased estimator (Schulman, 2020)
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 4.1.1, Eq. 2
+  quote: the standard approach is to add a per-token KL penalty from a reference model in the reward at each token (Ouyang et al., 2022) (Sec. 4.1.1)
+canonical-instances:
+- 'Equation 3: the GRPO objective subtracts beta times the KL between policy and reference from the clipped surrogate directly; the per-token reward r_t of Eq. 2, which in PPO carries the KL penalty, does not appear.'
+- 'Equation 4: the per-token KL estimate is the reference-to-policy probability ratio, minus the log of that ratio, minus one, which the paper notes is guaranteed to be positive.'
+- 'Equation 20-21: differentiating the Eq. 19 objective gives a gradient coefficient equal to the group advantage plus beta times (ratio minus one), so the KL anchor enters the unified paradigm as an additive term.'
+- 'Section 4.2: KL coefficient 0.04 in the DeepSeekMath-RL 7B run; Algorithm 1 step 3 resets the reference model to the current policy at the start of each iteration of iterative GRPO.'
+critical-questions:
+- The paper never ablates loss placement against reward placement; is the cleaner advantage worth anything measurable, or is it a bookkeeping preference dressed as a method?
+- The Eq. 4 estimator is unbiased for the KL value under samples from the policy, but its per-sample gradient is what enters Eq. 21; is that the gradient of the true KL, or of the estimator, and does the difference matter at beta = 0.04?
+- With the reference reset to the policy at every iteration, how much total drift from the SFT model does the anchor actually prevent across a full run?
+id: lex-abf7j
+binds:
+- lex-tq3fp
+bind_detail:
+- id: lex-tq3fp
+  name: an-absent-expected-effect-can-be-the-theoretically-important-finding
+  tier: atomic
+  confidence: 0.78
+  why: The passage flags an absent empirical comparison as a theoretically important gap, treating the missing result as a notable finding.
+  evidence: the paper offers no measurement that the loss placement beats the reward placement
+  gate_rank: 10
+  passages: 1

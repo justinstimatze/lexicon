@@ -1,0 +1,96 @@
+name: trust-region-stability-from-a-first-order-objective-change-not-a-constrained-step
+type-in: process
+type-out: process
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1707.06347'
+  cite: Schulman, Wolski, Dhariwal, Radford, Klimov, 'Proximal Policy Optimization Algorithms', arXiv 2017
+  date: 2017-07
+claim: 'The stability that TRPO buys with a hard KL constraint solved by conjugate gradient under a quadratic approximation can be obtained by changing the objective and running ordinary first-order minibatch ascent on it: PPO with the clipped surrogate matches or exceeds TRPO on seven MuJoCo tasks at one million timesteps while requiring only a few lines of change to a vanilla policy-gradient implementation and admitting dropout and policy-value parameter sharing that TRPO cannot.'
+scope: Continuous control on seven MuJoCo-v1 tasks against tuned TRPO, CEM, vanilla policy gradient with adaptive step, A2C, and A2C with trust region (Fig. 3); Atari on 49 games against A2C and ACER (Table 2, Table 6); Roboschool humanoid tasks up to 100M timesteps (Fig. 4). The comparisons are empirical and use the authors' hyperparameter searches for each baseline.
+falsifier: Rerun Fig. 3 with a matched hyperparameter search for TRPO and PPO-clip on the same seven tasks and find TRPO winning most environments, or find that the clipped objective with all code-level extras removed no longer matches TRPO; two or three days of CPU with public implementations.
+later:
+- 'Engstrom et al. 2020, ICLR, arXiv 2005.12729: code-level optimizations (value clipping, reward scaling, learning-rate annealing, orthogonal initialization) account for much of PPO''s advantage over TRPO, so the objective change is not the whole story'
+bind_hints:
+- a constraint turned into a penalty turned into a clip
+- move the safeguard from the solver into the objective
+- a cheap emulation of an expensive guarantee that keeps the guarantee's effect but not its proof
+agent-instruction: 'Recognize this when a method''s safety property is implemented in the optimizer (a constrained step, a line search, a second-order solve) and someone asks whether the same effect can be had inside the loss so a standard optimizer can be used. The lineage in the paper is explicit: TRPO''s theory says the max-KL-penalized surrogate is a lower bound on performance, TRPO nonetheless uses a hard constraint because no single penalty coefficient works across problems or across the course of one run, and PPO replaces both with a clip that has no coefficient to tune and no constraint to solve. What you give up is the guarantee: the clip approximates the trust region''s effect rather than enforcing it. What you gain is that the objective can be minibatched, shared across a policy-value network, combined with an entropy bonus, and run with Adam. It stops applying where the trust region was load-bearing as a proof rather than as a practical stabilizer, and later work found that much
+  of the measured advantage came from implementation details around the objective rather than the objective itself.'
+evokes:
+- trpo
+- conjugate-gradient
+- natural-policy-gradient
+- kl-constraint
+- first-order-optimization
+- actor-critic-style
+- parameter-sharing
+- entropy-bonus
+- mujoco-benchmark
+- roboschool-humanoid
+lineage:
+- source: primary
+  text: schulman-2017-ppo
+  citation: Schulman et al., arXiv 1707.06347, Sec. 1
+  quote: This paper seeks to improve the current state of affairs by introducing an algorithm that attains the data efficiency and reliable performance of TRPO, while using only first-order optimization. (Sec. 1)
+- source: primary
+  text: schulman-2017-ppo
+  citation: Schulman et al., arXiv 1707.06347, Sec. 2.2
+  quote: This follows from the fact that a certain surrogate objective (which computes the max KL over states instead of the mean) forms a lower bound (i.e., a pessimistic bound) on the performance of the policy π. (Sec. 2.2)
+- source: primary
+  text: schulman-2017-ppo
+  citation: Schulman et al., arXiv 1707.06347, Sec. 1
+  quote: trust region policy optimization (TRPO) is relatively complicated, and is not compatible with architectures that include noise (such as dropout) or parameter sharing (between the policy and value function, or with auxiliary tasks). (Sec. 1)
+- source: primary
+  text: schulman-2017-ppo
+  citation: Schulman et al., arXiv 1707.06347, Sec. 7
+  quote: These methods have the stability and reliability of trust-region methods but are much simpler to implement, requiring only few lines of code change to a vanilla policy gradient implementation (Sec. 7)
+canonical-instances:
+- 'Eqs. 3-5: TRPO''s constrained problem (maximize the ratio surrogate subject to mean KL ≤ δ), solved by conjugate gradient after a linear approximation to the objective and a quadratic one to the constraint, and the penalized form with coefficient β that the theory suggests instead.'
+- 'Fig. 3: learning curves on HalfCheetah, Hopper, InvertedDoublePendulum, InvertedPendulum, Reacher, Swimmer, and Walker2d over one million timesteps, where PPO (Clip) with ε = 0.2 outperforms TRPO, CEM, vanilla PG with adaptive step, A2C, and A2C with trust region on almost all environments.'
+- 'Eq. 9: the combined loss L_CLIP - c1·L_VF + c2·S used when the policy and value function share parameters, with c1 = 1 and c2 = 0.01 in the Atari runs (Table 5), a combination TRPO''s constrained step does not admit.'
+- 'Table 2: on 49 Atari games PPO wins 30 of 49 on average reward over all of training against A2C''s 1 and ACER''s 18, and 19 of 49 on final-100-episode reward against ACER''s 28.'
+critical-questions:
+- Which part of the improvement is the objective and which part is the surrounding implementation (advantage normalization, value clipping, annealing, Adam)? The paper does not ablate these.
+- Was the trust region doing work as a proof (monotonic improvement) or as a stabilizer? The first-order substitute keeps only the second.
+id: lex-29bgy
+binds:
+- lex-dk7dq
+- lex-sgd2s
+- lex-pnnv6
+- lex-tb3re
+bind_detail:
+- id: lex-dk7dq
+  name: bypass-the-assumed-procedure-to-satisfy-the-actual-goal
+  tier: atomic
+  confidence: 0.82
+  why: PPO bypasses TRPO's assumed procedure (constrained optimization via conjugate gradient) to achieve the actual goal (stable policy updates) by a simpler objective reformulation.
+  evidence: stability that TRPO buys with a hard KL constraint solved by conjugate gradient under a quadratic approximation can be obtained by changing the objective and running ordinary first-order minibatch ascent on it
+  gate_rank: 37
+  passages: 2
+- id: lex-sgd2s
+  name: prefer-the-explanation-with-fewest-assumptions
+  tier: atomic
+  confidence: 0.75
+  why: PPO is preferred over TRPO partly because it requires fewer assumptions and mechanisms to achieve equivalent or better performance.
+  evidence: requiring only a few lines of change to a vanilla policy-gradient implementation and admitting dropout and policy-value parameter sharing that TRPO cannot
+  gate_rank: 32
+  passages: 1
+- id: lex-pnnv6
+  name: escaping-an-impossibility-result-can-just-relocate-the-problem
+  tier: atomic
+  confidence: 0.75
+  why: The clip workaround escapes TRPO's hard constraint but relocates the problem by losing the formal performance-bound guarantee.
+  evidence: 'What you give up is the guarantee: the clip approximates the trust region''s effect rather than enforcing it'
+  gate_rank: 15
+  passages: 1
+- id: lex-tb3re
+  name: a-measure-pushed-as-a-target-ceases-to-be-a-good-measure
+  tier: atomic
+  confidence: 0.68
+  why: The clip objective, pushed as a target/measure of trust-region benefit, detached from what it was originally supposed to indicate.
+  evidence: later work found that much of the measured advantage came from implementation details around the objective rather than the objective itself
+  gate_rank: 21
+  passages: 1

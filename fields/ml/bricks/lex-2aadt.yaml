@@ -1,0 +1,78 @@
+id: lex-2aadt
+name: treat-metric-choice-and-multiple-comparisons-as-benchmark-design
+type-in: frame
+type-out: process
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2304.15004'
+  cite: Schaeffer, Miranda, Koyejo, 'Are Emergent Abilities of Large Language Models a Mirage?', NeurIPS 2023
+  date: 2023-04
+claim: A task and a metric are distinct and meaningful choices when constructing a benchmark, so a capability claim needs the metric picked with its effect on the per-token error rate in mind, enough test data to measure that metric, proper controls for multiple comparisons across the large space of task-metric-model-family triplets, and public model outputs so the scoring can be redone independently.
+scope: 'Stated as the implications of this paper''s own three analyses rather than as a result with its own experiment. The multiple-comparisons arithmetic is computed for BIG-Bench specifically: at least 220 tasks, about 40 metrics per task and about 10 model families, on the order of 1e6 triplets. The openness point is grounded in the concrete obstacle the authors hit, that only the GPT family was publicly queryable.'
+falsifier: Take one benchmark suite and re-score identical fixed model outputs under both its nonlinear metric and a matched continuous one. If the two agree on model ranking and on where each capability appears, then separating task from metric changes no conclusion and this prescription buys nothing. Separately, simulate the roughly 1e6 triplet space with smooth synthetic curves and show that essentially none crosses the emergence-score threshold by chance, which would remove the multiple-comparisons concern.
+later:
+- 'Hu et al. 2024, ''Predicting Emergent Abilities with Infinite Resolution Evaluation'', ICLR: an operational version of the sufficient-data half of this prescription'
+- 'Ruan, Maddison, Hashimoto 2024, ''Observational Scaling Laws'': predicts downstream benchmark performance across model families from a low-dimensional capability space, which is the predictability this prescription aims at (unverified)'
+bind_hints:
+- separate the thing being measured from the rule that scores it
+- count how many comparisons the search space allowed before treating an outlier as real
+- publish the raw outputs so someone else can redo the scoring
+- match the sample size to the sensitivity the chosen measure demands
+binds:
+- lex-875gz
+- lex-pp5wq
+- lex-79peh
+agent-instruction: 'Apply this when designing an evaluation or reviewing a capability claim, not when arguing about any single curve. Four moves: name the metric as a separate design decision from the task, and say what it does to a smoothly improving per-token error rate; size the test set to the metric, since accuracy over long targets needs far more data than a graded score does; count the comparisons the finding was drawn from, because a benchmark with hundreds of tasks and dozens of metrics per task offers enough triplets that a striking outlier is expected by luck; and release the outputs, since every re-scoring test in this paper was only possible where outputs were public. The last point is why the meta-analysis had to work from published curves for most families.'
+evokes:
+- multiple-comparisons
+- garden-of-forking-paths
+- task-metric-model-family-triplet
+- benchmark-design
+- proper-controls
+- releasing-model-outputs
+- sufficient-test-data
+- pre-register-the-metric
+- big-bench
+lineage:
+- source: primary
+  text: schaeffer-2023-emergence-mirage
+  citation: Schaeffer, Miranda, Koyejo, NeurIPS 2023, Sec. 7 Discussion
+  quote: a task and a metric are distinct and meaningful choices when constructing a benchmark
+- source: primary
+  text: schaeffer-2023-emergence-mirage
+  citation: Schaeffer, Miranda, Koyejo, NeurIPS 2023, Sec. 7 Discussion
+  quote: emergent abilities claims are possibly infected by a failure to control for multiple comparisons
+canonical-instances:
+- 'The paper''s own multiple-comparisons count for BIG-Bench: at least 220 tasks, about 40 metrics per task and about 10 model families, giving on the order of 1e6 task-metric-model-family triplets, so the probability that no triplet shows an emergent ability by chance alone may be small (Sec. 7).'
+- The meta-analysis could test the metric-swap prediction only on LaMDA, because its outputs are available through BIG-Bench, while other families claimed to exhibit emergence are neither publicly queryable nor have public generated outputs, limiting the rest of the analysis to published results (Sec. 4).
+critical-questions:
+- Which metric would you pre-register for this task, and would you have chosen it before seeing any of the curves?
+- How large was the space of task-metric-model-family comparisons actually searched before this particular result was reported?
+- Are the raw model outputs public, so a different metric can be applied without re-running or retraining anything?
+bind_detail:
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.95
+  why: The passage directly instructs treating metric choice as a design variable that can manufacture apparent emergence from smooth underlying improvement.
+  evidence: name the metric as a separate design decision from the task, and say what it does to a smoothly improving per-token error rate
+  gate_rank: 1
+  passages: 2
+- id: lex-pp5wq
+  name: binarized-metric-makes-smooth-capability-look-like-sudden-emergence
+  tier: atomic
+  confidence: 0.92
+  why: The passage prescribes controls for multiple comparisons, directly addressing how metric choices manufacture apparent capability jumps across benchmarks.
+  evidence: proper controls for multiple comparisons across the large space of task-metric-model-family triplets
+  gate_rank: 1
+  passages: 2
+- id: lex-79peh
+  name: interrelated-hypotheses-break-significance-tests-independence-assumption
+  tier: atomic
+  confidence: 0.78
+  why: The passage flags that interrelated hypotheses across many tasks and metrics break the independence assumption underlying significance, making striking results expected by chance.
+  evidence: count the comparisons the finding was drawn from, because a benchmark with hundreds of tasks and dozens of metrics per task offers enough triplets that a striking outlier is expected by luck
+  gate_rank: 42
+  passages: 1

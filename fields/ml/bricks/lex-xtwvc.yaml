@@ -1,0 +1,63 @@
+id: lex-xtwvc
+name: dense-nets-contain-sparse-subnetworks-trainable-from-their-original-initialization
+type-in: structure
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1803.03635'
+  cite: 'Frankle, Carbin, ''The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks'', ICLR 2019'
+  date: 2018-03
+claim: A randomly-initialized, dense neural network contains a subnetwork that is initialized such that, when trained in isolation, it can match the test accuracy of the original network after training for at most the same number of iterations.
+scope: 'Feed-forward vision classifiers under unstructured magnitude pruning: Lenet-300-100 on MNIST and Conv-2/4/6, VGG-19 and Resnet-18 on CIFAR-10, with Adam, SGD or momentum, dropout, weight decay, batchnorm and residual connections; winning tickets are 10-20% of the original size or smaller, and are found by training the full network first.'
+falsifier: Run the paper's own four-step procedure on Lenet-300-100/MNIST — train, prune the lowest-magnitude 20% per layer, reset the survivors to their values in the original initialization, repeat — and find that across five seeds no mask down to Pm of about 20% reaches the unpruned network's test accuracy within the unpruned network's early-stopping iteration.
+later:
+- 'Frankle, Dziugaite, Roy, Carbin, ''Stabilizing the Lottery Ticket Hypothesis'', arXiv 1903.01611, 2019: resetting to iteration 0 stops working on larger networks, and rewinding to a small iteration k is needed instead'
+- 'Frankle, Dziugaite, Roy, Carbin, ''Linear Mode Connectivity and the Lottery Ticket Hypothesis'', ICML 2020: matching subnetworks appear at the point where SGD becomes stable to data order'
+- 'Gale, Elsen, Hooker, ''The State of Sparsity in Deep Neural Networks'', arXiv 1902.09574, 2019: the original-initialization advantage did not reproduce on Transformer and ResNet-50 at scale (unverified)'
+- 'Malach, Yehudai, Shalev-Shwartz, Shamir, ''Proving the Lottery Ticket Hypothesis: Pruning is All You Need'', ICML 2020: a stronger existence statement proved for sufficiently overparameterized random networks (unverified)'
+bind_hints:
+- the capability you were trying to build is already present somewhere inside what you have
+- a search over a large space finds a component that could not have been constructed directly
+- credit given to the size of a thing may belong to a small part of it
+- keep the whole only long enough to locate the part that was doing the work
+binds:
+- lex-dwey5
+agent-instruction: 'Recognize this when someone argues that a large model needs its full parameter count in order to learn, or that a small architecture is intrinsically untrainable because training it from scratch failed. The paper shows that training the dense network and then pruning its smallest-magnitude weights uncovers a mask which, applied to the ORIGINAL initialization rather than to a fresh one, trains alone to the same accuracy in no more iterations. The prediction is existence, not a recipe: finding the ticket still costs a full training run (or fifteen), so this does not by itself make training cheaper. It was shown only on small vision datasets, only with unstructured magnitude pruning, and on deeper networks only with a modified learning-rate schedule. Treat the hypothesis as a claim about what is inside a dense network, not as a claim that you can find it in advance.'
+evokes:
+- lottery-ticket-hypothesis
+- winning-ticket
+- initialization-lottery
+- magnitude-pruning
+- sparse-trainable-subnetwork
+- train-in-isolation
+- won-the-initialization-lottery
+- commensurate-training-time
+- overparameterization
+lineage:
+- source: primary
+  text: frankle-2019-lottery-ticket
+  citation: Frankle & Carbin, ICLR 2019, Section 1, the paragraph immediately preceding the statement of the hypothesis
+  quote: we show that there consistently exist smaller subnetworks that train from the start and learn at least as fast as their larger counterparts while reaching similar test accuracy
+- source: primary
+  text: frankle-2019-lottery-ticket
+  citation: Frankle & Carbin, ICLR 2019, Section 7 (Related Work), opening paragraph
+  quote: We show that dense networks contain sparse subnetworks capable of learning on their own starting from their original initializations.
+canonical-instances:
+- 'Lenet-300-100 on MNIST, iterative pruning at 20% per round: winning tickets learn faster as Pm falls from 100% to 21%, where early stopping occurs 38% earlier than for the original network, and test accuracy improves by more than 0.3 percentage points at Pm = 13.5% (Fig. 4a).'
+- 'Conv-2/4/6 on CIFAR-10: winning tickets reach minimum validation loss at best 3.5x faster for Conv-2 (Pm = 8.8%), 3.5x for Conv-4 (Pm = 9.2%) and 2.5x for Conv-6 (Pm = 15.1%), with best test accuracy gains of 3.4, 3.5 and 3.3 percentage points respectively; all three stay above their original average test accuracy while Pm > 2% (Fig. 5).'
+- 'VGG-19 on CIFAR-10 (20M parameters) with linear warmup k = 10000 at learning rate 0.1: winning tickets exceed the unpruned network''s accuracy while Pm is at least 1.5% (Fig. 7).'
+critical-questions:
+- Is the subnetwork being trained from the ORIGINAL initialization, or from a fresh one? The claim is about a mask plus a specific starting point, and it does not survive separating them.
+- How was the mask obtained? Every ticket in this paper came from training the dense network first, so nothing here says a good sparse architecture can be found before training.
+- Is the setting inside the demonstrated regime — small vision classification, unstructured magnitude pruning, a network no deeper than VGG-19 — or is it being carried to a scale the paper explicitly declined to test?
+bind_detail:
+- id: lex-dwey5
+  name: complete-enumeration-shifts-the-problem-from-existence-to-search
+  tier: atomic
+  confidence: 0.82
+  why: The passage explicitly separates knowing a sparse subnetwork exists from being able to find it cheaply — existence proof does not solve the search problem.
+  evidence: 'The prediction is existence, not a recipe: finding the ticket still costs a full training run (or fifteen), so this does not by itself make training cheaper.'
+  gate_rank: 15
+  passages: 2

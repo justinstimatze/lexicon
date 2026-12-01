@@ -1,0 +1,66 @@
+name: limiting-memorization-costs-smaller-and-harder-subgroups-more
+type-in: situation
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1906.05271'
+  cite: Feldman, 'Does Learning Require Memorization? A Short Tale about a Long Tail', STOC 2020
+  date: 2019-06
+claim: Because the excess error from capping memorization depends on the frequency prior, the hardness of the labeling, and the number of samples, a single cap applied to a population that mixes subgroups of different size or difficulty imposes a larger accuracy loss on the smaller subgroup and on the subgroup whose problem is harder; in the paper's worked Zipf example the loss for the subgroup with one fifth of the data is more than twice the larger subgroup's, and the subgroup with five times as many subpopulations pays twice as much as the easier one.
+scope: 'Worked in the Section 2 model with a Zipf prior, 10 classes, uniform independent labels, no noise, and a memorization limit gamma = 1/2: N = 5,000 subpopulations and n = 50,000 samples gives optimal error about 0.018 and cost about 0.015; n = 10,000 gives about 0.113 and 0.035; N = 25,000 with n = 50,000 gives about 0.107 and 0.031. In the mixtures five sixths of the first with one sixth of the second at n = 60,000, and half of the first with half of the third at n = 100,000, each subgroup keeps its own optimum and cost. The same numbers follow for label differential privacy for predictions at epsilon = ln 6. Cited empirical confirmation: Bagdasaryan and Shmatikov for privacy, Hooker et al. for compression.'
+falsifier: 'Train one compressed or differentially private model on a two-subgroup dataset with a five-to-one size ratio and comparable per-subgroup difficulty, and find the per-subgroup accuracy drop relative to the unconstrained model equal across subgroups: an afternoon on one GPU. A refutation needs a long-tailed prior; equal costs under a prior with no mass near 1/n is what the theory already predicts.'
+later:
+- 'Bagdasaryan, Poursaeed, Shmatikov 2019, arXiv 1905.12101: DP-SGD''s accuracy drop is largest for underrepresented classes and subgroups'
+- 'Hooker, Courville, Clark, Dauphin, Frome 2019, arXiv 1911.05248: pruning and quantization concentrate their damage on a small set of atypical examples'
+bind_hints:
+- a uniform constraint has non-uniform cost
+- whoever has the least data pays the most for a cap on learning from single cases
+- disparate impact from a neutral rule through unequal sample sizes
+- balancing the cost requires varying the constraint by group
+agent-instruction: Recognize this when a global regularization, pruning, quantization, or privacy setting is judged on aggregate accuracy alone. The mechanism is that each subgroup is its own long-tailed learning problem with its own sample count; the cost of limiting memorization scales with the mass of that subgroup's tail near one over its own n, which is larger when the subgroup is smaller or when it contains more distinct subpopulations for the same number of samples. Aggregate accuracy hides the effect because the large subgroup dominates the average, and the damage lands on the atypical examples within the small subgroup first. It stops applying when subgroups match in size and difficulty, when the cap is not binding, or when the labels are inferable without memorization. The paper's mitigation is to vary the regularization, compression, or privacy level by subgroup, which trades privacy exposure for accuracy on the group that gets the looser setting.
+evokes:
+- disparate-impact
+- fairness-accuracy-tradeoff
+- model-compression
+- pruning-forgets-the-tail
+- differential-privacy-disparate-impact
+- subgroup-robustness
+- underrepresented-subpopulation
+- hooker-compressed-models-forget
+- bagdasaryan-shmatikov
+- per-group-regularization
+lineage:
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 4.4
+  quote: In particular, the cost can be higher for smaller subgroups or those with more distinct subpopulations. (Sec. 4.4)
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 4.4
+  quote: The cost of limited memorization is more than twice higher for the smaller subgroup in this mixture problem. (Sec. 4.4)
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 4.4
+  quote: For example, by using different levels of regularization (or compression) on different subgroups the costs can be balanced. (Sec. 4.4)
+canonical-instances:
+- 'Zipf prior, 10 classes, gamma = 1/2, N = 5,000, n = 50,000: optimal error about 0.018 and cost of limited memorization about 0.015; the same problem at n = 10,000: optimal error about 0.113 and cost about 0.035 (Sec. 4.4).'
+- 'Zipf prior, 10 classes, gamma = 1/2, N = 25,000, n = 50,000, the harder problem: optimal error about 0.107 and cost about 0.031, twice the easier subgroup''s cost in a half-and-half mixture at n = 100,000 (Sec. 4.4).'
+- Bagdasaryan and Shmatikov 2019 for differential privacy and Hooker et al. 2020 for model compression are cited as the empirical observations of these disparate costs, with the error increase most pronounced on atypical examples (Sec. 4.4).
+critical-questions:
+- Are the subgroups being compared at their own sample counts and their own difficulty, or is the comparison confounded by a shared architecture whose capacity limits differ across groups for other reasons?
+- Is the cap actually binding for the larger subgroup too? If it is not, the disparity measures the cap, not the tail.
+- Would a per-group constraint be acceptable? The mitigation the paper names lowers privacy or regularization for the group that loses most, which is itself a choice with costs.
+id: lex-btaw7
+binds:
+- lex-asu3y
+bind_detail:
+- id: lex-asu3y
+  name: calibration-and-equal-error-rates-jointly-impossible-when-base-rates-differ
+  tier: atomic
+  confidence: 0.72
+  why: A uniform policy across groups with differing base rates and difficulty produces unequal error rates—the core fairness-impossibility mechanism.
+  evidence: a single cap applied to a population that mixes subgroups of different size or difficulty imposes a larger accuracy loss on the smaller subgroup and on the subgroup whose problem is harder
+  gate_rank: 15
+  passages: 2

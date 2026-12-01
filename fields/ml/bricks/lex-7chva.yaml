@@ -1,0 +1,75 @@
+id: lex-7chva
+name: small-model-zero-scores-are-resolution-limits-not-absent-ability
+type-in: situation
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2304.15004'
+  cite: Schaeffer, Miranda, Koyejo, 'Are Emergent Abilities of Large Language Models a Mirage?', NeurIPS 2023
+  date: 2023-04
+claim: A second, subsidiary cause of apparent emergence is possessing too few test data to accurately estimate the performance of smaller models, which makes them look wholly unable to do the task when their true score is merely below the evaluation's resolution, that resolution being one over the test dataset size.
+scope: Shown for the InstructGPT/GPT-3 family on 2-shot 2-digit multiplication and 2-shot 4-digit addition, scored with Accuracy, where the fix was simply generating additional test data. The supporting analysis in the appendix models a constant per-token error probability, which the paper says is empirically false, and it applies specifically to metrics whose expected value decays fast in target length, since those are the ones limited resolution hurts most.
+falsifier: Generate an order of magnitude more test items for one arithmetic task and re-evaluate the smallest model in the family. If its accuracy stays at exactly zero even once the new resolution floor of 1/N sits well below the score, the measured zero was a real inability, not a resolution artifact. One afternoon of API calls.
+later:
+- 'Hu et al. 2024, ''Predicting Emergent Abilities with Infinite Resolution Evaluation'', ICLR: turns this into a method by estimating task success from repeated sampling, giving effectively unbounded resolution and a smooth extrapolable curve where accuracy read zero'
+bind_hints:
+- an instrument cannot resolve a quantity smaller than its own smallest interval
+- a measured zero can mean below the detection floor rather than absent
+- raise the sample size before concluding the effect is not there
+binds:
+- lex-875gz
+- lex-pp5wq
+- lex-hhx7u
+agent-instruction: 'Use this whenever a capability chart shows a flat zero for every small model and then a rise. Ask how many test items produced that zero, because with N items the smallest non-zero score measurable is 1/N, and a model whose true rate is below that reads as exactly zero no matter how many times it is evaluated. The paper''s illustration is a coin: one flip resolves the probability of heads only to 0 or 1, two flips only to 0, 0.5 or 1. The effect compounds with metrics like accuracy whose expected value falls geometrically in target length, because those force the evaluation to distinguish quantities that shrink fast. The remedy is more test data, and when the paper applied it every model in the family scored above chance.'
+evokes:
+- resolution-limited-measurement
+- detection-floor
+- above-chance-accuracy
+- coin-flip-resolution
+- better-statistics
+- geometric-decay-in-target-length
+- too-few-test-data
+- one-over-n
+lineage:
+- source: primary
+  text: schaeffer-2023-emergence-mirage
+  citation: Schaeffer, Miranda, Koyejo, NeurIPS 2023, Sec. 1
+  quote: secondarily by possessing too few test data to accurately estimate the performance of smaller models, thereby causing smaller models to appear wholly unable to perform the task
+- source: primary
+  text: schaeffer-2023-emergence-mirage
+  citation: Schaeffer, Miranda, Koyejo, NeurIPS 2023, App. A.3
+  quote: choosing a nonlinear metric like Accuracy is affected significantly more by limited resolution because Accuracy forces one to distinguish quantities that decay rapidly.
+canonical-instances:
+- Generating additional test data for both arithmetic tasks raised the resolution and revealed that every model in the InstructGPT/GPT-3 family, down to the 350M model, achieves above-chance accuracy that improves smoothly and continuously with scale rather than sitting at zero (Fig. 4).
+- With the higher-resolution test sets in place, accuracy falls approximately geometrically as target string length grows from 1 to 5, which is the decay the metric itself predicts and the reason small-model scores had been sitting under the old resolution floor (Sec. 3).
+critical-questions:
+- How many test items produced the zero, and is 1/N actually below the score being called zero?
+- Is above-chance the bar that matters here? A model measured at 1e-4 on 5-digit addition is provably non-zero and still cannot do the task.
+- Does the added test data come from the same distribution as the original, or has generating more of it also changed the difficulty mix?
+bind_detail:
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.97
+  why: The passage explains how a nonlinear exact-match metric forces smooth underlying capability to appear as a flat zero, producing apparent emergence.
+  evidence: a model whose true rate is below that reads as exactly zero no matter how many times it is evaluated
+  gate_rank: 6
+  passages: 2
+- id: lex-pp5wq
+  name: binarized-metric-makes-smooth-capability-look-like-sudden-emergence
+  tier: atomic
+  confidence: 0.92
+  why: The passage directly addresses how a binary/coarse metric makes gradual capability improvement look like a sudden jump at scale.
+  evidence: Use this whenever a capability chart shows a flat zero for every small model and then a rise
+  gate_rank: 2
+  passages: 2
+- id: lex-hhx7u
+  name: argument-from-ignorance-absence-treated-as-evidence-of-falsity-under-closure
+  tier: atomic
+  confidence: 0.72
+  why: The apparent absence of ability in small models was an artifact of insufficient test items, not true falsity; more data revealed the ability was never absent.
+  evidence: when the paper applied it every model in the family scored above chance
+  gate_rank: 35
+  passages: 1

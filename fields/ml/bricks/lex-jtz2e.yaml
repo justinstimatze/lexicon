@@ -1,0 +1,80 @@
+name: differential-privacy-caps-label-memorization-and-so-pays-the-tail-in-accuracy
+type-in: posture
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1906.05271'
+  cite: Feldman, 'Does Learning Require Memorization? A Short Tale about a Long Tail', STOC 2020
+  date: 2019-06
+claim: An (epsilon, delta)-differentially label-private prediction algorithm, a guarantee weaker than differential privacy that protects only one label and only the prediction at a fixed point, is (e to the epsilon, minus 1, plus delta)-memorization limited; on a long-tailed distribution whose singleton labels are hard to predict from the rest of the data, its expected excess error is therefore at least tau_1 times the sum over singletons of the label confidence times one minus e to the epsilon times the largest posterior label probability minus delta. Part of the accuracy gap between private and non-private training is a property of the data, not of the optimizer.
+scope: 'Theorem 4.8 in the Section 2 model with label noise, extending by group privacy to subpopulations seen l times with parameters l epsilon and l times e to the (l minus 1) times delta. The same route covers gamma-uniform prediction stability, which implies gamma-memorization limitation and (0, gamma)-privacy for predictions, and, less sharply, regularization and model compression through Corollary 4.6. The empirical anchor is Papernot et al. 2017: 98% on MNIST and 82.7% on SVHN with differential privacy against 99.2% and 92.8% without, same models.'
+falsifier: 'A differentially private training procedure at epsilon of order 1 that matches non-private test accuracy with the same architecture on a benchmark known to be long-tailed such as CIFAR-100 or ImageNet: an afternoon of DP-SGD sweeps against the non-private baseline. Or a proof that at fixed epsilon the gap closes as n grows, which the theorem forbids while the prior keeps constant mass near 1/n.'
+later:
+- 'Bagdasaryan, Poursaeed, Shmatikov 2019, arXiv 1905.12101: differential privacy''s accuracy cost is larger for underrepresented subgroups'
+- 'Brown, Bun, Feldman, Smith, Talwar 2021, arXiv 2012.06421: near-optimal learners must memorize whole examples, sharpening the privacy conflict'
+- 'Feldman and Zhang 2020, arXiv 2008.03703: the memorized examples on which this cost is paid, located empirically'
+bind_hints:
+- a cap on sensitivity to any single input is a cap on learning from rare inputs
+- the price of a guarantee is paid by the cases the guarantee never named
+- a safeguard is a tax proportional to the mass it was built to ignore
+- prove the floor is inherent before spending on the optimizer
+agent-instruction: 'Recognize this when a privacy, stability, or robustness constraint is presented as costless given better engineering, or when a private model''s accuracy gap is attributed entirely to immature methods. The mechanism runs through the memorization definition: the constraint bounds how much any one example can change the prediction on its own input, fitting a singleton whose label is unpredictable from the rest requires exactly that change, and under a long tail those singletons carry a constant share of the test distribution. The result is a floor on the constrained algorithm''s excess error computable from epsilon, the prior, and the label uncertainty, and it holds for the weakest privacy notion the paper defines, so it holds for every stronger one. It stops where the singleton labels are predictable from the rest of the data (the largest posterior label probability near 1 leaves nothing to memorize), where the data is not long-tailed, and as epsilon grows large enough
+  that the memorization cap stops binding. It bounds the cost of protecting labels; input-level memorization and the attacks on it are outside the theorem.'
+evokes:
+- differential-privacy
+- dp-sgd
+- label-differential-privacy
+- membership-inference-attack
+- group-privacy
+- uniform-prediction-stability
+- privacy-utility-tradeoff
+- pate
+- abadi-dp-sgd
+- secret-extraction
+- algorithmic-stability
+lineage:
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 4.3
+  quote: While some of this lag is likely to be closed by improved techniques, our results imply that the some of this gap is inherent due to the data being long-tailed. (Sec. 4.3)
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 4.3, Definition 4.7
+  quote: 'We will prove that this limitation applies even to algorithms that satisfy a very weak form of privacy: label privacy for predictions. (Sec. 4.3)'
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 1.2
+  quote: Thus their work supports the view that the reason why learning with DP cannot achieve the same accuracy as non-private learning is that it cannot memorize the tail of the mixture distribution. (Sec. 1.2)
+canonical-instances:
+- 'Papernot et al. 2017, as cited: 98% on MNIST and 82.7% on SVHN with differentially private training, against 99.2% and 92.8% training the same models without privacy (Sec. 1.2).'
+- 'Theorem 4.8: for an (epsilon, delta)-differentially label-private prediction algorithm and any label distribution rho, the probability of predicting the observed label is at most e to the epsilon times the largest probability in rho plus delta, giving the singleton misfit lower bound (Sec. 4.3).'
+- 'Section 4.4 equivalence: with 10 classes, a memorization limit of gamma = 0.5 costs the same as label differential privacy for predictions at epsilon = ln 6 and delta about 0.'
+- Group privacy extends the bound to subpopulations with l examples, the resulting distributions being (l epsilon, l e to the (l minus 1) delta)-close (Sec. 4.3).
+- Membership inference attacks and extraction of planted secrets from language models are the named harms that motivate limiting memorization in the first place (Sec. 4.3).
+critical-questions:
+- How predictable are the singleton labels from the rest of the data under this labeling prior? The bound scales with one minus the largest posterior label probability; where labels are inferable, privacy is nearly free.
+- Is the private model's gap being compared at fixed epsilon and fixed architecture, and on a dataset with a long tail? Otherwise the theorem's floor is not what is being measured.
+- Which memorization is at stake, labels or content? The theorem prices label protection only.
+id: lex-jtz2e
+binds:
+- lex-n6t4u
+- lex-asu3y
+bind_detail:
+- id: lex-n6t4u
+  name: inference-by-constraint-not-computation
+  tier: atomic
+  confidence: 0.82
+  why: The passage derives a lower-bound on excess error from privacy and statistical constraints, reasoning from constraints rather than forward computation.
+  evidence: The result is a floor on the constrained algorithm's excess error computable from epsilon, the prior, and the label uncertainty, and it holds for the weakest privacy notion
+  gate_rank: 2
+  passages: 1
+- id: lex-asu3y
+  name: calibration-and-equal-error-rates-jointly-impossible-when-base-rates-differ
+  tier: atomic
+  confidence: 0.72
+  why: The passage shows a fundamental tradeoff where privacy constraints impose irreducible accuracy costs tied to data distribution, paralleling impossibility results across competing desiderata.
+  evidence: Part of the accuracy gap between private and non-private training is a property of the data, not of the optimizer.
+  gate_rank: 12
+  passages: 1

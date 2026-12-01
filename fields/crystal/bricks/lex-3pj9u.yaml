@@ -1,0 +1,78 @@
+name: re-verify-every-surviving-number-against-raw-before-it-counts-as-a-claim
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: docs/PANEL_FINDINGS.md
+  cite: crystal, panel findings doc, opening paragraph
+  date: 2026-06
+claim: The panel's house rule -- re-verifying every surviving number against raw data before it stays a claim, under an explicit mandate to refute rather than confirm -- is what surfaced two of the doc's own headline numbers (the ~90,000x speedup and the g=0.77 coverage figure) as overclaims, including one conflation the same author had already written into the docs and only caught by re-deriving the number from raw process-fork measurements rather than trusting the existing writeup.
+scope: Four skeptics attacking one project's own thesis, explicitly told to refute rather than confirm; three of the four headline refutations in this session were re-verified by hand, not just agent-claimed. Applies to this one pressure-test session's set of claims -- the doc does not claim the same protocol ran continuously outside this session.
+falsifier: Find a number in this project's docs that was never re-verified against raw under this protocol and that later turns out to be wrong in the same conflating-two-regimes or in-sample-only way as the two caught here -- that would show the house rule has gaps rather than catching every instance of this failure mode.
+open_question: Not stated as a forward-looking open question for the re-verification protocol itself -- the doc documents the protocol's results (this session's catches and fixes) rather than naming what the protocol should check next. The closest it comes is treating 'confidently-wrong is invisible' as a still-open gap, but that is about the live coverage signal, not about the re-verification-against-raw protocol itself.
+bind_hints:
+- a self-authored number gets checked by re-deriving it from raw data rather than by re-reading the writeup that already reports it
+- an adversarial mandate to refute rather than confirm is what makes a reviewer catch a conflation the original author had already normalized
+- the same person who introduced an error can be the one who catches it, if the checking method does not reuse the artifact that produced the error
+agent-instruction: Recognize this when a project reports a headline number that came from its own internal writeup and treats 'we wrote it down' as equivalent to 'we verified it.' The mechanism that catches manufactured confidence is re-deriving the number from raw data (logs, timing runs, source measurements) under an explicit instruction to try to refute it, not re-reading or re-summarizing the existing doc that already states it. It stops applying once a number has actually been re-derived from raw and still holds -- at that point further adversarial re-checking has diminishing return until new raw data or a new regime shows up.
+evokes:
+- refute not confirm
+- re-verified against raw
+- house rule
+- self-inflicted catch
+- manufactured confidence
+- adversarial pressure test
+- eighth catch
+- skeptic panel
+lineage:
+- source: primary
+  text: crystal-panel-findings
+  citation: crystal, panel findings doc, opening paragraph
+  quote: Four skeptics, each told to **refute, not confirm**, attacked the crystal thesis. Every surviving number was re-verified against raw before it stayed a claim (house rule).
+canonical-instances:
+- The ~90,000x-vs-Haiku conflation was written into HOOK_FINDINGS by the same author who later caught it in this session, labeled explicitly as 'this catch is self-inflicted.'
+- Three of the table's four headline refutations were re-verified by hand in this session, not just agent-claimed, per the doc's own accounting.
+critical-questions:
+- Does 're-verified by hand' for three of four refutations mean the fourth relied on agent-claimed verification alone, and if so does that fourth item deserve less confidence than the others in the same table?
+- Is 'refute, not confirm' a standing instruction re-applied every session, or a one-time instruction for this particular pressure test -- the doc's own framing only covers this session.
+id: lex-3pj9u
+binds:
+- lex-bvz98
+- lex-evgxm
+- lex-4x7vs
+- lex-2rn8r
+bind_detail:
+- id: lex-bvz98
+  name: bias-the-classification-against-your-own-thesis-to-earn-the-finding
+  tier: atomic
+  confidence: 0.88
+  why: The panel deliberately biased its verification rule against confirming claims, designing the process to catch errors in its own findings.
+  evidence: explicit mandate to refute rather than confirm
+  gate_rank: 34
+  passages: 2
+- id: lex-evgxm
+  name: verify-the-presupposition-before-building-on-it
+  tier: atomic
+  confidence: 0.85
+  why: The panel refused to treat the existing writeup's figures as settled, verifying the presupposition before building on it.
+  evidence: only caught by re-deriving the number from raw process-fork measurements rather than trusting the existing writeup
+  gate_rank: 21
+  passages: 2
+- id: lex-4x7vs
+  name: applying-an-accusers-own-evidentiary-standard-can-implicate-the-accuser
+  tier: atomic
+  confidence: 0.78
+  why: The verification rule turned back on the author's own document, implicating the author who wrote the figures being checked.
+  evidence: surfaced two of the doc's own headline numbers as overclaims, including one conflation the same author had already written into the docs
+  gate_rank: 19
+  passages: 1
+- id: lex-2rn8r
+  name: provoke-a-false-premise-to-verify-embedded-knowledge
+  tier: atomic
+  confidence: 0.7
+  why: The passage prescribes active re-derivation from source to verify a claimed result, rather than accepting a passive credential like an existing document.
+  evidence: The mechanism that catches manufactured confidence is re-deriving the number from raw data
+  gate_rank: 30
+  passages: 1

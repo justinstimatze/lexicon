@@ -1,0 +1,69 @@
+name: thresholds-are-pac-learnable-with-constant-samples-but-not-privately-learnable
+type-in: situation
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1806.00949'
+  cite: Alon, Livni, Malliaris, Moran, 'Private PAC learning implies finite Littlestone dimension', STOC 2019
+  date: 2018-06
+claim: Learning thresholds over a domain of size n, which needs only a constant number of examples without privacy (VC dimension 1), requires Ω(log* n) examples under approximate (ε, δ)-differential privacy even for improper learners, so thresholds over an infinite domain cannot be learned privately at all.
+scope: 'Theorem 1: X ⊆ R with |X| = n, learner (1/16, 1/16)-accurate, ε = 0.1, δ = O(1/(m² log m)), realizable case, proper or improper. Earlier lower bounds were Ω(log n) for pure privacy (Feldman and Xiao 2015) and Ω(log* n) for proper approximate-private learners (Bun et al. 2015); this removes the properness assumption. Upper bounds of 2^{O(log* n)} (Beimel et al. 2016, Bun et al. 2015) leave a gap the paper does not close.'
+falsifier: Give an approximately differentially private, possibly improper, learner for thresholds over {1..n} whose sample complexity is bounded independently of n; equivalently, a private learner for thresholds over the reals. A construction plus a privacy proof would run a few pages; by Theorem 1 none exists at δ = O(1/(m² log m)), so the live version is a learner at a much larger δ, which is outside the theorem.
+later:
+- 'Kaplan, Ligett, Mansour, Naor, Stemmer 2020, COLT: an upper bound of roughly (log* n)^1.5, closing the exponential gap between 2^{O(log* n)} and Ω(log* n)'
+- 'Cohen, Lyu, Nelson, Sarlós, Stemmer 2023, STOC: a matching upper bound of order log* n, making the threshold sample complexity tight up to lower-order terms (unverified)'
+bind_hints:
+- an impossibility shown by exhibiting the simplest witness
+- a very slowly growing unbounded lower bound still separates finite from infinite
+- the easiest problem in one regime is impossible in a stricter one
+- an obstruction that propagates to everything containing the witness
+agent-instruction: 'Recognize this when a problem is easy in one regime and someone assumes a stricter regime will cost at most a constant factor. Thresholds are the simplest nontrivial hypothesis class, the one-dimensional half-space, VC dimension 1, learnable from a handful of examples. Adding approximate differential privacy makes the sample complexity grow without bound in the domain size, and infinite domains become impossible. The mechanism: a private learner''s output distribution must barely change when one example moves, yet accuracy forces the average output to jump from below 1/3 to above 2/3 somewhere along the ordered domain; there are only 2^{Õ(m²)} places a private learner can put that jump, and a domain larger than that defeats it. Two things to hold. The bound Ω(log* n) grows so slowly that it says nothing useful about any practical n; its job is to separate finite from infinite, and it does that. And the witness is deliberately the simplest one: because thresholds embed
+  in half-spaces, in kernel machines, and by Theorem 3 in every class of infinite Littlestone dimension, an impossibility for thresholds propagates to all of them. Where it stops: large-margin half-spaces are privately learnable, so the obstruction is the order structure, not linear separators as such, and pure privacy has a different, linear-in-Littlestone-dimension story.'
+evokes:
+- private-threshold-learning
+- log-star
+- iterated-logarithm
+- bun-nissim-stemmer-vadhan-2015
+- feldman-xiao-2015
+- improper-learner-lower-bound
+- one-dimensional-half-space
+- large-margin-exception
+- pure-versus-approximate-differential-privacy
+- tower-function
+lineage:
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Sec. 1
+  quote: Standard PAC learning of thresholds without privacy constraints is known to be easy and can be done using a constant number of examples. (Sec. 1)
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Theorem 1
+  quote: In particular, the class of thresholds over an infinite X can not be learned privately. (Sec. 2)
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Sec. 1
+  quote: Our main result (Theorem 1) answers these questions by showing that a similar lower bound applies for any (possibly improper) learning algorithm. (Sec. 1)
+canonical-instances:
+- 'Theorem 1: for X ⊆ R with |X| = n, any (1/16, 1/16)-accurate learner for thresholds over X that is (0.1, O(1/(m² log m)))-differentially private has sample complexity m ≥ Ω(log* n).'
+- 'The prior-work ladder in Sec. 1: Kasiviswanathan et al. 2011 give a pure-private learner with O(log n) examples, Feldman and Xiao 2015 match it with an Ω(log n) pure-privacy lower bound, Beimel et al. 2016 improve the upper bound to 2^{O(log* n)} under approximate privacy, and Bun et al. 2015 give Ω(log* n) for proper learners and ask about the improper case.'
+- 'The exception noted in Sec. 1: half-spaces, which contain thresholds, are privately learnable when the target satisfies a large-margin assumption (Blum et al. 2005, Chaudhuri et al. 2011).'
+- 'The closing calculation in Sec. 4.2: log^{(m)}(n) ≤ 2^{c m² log m} is iterated-logarithmed log*(m) + O(1) more times to give log* n ≤ log* m + m + O(1), hence m ≥ Ω(log* n).'
+critical-questions:
+- Is the domain effectively infinite, or fixed and finite with n small enough that log* n is a small constant anyway? The theorem's bite is on unbounded n.
+- Is δ negligible in m, as the theorem requires, or is a larger δ being allowed that the lower bound does not cover?
+- Does the target class have a margin or other geometric structure that lets it escape the threshold obstruction, as large-margin half-spaces do?
+id: lex-vtqdf
+binds:
+- lex-jkpj6
+bind_detail:
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.72
+  why: 'The passage marks a qualitative tractability boundary: constant samples without privacy versus growing sample complexity with privacy, framing a separation analogous to polynomial-vs-exponential distinctions.'
+  evidence: needs only a constant number of examples without privacy (VC dimension 1), requires Ω(log* n) examples under approximate (ε, δ)-differential privacy
+  gate_rank: 1
+  passages: 1
+bind_note: 'lens: lens: passage: parse: unmarshal "{Õ(m²)}": invalid character ''Ã'' looking for beginning of object key string'

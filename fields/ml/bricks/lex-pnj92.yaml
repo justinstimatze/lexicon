@@ -1,0 +1,79 @@
+id: lex-pnj92
+name: smaller-training-sets-need-rapidly-more-optimization-for-the-same-generalization
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2201.02177'
+  cite: 'Power, Burda, Edwards, Babuschkin, Misra, ''Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets'', arXiv 2201.02177, 2022'
+  date: 2022-01
+claim: Within a range of training dataset sizes the converged generalization performance stays at 100% while the optimization time required to reach it grows quickly as the dataset size decreases.
+scope: Median steps to first reach 99% validation accuracy on the product in abstract group S5, same small transformer, 7 random seeds per dataset size, optimization budget raised to 5e5 steps; the authors report a similar pattern on every algorithmic task they could get to generalize.
+falsifier: 'Sweep the training fraction on S5 in one-point steps through the 25-30% region with several seeds and record the median steps to 99% validation accuracy: a flat or decreasing curve, or converged accuracy that falls with dataset size instead of holding at 100%, kills the claim.'
+later:
+- 'Varma, Shah, Kenton, Kramar, Kumar 2023, arXiv 2309.02390: a critical dataset size below which the memorizing circuit stays more efficient, which predicts where this curve diverges (unverified)'
+- 'Xu, Vardi, Safran 2026, arXiv 2601.19791: overfit, plateau, then generalization proved end to end in over-parameterized ridge regression under gradient descent with weight decay (unverified)'
+bind_hints:
+- trade time for scarcity when the resource you lack is evidence rather than effort
+- the same endpoint stays reachable but the price rises sharply as the input thins
+- a small change in the input near a threshold produces a large change in the cost
+- a budget boundary is easily mistaken for a hard limit of the method
+binds:
+- lex-yhtvk
+- lex-pp5wq
+- lex-39muf
+agent-instruction: 'Recognize this when a run at a small data fraction shows perfect training accuracy and chance validation accuracy, and the question is whether the model cannot learn the task or simply has not learned it yet. The paper finds that converged accuracy holds at 100% across a range of dataset sizes while the steps needed to get there grow quickly as data shrinks: near 25-30% of the data on the S5 product, one percentage point less training data raised the median time to 99% validation accuracy by 40-50%. Time to fit the training set moves the other way, staying between 1e3 and 1e4 steps and trending down as data shrinks, so the two curves separate rather than tracking. The practical reading is that compute can be traded for data in this regime, and that a fixed step budget will present itself as a hard data threshold when it is really the edge of the budget. The authors state plainly that whether this holds on other datasets is open, so do not carry the exchange rate to natural
+  data.'
+evokes:
+- data-efficiency-curve
+- time-to-generalization
+- compute-for-data-tradeoff
+- steps-to-99-percent-validation
+- dataset-size-scaling
+- optimization-budget
+- learning-time-curves
+- minimal-dataset-size
+lineage:
+- source: primary
+  text: power-2022-grokking
+  citation: Power et al., arXiv 2201.02177, Section 3.1.1, Learning Time Curves
+  quote: performance stays constant at 100% within a range of training dataset sizes, the optimization time required to achieve that performance grows quicky as the dataset size is decreased.
+- source: primary
+  text: power-2022-grokking
+  citation: Power et al., arXiv 2201.02177, Section 3.1.1, describing Figure 1 (center)
+  quote: In the vicinity of 25-30% of data, a decrease of 1% of training data leads to an increase of 40-50% in median time to generalization.
+canonical-instances:
+- 'Median steps until validation accuracy first reaches 99% on the S5 product, aggregated over 7 seeds with a 5e5-step budget: near 25-30% of the data, each 1% less training data costs 40-50% more median steps (Figure 1, center; Section 3.1.1, Appendix A.1.2).'
+- Over the same sweep, steps until training accuracy first reaches 99% trend down as dataset size decreases and stay in the range 1e3 to 1e4 (Section 3.1.1).
+- Introducing k random-label outliers into the training data leaves the point at which training accuracy reaches 100% largely unaffected, and up to 1000 outliers does not noticeably reduce the range of training fractions that generalize, while larger k does (Appendix A.4, Figure 6).
+critical-questions:
+- Is converged accuracy actually still 100% at this dataset size, or has the run fallen out of the range where the endpoint holds and into the region where it simply fails?
+- Is the reported failure a failure of the method or the end of the budget? The paper's own emphasis is that these are distinguishable only by extending the budget.
+- Is the task one of the operations that generalizes at all? Several of the paper's operations never generalized at any fraction up to 95%, and no amount of extra compute was shown to rescue them.
+bind_detail:
+- id: lex-yhtvk
+  name: fluency-during-practice-is-an-unreliable-index-of-durable-learning
+  tier: atomic
+  confidence: 0.82
+  why: Smaller datasets require far more optimization steps to generalize, showing training performance (grokking) is a poor index of learning efficiency.
+  evidence: the converged generalization performance stays at 100% while the optimization time required to reach it grows quickly as the dataset size decreases
+  gate_rank: 42
+  passages: 2
+- id: lex-pp5wq
+  name: binarized-metric-makes-smooth-capability-look-like-sudden-emergence
+  tier: atomic
+  confidence: 0.72
+  why: A compute budget limit masquerades as a sharp data threshold, analogous to how a binarized metric makes smooth capability look like a sudden discontinuity.
+  evidence: a fixed step budget will present itself as a hard data threshold when it is really the edge of the budget
+  gate_rank: 7
+  passages: 1
+- id: lex-39muf
+  name: problem-of-induction
+  tier: atomic
+  confidence: 0.68
+  why: The authors explicitly flag that finite algorithmic-data observations cannot logically force generalization to natural datasets, invoking the problem of induction.
+  evidence: The authors state plainly that whether this holds on other datasets is open, so do not carry the exchange rate to natural data
+  gate_rank: 16
+  passages: 1

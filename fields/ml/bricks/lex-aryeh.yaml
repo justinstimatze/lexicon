@@ -1,0 +1,107 @@
+name: log-precision-alone-moves-transformers-from-turing-complete-to-uniform-tc0
+type-in: frame
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2207.00729'
+  cite: 'Merrill, Sabharwal, ''The Parallelism Tradeoff: Limitations of Log-Precision Transformers'', TACL 11, 2023'
+  date: 2022-07
+claim: Bounding every intermediate value of a transformer to O(log n) bits, n the input length, is the single assumption separating the Turing-completeness results for transformers (which need infinite precision and arbitrarily powerful feedforward nets) from containment in uniform TC0; because hardware precision is a fixed constant, practical transformers are a special case of the log-precision model, so for large enough n the TC0 bound applies to them.
+scope: The formal model requires precision p = c log n at all layers and at the outputs of attention, activation, and arithmetic (Definition 6), with each p-precision function also computable in p space; the attention sum is defined as approximate float addition that discards small terms (Appendix A), matching what floating-point hardware does. Fixed-precision (16, 32, 64-bit) transformers satisfy the assumption for all n beyond some constant, so the bound is asymptotic and silent below that constant.
+falsifier: 'Show that a standard fixed-precision transformer is not a special case of the model: for instance that some standard sublayer with O(log n)-bit inputs and outputs cannot be computed in O(log n) space (a one-page argument if true), or that exact rather than approximate iterated addition is required and changes the class. Alternatively show that a precision regime strictly between O(log n) and unbounded is realistic and already escapes TC0; the paper leaves the location of that boundary open.'
+later:
+- 'Merrill, Sabharwal 2024, arXiv 2310.07923: writing intermediate results out as tokens and reading them back adds the working memory the formal model does not count'
+bind_hints:
+- 'the idealization does the work: remove it and the capability claim collapses'
+- a bounded resource per unit forces the work to be distributed across units
+- the practical system is a special case of the bounded model, so the bound transfers to it
+- a fixed constant is dominated by any growing function eventually
+agent-instruction: Recognize this when a Turing-completeness or universality result for a neural architecture is cited as if it applied to the deployed model. Ask what precision the construction assumed. Under log precision each position holds only O(log n) bits, enough to store a positional encoding and pointers to a constant number of other positions but not enough to losslessly pool the whole input into one vector, so computation must be spread across positions in parallel and each per-position function is a small circuit. Under infinite precision a single vector can encode the whole tape, which is where Turing completeness came from. Practical models fix precision at 16 to 64 bits, which is below c log n once n is large enough, so they inherit the bound; but the constant may be large, and the paper is explicit that for small n the result rules nothing out. It stops applying if precision is allowed to grow with n faster than log n, or if intermediate results are written out as tokens
+  and read back, which is precision the formal model does not count.
+evokes:
+- log-precision
+- infinite-precision-Turing-completeness
+- Perez-Marinkovic-Barcelo-2019
+- Dehghani-universal-transformers
+- p-precision-function
+- approximate-float-addition
+- lossless-pooling
+- GPT-3-context-length-2048
+- int8-Dettmers-2022
+lineage:
+- source: primary
+  text: merrill-2023-parallelism-tradeoff
+  citation: Merrill, Sabharwal, TACL 2023, Sec. 1, Upper Bound on Transformers
+  quote: transformers are not Turing-complete in practice. (Sec. 1)
+- source: primary
+  text: merrill-2023-parallelism-tradeoff
+  citation: Merrill, Sabharwal, TACL 2023, Sec. 4.5, Relationship to Practical Transformers
+  quote: precision practical transformers are a special case (Sec. 4.5)
+- source: primary
+  text: merrill-2023-parallelism-tradeoff
+  citation: Merrill, Sabharwal, TACL 2023, Sec. 1, on what log precision forces
+  quote: must somehow be distributed in each layer (Sec. 1)
+- source: primary
+  text: merrill-2023-parallelism-tradeoff
+  citation: Merrill, Sabharwal, TACL 2023, Sec. 4.1, Precision and Space
+  quote: the 64-bit precision of the underlying hardware. (Sec. 4.1)
+canonical-instances:
+- Sec. 1 contrasts the Turing-completeness of infinite-precision transformers (Perez et al. 2019; Dehghani et al. 2019) with the TC0 bound and calls the new characterization strikingly weak by comparison.
+- Definition 6 makes p-precision a space bound as well as a size bound, so higher-precision computation cannot be hidden inside the activation function f; the paper notes the non-uniform Theorem 1 survives dropping the space half, but the uniform Theorem 2 needs it (Sec. 4.1, Sec. 5).
+- Sec. 4.1 motivates approximate addition with the example 1 times 2^0 plus 1 times 2^c, whose exact sum needs a mantissa of c+1 bits, and notes that hardware discards the small term; Appendix A Lemma 4 bounds the resulting error to a factor of 1 plus or minus 2^(-p/2+2).
+- 'Sec. 1 sizes the assumption against GPT-3: hidden states of 16 or 32 bits of precision against an input length of 2048, so precision is small relative to the sequence.'
+- Footnote 10 records that the proof also goes through when weights are integers, as in the int8 matrix multiplication of Dettmers et al. 2022 (Sec. 4.1).
+critical-questions:
+- What precision did the universality construction assume, and is any deployed model within a constant factor of it?
+- Is n large enough that c log n exceeds the hardware precision, or are you in the small-n regime where the paper says its bound rules nothing out?
+- Does the system write intermediate state to tokens and read it back? That adds working precision the formal model does not count and moves the analysis outside this result.
+id: lex-aryeh
+binds:
+- lex-w6v3m
+- lex-jct7k
+- lex-sjsxx
+- lex-jkpj6
+- lex-vmas8
+bind_detail:
+- id: lex-w6v3m
+  name: computational-universality-one-machine-emulates-any-other
+  tier: atomic
+  confidence: 0.92
+  why: The passage directly addresses misapplication of computational universality results to deployed models, exposing what Turing-completeness claims actually require.
+  evidence: Recognize this when a Turing-completeness or universality result for a neural architecture is cited as if it applied to the deployed model. Ask what precision the construction assumed.
+  gate_rank: 2
+  passages: 2
+- id: lex-jct7k
+  name: the-limiting-case-is-not-the-default-the-messy-intermediate-is
+  tier: atomic
+  confidence: 0.82
+  why: The passage contrasts the clean limiting case (infinite precision, Turing-complete) with the messy practical intermediate (fixed hardware precision, log-precision model).
+  evidence: which need infinite precision and arbitrarily powerful feedforward nets) from containment in uniform TC0
+  gate_rank: 35
+  passages: 1
+- id: lex-sjsxx
+  name: physics-model-regime-selection
+  tier: molecule
+  confidence: 0.82
+  why: The formal Turing-completeness theory answers the wrong question for practitioners whose deployed models operate under fixed, sub-logarithmic precision regimes.
+  evidence: Under infinite precision a single vector can encode the whole tape, which is where Turing completeness came from. Practical models fix precision at 16 to 64 bits
+  gate_rank: 20
+  passages: 1
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.72
+  why: The passage uses a complexity-class boundary (TC0 vs Turing-complete) as a qualitative tractability/capability boundary, exactly the polynomial-vs-exponential style framing.
+  evidence: containment in uniform TC0; because hardware precision is a fixed constant, practical transformers are a special case of the log-precision model
+  gate_rank: 7
+  passages: 1
+- id: lex-vmas8
+  name: a-claim-is-scientific-only-if-some-observation-could-contradict-it
+  tier: atomic
+  confidence: 0.7
+  why: The passage carefully delineates conditions under which the bound fails, specifying what observations would contradict or escape the claim's scope.
+  evidence: the paper is explicit that for small n the result rules nothing out. It stops applying if precision is allowed to grow with n faster than log n, or if intermediate results are written out as tokens
+  gate_rank: 43
+  passages: 1

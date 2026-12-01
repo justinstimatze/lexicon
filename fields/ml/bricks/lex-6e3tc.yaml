@@ -1,0 +1,89 @@
+name: deduplication-reduces-memorization-but-does-not-eliminate-it
+type-in: process
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2202.07646'
+  cite: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, 'Quantifying Memorization Across Neural Language Models', ICLR 2023
+  date: 2022-02
+claim: Training on deduplicated data cuts extractable memorization of lightly repeated sequences by about 3x (1.2% versus 3.6% for sequences repeated under 35 times in the original corpus, p < 1e-15), but sequences repeated more than about 100 times in the original corpus are still extracted, and those repeated at least 408 times are extracted significantly more than any lower bucket, because a deduplication pass that scales to hundreds of gigabytes is necessarily approximate and leaves the most-duplicated tail partly in place. Separately, memorization still occurs at only a few duplicates.
+scope: Shown on the three 1.5B-parameter causal models from Lee et al. 2021 trained on C4, near-duplicate-deduplicated C4, and exact-substring-deduplicated C4, with repetition counted in the original C4; the few-duplicates observation is from GPT-Neo on The Pile. The OPT models, trained on a deduplicated Pile variant, show the same scaling trends at effect sizes orders of magnitude smaller, but the paper cannot tell whether that is the deduplication or the different data mix.
+falsifier: 'Train (or find) a model on a corpus deduplicated by a method that provably removes every substring repeated more than N times, then measure extraction versus original-corpus repetition count: if the curve is flat above N, the residual is an artifact of imperfect deduplication as the paper hypothesizes; if it still rises, something other than surviving duplicates drives it. A training run at 1.5B scale plus a suffix array over the corpus, days of compute.'
+later:
+- 'Kandpal, Wallace, Raffel 2022, arXiv 2202.06539: concurrent work on how deduplication changes extraction-attack success'
+- 'Lee et al. 2021, arXiv 2107.06499: the deduplication methods and models this replication reuses'
+bind_hints:
+- a mitigation that removes most instances leaves the tail intact
+- the fix's own imperfection reappears as the residual effect
+- reducing the cause by a factor is not removing it
+- a procedure that must scale is approximate, and its misses concentrate where the signal was strongest
+agent-instruction: 'Recognize this when deduplication, or any cleaning pass, is being presented as having handled memorization or leakage. The mechanism has two parts. First, a real reduction: for rarely repeated sequences the deduplicated models memorize a third as much. Second, a residual that the reduction does not touch: the sequences repeated hundreds of times in the original data are still memorized at the highest rates, and the paper''s explanation is that near-duplicate and exact-substring deduplication at corpus scale cannot be exhaustive, so different valid definitions of ''duplicate'' each leave survivors, and the survivors are concentrated in exactly the heavily repeated material. Read a post-mitigation measurement by repetition bucket, not by the average; the average shows the improvement and hides the tail. It stops applying as a privacy worry where the surviving tail is boilerplate (licenses, cookie banners), which is the least sensitive material, and the paper''s closing
+  note is that for the small models studied, sequences seen once are rarely memorized, so deduplication remains a practical mitigation.'
+evokes:
+- deduplication
+- near-duplicate
+- exact-substring-deduplication
+- c4
+- lee-et-al-2021
+- opt-models
+- repetition-buckets
+- apache-license-boilerplate
+- residual-tail
+- data-curation
+lineage:
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Sec. 4.2
+  quote: However, we find that memorization does still happen, even with just a few duplicates—thus, deduplication will not perfectly prevent leakage. (Sec. 4.2)
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Sec. 5.2 and Fig. 4c
+  quote: Second, while deduplication does help for sequences repeated up to ∼100 times, it does not help for sequences repeated more often! (Sec. 5.2)
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Sec. 5.2
+  quote: The extractability of examples repeated at least 408 times is statistically significantly higher than any other number of repeats before this. (Sec. 5.2)
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Sec. 5.2
+  quote: We hypothesize that this is due to the fact that any deduplication strategy is necessarily imperfect in order to efficiently scale to hundreds of gigabytes of training data. (Sec. 5.2)
+canonical-instances:
+- 'Fig. 4c and Sec. 5.2: on the Lee et al. models, sequences repeated fewer than 35 times in original C4 are memorized at 1.2% by the exact-substring-deduplicated model against 3.6% by the undeduplicated one, a significant 3x reduction; above roughly 100 repetitions the deduplicated curves rise again.'
+- 'Sec. 5.2: extractability of sequences repeated at least 408 times in original C4 is statistically significantly higher than for any lower repetition count, for the deduplicated models.'
+- 'Sec. 4.2 and Fig. 1b: GPT-Neo models trained on The Pile still extract a nonzero fraction of sequences duplicated only a few times.'
+- 'Sec. 5.3 and Fig. 7: OPT models up to 66B parameters, trained on a deduplicated 800GB dataset overlapping The Pile, memorize a smaller fraction of The Pile than the 125M GPT-Neo model, with the scaling trends preserved at much smaller effect sizes.'
+critical-questions:
+- Was memorization measured against repetition counts in the original corpus, before deduplication? Counting in the cleaned corpus makes every survivor look like a singleton and erases the tail this result is about.
+- Which duplicate definition did the cleaning use, and what would a different one have caught? The residual lives in the gap between definitions.
+id: lex-6e3tc
+binds:
+- lex-exrwy
+- lex-zfbef
+- lex-63agu
+bind_detail:
+- id: lex-exrwy
+  name: counterexamples-refine-the-claim-and-its-concepts-not-merely-refute
+  tier: atomic
+  confidence: 0.78
+  why: The residual memorization after deduplication refines what 'duplicate' means rather than simply refuting deduplication's value.
+  evidence: different valid definitions of 'duplicate' each leave survivors, and the survivors are concentrated in exactly the heavily repeated material
+  gate_rank: 20
+  passages: 1
+- id: lex-zfbef
+  name: additional-detail-on-existing-variables-raises-confidence-without-raising-accuracy
+  tier: atomic
+  confidence: 0.75
+  why: Averaging across buckets raises confidence that deduplication worked without capturing the tail where memorization persists.
+  evidence: Read a post-mitigation measurement by repetition bucket, not by the average; the average shows the improvement and hides the tail
+  gate_rank: 50
+  passages: 1
+- id: lex-63agu
+  name: overshoot-deliberately-then-design-the-removal-step
+  tier: atomic
+  confidence: 0.72
+  why: The deduplication approach overshoots by removing duplicates broadly but imprecisely, leaving the hardest cases (most-duplicated sequences) requiring a separate removal step.
+  evidence: a deduplication pass that scales to hundreds of gigabytes is necessarily approximate and leaves the most-duplicated tail partly in place
+  gate_rank: 28
+  passages: 1

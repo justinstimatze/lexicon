@@ -1,0 +1,87 @@
+name: a-narrow-verifier-parsing-gap-fabricated-a-false-discriminating-result
+type-in: situation
+type-out: warning
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: docs/NEXT.md
+  cite: crystal, 'Working priorities (rolling)' (NEXT.md, reranked 2026-06-30)
+  date: 2026-06
+claim: Before a fix, the planshift measurement showed a seductive false result (plan-gated 0/4, pClean anti-correlated with execution) that read as 'prescriptive plans mislead the weak model and the gate picks the worst one' -- but the scaffolds were actually contract-correct; cmdspec simply didn't parse kong's grouped tag dialect, so it reported an empty enum list and manufactured the appearance of a discriminating finding.
+scope: One verifier (cmdspec) checking one contract shape (kong CLI enum tags) across two dialects (the discrete enum tag form vs the grouped kong tag form); the same undetected gap had also silently affected a separate harness (dogfood) before the fix.
+falsifier: Re-run the original four-chore planshift measurement post-fix and confirm the enum list is no longer empty for grouped-dialect scaffolds; if an empty enum list still appears for a contract-correct scaffold, the parser gap is not fully closed.
+open_question: 'The source names no further audit beyond this one fix -- its own text flags, without pursuing it, that the identical gap ''silently affected the dogfood harness too,'' leaving open whether other verifiers in the project carry an equivalent unaudited parsing gap; its explicit forward-looking rule is procedural rather than a specific next test: always read the produced artifact before trusting a discriminating result.'
+bind_hints:
+- a verifier's own undetected parsing gap can fabricate a discriminating-looking result before the measured phenomenon does anything
+- always read the raw produced artifact before trusting a clean discriminating result
+- a bug found in one harness's shared checking code silently affects every other harness built on the same code
+agent-instruction: Recognize this when a measurement produces an unusually clean, story-confirming discriminating result -- especially one that would be exciting to report. Before trusting it, inspect the raw artifact the verifier actually judged, not just the verifier's summary score; a parser that silently mishandles one dialect or format of an otherwise-correct output will report a false negative that looks exactly like a real finding. It stops applying once the raw artifact has actually been read and confirmed to match the verifier's verdict -- at that point the discriminating result is earned, not manufactured.
+evokes:
+- instrument-bug
+- master-variable
+- cmdspec
+- kong-grouped-tag-dialect
+- seductive-false-result
+- false-negative
+- verifier-as-bug
+- raw-produced-artifact
+lineage:
+- source: primary
+  text: crystal-next
+  citation: crystal, 'Working priorities (rolling)', item 1 takeaway
+  quote: always read the produced artifact before trusting a discriminating result — a narrow verifier invents them
+canonical-instances:
+- cmdspec parsed kong's discrete enum tag but not the grouped kong tag dialect, so a contract-correct scaffold reported an empty enum list and the run showed a false gated 0/4 result before the fix.
+- Fixed by extending cmdspec to read both kong dialects, adding TestParseKongGroup and TestGroupedDialectEnum; the same gap had silently affected the dogfood harness too.
+critical-questions:
+- Was the pre-fix 'plans mislead the weak model' story ever independently plausible on its own, or did its narrative coherence delay checking the raw artifact?
+- Given the same undetected gap silently affected a second harness (dogfood), how many other verifiers in the project share unaudited parsing gaps of this shape?
+id: lex-shypg
+binds:
+- lex-vsede
+- lex-n365w
+- lex-bvz98
+- lex-mjav2
+- lex-evgxm
+bind_detail:
+- id: lex-vsede
+  name: unmet-precondition-defeats-goal-regardless-of-other-optimization
+  tier: atomic
+  confidence: 0.87
+  why: The parsing failure was the binding precondition; despite contract-correct scaffolds, that unmet precondition fabricated the entire false result.
+  evidence: cmdspec simply didn't parse kong's grouped tag dialect, so it reported an empty enum list and manufactured the appearance of a discriminating finding
+  gate_rank: 44
+  passages: 1
+- id: lex-n365w
+  name: things-are-what-they-are-reported-to-be
+  tier: atomic
+  confidence: 0.82
+  why: The system's reality was whatever cmdspec reported; the empty enum list became the finding, regardless of underlying truth.
+  evidence: it reported an empty enum list and manufactured the appearance of a discriminating finding
+  gate_rank: 21
+  passages: 1
+- id: lex-bvz98
+  name: bias-the-classification-against-your-own-thesis-to-earn-the-finding
+  tier: atomic
+  confidence: 0.82
+  why: The passage instructs bias toward skepticism of one's own exciting finding by checking the raw artifact rather than trusting the summary score.
+  evidence: inspect the raw artifact the verifier actually judged, not just the verifier's summary score
+  gate_rank: 38
+  passages: 1
+- id: lex-mjav2
+  name: discipline-of-assent
+  tier: atomic
+  confidence: 0.78
+  why: The passage counsels pausing before assenting to an impressive measurement result and checking whether the impression accurately represents reality.
+  evidence: Recognize this when a measurement produces an unusually clean, story-confirming discriminating result -- especially one that would be exciting to report. Before trusting it, inspect
+  gate_rank: 46
+  passages: 1
+- id: lex-evgxm
+  name: verify-the-presupposition-before-building-on-it
+  tier: atomic
+  confidence: 0.72
+  why: The analysis built on the presupposition that the measurement was valid, but the underlying parsing precondition was unverified and false.
+  evidence: the planshift measurement showed a seductive false result
+  gate_rank: 9
+  passages: 2

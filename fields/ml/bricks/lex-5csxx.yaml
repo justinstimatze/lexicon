@@ -1,0 +1,95 @@
+name: perfect-up-to-any-length-bound-exists-but-resources-grow-with-the-bound
+type-in: claim
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1906.06755'
+  cite: Hahn, 'Theoretical Limitations of Self-Attention in Neural Sequence Models', TACL 8, 2020
+  date: 2019-06
+claim: For any bound N on input length there is a transformer achieving perfect accuracy or cross-entropy on all inputs of length at most N; what the impossibility results establish is that the number of heads and layers, or the parameter norms, must increase with N, so the results are asymptotic and, pending non-asymptotic bounds, do not by themselves constitute evidence about practical NLP systems.
+scope: Stated in the paper's Discussion for both the hard-attention (Theorem 1) and soft-attention (Theorem 6) results on PARITY and 2DYCK; the paper gives no rate for how fast resources must grow with N and reports no empirical measurement.
+falsifier: Prove a non-asymptotic bound showing that at realistic sentence lengths the depth, heads, or norms a PARITY-capable transformer needs already exceed what deployed models have, which would upgrade the warning into a practical limitation; or show a family of fixed-size transformers handling PARITY at all n, which would refute the asymptotic claim itself and contradict Theorem 1. The first is a paper's worth of theory; the second is a construction plus proof.
+later:
+- 'Merrill, Sabharwal, Smith 2022, arXiv 2106.16213: saturated transformers as constant-depth threshold circuits, a non-asymptotic complexity-class placement rather than a length bound'
+bind_hints:
+- a model that works at every tested length can still fail asymptotically
+- a resource that must grow without bound with problem size is an impossibility statement in disguise
+- an asymptotic result says nothing about the deployed regime until the constants are known
+agent-instruction: 'Recognize this whenever an impossibility theorem about an architecture is used to predict a benchmark result, or a benchmark success is used to dismiss the theorem; both moves confuse regimes. The theorems say resources must grow with N. A practical model with many layers and heads relative to typical sentence lengths may sit inside the regime where the task is solvable, which is Hahn''s own caveat. Conversely, a model that passes at every length in the training and test distribution may be one length bound away from failure, and the theorem guarantees that failure eventually for fixed resources. What the paper does not give: how fast the resources must grow, or where a given model''s bound N sits, so a claim that practical models are too shallow for a task needs a non-asymptotic bound the paper does not supply. It also says nothing about what gradient descent finds; the existence of a model perfect up to N is not a claim that training reaches it. It stops applying once
+  tight non-asymptotic bounds exist; those settle the question the asymptotic result leaves open.'
+evokes:
+- asymptotic-versus-nonasymptotic
+- length-generalization
+- depth-versus-length-tradeoff
+- finite-language-approximation
+- bounded-context-window
+- parameter-norm-growth
+- practical-versus-theoretical-limitation
+- expressivity-versus-learnability
+lineage:
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 7, Discussion
+  quote: sufficiently long. A transformer may nonetheless (Sec. 7)
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 7, Discussion
+  quote: perfect accuracy or cross-entropy on all examples (Sec. 7)
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 7, Discussion
+  quote: heads and layers, or the parameter norms, (Sec. 7)
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 7, Discussion
+  quote: conclusive evidence for practical limitations of real-world NLP systems. (Sec. 7)
+canonical-instances:
+- 'Sec. 7: for any bound N on input length a transformer exists that achieves perfect accuracy or cross-entropy on all examples of length at most N, with the number of heads and layers, or the parameter norms, increasing with N.'
+- 'Sec. 7: practical transformers might circumvent the asymptotic limitation by using large numbers of layers and heads relative to the sentence lengths typical of natural language, so the results need not constitute conclusive evidence about real-world NLP systems.'
+- 'Corollary 2''s proof: the misclassified inputs are of sufficiently large size n, so the theorem yields a failure length for each fixed model rather than a failure at every length (Sec. 5).'
+- 'Lemma 5: the O(1/n) constants depend on the parameter matrices and the number of layers L, which is exactly where the length dependence hides for soft attention (Sec. 6).'
+critical-questions:
+- What is N for the model in question, and does the deployment ever exceed it? The theorem guarantees failure past some length, not at the lengths in use.
+- Is the resource growth being measured or assumed? The paper gives no rate; a claim that practical models are too shallow for a task needs a non-asymptotic bound the paper does not supply.
+- Is a length-generalization failure being attributed to expressivity when it might be learnability? The theorem is about the existence of a model, not about what gradient descent finds.
+id: lex-5csxx
+binds:
+- lex-sjsxx
+- lex-pnnv6
+- lex-dwey5
+- lex-jbvuk
+bind_detail:
+- id: lex-sjsxx
+  name: physics-model-regime-selection
+  tier: molecule
+  confidence: 0.87
+  why: The passage explicitly distinguishes regimes (resources large vs. small relative to N) where the theorem applies differently, matching physics-style regime selection.
+  evidence: A practical model with many layers and heads relative to typical sentence lengths may sit inside the regime where the task is solvable
+  gate_rank: 13
+  passages: 1
+- id: lex-pnnv6
+  name: escaping-an-impossibility-result-can-just-relocate-the-problem
+  tier: atomic
+  confidence: 0.82
+  why: The passage argues that the impossibility workaround (finite-N perfect transformers) merely relocates the problem to growing resource costs, not resolving the practical question.
+  evidence: the number of heads and layers, or the parameter norms, must increase with N, so the results are asymptotic and, pending non-asymptotic bounds, do not by themselves constitute evidence about practical NLP systems
+  gate_rank: 43
+  passages: 1
+- id: lex-dwey5
+  name: complete-enumeration-shifts-the-problem-from-existence-to-search
+  tier: atomic
+  confidence: 0.78
+  why: The passage separates existence of a solution in the space from the search/training process that finds it, directly instantiating this pattern.
+  evidence: the existence of a model perfect up to N is not a claim that training reaches it
+  gate_rank: 4
+  passages: 2
+- id: lex-jbvuk
+  name: impossibility-results-carry-practical-value-without-prediction
+  tier: atomic
+  confidence: 0.75
+  why: The passage evaluates an impossibility theorem's practical value while noting what it cannot predict, fitting the pattern of impossibility results carrying value without forecasting specifics.
+  evidence: 'What the paper does not give: how fast the resources must grow, or where a given model''s bound N sits'
+  gate_rank: 23
+  passages: 1

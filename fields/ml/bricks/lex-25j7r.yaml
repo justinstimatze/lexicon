@@ -1,0 +1,99 @@
+name: mistake-bounds-hold-over-adversary-chosen-sequences-with-no-distributional-assumption
+type-in: situation
+type-out: frame
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: doi:10.1007/BF00116827
+  cite: 'Littlestone, ''Learning Quickly When Irrelevant Attributes Abound: A New Linear-threshold Algorithm'', Machine Learning 2, 1988'
+  date: 1988-04
+claim: 'In on-line learning from examples, where the learner predicts each instance''s label and is then told whether it was right, the quality measure is M_A(C): the maximum over every target in the class C and every sequence of instances of the number of wrong predictions. A bound on this quantity holds when both the examples and their order are chosen by an adversary, so it needs no assumption about how examples are distributed; the same freedom means the bound says how many mistakes can occur but nothing about when, since an adversary can repeat one instance arbitrarily long before presenting anything new.'
+scope: Deterministic learners, {0,1}-valued target functions over Boolean attribute vectors (any finite instance space in Sec. 3), one prediction and one correct/incorrect reinforcement per trial, no separate training set. The paper's own results are proved in this model; the PAC/probabilistic model and a training-then-working-phase model are reached from it by transformation, not the reverse.
+falsifier: Take any mistake-bounded learner in the paper (WINNOW1 on monotone disjunctions with its Theorem 7 bound) and find a distribution or ordering of instances under which it exceeds the bound; an afternoon with an adversarial search script. Or prove that some class admits a learner whose mistakes are all guaranteed to fall within the first T trials for a T that does not depend on the sequence, contradicting the repeated-instance construction; a two-page argument.
+later:
+- 'Littlestone and Warmuth 1994, ''The Weighted Majority Algorithm'', Information and Computation: the same worst-case mistake accounting extended to combining predictors (unverified)'
+- 'Ben-David, Pal, Shalev-Shwartz 2009, ''Agnostic Online Learning'', COLT: the mistake-bound model without the realizability assumption (unverified)'
+bind_hints:
+- a worst-case bound that ignores the distribution
+- guarantee the count of failures, not their timing
+- let the opponent pick the sequence and the guarantee needs no assumption
+- the freedom that makes a guarantee robust also makes it silent about when
+agent-instruction: 'Recognize this when an incremental learner is judged by how many times it is wrong over its whole run rather than by accuracy on a held-out set. The measure is the maximum number of wrong predictions over every target in the class and every sequence of instances; the adversary picks both the examples and their order, so a bound proved here survives any distribution, any drift, any repetition. Two things follow. First, the bound is on a count, not a rate: a single instance can be repeated for a thousand trials with no mistakes and then the adversary can spend the whole budget at once, so nothing can be said about how early the learner is trained. Second, results that need a distribution, such as a training phase followed by a working phase or PAC-style accuracy on random examples, are obtained from a mistake bound by transformation, which makes the mistake bound the stronger object. It stops applying when the learner is randomized (the paper restricts to deterministic
+  algorithms), and it is the wrong measure when what matters is the hypothesis held at a fixed stopping time rather than the running tally of errors.'
+evokes:
+- mistake-bound-model
+- on-line-learning-from-examples
+- adversarial-sequence
+- barzdin-freivald-prediction-model
+- opt-of-a-class
+- worst-case-mistakes
+- trial-prediction-reinforcement
+- no-separate-training-set
+- pac-learning-by-transformation
+- incremental-learning
+lineage:
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 1 Introduction
+  quote: 'they do not depend on any assumption about which examples the learner sees or the order in which it sees them: the selection and ordering can be done by an adversary. (Sec. 1)'
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 1 Introduction
+  quote: However, due to the freedom given the adversary, we cannot say how early the learner will make the mistakes. (Sec. 1)
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, abstract
+  quote: For suitable classes of functions, learning algorithms are available that make a bounded number of mistakes, with the bound independent of the number of examples seen by the learner. (abstract)
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 2 The setting
+  quote: We will present mistake bounds as worst case bounds over some class of possible target functions, which we will call the target class. (Sec. 2)
+canonical-instances:
+- The definition of M_A(f) as the maximum over all possible sequences of instances of the number of mistakes algorithm A makes when the target is f, with M_A(C) its maximum over the class; any number at least M_A(C) is a mistake bound for A on C (Sec. 3).
+- The paper's own caveat that a single instance can be repeated arbitrarily many times at the start of the sequence and then followed by instances the learner cannot yet answer, so the bound constrains the total but not when the mistakes arrive (Sec. 1).
+- 'The three-step trial of Sec. 2: receive an instance in {0,1}^n, respond 0 or 1 as a prediction, receive the reinforcement saying whether the response was correct; one target function fixed for the whole sequence (Sec. 2).'
+- The paper's identification of its model with the mistake-counting model of Barzdin and Freivald 1972, and its contrast with Valiant's 1984 probabilistic model where mistakes are counted only in a working phase after training ends (Sec. 1).
+critical-questions:
+- Is the quantity being bounded the total number of wrong predictions over an adversarially chosen sequence, or an error rate under some distribution? Only the first carries this guarantee, and the two are different objects.
+- Does the argument you are reading need to know when the mistakes happen, or how good the hypothesis is after T trials? A mistake bound cannot supply either; the adversary can defer every mistake.
+- Is the learner deterministic? The paper's definitions and its adversary construction assume it.
+id: lex-25j7r
+binds:
+- lex-jjzh7
+- lex-4d53x
+- lex-39muf
+- lex-jkpj6
+bind_detail:
+- id: lex-jjzh7
+  name: state-by-state-dominance-bounds-value-without-a-probability-model
+  tier: atomic
+  confidence: 0.82
+  why: The passage constructs a bound that holds across all adversary-chosen sequences, establishing a rigorous guarantee without a probability model.
+  evidence: the maximum over every target in the class C and every sequence of instances of the number of wrong predictions. A bound on this quantity holds when both the examples and their order are chosen by an adversary
+  gate_rank: 28
+  passages: 1
+- id: lex-4d53x
+  name: optimal-strategy-depends-on-measurement-horizon
+  tier: atomic
+  confidence: 0.82
+  why: The passage explicitly contrasts what the mistake-bound measure does and does not reveal depending on measurement horizon, showing strategies look different at different temporal scales.
+  evidence: 'the bound is on a count, not a rate: a single instance can be repeated for a thousand trials with no mistakes and then the adversary can spend the whole budget at once, so nothing can be said about how early the learner is trained'
+  gate_rank: 6
+  passages: 1
+- id: lex-39muf
+  name: problem-of-induction
+  tier: atomic
+  confidence: 0.68
+  why: The bound explicitly requires no distributional assumption, directly sidestepping inductive assumptions about future example sequences.
+  evidence: so it needs no assumption about how examples are distributed
+  gate_rank: 10
+  passages: 1
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.67
+  why: The passage ranks mistake bounds as strictly stronger than distribution-dependent results, invoking a qualitative tractability/generality hierarchy analogous to the polynomial-vs-exponential framing.
+  evidence: results that need a distribution, such as a training phase followed by a working phase or PAC-style accuracy on random examples, are obtained from a mistake bound by transformation, which makes the mistake bound the stronger object
+  gate_rank: 9
+  passages: 1

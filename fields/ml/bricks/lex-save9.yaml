@@ -1,0 +1,90 @@
+name: unless-uniform-tc0-equals-p-log-precision-transformers-cannot-solve-p-complete-problems
+type-in: claim
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2207.00729'
+  cite: 'Merrill, Sabharwal, ''The Parallelism Tradeoff: Limitations of Log-Precision Transformers'', TACL 11, 2023'
+  date: 2022-07
+claim: 'If logspace-uniform TC0 is strictly smaller than P, then no log-precision fixed-depth transformer exactly solves any P-complete problem at every input length, including solving linear equalities Ax = b, universal context-free grammar recognition, and Horn-clause satisfiability; the same argument with NP and #P rules out SAT and the permanent. Each impossibility is conditional on the corresponding open separation and asymptotic in n.'
+scope: 'Follows from Theorem 2 plus completeness: every problem the transformer solves perfectly is efficiently reducible to any C-complete problem X for any class C containing uniform TC0, so if C is strictly larger the transformer cannot solve X exactly. Stated for exact solutions, with the paper noting extensions to approximation where hardness-of-approximation results exist. Applies for large enough n only; nothing is ruled out at small n.'
+falsifier: 'Either prove uniform TC0 = P, which collapses the conditional and is a major open problem, or exhibit a fixed-depth log-precision transformer that provably solves a P-complete problem exactly at every length, which by Theorem 2 is the same thing. The cheap empirical probe the paper proposes runs the other way: train on a candidate problem and test length generalization, an afternoon per problem on one GPU, and it can only give evidence for membership in TC0, never a refutation of this brick.'
+later:
+- 'Barrington 1989, JCSS 38(1): some regular languages are NC1-complete, so the same argument with NC1 in place of P covers regular-language recognition, which this paper leaves open'
+- 'Merrill, Sabharwal 2023, arXiv 2210.02671: the majority-logic bound that makes the regular-language consequence explicit'
+bind_hints:
+- a conditional impossibility that inherits an open conjecture
+- 'completeness transfers hardness: solving the hardest member exactly would solve the whole class'
+- an asymptotic limit that is silent about small inputs
+- an upper bound on a class yields a list of named things outside it
+agent-instruction: 'Recognize this when a claim is made that a transformer can do linear algebra, parsing against an arbitrary grammar, logical satisfiability, or planning as a general algorithm rather than on a bounded distribution. The mechanism is the standard completeness argument: pick a class C containing uniform TC0 and a C-complete problem X; every problem the transformer solves exactly reduces to X, so if C is strictly larger than uniform TC0 the transformer cannot solve X exactly. What you get is a list, not a theorem: each entry carries the assumption uniform TC0 differs from the relevant C (P for linear equalities, universal CFG recognition, Horn-SAT and planning; NP for SAT; #P for the permanent). Note what this version of the paper does not claim: it says explicitly that whether regular languages lie in TC0 is unknown, so the regular-language and NC1 consequences come from Barrington''s theorem applied to the same bound in later work, not from here. It stops applying for small
+  n, for approximate or distribution-specific success, and for any model outside the formal setup.'
+evokes:
+- P-complete
+- circuit-value-problem
+- Ladner-1975
+- Greenlaw-Hoover-Ruzzo-compendium
+- HORN-SAT
+- permanent-Valiant-1979
+- graph-connectivity-L-complete
+- TC0-vs-NC1
+- hardness-of-approximation
+- length-generalization
+lineage:
+- source: primary
+  text: merrill-2023-parallelism-tradeoff
+  citation: Merrill, Sabharwal, TACL 2023, Sec. 2, What Transformers Can/Cannot Compute
+  quote: 'Linear equalities: find x s.t. Ax = b (Sec. 2)'
+- source: primary
+  text: merrill-2023-parallelism-tradeoff
+  citation: Merrill, Sabharwal, TACL 2023, Sec. 2, footnote 1
+  quote: these problems are P-complete (Greenlaw et al., 1991). (Sec. 2, footnote 1)
+- source: primary
+  text: merrill-2023-parallelism-tradeoff
+  citation: Merrill, Sabharwal, TACL 2023, Sec. 2, on the L-complete benchmark
+  quote: L-complete problems like graph connectivity (Sec. 2)
+- source: primary
+  text: merrill-2023-parallelism-tradeoff
+  citation: Merrill, Sabharwal, TACL 2023, Sec. 2, caveat on the negative results
+  quote: they are asymptotic in nature (Sec. 2)
+canonical-instances:
+- 'The paper''s list under What Transformers Can/Cannot Compute: linear equalities (find x with Ax = b), universal context-free recognition, SAT, HORN-SAT, AI planning (Bylander 1991), and permanent computation, each footnoted with the separation it assumes (Sec. 2).'
+- 'Undirected graph connectivity, L-complete (Lewis and Papadimitriou 1982; Reingold 2008), is named as the benchmark for how weak the bound is: whatever a log-precision transformer computes exactly is no harder than that (Sec. 2).'
+- Footnote 4 records that Allender 1999 shows the permanent is unconditionally outside logtime-uniform TC0, the one list entry that needs no assumption at the tighter uniformity (Sec. 2).
+- 'Sec. 2.1 runs the bound in reverse as a research protocol: if a problem is believed to separate TC0 and NC1, perfect length generalization by a trained transformer is empirical evidence the problem is in TC0.'
+critical-questions:
+- Which separation is this impossibility conditional on, and is it stated? Linear equalities need uniform TC0 different from P, SAT needs it different from NP; a claim that drops the condition is stronger than the paper.
+- Is the observed success exact and length-general, or approximate on a bounded distribution? The result concerns exact solutions for all n and says nothing about a fixed benchmark.
+- Is the model in the formal setup at all, a single forward pass of fixed depth, or does it emit intermediate tokens, which the paper's model excludes?
+id: lex-save9
+binds:
+- lex-jkpj6
+- lex-pnnv6
+- lex-jjbt3
+bind_detail:
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.78
+  why: The passage applies complexity-class separation logic to mark a qualitative tractability boundary between what transformers can and cannot solve.
+  evidence: pick a class C containing uniform TC0 and a C-complete problem X; every problem the transformer solves exactly reduces to X, so if C is strictly larger than uniform TC0 the transformer cannot solve X exactly
+  gate_rank: 5
+  passages: 2
+- id: lex-pnnv6
+  name: escaping-an-impossibility-result-can-just-relocate-the-problem
+  tier: atomic
+  confidence: 0.72
+  why: The passage explicitly flags conditions under which the impossibility result no longer applies, relocating rather than eliminating the limitation.
+  evidence: It stops applying for small n, for approximate or distribution-specific success, and for any model outside the formal setup
+  gate_rank: 20
+  passages: 1
+- id: lex-jjbt3
+  name: individually-mild-conditions-can-be-jointly-impossible
+  tier: atomic
+  confidence: 0.68
+  why: Multiple individually plausible architectural constraints jointly produce impossibility results across several problem classes, contingent on open separations.
+  evidence: 'the same argument with NP and #P rules out SAT and the permanent. Each impossibility is conditional on the corresponding open separation'
+  gate_rank: 36
+  passages: 1

@@ -1,0 +1,79 @@
+id: lex-xw9rw
+name: a-larger-function-class-lets-the-interpolant-have-a-smaller-norm
+type-in: structure
+type-out: process
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1812.11118'
+  cite: Belkin, Hsu, Ma, Mandal, 'Reconciling modern machine-learning practice and the classical bias-variance trade-off', PNAS 116(32), 2019
+  date: 2018-12
+claim: Past the interpolation threshold every function class fits the data exactly, so what changes with capacity is which interpolant gets picked; a larger class contains lower-norm interpolants, the learned norm falls monotonically as capacity grows, and that falling norm is the posited mechanism of the second descent.
+scope: 'Shown where the fitting rule explicitly selects a minimum-norm interpolant: random Fourier and random ReLU features fit by minimum-l2-norm linear regression, whose limit is the minimum-RKHS-norm solution of the Gaussian kernel, plus a one-dimensional synthetic Fourier model. Extended by conjecture, not proof, to SGD-trained fully connected nets and to tree ensembles, where averaging plays the smoothing role. The supporting theorem in Appendix A is noiseless only.'
+falsifier: Re-run the random Fourier sweep on a 10^4-point MNIST subset and record the coefficient l2 norm alongside test risk at each N. If test risk descends past the threshold while the norm stays flat or rises, the norm story is not the mechanism. One GPU-afternoon.
+later:
+- 'Bartlett, Long, Lugosi, Tsigler 2020, PNAS: benign overfitting gives explicit covariance-spectrum conditions under which minimum-norm interpolation is consistent, making the norm argument precise for linear regression'
+- 'Belkin, Hsu, Xu 2020, SIAM Journal on Mathematics of Data Science: two solvable least-squares models where the same curve is derived rather than observed'
+- 'Hastie, Montanari, Rosset, Tibshirani 2022, Annals of Statistics: ridgeless least-squares asymptotics, where optimally tuned ridge flattens the peak the norm story predicts (unverified)'
+bind_hints:
+- a bigger search space can hold a simpler answer, not only a more complicated one
+- what you get depends on the selection rule, not on the size of the menu
+- prefer the simplest account that fits all the observations
+- when every candidate satisfies the constraint, the tie-breaker becomes the whole decision
+binds:
+- lex-dwey5
+- lex-n6t4u
+- lex-596jk
+agent-instruction: 'Use this when someone says a model has more parameters than data points and asks what that buys, since past exact fit the extra capacity does not change the fit at all, only the choice among fits. The paper''s account is that a bigger class contains more functions that pass through the same points, and the fitting rule picks the smoothest or smallest-norm one available, so the learned solution gets simpler as the class grows even though the class gets richer. The prediction is checkable and cheap: the norm of the learned solution should peak at the threshold and fall after it, in step with the second descent. It stops where the rule has no preference among interpolants, and it stops where the smooth or small-norm answer is the wrong answer for the problem. For neural nets trained by SGD the paper offers this as a conjecture supported by other work, not as something it demonstrates.'
+evokes:
+- minimum-norm-interpolant
+- inductive-bias
+- occams-razor
+- smoothness
+- random-fourier-features
+- rkhs-norm
+- implicit-regularization
+- choosing-among-perfect-fits
+lineage:
+- source: primary
+  text: belkin-2019-double-descent
+  citation: Belkin, Hsu, Ma, Mandal, PNAS 2019, Section 2, discussion of Fig. 2
+  quote: Thus we expect to have learned predictors with largest norm at the interpolation threshold and for the norm of hn,N to decrease monotonically as N increases thus explaining the second descent segment of the curve
+- source: primary
+  text: belkin-2019-double-descent
+  citation: Belkin, Hsu, Ma, Mandal, PNAS 2019, Section 1, Introduction
+  quote: By considering larger function classes, which contain more candidate predictors compatible with the data, we are able to find interpolating functions that have smaller norm
+canonical-instances:
+- 'Two univariate fits to the same 10 data points with random ReLU features (Fig. 3): at N = 40 the coefficient vector''s norm scaled by the square root of N is about 695; at N = 4000 it is about 159, and the fitted curve is visibly smoother.'
+- 'Random Fourier features on an MNIST subset with n = 10^4 and 10 classes (Fig. 2): the coefficient l2-norm panel, log-scaled and ticked 7 to 447, peaks at the interpolation threshold N = 10^4 and falls as N grows toward 6·10^4, alongside the falling test risk. The infinite-width kernel machine, which is exactly the minimum-norm solution, beats every finite N.'
+- 'The synthetic one-dimensional Fourier model with n = 256, averaged over 20 trials (Fig. 10): both the excess test risk and the norm of the learned function peak at N = 256 and decrease for larger N, at signal-to-noise ratio infinity and at 20.'
+critical-questions:
+- Does the fitting rule here actually select among interpolants, and by what criterion? Explicit minimum-norm regression, SGD from a particular initialization, and averaging many interpolating trees are three different rules, and only the first is what the paper measured.
+- Is small norm the right kind of simplicity for this problem, or is the target function itself rough, in which case the descent has no reason to appear?
+- Is the norm being tracked the one the argument is about? The paper minimizes the l2 norm of the coefficients as a stand-in for the RKHS norm it cannot compute.
+bind_detail:
+- id: lex-dwey5
+  name: complete-enumeration-shifts-the-problem-from-existence-to-search
+  tier: atomic
+  confidence: 0.78
+  why: Having all interpolants doesn't solve the problem; the real work is the search/selection rule among them.
+  evidence: a bigger class contains more functions that pass through the same points, and the fitting rule picks the smoothest or smallest-norm one available
+  gate_rank: 36
+  passages: 1
+- id: lex-n6t4u
+  name: inference-by-constraint-not-computation
+  tier: atomic
+  confidence: 0.72
+  why: The learned function is inferred by imposing a norm-minimization constraint rather than computed forward from data alone.
+  evidence: the fitting rule picks the smoothest or smallest-norm one available, so the learned solution gets simpler as the class grows
+  gate_rank: 9
+  passages: 1
+- id: lex-596jk
+  name: content-and-probability-trade-off-so-choose-the-riskier-theory
+  tier: atomic
+  confidence: 0.67
+  why: The paper offers a checkable, riskier prediction about norm behavior across the interpolation threshold rather than a safer, vaguer claim.
+  evidence: the norm of the learned solution should peak at the threshold and fall after it, in step with the second descent. It stops where the rule has no preference among interpolants
+  gate_rank: 33
+  passages: 1

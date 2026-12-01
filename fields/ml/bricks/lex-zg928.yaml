@@ -1,0 +1,67 @@
+id: lex-zg928
+name: margin-improves-logarithmically-while-the-loss-falls-as-one-over-t
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1710.10345'
+  cite: Soudry, Hoffer, Nacson, Gunasekar, Srebro, 'The Implicit Bias of Gradient Descent on Separable Data', JMLR 19, 2018
+  date: 2017-10
+claim: The convergence to the max-margin direction is logarithmic in the iteration count - the margin gap decays as O(1/log t) while the training loss decays as O(1/t) - so the predictor may need the loss to be exponentially small before it is close to max-margin, which is why continuing to optimize after zero training error still helps.
+scope: 'Same setting as the main theorem: separable data, homogeneous linear predictor, beta-smooth exponential-tailed loss, fixed admissible stepsize. Stated as Theorem 5: distance between normalized vectors O(log log t / log t), improving to O(1/log t) for almost every dataset; angle gap O((log log t / log t)^2), improving to O(1/log^2 t); margin gap O(1/log t); loss O(1/t). Appendix D gives an explicit construction showing the rates are tight up to the log log t factors.'
+falsifier: 'On any separable dataset with a known w-hat, plot the margin gap 1/||w-hat|| minus min_n x_n-transpose-w(t)/||w(t)|| against log t across six decades of full-batch iterations. A decay that is polynomial in t rather than linear in 1/log t, or a gap that is already at machine precision by the time the loss reaches 1e-4, contradicts the rate. Cheap: the paper''s own 16-point set plus a loop.'
+later:
+- 'Nacson, Lee, Gunasekar, Srebro, Soudry, AISTATS 2019, ''Convergence of Gradient Descent on Separable Data'': the exponential tail attains the optimal rate among tails whose derivative is exp(-u^nu) with nu > 0.25, and a normalized-gradient scheme improves convergence to O(log(t)/sqrt(t))'
+- 'Ji and Telgarsky 2018: an independent O(sqrt(log log t / log t)) bound on the normalized-direction gap, which this paper''s characterization sharpens quadratically'
+bind_hints:
+- the visible score saturates long before the underlying quality does
+- keep going after the obvious signal has flattened
+- two quantities that improve on wildly different clocks look identical near the end
+binds:
+- lex-4d53x
+- lex-wx2ma
+agent-instruction: 'Recognize this whenever someone stops training because the training loss has become tiny and stopped moving in any way they can see. Two quantities are improving at once here, on very different timescales: the loss falls like 1/t, so it looks finished, while the direction of the predictor - the part that actually determines the decision boundary - creeps toward max-margin like 1/log t. The gap is exponential, so a loss of 1e-6 corresponds to a margin still far from optimal, and further optimization is buying real generalization rather than overfitting noise. The practical prediction is that test error can continue to improve over decades of extra iterations with no visible movement in the training loss. This applies to the exponential-tail, separable regime; for a loss with an attainable finite minimum, such as squared loss, the argument does not hold.'
+evokes:
+- logarithmic-convergence
+- slow-margin-growth
+- train-longer
+- loss-is-not-the-quantity-you-care-about
+- one-over-log-t
+- exponentially-small-loss
+- keep-optimizing-past-zero-error
+- rate-separation
+lineage:
+- source: primary
+  text: soudry-2018-implicit-bias-gd
+  citation: Soudry et al., JMLR 2018, Abstract
+  quote: Furthermore, we show this convergence is very slow, and only logarithmic in the convergence of the loss itself.
+- source: primary
+  text: soudry-2018-implicit-bias-gd
+  citation: Soudry et al., JMLR 2018, Section 3, following Theorem 5
+  quote: continuing to optimize the training loss, even after the training error is zero and the training loss is extremely small, still improves generalization performance
+canonical-instances:
+- 'Fig. 1 (C, D, E) on the synthetic four-support-vector dataset: over 10^0 to 10^6 iterations the training loss falls by roughly ten orders of magnitude, tracking t^-1 on a log-log plot, while the angle gap falls only from about 8e-3 to zero and the margin gap from about 0.1 to zero on a semi-log axis - the two decays plotted on the same iteration axis differ by the predicted log-versus-power separation.'
+- 'Table 1, CIFAR10 convolutional net: between epoch 400 and epoch 4000 the training loss falls from 0.002 to 3e-5 with training error already at 0%, and validation error still improves from 9.1% to 8.9% over that span.'
+critical-questions:
+- Is the quantity being watched the loss or the margin? The claim is precisely that they move on different clocks, so a flat loss curve is not evidence that anything has converged.
+- Is the extra compute worth an O(1/log t) improvement? The result says the margin keeps improving, not that the improvement per unit of compute stays worthwhile.
+- Does the setup have an exponential tail? A follow-up shows polynomial or heavier tails do not reach max-margin at all, so the rate question does not even arise there.
+bind_detail:
+- id: lex-4d53x
+  name: optimal-strategy-depends-on-measurement-horizon
+  tier: atomic
+  confidence: 0.92
+  why: 'The passage shows that the optimal strategy depends entirely on which timescale you measure: stopping early looks fine on training loss but loses real generalization gains visible only on a far horizon.'
+  evidence: test error can continue to improve over decades of extra iterations with no visible movement in the training loss
+  gate_rank: 11
+  passages: 2
+- id: lex-wx2ma
+  name: technology-impact-is-overestimated-short-run-underestimated-long-run
+  tier: atomic
+  confidence: 0.68
+  why: The training loss looks finished (short-run assessment signals done) while the decision boundary keeps improving for far longer than naively expected, mirroring underestimation of long-run gains.
+  evidence: a loss of 1e-6 corresponds to a margin still far from optimal, and further optimization is buying real generalization rather than overfitting noise
+  gate_rank: 15
+  passages: 1

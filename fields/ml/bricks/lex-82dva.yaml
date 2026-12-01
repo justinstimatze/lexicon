@@ -1,0 +1,72 @@
+id: lex-82dva
+name: weight-decay-more-than-halves-the-data-needed-to-generalize
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2201.02177'
+  cite: 'Power, Burda, Edwards, Babuschkin, Misra, ''Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets'', arXiv 2201.02177, 2022'
+  date: 2022-01
+claim: Adding weight decay has a very large effect on data efficiency, more than halving the number of samples needed for generalization compared with most other interventions tried.
+scope: One data-efficiency sweep on the product in the abstract group S5, with the same small transformer and a fixed budget of 1e5 optimization steps, comparing AdamW weight decay 1 against full-batch Adam, minibatch Adam, Gaussian gradient noise, residual dropout 0.1, Gaussian weight noise 0.01, two other learning rates, and weight decay toward the initialization.
+falsifier: Rerun that S5 data-efficiency sweep at the fixed 1e5-step budget with AdamW at weight decay 1 and with plain Adam, and observe AdamW needing the same or a larger training-data fraction to reach high validation accuracy.
+later:
+- 'Liu, Michaud, Tegmark 2023, arXiv 2210.01117 (Omnigrok): grokking as a consequence of weight norm and initialization scale, with weight decay moving the network toward the generalizing norm'
+- 'Varma, Shah, Kenton, Kramar, Kumar 2023, arXiv 2309.02390: grokking explained by circuit efficiency, with weight decay setting which circuit wins (unverified)'
+bind_hints:
+- a pressure toward simplicity can buy what more evidence would otherwise have to buy
+- shrink the solution until only the part that generalizes survives
+- when many answers fit the data, the selection rule decides which one you get
+- a prior helps because it agrees with the task, not because priors help
+binds:
+- lex-5bufp
+- lex-n8w7m
+agent-instruction: 'Recognize this when a small network memorizes an algorithmic training set and never generalizes within the budget, and the instinct is to go collect more data. In the paper''s ablation on the S5 group product at a fixed budget of 1e5 steps, weight decay toward the origin more than halved the training fraction needed relative to most other interventions tested, including dropout, gradient noise, and full-batch gradient descent. The authors'' partial explanation is a prior that approximately zero weights suit these small algorithmic tasks; they note that weight decay toward the initialization also helps but less, which is why they say the prior explains part and not all of the effect. The practical prediction is that regularization pressure substitutes for samples in this regime, though not for free: learning rate had to be tuned inside a window of about one order of magnitude for generalization to happen at all. This is one dataset and one architecture, so the direction
+  of the effect travels further than the size of it does.'
+evokes:
+- weight-decay
+- adamw
+- data-efficiency
+- regularization-substitutes-for-data
+- decay-toward-the-origin
+- decay-toward-initialization
+- flat-minima
+- gradient-noise
+- residual-dropout
+- narrow-learning-rate-window
+lineage:
+- source: primary
+  text: power-2022-grokking
+  citation: Power et al., arXiv 2201.02177, Section 3.3, Ablations and Tricks
+  quote: We find that adding weight decay has a very large effect on data efficiency, more than halving the amount of samples needed compared to most other interventions.
+- source: primary
+  text: power-2022-grokking
+  citation: Power et al., arXiv 2201.02177, Figure 2 caption (left)
+  quote: Weight decay improves generalization the most
+canonical-instances:
+- 'Data-efficiency curves on S5 within a 1e5-step budget across nine optimization variants: weight decay is the strongest intervention, while training accuracy reaches 100% after 1e3 to 1e4 updates for every method (Figure 2, left, and its caption).'
+- Weight decay 1 toward the network's initialization is also effective but not quite as effective as weight decay toward the origin (Section 3.3).
+- Learning rate had to be tuned within about one order of magnitude for generalization to happen; the sweep includes Adam at 3e-4 and at 3e-3 alongside the 1e-3 default (Section 3.3, Appendix A.1.2).
+critical-questions:
+- Is the comparison at a fixed optimization budget? The effect is reported as generalization reached within 1e5 steps, so a method that only needs longer will look worse than it is.
+- Is decay toward the origin the right prior for this task? The paper's own explanation is that near-zero weights suit small algorithmic problems, and decay toward the initialization was measurably weaker.
+- Has the learning rate been tuned in the same setting? The paper reports a window of roughly one order of magnitude outside which nothing generalizes, which could swamp the regularizer comparison.
+bind_detail:
+- id: lex-5bufp
+  name: loss-power-law-scaling-makes-optimal-compute-split-empirically-discoverable
+  tier: atomic
+  confidence: 0.72
+  why: The passage reports empirical ablation results showing how regularization substitutes for data samples under a fixed compute budget, matching the pattern's mechanism of empirically discovering optimal resource allocation.
+  evidence: weight decay toward the origin more than halved the training fraction needed relative to most other interventions tested, including dropout, gradient noise, and full-batch gradient descent
+  gate_rank: 1
+  passages: 1
+- id: lex-n8w7m
+  name: robust-graded-effect-does-not-specify-its-underlying-mechanism
+  tier: atomic
+  confidence: 0.7
+  why: The authors acknowledge the measured effect is robust but their mechanistic explanation (zero-weight prior) only partially accounts for it, leaving the underlying mechanism contested.
+  evidence: The authors' partial explanation is a prior that approximately zero weights suit these small algorithmic tasks; they note that weight decay toward the initialization also helps but less, which is why they say the prior explains part and not all of the effect
+  gate_rank: 30
+  passages: 1

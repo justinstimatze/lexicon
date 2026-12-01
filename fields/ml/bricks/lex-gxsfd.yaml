@@ -1,0 +1,78 @@
+name: memorizing-singleton-labels-is-necessary-for-near-optimal-error-on-long-tailed-data
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1906.05271'
+  cite: Feldman, 'Does Learning Require Memorization? A Short Tale about a Long Tail', STOC 2020
+  date: 2019-06
+claim: When subpopulation frequencies follow a long-tailed prior with constant total mass on frequencies near 1/n, every training example the learner fails to fit costs on the order of 1/n in expected generalization error, so an algorithm that does not memorize the labels of examples seen once (outliers included, and mislabeled ones whenever the observed label is still the most likely) is suboptimal by a constant on the order of the tail's mass, not by a vanishing amount.
+scope: Proven in a discrete unstructured domain where each point's frequency is drawn independently from a prior and normalized, with a labeling prior the learner cannot predict from the rest of the data (Theorem 2.3, per-example cost tau_l depending only on the prior and n); extended to label noise through a confidence margin (Theorem 2.4) and to continuous mixtures of subpopulations under a subpopulation-coupling condition met by k-NN and by approximately margin-maximizing linear classifiers in high dimension (Theorem 3.2, Theorem 3.5). Excess error is measured against the optimal algorithm for the prior, not against the best function in a class.
+falsifier: 'Exhibit a frequency prior with constant weight on frequencies in [1/2n, 1/n] and a labeling prior of high entropy under which some algorithm that misfits a constant fraction of singletons still reaches the optimum plus o(1): a two-page calculation of tau_1 against Lemma 2.6. Empirically, on a benchmark known to be long-tailed, delete the training examples a memorization-score proxy flags as memorized and observe no loss in test accuracy, about a day on one GPU (the Feldman and Zhang 2020 removal experiment, expecting the opposite outcome).'
+later:
+- 'Feldman and Zhang 2020, arXiv 2008.03703: an efficient influence proxy finds the memorized examples in MNIST, CIFAR-100 and ImageNet and shows removing them hurts test accuracy'
+- 'Brown, Bun, Feldman, Smith, Talwar 2021, arXiv 2012.06421: memorization of the entire sample, not just labels, is necessary for some natural distributions'
+bind_hints:
+- an apparent defect is load-bearing under the true distribution
+- a worst-case instance is the tail, and the tail is most of the mass
+- the cost of dropping rare cases is their aggregate mass, not their individual weight
+- a policy tuned to the typical case is tuned away from most of what will arrive
+agent-instruction: Recognize this when fitting outliers, atypical examples, or noisy labels is treated as pure overfitting that a better regularizer would remove. The mechanism is that a training example seen once usually comes from a subpopulation the learner has otherwise never seen; if that subpopulation has frequency around 1/n, fitting the example lifts accuracy on the whole subpopulation, and under a long-tailed prior such subpopulations together carry a constant share of the test distribution. The learner cannot tell which singletons come from subpopulations worth that much, so achieving the optimum means fitting all of them, including the ones that are genuine outliers and the ones whose labels are noisy but still the most probable. The per-example price of not fitting is computable from the prior alone. It stops applying when the prior has no mass near 1/n (then skipping singletons costs at most about 1/n), when the label of the singleton can be inferred from the rest of the data
+  (then fitting it is not memorization, and can be harmful for a mislabeled point in a well-populated subpopulation), and in continuous domains without coupling between a point and its neighbors, where the prediction on the training point itself has negligible measure. It says memorization is necessary for near-optimality, not that interpolation is; with noise, memorization of some labels is required even by a non-interpolating optimum.
+evokes:
+- long-tail
+- zipf-distribution
+- singleton-examples
+- interpolation
+- benign-overfitting
+- subpopulation-mixture
+- tau-one-excess-error
+- atypical-versus-outlier
+- noisy-label-memorization
+- feldman-zhang-influence-estimation
+- random-label-fitting
+lineage:
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 1.1
+  quote: Thus, for such distributions, an algorithm needs to memorize the labels of outliers in order to achieve close-to-optimal generalization. (Sec. 1.1)
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 1.1.1, Theorem 2.3
+  quote: Our main result (Thm. 2.3) directly relates the number of points that an algorithm does not fit to the sub-optimality (or excess error) of the algorithm (Sec. 1.1.1)
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 2.5
+  quote: The value of τ1 = Ω(1/n) corresponds to paying on the order of 1/n in generalization error for every example that is not fit by the algorithm. (Sec. 2.5)
+canonical-instances:
+- 'Zipf prior over N = 50,000 points with n = 50,000 samples: the expected loss is at least about 0.47/n per example not fit, against a worst-case per-point loss of about 0.09/n; with about 17% of samples appearing once, a learner that does not fit them is suboptimal by about 7% where the optimal top-1 error for 10 balanced classes is about 15% (Sec. 1.1.1).'
+- 'Binary prediction with N = n = 50,000 under a Zipf prior: an algorithm that does no better than random on the singletons has excess error of 4% relative to an optimum of 8.5% (Sec. 2.5).'
+- Random classification noise that replaces the true label with a uniform one with probability 1 minus kappa gives singleton confidence at least kappa, so noisy labels must still be memorized whenever kappa is a constant (Sec. 4.2).
+- Standard deep learning achieves over 90% training accuracy on a completely randomly labeled ImageNet, cited as evidence the regularization actually in use is far too weak to prevent label memorization (Sec. 1, citing Zhang et al. 2017).
+critical-questions:
+- Where does the frequency prior actually put its mass? The whole cost is the weight near 1/n; a distribution with many singletons but no subpopulations of frequency around 1/n makes the cost of skipping them negligible (Lemma 2.7).
+- Is the excess error being measured against the optimal algorithm for this prior, or against a perfect predictor? The paper's bound is relative to the former, and the optimum itself can be far from zero.
+- Does the learning rule couple a training point to its subpopulation? Without that coupling, fitting the point changes nothing about the error, and the argument for memorization has nothing to act on.
+id: lex-gxsfd
+binds:
+- lex-bg3ad
+- lex-tgqrf
+bind_detail:
+- id: lex-bg3ad
+  name: forgetting-particulars-is-the-mechanism-of-abstraction
+  tier: atomic
+  confidence: 0.82
+  why: The passage argues that discarding particulars (not memorizing singleton labels) causes constant suboptimality, making forgetting the mechanism of degraded generalization.
+  evidence: an algorithm that does not memorize the labels of examples seen once (outliers included, and mislabeled ones whenever the observed label is still the most likely) is suboptimal by a constant
+  gate_rank: 10
+  passages: 2
+- id: lex-tgqrf
+  name: outcomes-cluster-heavily-in-a-vital-few-causes
+  tier: atomic
+  confidence: 0.68
+  why: The long-tail prior means rare subpopulations collectively account for a vital-few share of test error, concentrating accuracy impact in many small groups.
+  evidence: under a long-tailed prior such subpopulations together carry a constant share of the test distribution
+  gate_rank: 42
+  passages: 1

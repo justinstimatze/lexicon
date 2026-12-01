@@ -1,0 +1,86 @@
+name: private-pac-learnability-implies-finite-littlestone-dimension
+type-in: claim
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1806.00949'
+  cite: Alon, Livni, Malliaris, Moran, 'Private PAC learning implies finite Littlestone dimension', STOC 2019
+  date: 2018-06
+claim: Every approximately differentially private PAC learner, proper or improper, for a class with Littlestone dimension d needs Ω(log* d) examples, so any class that is privately learnable has finite Littlestone dimension and is therefore online learnable. The implication runs from privacy to online learnability only; the converse was left open.
+scope: Corollary 2, proved for binary classification in the realizable case with (1/16, 1/16) accuracy, ε = 0.1 and δ = O(1/(m² log m)); holds for approximate (δ > 0) differential privacy and for improper learners. The route is Theorem 1 (thresholds need Ω(log* n) examples) composed with Theorem 3 (Littlestone dimension at least d forces ⌊log d⌋ embedded thresholds). Nothing is claimed about the converse direction.
+falsifier: Exhibit a hypothesis class with infinite Littlestone dimension together with an approximately differentially private PAC learner for it whose sample complexity does not grow with the domain. A two-page construction plus privacy proof would do it; by Theorem 3 any such class contains arbitrarily long threshold chains, so the same construction would refute Theorem 1.
+later:
+- 'Bun, Livni, Moran 2020, FOCS, arXiv 2003.00563: the converse, finite Littlestone dimension implies approximate-private learnability, so the two notions are equivalent'
+- 'Alon, Bun, Livni, Malliaris, Moran 2022, JACM: the equivalence stated in full, private and online learnability coincide'
+- 'Ghazi, Golowich, Kumar, Manurangsi 2021, STOC: proper private learning with sample complexity polynomial in the Littlestone dimension (unverified)'
+bind_hints:
+- a constraint from one field implies a combinatorial finiteness condition from another
+- a necessary condition proven by routing through a third field's invariant
+- two requirements that look unrelated share a single obstruction
+- the wrong invariant is the one that characterizes the unconstrained problem
+agent-instruction: 'Recognize this when someone asks whether a learning problem can be solved under differential privacy and reaches for the VC dimension as the answer. VC dimension is the wrong invariant: it characterizes PAC learning without privacy, and thresholds have VC dimension 1 yet cannot be privately learned. The paper shows the right necessary condition is the Littlestone dimension, the online-learning parameter. A private learner for a class of Littlestone dimension d needs Ω(log* d) examples, so infinite Littlestone dimension rules private learning out. The mechanism is a chain through a third field: Shelah''s theorem from model theory says large Littlestone dimension forces the class to embed a long chain of thresholds, and thresholds are the paper''s own hard case for privacy, so a privacy constraint, a combinatorial online-learning parameter, and a model-theoretic order property turn out to be one obstruction. Two limits. The bound is Ω(log* d), which grows so slowly that
+  for any finite d it is essentially a constant; it separates finite from infinite and says almost nothing about the sample complexity of a finite-dimension class. And the paper proves one direction only; treat ''finite Littlestone dimension implies privately learnable'' as a separate result from later work, not something this paper gives you.'
+evokes:
+- differential-privacy
+- littlestone-dimension
+- online-learnability
+- private-pac-learning
+- vc-dimension-is-not-enough
+- log-star-lower-bound
+- approximate-differential-privacy
+- stability-in-model-theory
+- bun-livni-moran-equivalence
+- feldman-xiao-communication-complexity
+lineage:
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Corollary 2
+  quote: In particular any class that is privately learnable has a finite Littlestone dimension. (Sec. 2)
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Sec. 2
+  quote: Theorem 1 and Theorem 3 (which is stated in the next section) imply that any privately learnable class has a finite Littlestone dimension. (Sec. 2)
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Sec. 6 Conclusion
+  quote: It is natural to ask whether the converse to our main result holds, i.e. whether every class with finite Littlestone dimension may be learned privately. (Sec. 6)
+canonical-instances:
+- 'Corollary 2: a (0.1, O(1/(m² log m)))-differentially private learner with (1/16, 1/16) accuracy for a class of Littlestone dimension d ∈ N ∪ {∞} has sample complexity m ≥ Ω(log* d) (Sec. 2).'
+- 'The proof of Corollary 2 in Sec. 5: from Ldim(H) = d, Theorem 3 item 1 yields c = ⌊log d⌋ hypotheses h_1..h_c and points x_1..x_c with h_i(x_j) = +1 iff j ≥ i, an embedded threshold class, and Theorem 1 applied to that subclass gives m ≥ Ω(log* c) = Ω(log* d).'
+- 'The comparison with Feldman and Xiao 2015 in Sec. 1.1: under pure differential privacy Ω(d) examples are needed for Littlestone dimension d, and there exist classes of Littlestone dimension 2 that pure private algorithms cannot learn at all yet approximate private algorithms can, which is why the approximate case needed its own argument.'
+critical-questions:
+- Is the privacy notion approximate (δ > 0) or pure (δ = 0)? Under pure privacy the lower bound is linear in the Littlestone dimension and classes of dimension 2 are already unlearnable; the log* bound is the approximate-privacy statement.
+- Are you using this as a necessary condition or as a characterization? This paper gives necessity only; equivalence rests on later work.
+- Is the learner required to be proper? The result covers improper learners, which is exactly what the earlier threshold lower bound could not do.
+id: lex-uvm5e
+binds:
+- lex-stppu
+- lex-n6t4u
+- lex-jkpj6
+bind_detail:
+- id: lex-stppu
+  name: apparent-contradiction-marks-domain-boundary-not-rule-failure
+  tier: atomic
+  confidence: 0.82
+  why: The apparent contradiction (VC dim 1 yet unlearnable privately) marks a domain boundary between PAC and private learning, revealing two separate regimes.
+  evidence: 'VC dimension is the wrong invariant: it characterizes PAC learning without privacy, and thresholds have VC dimension 1 yet cannot be privately learned'
+  gate_rank: 39
+  passages: 1
+- id: lex-n6t4u
+  name: inference-by-constraint-not-computation
+  tier: atomic
+  confidence: 0.78
+  why: The result is derived by working through structural constraints across three fields rather than computing the answer directly from privacy definitions.
+  evidence: 'The mechanism is a chain through a third field: Shelah''s theorem from model theory says large Littlestone dimension forces the class to embed a long chain of thresholds'
+  gate_rank: 23
+  passages: 1
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.68
+  why: The passage marks a qualitative tractability boundary between finite and infinite Littlestone dimension that determines whether private learning is possible at all.
+  evidence: infinite Littlestone dimension rules private learning out
+  gate_rank: 1
+  passages: 1

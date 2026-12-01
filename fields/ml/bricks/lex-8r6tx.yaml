@@ -1,0 +1,69 @@
+id: lex-8r6tx
+name: error-decays-along-each-kernel-principal-component-at-its-own-eigenvalue-rate
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1806.07572'
+  cite: 'Jacot, Gabriel, Hongler, ''Neural Tangent Kernel: Convergence and Generalization in Neural Networks'', NeurIPS 2018'
+  date: 2018-06
+claim: For least-squares regression in the infinite-width limit the network function follows a linear differential equation whose error decays like exp(-lambda_i t) along the i-th kernel principal component of the data, so convergence is fastest along the largest components, which the paper offers as a theoretical motivation for early stopping.
+scope: Least-squares regression cost, infinite-width limit, finite dataset of N points, so at most N times the output dimension positive eigendirections; the decomposition is exact only for the limiting kernel. The reading that small-eigenvalue directions are the noisier ones is offered as an analogy to the RBF kernel, not proved.
+falsifier: Set the regression target to the initial function plus a multiple of the i-th NTK principal component of a fixed batch, train, and measure the decay of the residual's component along that direction. If the measured decay rate is not the eigenvalue computed from the same kernel, or if the residual's orthogonal part does not shrink as width grows, the claim is dead. The paper's own MNIST setup with N = 512 is a single-machine run.
+later:
+- 'Arora, Du, Hu, Li, Wang 2019 (arXiv 1901.08584), ''Fine-Grained Analysis of Optimization and Generalization for Overparameterized Two-Layer Neural Networks'': a generalization bound in terms of the projections of the labels onto the kernel''s eigenvectors, which turns this ordering into a test-error statement'
+- 'Rahaman et al. 2019, ''On the Spectral Bias of Neural Networks'': the empirical low-frequency-first learning order in finite networks (unverified)'
+bind_hints:
+- decompose a change into independent modes and rank them by how fast each moves
+- stop early to keep the fast directions and leave the slow ones unfit
+- the rate is the eigenvalue, so the spectrum decides the order of learning
+- what a process learns first is a property of the process, not only of the data
+binds:
+- lex-4d53x
+- lex-hbknh
+agent-instruction: 'Reach for this when the question is not whether training converges but what it fits first, or when early stopping is being defended purely as an empirical trick. In this limit the residual splits into independent components along the kernel''s principal directions, each decaying at its own exponential rate given by that direction''s eigenvalue, so the large-eigenvalue structure of the data is fitted quickly and the small-eigenvalue structure only much later. The prediction is concrete and measurable: pick a component, and the residual along it should decay at that component''s eigenvalue. Early stopping is then a filter, keeping the components already converged and leaving the slow ones unfit. The argument that the slow directions are the noisy ones is an analogy the paper draws to the RBF kernel and not something it proves, so treat the ordering claim as the result and the noise interpretation as the conjecture.'
+evokes:
+- early-stopping
+- kernel-principal-components
+- spectral-bias
+- kernel-pca
+- exponential-convergence-rate
+- eigenvalue-ordering
+- implicit-regularization
+- learn-the-coarse-structure-first
+lineage:
+- source: primary
+  text: jacot-2018-ntk
+  citation: Jacot, Gabriel, Hongler, NeurIPS 2018, Section 5
+  quote: The above decomposition can be seen as a motivation for the use of early stopping. The convergence is indeed faster along the eigenspaces corresponding to larger eigenvalues
+- source: primary
+  text: jacot-2018-ntk
+  citation: Jacot, Gabriel, Hongler, NeurIPS 2018, abstract
+  quote: The convergence is fastest along the largest kernel principal components of the input data with respect to the NTK, hence suggesting a theoretical motivation for early stopping.
+canonical-instances:
+- The first three kernel principal components of a 512-digit MNIST batch, computed by power iteration against the kernel of a width-10000 depth-4 network, have eigenvalues 0.0457, 0.00108 and 0.00078; the first is nearly the constant function, which the paper gives as the reason for the large gap to the second (Section 6.3).
+- 'With the regression target set to the initial function plus 0.5 times the second principal component, networks of width 100, 1000 and 10000 were trained and the residual decomposed: the wider the network the closer the trajectory to the predicted straight line, and the width-10000 run''s decay along that component approaches the theoretical curve (Section 6.3, Figures 3b and 3c).'
+- In the same experiment smaller networks appeared to converge faster in step count, which the paper attributes to the kernel of a narrow network inflating during training, since scaling the kernel is equivalent to scaling the learning rate (Section 6.3).
+critical-questions:
+- Are the eigenvalues being computed against the same kernel and the same batch the rates are being compared to? The spectrum depends on both.
+- Is the comparison in continuous time or in gradient steps? The paper's own experiment shows narrow networks converging faster in steps because their kernel inflates, which is a learning-rate effect, not a contradiction.
+- Is the ordering being used descriptively, which is what the paper shows, or as an argument that the slow directions are noise, which it only conjectures by analogy to the RBF kernel?
+bind_detail:
+- id: lex-4d53x
+  name: optimal-strategy-depends-on-measurement-horizon
+  tier: atomic
+  confidence: 0.72
+  why: The passage shows that measurement horizon (when you stop training) determines which strategy — early stopping — is optimal, matching components by their decay rates.
+  evidence: convergence is fastest along the largest components, which the paper offers as a theoretical motivation for early stopping
+  gate_rank: 41
+  passages: 1
+- id: lex-hbknh
+  name: selecting-on-a-noisy-proxy-also-selects-for-the-noise
+  tier: atomic
+  confidence: 0.72
+  why: Early stopping keeps fitted components but the 'slow=noisy' mapping is unproven, echoing selection-on-proxy concerns where noise interpretation is conflated with signal.
+  evidence: The argument that the slow directions are the noisy ones is an analogy the paper draws to the RBF kernel and not something it proves, so treat the ordering claim as the result and the noise interpretation as the conjecture.
+  gate_rank: 22
+  passages: 1

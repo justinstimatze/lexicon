@@ -1,0 +1,95 @@
+name: memorization-grows-log-linearly-with-model-size-duplication-and-context-length
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2202.07646'
+  cite: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, 'Quantifying Memorization Across Neural Language Models', ICLR 2023
+  date: 2022-02
+claim: 'The fraction of training sequences a language model reproduces verbatim from a training prefix grows log-linearly along three separate axes: model parameter count, the number of times the sequence appears in the training set, and the number of tokens of context in the prompt. Within GPT-Neo a tenfold increase in parameters adds about 19 percentage points of extractable sequences, and the growth is memorization rather than better prediction, because similarly sized GPT-2 models not trained on the data show no such growth.'
+scope: Shown on the GPT-Neo family (125M to 6B parameters) trained on The Pile, using a sample of about 500,000 training sequences stratified by length (50 to 500 tokens) and duplication count (2 to about 900 copies), with the model prompted on all but the last 50 tokens and scored on exact greedy reproduction of that suffix. The model-scale trend replicates on T5 (masked, C4) and OPT; the duplication trend is non-monotonic on T5/C4 and orders of magnitude weaker on the deduplicated OPT data.
+falsifier: Take a public model family with its training set (Pythia on The Pile, say), build the same duplication-stratified prompt set, and sweep any one axis; a flat or non-log-linear curve on the model-size axis, or an untrained GPT-2-style baseline that rises in step with the trained family, refutes the corresponding relationship. A few GPU-hours per model for the prompting; the suffix-array indexing of the corpus is the expensive step.
+later:
+- 'Biderman et al. 2023, arXiv 2304.11158: memorization on Pythia across scale and training checkpoints, testing whether small-model memorization predicts large-model memorization'
+- 'Nasr et al. 2023, arXiv 2311.17035: extractable memorization from production models without training-data prompts, at scale'
+bind_hints:
+- three independent axes each scale the same effect log-linearly
+- a control that never saw the data separates recall from inference
+- an unwanted side effect that grows with capacity rather than shrinking
+- a log-linear law means each doubling of the input buys a constant increment
+agent-instruction: 'Recognize this when someone argues that a bigger model, more repetition of the same data, or a longer prompt will change memorization only marginally, or when memorization measured at one scale is being extrapolated to another. The mechanism is that capacity, repetition, and conditioning context each raise the probability the model assigns to a training continuation, and the measured effect is linear in the logarithm of each: in the paper''s setting, ten times the parameters adds about 19 percentage points, and going from 50 to 450 tokens of context roughly doubles the extractable fraction for the 6B model. The GPT-2 baseline matters: without it, larger models reproducing more suffixes could be read as better language modeling. It stops applying cleanly across model families and datasets: the duplication trend broke on T5 trained on C4, where buckets of mostly-whitespace near-duplicates were memorized more than buckets repeated more often, and the OPT models trained on
+  deduplicated data showed the same trends at effect sizes orders of magnitude smaller. Treat the log-linear shape as the robust finding and the coefficients as setting-specific.'
+evokes:
+- gpt-neo
+- the-pile
+- gpt-j-6b
+- log-linear-scaling
+- training-data-extraction
+- duplication-normalized-sampling
+- suffix-array
+- gpt-2-baseline
+- scaling-laws
+- verbatim-regurgitation
+lineage:
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, abstract
+  quote: Memorization significantly grows as we increase (1) the capacity of a model, (2) the number of times an example has been duplicated, and (3) the number of tokens of context used to prompt the model. (abstract)
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Sec. 4.1 and Fig. 1a
+  quote: 'We find that larger models memorize significantly more than smaller models do, with a near-perfect log-linear fit (R2 of 99.8%): a ten fold increase in model size corresponds to an increase in memorization of 19 percentage points. (Sec. 4.1)'
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Sec. 4.1
+  quote: We find that GPT-2 correctly completes approximately 6% of the examples in our evaluation set, compared to 40% for the similarly sized 1.3B parameter GPT-Neo model. (Sec. 4.1)
+canonical-instances:
+- 'Fig. 1a: fraction extractable versus GPT-Neo model size on the duplication-normalized sample, with a log-linear fit at R-squared 99.8% and about 19 percentage points per tenfold increase in parameters; the GPT-2 baseline curve stays flat.'
+- 'Sec. 4.1: the 1.3B GPT-Neo model exactly completes about 40% of the evaluation suffixes, against about 6% for the similarly sized GPT-2 model trained on WebText, and GPT-2''s completions are mostly number sequences, repeated tokens, and common phrases (Appendix Fig. 15).'
+- 'Fig. 1b: fraction extractable rises log-linearly across buckets of 1,000 sequences repeated between 2 and about 900 times in The Pile.'
+- 'Fig. 1c: for the 6B model, 33% of evaluation sequences are extractable at 50 tokens of context and 65% at 450 tokens.'
+- 'Fig. 4b: on T5 trained on C4, sequences repeated 138 to 158 times are memorized at more than 6.2% while sequences repeated 159 to 196 times are memorized at less than 5.1%, both at three-sigma confidence, because the lower bucket is mostly whitespace tokens.'
+critical-questions:
+- Is the comparison across sizes being made within one model family trained on one dataset, and is there an untrained baseline of similar size on the same prompts? Without both, a rise in reproduced suffixes cannot be separated from a rise in ordinary predictive accuracy.
+- Was the evaluation sample stratified by duplication count? A uniform sample of 50,000 sequences from an 800GB corpus contains almost no highly duplicated sequences, so it cannot measure the duplication axis at all, and the absolute rates it produces (a few percent) are not comparable to the stratified ones (tens of percent).
+id: lex-gj6cs
+binds:
+- lex-5bufp
+- lex-875gz
+- lex-zjmt6
+- lex-n8w7m
+bind_detail:
+- id: lex-5bufp
+  name: loss-power-law-scaling-makes-optimal-compute-split-empirically-discoverable
+  tier: atomic
+  confidence: 0.82
+  why: The passage reports empirically discovered power-law-like scaling relationships governing neural language model behavior across controlled resource/data axes.
+  evidence: 'fraction of training sequences a language model reproduces verbatim from a training prefix grows log-linearly along three separate axes: model parameter count, the number of times the sequence appears'
+  gate_rank: 4
+  passages: 1
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.82
+  why: The passage explains how measuring memorization log-linearly prevents misreading smooth scaling gains as discontinuous emergent capability jumps.
+  evidence: ten times the parameters adds about 19 percentage points, and going from 50 to 450 tokens of context roughly doubles the extractable fraction
+  gate_rank: 17
+  passages: 2
+- id: lex-zjmt6
+  name: replication-failure-tracking-a-known-structural-difference-validates-both-findings
+  tier: atomic
+  confidence: 0.78
+  why: The T5/C4 replication failure is framed as validating both findings by attributing the divergence to a known structural difference in the dataset.
+  evidence: the duplication trend broke on T5 trained on C4, where buckets of mostly-whitespace near-duplicates were memorized more than buckets repeated more often
+  gate_rank: 34
+  passages: 1
+- id: lex-n8w7m
+  name: robust-graded-effect-does-not-specify-its-underlying-mechanism
+  tier: atomic
+  confidence: 0.72
+  why: The passage warns that a reliably measured graded effect (log-linear memorization) does not fix its coefficients across settings, cautioning against over-specifying the mechanism.
+  evidence: Treat the log-linear shape as the robust finding and the coefficients as setting-specific
+  gate_rank: 22
+  passages: 1

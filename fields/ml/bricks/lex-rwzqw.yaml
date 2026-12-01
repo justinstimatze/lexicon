@@ -1,0 +1,94 @@
+name: fixed-depth-hard-attention-reads-only-boundedly-many-positions-so-parity-fails
+type-in: structure
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1906.06755'
+  cite: Hahn, 'Theoretical Limitations of Self-Attention in Neural Sequence Models', TACL 8, 2020
+  date: 2019-06
+claim: For any hard-attention transformer with layers and heads fixed independently of input length, and any C in (0,1), some way of fixing at most (1-C)n input positions makes the output depend on at most c positions, with c independent of n; hence no such transformer computes PARITY or recognizes 2DYCK once inputs are long enough.
+scope: Hard (argmax) attention with the number of layers L and heads H fixed independently of n; any activation functions, any parameter norms, and any internal representation, even discrete; PARITY over bitstrings and the 1DYCK/2DYCK bracket languages, under the language-recognition framing of Weiss et al. 2018 where a label is read off the last position after the end-of-sequence symbol.
+falsifier: 'Exhibit a hard-attention transformer with L and H fixed independently of n that classifies PARITY correctly on every bitstring of every length, with a proof: a construction plus a two-page argument. Theorem 1 is worst-case over inputs, so success on sampled inputs, or a construction whose depth or head count grows with n, does not count.'
+later:
+- 'Hao, Angluin, Frank 2022, arXiv 2204.06618: hard-attention transformers recognize only languages in AC0, placing this result inside circuit complexity'
+- 'Chiang, Cholak 2022, arXiv 2202.12172: an explicit softmax transformer for PARITY, showing the hard-attention barrier does not transfer unchanged to soft attention'
+bind_hints:
+- a fixed fan-in cannot decide a property that depends on every input
+- fix a few inputs to capture the reader's attention and the rest go unread
+- a lower-bound technique ported from a neighboring field's impossibility proof
+agent-instruction: 'Recognize this when someone claims a fixed-depth attention model with enough width can compute any function of its input, or that a transformer can be trained to check parity, count nested negations, or match brackets at arbitrary length. The mechanism: with hard attention each head reads exactly one position, so Hahn fixes a small fraction of inputs to values that win the attention competition for many heads at once; after that every head''s choice ranges over a bounded set, the lowest layer collapses into a feedforward map of boundedly many inputs, and the argument repeats until the output is a function of c positions. PARITY changes under any single bit flip, so a function of c positions is wrong on some long input; 1DYCK is handled by first fixing the outer 0.2n positions on each side to open and close brackets. The technique is the random-restriction method of Furst, Saxe and Sipser 1984 for bounded-depth circuits, re-proved for real-valued activations via the Lovasz
+  Local Lemma. It stops applying when attention is soft (Sec. 6 needs a different and weaker argument), when depth or heads may grow with n, and for languages where fixing a few symbols already forces non-membership.'
+evokes:
+- input-restriction
+- depth-reduction-lemma
+- furst-saxe-sipser-1984
+- random-restrictions
+- ac0-parity-lower-bound
+- lovasz-local-lemma
+- c-transformer
+- argmax-attention
+- dyck-language
+- language-recognition-as-sequence-labeling
+lineage:
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Fig. 1 caption
+  quote: By applying a suitable input restriction, we fix a small number of input symbols, 'attracting' attention from the first layer to a few inputs. (Fig. 1)
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Fig. 1 caption
+  quote: (d) After this step, each layer-1 activation only depends on a few inputs, and we can remove layer 1. (Fig. 1)
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 5, proof idea
+  quote: PARITY, where every single input bit matters. (Sec. 5)
+canonical-instances:
+- 'Theorem 1: for any hard-attention transformer and any C in (0,1) there is a restriction leaving at least Cn positions free for all sufficiently large n while the computed function depends on at most c inputs, c independent of n (Sec. 5).'
+- 'Corollary 2, 2DYCK case: fix the first 0.2n positions to ''('' and the last 0.2n to '')'', apply Theorem 1 with C = 0.9; the restricted input is still compatible with both balanced and unbalanced strings, yet the prediction depends on boundedly many positions, so even 1DYCK is unrecognizable (Sec. 5).'
+- 'Lemma 4, the Depth Reduction Lemma: a c-transformer with L layers under a restriction leaving Cn free positions becomes a (c(2^c kH + 1))-transformer with L - 1 layers under a further restriction leaving C''n free, for any C'' < C; three restriction stages, closed by a Chernoff bound and the Lovasz Local Lemma (Sec. 5.1).'
+- 'Figure 1: the four-panel schematic of fixing inputs to attract layer-1 attention, then layer-2 attention, until layer 1 can be removed.'
+critical-questions:
+- Is attention actually hard (argmax) in the model under discussion, or soft? The combinatorial argument is specific to hard attention; soft attention gets only the weaker cross-entropy result.
+- Does the claimed capability hold with depth and head count fixed independently of input length, or is a construction quietly growing one of them with n? Theorem 1 says nothing about the latter.
+- Is the target property sensitive in Hahn's sense, so that no constant fraction of fixed inputs settles the answer? If a few fixed symbols force non-membership, the depth-reduction method does not apply and the language may be modeled perfectly.
+id: lex-rwzqw
+binds:
+- lex-p34bd
+- lex-hfqw7
+- lex-w7fxz
+- lex-tt5tv
+bind_detail:
+- id: lex-p34bd
+  name: benchmark-task-engineered-to-maximize-substrate-asymmetry
+  tier: atomic
+  confidence: 0.82
+  why: The passage engineers benchmark tasks (PARITY, 2DYCK) where fixed-depth hard-attention transformers provably fail, maximizing substrate asymmetry to expose architectural limitations.
+  evidence: no such transformer computes PARITY or recognizes 2DYCK once inputs are long enough
+  gate_rank: 29
+  passages: 1
+- id: lex-hfqw7
+  name: limitations-not-powers-make-a-system-narratively-and-design-generative
+  tier: atomic
+  confidence: 0.78
+  why: The passage derives expressive power limits from what the architecture cannot do — bounded position access — rather than from what it can do.
+  evidence: fixing at most (1-C)n input positions makes the output depend on at most c positions, with c independent of n
+  gate_rank: 49
+  passages: 1
+- id: lex-w7fxz
+  name: more-items-than-containers-forces-multiplicity-in-at-least-one
+  tier: atomic
+  confidence: 0.72
+  why: By fixing few positions to dominate many heads, the argument forces all head outputs into a bounded container count, a pigeonhole-style structural collapse.
+  evidence: Hahn fixes a small fraction of inputs to values that win the attention competition for many heads at once; after that every head's choice ranges over a bounded set
+  gate_rank: 23
+  passages: 1
+- id: lex-tt5tv
+  name: diagonalization-constructs-an-element-outside-any-enumeration
+  tier: atomic
+  confidence: 0.67
+  why: The argument constructs, for any fixed-depth model, a long input it must misclassify — an adversarial diagonal element outside what the bounded model can represent.
+  evidence: PARITY changes under any single bit flip, so a function of c positions is wrong on some long input
+  gate_rank: 28
+  passages: 1

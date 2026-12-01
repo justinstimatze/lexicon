@@ -1,0 +1,63 @@
+name: excluding-the-models-own-narration-from-visible-state-blocks-manufactured-mechanicalness
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: internal/step (commit 56978f5)
+  cite: 'crystal, ''step: lift the substrate from the tool call to the MODEL''S NEXT MOVE'', commit 56978f5'
+  date: 2026-07
+claim: The step measurement's 'visible state' deliberately excludes the model's own prose (Context/Followup) and counts only the user's prompt as given (Record gains UserPrompt), because letting the model's own stated next-move intent count as visible state would make the model's announcement of its move retroactively look mechanical by construction.
+scope: 'Applies to how ''visible state after call k'' is defined for the 588-transcript / 362,074-step shiftable-ceiling measurement in this commit: only the incoming user prompt and prior tool-call outputs count as given; the model''s own Context/Followup narration about what it is about to do is excluded from that evidence.'
+falsifier: Re-run the shiftable-ceiling classification with the model's own Context/Followup text included as part of visible state; if the shiftable percentage rises because moves are now classified as derived from the model's own stated intent rather than from prior tool output, that confirms the exclusion was suppressing a real self-fulfilling effect rather than a redundant precaution.
+open_question: 'The commit doesn''t say whether the user-prompt-only boundary is itself complete -- it states the fix (Record gains UserPrompt, model''s own prose excluded) as settled, and folds the remaining uncertainty into the measurement as a whole: ''No verifier has yet confirmed any specific substitution'' -- i.e. the exclusion protects the ceiling''s validity but doesn''t turn the ceiling into a confirmed selection rule.'
+bind_hints:
+- excluding an actor's own stated intent from the evidence used to judge that actor's behavior
+- a measurement definition that would let the subject inflate its own score just by narrating what it's about to do
+- drawing the boundary of 'given information' narrowly enough that the thing being measured can't leak into the measure itself
+binds:
+- lex-tb3re
+- lex-nx898
+agent-instruction: Recognize this whenever a system's own narrated intent (a plan, a stated next step, a chain-of-thought) is at risk of being folded into the input side of a before/after comparison used to judge that same system's output. If the actor's self-report of what it's about to do counts as given evidence, the actor can make its own next action look inevitable or mechanical purely by announcing it -- the classification then measures the announcement, not the actual predictability of the move from independently-available information. Fix by restricting 'given' to information available from outside the actor (a user prompt, an environment response, a prior artifact) and re-deriving the metric. This stops applying once you are deliberately studying the actor's stated reasoning as the object of interest rather than trying to score how mechanical its behavior is.
+evokes:
+- anti-circularity
+- record-userprompt
+- context-followup-exclusion
+- self-fulfilling-classification
+- visible-state-boundary
+- given-evidence-definition
+- measurement-leakage
+lineage:
+- source: primary
+  text: crystal-step-reframe-commit
+  citation: crystal, commit 56978f5, commit message
+  quote: 'Anti-circularity: visible state excludes the model''s OWN prose (Context/Followup). Counting it would let the model announcing its next move make that move look mechanical by construction.'
+- source: primary
+  text: crystal-step-reframe-commit
+  citation: crystal, commit 56978f5, commit message
+  quote: Only the user's prompt counts as given, so Record gains UserPrompt.
+canonical-instances:
+- Record.Followup -- previously captured, redacted, serialized, and compared by nothing -- is replaced by a UserPrompt field so only the incoming prompt counts as given.
+- The 30.5% shiftable ceiling (24.8% repeat + 5.7% derived) measured over 588 transcripts / 362,074 steps is the number this exclusion is designed to keep honest.
+critical-questions:
+- Does excluding Context/Followup fully remove the model's intent from visible state, or could intent still leak in through another field, such as a tool argument chosen specifically to signal the next move?
+- Is the 82%/78% split between Grep->Read and Bash->Bash measured under this same anti-circularity exclusion, or could shape-specific results differ if the boundary were drawn differently?
+id: lex-y6b5k
+bind_detail:
+- id: lex-tb3re
+  name: a-measure-pushed-as-a-target-ceases-to-be-a-good-measure
+  tier: atomic
+  confidence: 0.82
+  why: The passage argues that including the model's announced move as visible state degrades the measure by making it a self-fulfilling proxy for mechanicalness.
+  evidence: letting the model's own stated next-move intent count as visible state would make the model's announcement of its move retroactively look mechanical by construction
+  gate_rank: 32
+  passages: 1
+- id: lex-nx898
+  name: monitoring-argument-needs-channel-necessity-plus-faithfulness
+  tier: atomic
+  confidence: 0.82
+  why: The passage warns that treating a self-narrated trace as 'given' corrupts measurement of the underlying process, exactly the faithfulness failure the pattern names.
+  evidence: the actor can make its own next action look inevitable or mechanical purely by announcing it -- the classification then measures the announcement, not the actual predictability
+  gate_rank: 41
+  passages: 1

@@ -1,0 +1,95 @@
+name: one-sample-cannot-tell-an-atypical-subpopulation-from-an-outlier
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1906.05271'
+  cite: Feldman, 'Does Learning Require Memorization? A Short Tale about a Long Tail', STOC 2020
+  date: 2019-06
+claim: Having observed exactly one example from a subpopulation, neither a learner nor a generalization bound that does not know the frequency prior can distinguish a subpopulation of frequency around 1/n, where fitting the example improves error on the whole subpopulation, from an outlier of frequency far below 1/n, where fitting it gains nothing; the posterior expected frequency of a point seen once is the same number for every such point. So the only policy that captures the atypical mass also memorizes the outliers, and any prior-unaware bound must be correct when every singleton is an outlier and therefore counsels against fitting any of them.
+scope: 'Shown in the unstructured model of Section 2 where frequencies are assigned to points at random from a prior; Lemma 2.1 gives the posterior expected frequency of a point seen l times as tau_l, a function of the prior and n only. The converse in Lemma 2.7: a prior with no mass on frequencies near 1/n makes the cost of not fitting any singleton at most 2 theta, so what matters is where the tail''s mass sits, not how many singletons there are. Section 2.6 makes the bound-side claim for empirical Rademacher complexity and average leave-one-out stability, in a construction with n/2 frequencies at 1/n and n squared over 2 frequencies at 1/n squared.'
+falsifier: Give a rule that uses only the dataset, not the prior, and separates singletons from the 1/n subpopulations from singletons from the 1/n-squared subpopulations at better than chance in the Section 2.6 construction; a one-page symmetry argument on the posterior shows none exists. On the bound side, exhibit a distribution-free generalization bound that, in that construction, recommends memorizing the singletons rather than fitting none of them.
+later:
+- 'Carlini, Erlingsson, Papernot 2019, arXiv 1910.13427: prototypicality metrics, including the DP-based one, agree that the examples DP models miss are outliers or atypical'
+- 'Feldman and Zhang 2020, arXiv 2008.03703: memorized training examples paired with the visually similar test examples that depend on them'
+bind_hints:
+- a single observation cannot separate rare-but-recurring from one-off
+- under indistinguishability the safe policy treats every rare case as recurring
+- a worst-case bound that ignores the distribution forbids the right move
+- the assumption doing the work is where the mass sits, not how many rare items there are
+agent-instruction: 'Recognize this when the case for discarding, down-weighting, or regularizing away rare examples rests on most of them being noise or one-offs. The mechanism is symmetry: after one observation, every singleton has the same posterior expected frequency, so nothing in the data marks the ones that stand for a recurring subpopulation. Because those carry a constant share of the test distribution under a long tail, fitting every singleton has positive expected value even though most individual fits are wasted; refusing to fit any of them forfeits the whole share. The same symmetry binds any generalization bound that does not take the prior as input, which is why capacity-based and stability-based bounds, applied to choose how many points to memorize, choose none. It stops applying when the frequencies are known (an algorithm that knows the distribution can skip the 1/n-squared points and lose at most 1/n), when the prior has no mass near 1/n, and when a subpopulation is represented
+  many times, since then the label is inferable from neighbors and memorizing a mislabeled member can hurt.'
+evokes:
+- long-tail-hypothesis
+- outlier-versus-atypical
+- zipf-prior
+- good-turing-estimation
+- singleton-posterior-frequency
+- distribution-free-bounds
+- rademacher-complexity
+- prototypicality-metrics
+- carlini-erlingsson-papernot
+- hard-examples
+lineage:
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 1.1
+  quote: The key point of this work is that based on observing a single sample from a subpopulation, it is impossible to distinguish samples from “atypical” subpopulations from those in the “outlier” ones. (Sec. 1.1)
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 2.6
+  quote: Therefore any true upper bound on the generalization error that is not aware of the prior on the frequencies needs to be correct when all the points that occur once are “outliers”. (Sec. 2.6)
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 2.5, Lemma 2.7
+  quote: Still, as we show, in such case the cost of not fitting singleton examples will be negligible. (Sec. 2.5)
+canonical-instances:
+- 'Section 2.6 construction, binary labels with uniform prior, N = n squared over 2 plus n over 2: an algorithm that knows the distribution can skip every 1/n-squared point and lose at most 1/n, while an algorithm that knows only the prior and fits half the dataset is suboptimal by more than 13%.'
+- In the same construction, choosing the number of memorized points k by empirical Rademacher complexity or by average leave-one-out stability leads to fitting none of the singletons, and the optimal algorithm's error exceeds 25%, so a Rademacher bound loose by a factor of two is vacuous (Sec. 2.6).
+- 'Lemma 2.7 with theta = 1/(2 n squared): when the prior has no weight between theta and t/n, the suboptimality of fitting no singletons is at most 1/n (Sec. 2.5).'
+- 'Figure 2, from Carlini, Erlingsson and Papernot: the MNIST digit 3 and CIFAR-10 plane examples a differentially private model finds hardest, among those a non-private model gets right, are visibly outliers or atypical (Sec. 1.2).'
+critical-questions:
+- Is anything known about the frequencies beyond the prior? If the distribution is known, or frequencies can be estimated from side information, the indistinguishability breaks and so does the argument.
+- Is the tail's mass near 1/n, or merely below it? A large number of singletons from a prior with no mass near 1/n is the case where skipping them is nearly free.
+- Does the bound being used take the prior on frequencies as an input? If not, its advice about rare points is the worst-case advice by construction.
+id: lex-tjupa
+binds:
+- lex-nx7u7
+- lex-bg3ad
+- lex-39muf
+- lex-ngc66
+bind_detail:
+- id: lex-nx7u7
+  name: base-rate-neglect-inflates-posterior-by-ignoring-prior-frequency
+  tier: atomic
+  confidence: 0.82
+  why: The learner cannot distinguish rare subpopulation from outlier because it cannot access the base-rate frequency prior, a base-rate neglect problem.
+  evidence: the posterior expected frequency of a point seen once is the same number for every such point
+  gate_rank: 1
+  passages: 2
+- id: lex-bg3ad
+  name: forgetting-particulars-is-the-mechanism-of-abstraction
+  tier: atomic
+  confidence: 0.82
+  why: The passage argues that discarding rare examples forfeits a real share of test distribution, reframing memorization as constitutive of generalization, not opposed to it.
+  evidence: fitting every singleton has positive expected value even though most individual fits are wasted; refusing to fit any of them forfeits the whole share
+  gate_rank: 6
+  passages: 1
+- id: lex-39muf
+  name: problem-of-induction
+  tier: atomic
+  confidence: 0.72
+  why: From one observation, no finite sample logically forces the correct generalization about whether a point belongs to a real subpopulation or is a pure outlier.
+  evidence: neither a learner nor a generalization bound that does not know the frequency prior can distinguish a subpopulation of frequency around 1/n
+  gate_rank: 2
+  passages: 1
+- id: lex-ngc66
+  name: which-predicates-project-to-future-cases-is-itself-contested
+  tier: atomic
+  confidence: 0.72
+  why: The passage shows that which singletons project to recurring subpopulations is underdetermined by data alone, requiring prior information to resolve.
+  evidence: The same symmetry binds any generalization bound that does not take the prior as input, which is why capacity-based and stability-based bounds, applied to choose how many points to memorize, choose none
+  gate_rank: 7
+  passages: 1

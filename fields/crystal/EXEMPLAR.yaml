@@ -1,0 +1,32 @@
+# Exemplar brick (hand-written). Real id minted at step 3; this file is
+# the style reference for the mining step and is not loaded.
+id: lex-xxxxx
+name: comparing-tool-calls-only-ever-crystallizes-rules-not-moves
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: "internal/step (commit 56978f5)"
+  cite: "crystal, 'step: lift the substrate from the tool call to the MODEL'S NEXT MOVE', commit 56978f5"
+  date: "2026-07"
+claim: "A tool call's output is deterministic given its input, so measuring outputs can only ever crystallize rules; the interesting variable is the model's next move, and a step — (visible state after call k) -> (the model's call k+1) — is comparable with the same strong-verifier discipline because a move is a typed tool call, needing no LLM judge."
+scope: "Measured over 588 real Claude Code transcripts / 362,074 steps from one user's own sessions. Visible state excludes the model's own prose (Context/Followup) — only the user's prompt counts as given — to prevent the model's stated intent from making its own next move look mechanical by construction."
+falsifier: "Find a transition shape where a move genuinely depends on information absent from typed tool-call state (visible files, prior outputs, the user prompt) — something only recoverable from the model's own reasoning trace — and show move-comparison misclassifies it as repeat or derived. None found in this measurement; the anti-circularity exclusion was added specifically to guard against manufacturing false positives here."
+open_question: "Whether the crystallizable unit is a single step at all, or a coarser episode: a contiguous run of steps closing one sub-goal, verified by end-state match rather than move-match. A single step is too small to hand a cheap model — nobody delegates 'the next Read,' they delegate 'find and fix the failing test.' Not yet measured as of this brick; parked, not started."
+bind_hints: ["a measurement gets redefined once the old unit turns out to be the deterministic half of the system", "excluding the actor's own stated intent from the evidence, to keep the actor from making its own move look inevitable", "a ceiling built from what was visible is not evidence a selection rule exists to use it"]
+binds: []
+agent-instruction: "Recognize this when a project has been measuring the output of a mechanical step (a tool call, a function return, an API response) and concluding something about the AGENT that produced the call which led to it. The output was never the free variable; the call that produced it was. Look for whether the 'visible state' side of any before/after comparison quietly includes the actor's own stated reasoning about what it's about to do — if so, the actor's intent is doing work that inflates the mechanical-looking share of its own behavior. It stops applying once a genuine selection rule is proposed and verified against held-out cases; a ceiling is not that rule."
+evokes: [step-vs-tool-call, visible-state-transition, anti-circularity-exclusion, shiftable-ceiling, strong-verifier-discipline, degenerate-rule-as-constant-move, judgment-residual]
+lineage:
+  - source: primary
+    text: crystal-step-reframe-commit
+    citation: "crystal, commit 56978f5, commit message"
+    quote: "A step is (visible state after call k) -> (the model's call k+1). Because a move is a typed tool call, comparing moves needs no LLM judge"
+canonical-instances:
+  - "Grep->Read transitions score 82% shiftable (n=4,228) — the read target is already named in the grep output."
+  - "Bash->Bash transitions, the largest bucket at n=107,712 (4x the next-largest), score only 21% shiftable / 78% authored — the biggest chunk of frontier work is also the least mechanical."
+critical-questions:
+  - "Is 'shiftable' being read as recoverable work, or correctly as recoverable information? The commit states explicitly that no verifier has yet confirmed a single specific substitution — the ceiling is not a result."
+  - "Does the visible-state definition in the case at hand actually exclude the actor's own stated next-move reasoning, or does it smuggle intent back in under a different field name?"

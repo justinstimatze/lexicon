@@ -1,0 +1,32 @@
+# Exemplar brick (hand-written). Real id minted at step 3; this file is
+# the style reference for the mining step and is not loaded.
+id: lex-xxxxx
+name: test-error-descends-again-past-the-interpolation-threshold
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: "1812.11118"
+  cite: "Belkin, Hsu, Ma, Mandal, 'Reconciling modern machine-learning practice and the classical bias-variance trade-off', PNAS 116(32), 2019"
+  date: "2018-12"
+claim: "As model capacity grows past the point where training data is fit exactly, test error peaks at the interpolation threshold and then decreases again, so the classical U-shaped risk curve is one half of a double-descent curve."
+scope: "Shown for random Fourier features, fully connected nets on MNIST and CIFAR-10 subsets, random forests, and boosted trees, with capacity measured by parameter count or number of features and training run to zero training error."
+falsifier: "Sweep capacity through the interpolation threshold on any of those setups and observe test error that keeps rising, or never peaks near the threshold, once training error is zero."
+later: ["Nakkiran et al. 2020, arXiv 1912.02292: the same curve in epochs and dataset size for deep nets", "Bartlett, Long, Lugosi, Tsigler 2020, PNAS: benign overfitting as the linear-regression mechanism"]
+bind_hints: ["a threshold at which a quantity's effect reverses sign", "the point of exact fit is a regime boundary, not a maximum", "more of the resource stops hurting once it becomes abundant"]
+binds: []
+agent-instruction: "Recognize this when a practitioner argues from the classical bias-variance picture that a model with more parameters than data points must overfit. The paper shows that past the interpolation threshold, the learner has many interpolating solutions to choose from, and the training procedure's inductive bias (minimum norm, for example) selects a smoother one, so test error falls again as capacity grows. The prediction is a peak at the threshold, not a monotone rise. It stops where the inductive bias is not smooth, and it says nothing about which side of the threshold a given budget should sit on without the curve being measured."
+evokes: [double-descent, interpolation-threshold, bias-variance-trade-off, overparameterization, minimum-norm-interpolant, random-fourier-features, modern-machine-learning-practice]
+lineage:
+  - source: primary
+    text: belkin-2019-double-descent
+    citation: "Belkin, Hsu, Ma, Mandal, PNAS 2019, abstract and Fig. 1"
+    quote: "In this paper, we reconcile the classical understanding and the modern practice within a unified performance curve. (abstract)"
+canonical-instances:
+  - "Random Fourier features on a 10,000-point MNIST subset: test error rises to a peak as the number of features approaches the number of training points, then falls as features increase further (Fig. 2)."
+  - "Fully connected two-layer nets on MNIST with capacity swept across the interpolation threshold reproduce the same peak-then-descend curve (Fig. 4)."
+critical-questions:
+  - "Is training actually run to interpolation, and is capacity being swept through the threshold, or is the argument being applied to an under-parameterized model where the classical curve still holds?"
+  - "What inductive bias does the training procedure carry past the threshold? The descent depends on it; a procedure with no preference among interpolants gives no second descent."

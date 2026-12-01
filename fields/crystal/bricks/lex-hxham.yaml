@@ -1,0 +1,59 @@
+name: shiftable-is-a-ceiling-not-a-result
+type-in: claim
+type-out: warning
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: internal/step (commit 56978f5)
+  cite: 'crystal, ''step: lift the substrate from the tool call to the MODEL''S NEXT MOVE'', commit 56978f5'
+  date: 2026-07
+claim: 'The 30.5% shiftable ceiling, and every per-shape number derived from it such as Grep->Read at 82%, measures only that the needed information was present in visible state at call k, not that a working selection rule exists to identify and act on it in advance: ''No verifier has yet confirmed any specific substitution.'''
+scope: Applies to every shiftable/authored percentage reported in this commit -- 30.5% overall (24.8% repeat + 5.7% derived), 56.1% judgment residual, 82% Grep->Read, 78% Bash->Bash authored -- all are ceiling measurements of information availability, none are validated in this commit as a deployable substitution rule.
+falsifier: Point to a specific verifier or selection rule, tested in this commit or a later one, that takes a step classified shiftable and correctly substitutes a cheaper mechanism for it in advance, not just in retrospective classification -- if one exists and is confirmed, the ceiling has been converted into a result for at least that case.
+open_question: 'Whether a selection rule or verifier exists for any of the shiftable categories at all: the commit states plainly that none has yet been confirmed for any specific substitution, leaving open which of repeat, derived, or a per-shape category such as Grep->Read or Bash->Bash would be the first to get one.'
+bind_hints:
+- a measured upper bound getting read by a later consumer as if it were the achieved result
+- information being available is not the same claim as a rule existing that uses it
+- an in-sample classification percentage is not yet evidence a working selection mechanism has been built or verified
+binds:
+- lex-6mwqy
+- lex-875gz
+agent-instruction: 'Recognize this whenever a metric is phrased as a percentage that COULD be shifted, automated, delegated, or recovered, and watch for it getting cited later as the percentage that IS shifted, automated, or recovered -- as a claimed savings or coverage number. The gap between the two is a verified selection rule: something that, given a new unseen case, correctly decides to apply the cheaper path and gets it right. Until that rule exists and is tested against held-out cases, the percentage only bounds the best possible outcome from above. State the number as a ceiling explicitly every time it is repeated, especially in any summary a step or two removed from this source, where the ceiling/result distinction is the first thing to get dropped.'
+evokes:
+- shiftable-ceiling
+- selection-rule
+- verifier-confirmed-substitution
+- judgment-residual
+- information-availability-vs-actionability
+- overclaim-correction
+- ceiling-not-result
+lineage:
+- source: primary
+  text: crystal-step-reframe-commit
+  citation: crystal, commit 56978f5, commit message
+  quote: '''Shiftable'' is a CEILING, not a result: it says the information was available, not that a selection rule exists. No verifier has yet confirmed any specific substitution.'
+canonical-instances:
+- The overall 30.5% shiftable ceiling (24.8% repeat + 5.7% derived) over 588 transcripts / 362,074 steps, explicitly captioned as a ceiling rather than a confirmed substitution rate.
+- Grep->Read at 82% shiftable and Bash->Bash at 78% authored are both per-shape ceiling readings under the same uncorroborated-selection-rule caveat.
+critical-questions:
+- Is the 56.1% judgment residual itself stable, or would a broader definition of derived shrink it -- and would that revision also need the same ceiling caveat applied to it?
+- Given this project's own history of retracted headline numbers, what would count as sufficient verification before shiftable could be reported as a result rather than a ceiling?
+id: lex-hxham
+bind_detail:
+- id: lex-6mwqy
+  name: a-correct-conclusion-does-not-certify-how-it-was-known
+  tier: atomic
+  confidence: 0.82
+  why: The passage distinguishes presence of information (a correct-seeming result) from verified knowledge of a selection rule, separating how something is known from that it was present.
+  evidence: measures only that the needed information was present in visible state at call k, not that a working selection rule exists to identify and act on it in advance
+  gate_rank: 15
+  passages: 1
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.78
+  why: The passage exposes a metric (shiftable ceiling %) that counts information presence, not actual capability, paralleling how measurement artifacts can create misleading capability assessments.
+  evidence: The 30.5% shiftable ceiling, and every per-shape number derived from it such as Grep->Read at 82%, measures only that the needed information was present in visible state
+  gate_rank: 24
+  passages: 1

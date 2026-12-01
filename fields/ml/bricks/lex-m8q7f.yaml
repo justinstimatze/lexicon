@@ -1,0 +1,77 @@
+id: lex-m8q7f
+name: model-size-and-training-tokens-should-scale-equally-with-compute
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2203.15556'
+  cite: Hoffmann, Borgeaud, Mensch, Buchatskaya, Cai, Rutherford, de Las Casas, Hendricks, Welbl, Clark, Hennigan, Noland, Millican, van den Driessche, Damoc, Guy, Osindero, Simonyan, Elsen, Rae, Vinyals, Sifre, 'Training Compute-Optimal Large Language Models', arXiv 2203.15556, 2022
+  date: 2022-03
+claim: For compute-optimal training, model size and the number of training tokens should be scaled equally, so that for every doubling of model size the number of training tokens is also doubled.
+scope: Dense autoregressive transformers, 70M to over 16B parameters, trained on 5B to over 400B tokens of MassiveText across more than 400 runs spanning roughly 1e18 to 3e21 FLOPs, with each run's cosine learning-rate cycle matched to its own token budget and every run under one epoch of data. FLOPs are approximated as 6ND and the efficient frontier is assumed to be a power law in compute. The same exponents were reproduced by IsoFLOP analysis on C4 and on a GitHub code corpus.
+falsifier: 'Rerun Approach 2 at small budgets: three IsoFLOP profiles between 6e18 and 1e20 FLOPs, a spread of model sizes at each, cosine cycle matched to each run''s own token count. Fit N_opt proportional to C^a and observe a at or above 0.6 (equivalently b at or below 0.4) with a bootstrap interval that excludes 0.5.'
+later:
+- 'Besiroglu, Erdil, Barnett, You 2024, arXiv 2404.10102, ''Chinchilla Scaling: A replication attempt'': re-fits Approach 3 from the paper''s own reported data and reports the published parametric fit is inconsistent with Approaches 1 and 2, with the corrected fit closer to a = b = 0.5'
+- 'Touvron et al. 2023, arXiv 2302.13971 (LLaMA): trains far past the compute-optimal token count deliberately, on the argument that inference cost rather than training cost should set model size'
+- 'Sardana and Frankle 2023, ''Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws'', arXiv 2401.00448 (unverified): re-derives the optimum when expected inference volume is added to the budget'
+bind_hints:
+- allocate a fixed budget across two inputs until their marginal returns match, rather than pouring it into the one that is easiest to increase
+- hold the total constant and sweep the mix, instead of raising one input and watching the outcome
+- an optimum in a two-input trade-off is a balance point, not a corner
+binds:
+- lex-5bufp
+- lex-596jk
+- lex-n5cf6
+agent-instruction: 'Recognise this when someone is picking a model size for a training budget that is already fixed, and the default move is to make the model as large as the budget allows. The paper fit the compute-optimal frontier three separate ways over more than 400 runs, and all three put the exponents on parameters and on tokens near one half, so a ten-fold increase in compute should buy roughly three times the parameters and roughly three times the tokens, not five times the parameters and under twice the tokens. The balance sits there because the fitted loss falls off at similar rates in parameters and in tokens, so a lopsided budget leaves return on the table on whichever side was starved. The prediction is directional and testable at any scale you can afford: at a fixed FLOP count, sweeping model size should show a clear minimum in final loss rather than monotone improvement. It stops where the assumptions stop, namely single-epoch data, a learning-rate schedule matched to each
+  run''s length, and the power-law form itself, which the authors report is already bending at their largest budgets.'
+evokes:
+- chinchilla-scaling
+- compute-optimal-training
+- isoflop-profile
+- equal-scaling-of-parameters-and-tokens
+- tokens-per-parameter
+- fixed-flop-budget-allocation
+- training-curve-envelope
+- for-every-doubling-of-model-size
+- efficient-frontier
+lineage:
+- source: primary
+  text: hoffmann-2022-chinchilla
+  citation: Hoffmann et al., arXiv 2203.15556, Section 3.4 Optimal model scaling, p. 7
+  quote: All three approaches suggest that as compute budget increases, model size and the amount of training data should be increased in approximately equal proportions.
+canonical-instances:
+- Approach 1, minimum over training curves for models from 70M to over 10B parameters at four cosine cycle lengths each, fits a = 0.50 (10th-90th percentile 0.488 to 0.502) and b = 0.50 (0.501 to 0.512) (Table 2).
+- Approach 2, IsoFLOP profiles at nine budgets from 6e18 to 3e21 FLOPs with model sizes up to 16B, fits a = 0.49 and b = 0.51 (Table 2).
+- Approach 3, a parametric fit of the loss to all Approach 1 and 2 runs, fits a = 0.46 and b = 0.54; Kaplan et al. 2020 is listed in the same table at a = 0.73 and b = 0.27 (Table 2).
+- Repeating the IsoFLOP analysis on C4 gives a = 0.50 and b = 0.50; on a GitHub code corpus it gives a = 0.53 and b = 0.47 (Table A2, Appendix C).
+critical-questions:
+- Is the learning-rate schedule matched to each run's token budget? The equal-scaling exponents depend on it, and reading intermediate losses off a longer fixed schedule reproduces the older, steeper exponent instead.
+- Is the objective training compute, or total compute including inference? Compute-optimal here means training-optimal; a model that will serve many requests is cheaper overall trained well past this point.
+- Are the runs single-pass over unique data? Every fit behind this result is under one epoch, so the token axis is unique text, not tokens seen.
+bind_detail:
+- id: lex-5bufp
+  name: loss-power-law-scaling-makes-optimal-compute-split-empirically-discoverable
+  tier: atomic
+  confidence: 0.95
+  why: The passage directly describes the empirical power-law scaling mechanism that makes optimal compute allocation discoverable by experiment.
+  evidence: the fitted loss falls off at similar rates in parameters and in tokens, so a lopsided budget leaves return on the table on whichever side was starved
+  gate_rank: 1
+  passages: 2
+- id: lex-596jk
+  name: content-and-probability-trade-off-so-choose-the-riskier-theory
+  tier: atomic
+  confidence: 0.7
+  why: The passage favors the riskier, more specific, falsifiable prediction over vaguer alternatives, valuing testability and empirical precision.
+  evidence: 'The prediction is directional and testable at any scale you can afford: at a fixed FLOP count, sweeping model size should show a clear minimum in final loss rather than monotone improvement'
+  gate_rank: 23
+  passages: 1
+- id: lex-n5cf6
+  name: extreme-proxy-values-leave-region-where-proxy-goal-link-was-measured
+  tier: atomic
+  confidence: 0.67
+  why: The authors warn that optimization conclusions may fail when the proxy relationship (power-law scaling) leaves the measured regime at largest budgets.
+  evidence: It stops where the assumptions stop, namely single-epoch data, a learning-rate schedule matched to each run's length, and the power-law form itself, which the authors report is already bending at their largest budgets
+  gate_rank: 9
+  passages: 1

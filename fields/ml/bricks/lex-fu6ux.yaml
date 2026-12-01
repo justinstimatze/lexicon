@@ -1,0 +1,80 @@
+id: lex-fu6ux
+name: the-winning-ticket-is-the-initialization-not-the-sparse-structure
+type-in: composition
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1803.03635'
+  cite: 'Frankle, Carbin, ''The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks'', ICLR 2019'
+  date: 2018-03
+claim: When a winning ticket's mask is held fixed but its surviving weights are randomly resampled from the original initialization distribution, it learns more slowly and reaches lower test accuracy, so structure alone cannot explain a winning ticket's success.
+scope: Shown on Lenet-300-100/MNIST and on Conv-2/4/6, VGG-19 and Resnet-18 on CIFAR-10, with three reinitializations per trial (fifteen per point) drawn from the same Gaussian Glorot distribution as the original network; the gap opens only past moderate sparsity, and the paper confirms Liu et al. 2019's finding that VGG-19 pruned by up to 80% and reinitialized still matches the original.
+falsifier: Take a Lenet winning ticket at Pm around 21%, resample its surviving weights three times from the same Glorot distribution, and observe early-stopping iteration and test accuracy matching the winning ticket's across five trials. This is a day of MNIST runs.
+later:
+- 'Zhou, Lan, Liu, Yosinski, ''Deconstructing Lottery Tickets: Zeros, Signs, and the Supermask'', NeurIPS 2019: the sign of the original initialization carries most of the effect, not its magnitude'
+- 'Frankle, Dziugaite, Roy, Carbin, ''Stabilizing the Lottery Ticket Hypothesis'', arXiv 1903.01611, 2019: on deeper networks the reinitialization gap depends on rewinding to an early iteration rather than to iteration 0'
+- 'Ramanujan, Wortsman, Kembhavi, Farhadi, Rastegari, ''What''s Hidden in a Randomly Weighted Neural Network?'', CVPR 2020: a mask alone over an untrained random network can reach high accuracy, which pushes back on how much of the effect is the initialization (unverified)'
+bind_hints:
+- hold everything fixed and swap the single factor under test
+- a control that preserves the visible form and destroys the history behind it
+- credit assigned to the shape of a thing may belong to where it started
+- when two explanations are entangled, break one and see what survives
+binds:
+- lex-n8w7m
+- lex-e9z2y
+- lex-zgmyw
+agent-instruction: 'Use this whenever a result is attributed to the shape of something and the starting conditions have not been separated out. The paper''s control keeps the mask — the sparse architecture — and replaces only the weights, and the advantage disappears; the network no longer merely fails to beat the original, it degrades steadily as pruning continues. The mechanism is not that the surviving weights are already near their final values: Appendix F finds that winning ticket weights move further during training than the rest of the network, so the initialization is better placed for the optimizer, not closer to the answer. The control is honest about its boundary: at moderate sparsity the reinitialized networks are fine, and for the convolutional networks a randomly reinitialized ticket is no better than a random sparse network of the same size. Read the claim as a statement about heavily pruned networks specifically.'
+evokes:
+- random-reinitialization
+- structure-versus-initialization
+- ablation-control
+- glorot-initialization
+- mask-held-fixed
+- fortuitous-initialization
+- random-sparsity-baseline
+- initialization-is-crucial
+lineage:
+- source: primary
+  text: frankle-2019-lottery-ticket
+  citation: Frankle & Carbin, ICLR 2019, Section 1 (Results paragraph)
+  quote: When randomly reinitialized, winning tickets perform far worse, meaning structure alone cannot explain a winning ticket’s success.
+- source: primary
+  text: frankle-2019-lottery-ticket
+  citation: Frankle & Carbin, ICLR 2019, Section 2, Random reinitialization
+  quote: the original initialization withstands and benefits from pruning, while the random reinitialization’s performance immediately suffers and diminishes steadily.
+canonical-instances:
+- 'Lenet on MNIST at Pm = 21%: the winning ticket reaches minimum validation loss 2.51x faster than the same mask randomly reinitialized, and is half a percentage point more accurate (Section 2, Fig. 4a).'
+- 'Lenet on MNIST: the average reinitialized iterative ticket''s test accuracy falls below the original network''s at Pm = 21.1%, whereas the winning ticket holds until Pm = 2.9% (Section 2, Fig. 4a).'
+- 'Appendix E, Fig. 14: for Lenet, randomly reinitialized winning tickets outperform random sparse networks of the same size, but for every convolutional network studied there is no significant difference between the two — the mask buys nothing there once the initialization is gone.'
+- 'VGG-19 on CIFAR-10: the paper reproduces Liu et al. 2019''s result that networks pruned by up to 80% and reinitialized match the original, and finds the divergence only under further pruning, down to 98.5% (Section 5).'
+critical-questions:
+- Is the comparison at a sparsity where the two arms actually separate? Below about 80% pruning on VGG-19 the paper itself finds no gap, and a null result there is not evidence against the claim.
+- Is the reinitialization drawn from the same distribution as the original? Appendix F.3 shows that resampling from the winning ticket's own (bimodal) weight distribution does not recover the advantage either.
+- 'Is the alternative hypothesis ''the weights are already trained'' being assumed? Appendix F.5 measured the opposite: ticket weights move further than the rest of the network.'
+bind_detail:
+- id: lex-n8w7m
+  name: robust-graded-effect-does-not-specify-its-underlying-mechanism
+  tier: atomic
+  confidence: 0.82
+  why: The passage shows that a robust effect (winning ticket success) does not specify its mechanism—structure is ruled out as the underlying cause.
+  evidence: structure alone cannot explain a winning ticket's success
+  gate_rank: 34
+  passages: 2
+- id: lex-e9z2y
+  name: causal-inference-method-selection-by-control-and-composition
+  tier: molecule
+  confidence: 0.72
+  why: The control isolates initialization from architecture by varying one factor at a time to make a causal inference.
+  evidence: keeps the mask — the sparse architecture — and replaces only the weights, and the advantage disappears
+  gate_rank: 50
+  passages: 1
+- id: lex-zgmyw
+  name: stress-reveals-latent-structure
+  tier: atomic
+  confidence: 0.68
+  why: Resampling weights (a form of stress/perturbation) reveals that initialization, not structure, is the latent load-bearing component of the winning ticket.
+  evidence: its surviving weights are randomly resampled from the original initialization distribution, it learns more slowly and reaches lower test accuracy
+  gate_rank: 50
+  passages: 1

@@ -1,0 +1,105 @@
+id: lex-cwwx5
+name: routine-regularization-and-fixed-capacity-hid-the-peak-from-the-field
+type-in: frame
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1812.11118'
+  cite: Belkin, Hsu, Ma, Mandal, 'Reconciling modern machine-learning practice and the classical bias-variance trade-off', PNAS 116(32), 2019
+  date: 2018-12
+claim: 'Double descent went unobserved for so long because of the field''s standing habits rather than any difficulty of the effect: classical linear analysis fixes a small feature set, non-parametric statistics regularizes and smooths by default, random features were only ever run in the cheap regime far below the threshold, and early stopping is itself a strong regularizer, and regularization of any form both prevents interpolation and shifts effective capacity, attenuating or masking the peak.'
+scope: An explanation of the phenomenon's absence from the prior literature, argued from the conventions of classical statistics, kernel practice, and deep-learning training. The paper supports the regularization half with its own tree-ensemble experiments; the rest is historical argument, not measurement.
+falsifier: Re-run the L2-boosting sweep on the same MNIST subset at both shrinkage settings the paper used, 0.85 and 0.1. If the interpolation peak is equally visible under the strongly regularized setting, regularization is not what was masking it. One afternoon on CPU.
+later:
+- 'Nakkiran, Venkat, Kakade, Ma 2021, ICLR: optimally tuned l2 regularization can mitigate double descent, which supports the masking half of this claim while turning it into an intended design choice rather than an oversight'
+- 'Loog, Viering, Mey, Krijthe, Tax 2020, PNAS letter: a prehistory of double descent, pointing to earlier observations of the same shape in the statistical-physics and learning-curve literature, which narrows the historical-absence claim (unverified)'
+bind_hints:
+- a standard precaution can hide the thing it was meant to guard against
+- a field's default settings decide what it is able to observe
+- absence produced by the method is not absence in the world
+- a tool adopted for one advantage confines you to the range where that advantage holds
+binds:
+- lex-hhx7u
+- lex-875gz
+- lex-h8945
+- lex-jct7k
+- lex-gwj9f
+- lex-egkjk
+agent-instruction: 'Use this when asking why an effect this simple was not seen earlier, and more generally when an established field reports that some regime does not occur. The paper''s answer is that nobody looked there, for four ordinary reasons: fixed small feature sets in classical linear work, default smoothing and regularization in non-parametric work, random features adopted precisely because they are cheap when the feature count is far below the sample size, and early stopping as routine practice in deep learning. Each of these either prevents exact fitting or changes the effective capacity, and both effects flatten the peak. The practical reading is that a negative result under standard settings is evidence about the settings until someone runs the sweep with them off. Note that the regularization half is the part the paper''s own experiments show; the historical narrative is argument, and later work has pointed at earlier sightings of the same shape.'
+evokes:
+- historical-absence
+- cultural-and-practical-barriers
+- regularization-masks-the-peak
+- early-stopping
+- shrinkage
+- effective-capacity
+- why-nobody-looked
+- negative-result-from-defaults
+lineage:
+- source: primary
+  text: belkin-2019-double-descent
+  citation: Belkin, Hsu, Ma, Mandal, PNAS 2019, Section 4, Historical absence
+  quote: The double descent behavior may have been historically overlooked on account of several cultural and practical barriers
+- source: primary
+  text: belkin-2019-double-descent
+  citation: Belkin, Hsu, Ma, Mandal, PNAS 2019, Section 4, Historical absence
+  quote: Regularization, of all forms, can both prevent interpolation and change the effective capacity of the function class, thus attenuating or masking the interpolation peak
+canonical-instances:
+- 'L2-boosted trees on MNIST and SVHN subsets with n = 10^4 and 10 classes (Fig. 12), each tree capped at 10 leaves: the sweep uses low shrinkage 0.85 to reach interpolation quickly and shows the double-descent curve, and the paper reports that at shrinkage 0.1 the curve becomes less apparent because of the regularization effect.'
+- 'Random forests on the same MNIST subset run with and without bootstrap re-sampling (Fig. 11a against 11b): without it a single tree interpolates the training data; with it, the standard default, several trees are needed before interpolation is reached, moving the threshold.'
+- Random ReLU features on SVHN (Fig. 8) required ridge regularization of 4·10^-6 near the threshold for numerical stability, showing how naturally a regularizer gets introduced at exactly the capacity where the peak lives.
+critical-questions:
+- Was interpolation ever actually reached in the setup being cited as a counterexample, or did a regularizer, early stopping, or a fixed feature budget stop it short?
+- Which knob here is doing regularization without being called that? Shrinkage, bootstrap re-sampling, early stopping, and a numerical-stability ridge all count.
+- Is the historical claim about nobody observing it, or nobody having a frame for it? Earlier sightings of similar curves exist in adjacent literatures, which weakens the stronger reading.
+bind_detail:
+- id: lex-hhx7u
+  name: argument-from-ignorance-absence-treated-as-evidence-of-falsity-under-closure
+  tier: atomic
+  confidence: 0.87
+  why: The passage explains why absence of observed effect reflects unexplored settings, not falsity — a classic argument-from-ignorance/closure-world diagnosis.
+  evidence: 'nobody looked there, for four ordinary reasons: fixed small feature sets in classical linear work, default smoothing and regularization in non-parametric work, random features adopted precisely because they are cheap when the feature count is far below the sample size, and early stopping as routine practice in deep learning'
+  gate_rank: 35
+  passages: 1
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.82
+  why: Standing methodological habits systematically suppressed the double-descent peak by shifting capacity, making a smooth underlying phenomenon look absent — matching the metric/measurement-distortion mechanism.
+  evidence: regularization of any form both prevents interpolation and shifts effective capacity, attenuating or masking the peak
+  gate_rank: 4
+  passages: 1
+- id: lex-h8945
+  name: missing-evidence-only-refutes-a-theory-that-predicted-its-presence
+  tier: atomic
+  confidence: 0.78
+  why: The passage argues missing evidence only refutes what the standard settings actually tested, not the broader phenomenon.
+  evidence: a negative result under standard settings is evidence about the settings until someone runs the sweep with them off
+  gate_rank: 29
+  passages: 1
+- id: lex-jct7k
+  name: the-limiting-case-is-not-the-default-the-messy-intermediate-is
+  tier: atomic
+  confidence: 0.75
+  why: The field's canonical analytical defaults (small feature sets, regularization) are limiting-case idealizations that hide the messy intermediate interpolation-threshold regime.
+  evidence: classical linear analysis fixes a small feature set, non-parametric statistics regularizes and smooths by default
+  gate_rank: 31
+  passages: 1
+- id: lex-gwj9f
+  name: exhaust-mundane-causes-before-reporting-a-residual-as-real
+  tier: atomic
+  confidence: 0.72
+  why: The passage exhausts mundane procedural causes (regularization, capacity limits) before accepting the double-descent peak as unobservable in prior work.
+  evidence: Each of these either prevents exact fitting or changes the effective capacity, and both effects flatten the peak
+  gate_rank: 24
+  passages: 1
+- id: lex-egkjk
+  name: baseline-updates-to-current-state-hiding-cumulative-degradation
+  tier: atomic
+  confidence: 0.68
+  why: Absence of alarm (no observed peak) was treated as evidence of acceptable/nonexistent behavior, while cumulative methodological choices were masking it throughout.
+  evidence: went unobserved for so long because of the field's standing habits rather than any difficulty of the effect
+  gate_rank: 39
+  passages: 1

@@ -1,0 +1,87 @@
+name: memorization-stays-hidden-until-the-prompt-is-long-enough
+type-in: situation
+type-out: frame
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2202.07646'
+  cite: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, 'Quantifying Memorization Across Neural Language Models', ICLR 2023
+  date: 2022-02
+claim: For a fixed trained model, the fraction of training sequences it reproduces verbatim rises log-linearly with the number of tokens of training-data context in the prompt (33% at 50 tokens to 65% at 450 tokens for GPT-J 6B), while the length of the memorized sequence itself does not matter, so a sequence that is not extracted at a short prompt has not been shown to be unmemorized, and auditing a model for memorized content requires prompting it with the training data.
+scope: GPT-Neo/GPT-J on The Pile with prompts of 50 to 450 tokens and a 50-token target suffix; replicated qualitatively on a uniform random sample (Fig. 2b) where GPT-2 XL, which never saw The Pile, is also about twice as accurate at 950 tokens of context as at 50, so part of the rise is ordinary conditioning; the memorization-specific part is the gap between the trained family and that baseline.
+falsifier: Sweep prompt length on any model with a known training sequence set and find the extractable fraction flat in context length, or find that sequence length rather than prompt length carries the effect (the paper's Appendix B control, Fig. 5, would then not overlap). One model, one prompt set, a few GPU-hours.
+later:
+- 'Nasr et al. 2023, arXiv 2311.17035: production chat models emitting memorized training data under prompts that are not training-data prefixes, so short-prompt safety is not a guarantee against every attack'
+bind_hints:
+- absence under weak probing is not absence
+- a hidden property that only manifests under favorable conditions
+- the auditor must already hold part of the secret to test for it
+- restricting the probe's reach is a mitigation that also blinds the audit
+agent-instruction: 'Recognize this when a model is declared free of some memorized content because a probe did not elicit it, or when a leakage audit is designed without access to the training data. The mechanism is conditioning: more tokens of the true prefix narrow the model''s distribution toward the training continuation, so material the model does hold stays latent until the prompt supplies enough of its surroundings, and the paper shows this is prompt length, not sequence length, doing the work. Two consequences pull in opposite directions and the paper states both: capping user prompt length is a real, cheap way to reduce extraction risk from an API, and the same fact means an audit that cannot prompt with training data has no known way to reach the tail of what is memorized. It stops applying as a safety argument once attacks exist that do not need training-data prefixes, and it says nothing about content the model reproduces spontaneously.'
+evokes:
+- discoverability-phenomenon
+- context-length
+- prompt-length-cap
+- github-copilot-recitation
+- privacy-auditing
+- post-hoc-audit
+- conditioning
+- hidden-memorization
+- sequence-length-control
+- gpt-j-6b
+lineage:
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Sec. 4.3 and Fig. 1c
+  quote: For example, 33% of training sequences in our evaluation set are extractable from the 6B model at 50 tokens of context, compared to 65% with 450 tokens of context. (Sec. 4.3)
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Sec. 4.3
+  quote: 'We call this the discoverability phenomenon: some memorization only becomes apparent under certain conditions, such as when the model is prompted with a sufficiently long context. (Sec. 4.3)'
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Sec. 4.3
+  quote: Our results suggest that correctly auditing large language models likely requires prompting the model with training data, as there are no known techniques to identify the tail of memorized data without conditioning the model with a large context. (Sec. 4.3)
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Appendix B and Fig. 5
+  quote: Because all lines nearly perfectly overlap, longer sequences are not fundamentally “easier” to extract than shorter sequences. (Appendix B)
+canonical-instances:
+- 'Fig. 1c: fraction extractable versus prompt length for GPT-Neo models on the duplication-normalized Pile sample, log-linear from 50 to 450 tokens, with 33% to 65% for the 6B model.'
+- 'Fig. 5 and Appendix B: for the 6B model at fixed repetition count, curves of extractable fraction versus prompt length for sequences of 100 to 500 tokens overlap almost perfectly, so sequence length is not the driver.'
+- 'Sec. 4.3 and Fig. 2b: on a uniform random sample, GPT-2 XL is nearly twice as accurate on 1,000-token sequences (950-token prompts) as on 100-token ones, the baseline for how much of the rise is ordinary conditioning.'
+- 'Sec. 4.3: the paper''s reading of the GitHub Copilot recitation report, that memorized code surfaces mainly when the model is prompted with long excerpts very similar to training data, and its suggestion that APIs cap prompt length.'
+critical-questions:
+- Did the audit prompt with actual training prefixes, and at what length? A negative result at 50 tokens of non-training context says almost nothing about what 450 tokens of the real prefix would elicit.
+- Is the mitigation being proposed, a prompt-length cap, also the thing that will stop you from measuring whether it worked?
+id: lex-f4mag
+binds:
+- lex-8vcfb
+- lex-yhtvk
+- lex-nx898
+bind_detail:
+- id: lex-8vcfb
+  name: absence-of-expected-event-as-positive-evidence
+  tier: atomic
+  confidence: 0.87
+  why: Non-extraction during a short-prompt audit is treated as absence of positive evidence that memorization is absent, not as confirmation of safety.
+  evidence: capping user prompt length is a real, cheap way to reduce extraction risk from an API, and the same fact means an audit that cannot prompt with training data has no known way to reach the tail of what is memorized
+  gate_rank: 11
+  passages: 2
+- id: lex-yhtvk
+  name: fluency-during-practice-is-an-unreliable-index-of-durable-learning
+  tier: atomic
+  confidence: 0.72
+  why: Performance at extraction (verbatim reproduction) during short prompts is an unreliable index of what is actually durably memorized in the model.
+  evidence: the fraction of training sequences it reproduces verbatim rises log-linearly with the number of tokens of training-data context in the prompt
+  gate_rank: 23
+  passages: 1
+- id: lex-nx898
+  name: monitoring-argument-needs-channel-necessity-plus-faithfulness
+  tier: atomic
+  confidence: 0.72
+  why: The audit channel (short-prompt probing) lacks necessity to elicit the memorized content, making it an unfaithful monitor of what the model actually holds.
+  evidence: an audit that cannot prompt with training data has no known way to reach the tail of what is memorized
+  gate_rank: 1
+  passages: 1

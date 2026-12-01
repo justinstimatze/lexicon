@@ -1,0 +1,62 @@
+id: lex-dqmfy
+name: gradient-descent-converges-in-direction-to-the-max-margin-separator
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1710.10345'
+  cite: Soudry, Hoffer, Nacson, Gunasekar, Srebro, 'The Implicit Bias of Gradient Descent on Separable Data', JMLR 19, 2018
+  date: 2017-10
+claim: Minimizing an unregularized logistic-type loss on linearly separable data by gradient descent drives the weight norm to infinity, but the normalized predictor converges to the L2 max-margin (hard margin SVM) direction, even though neither the norm nor the margin appears anywhere in the objective.
+scope: Homogeneous linear predictors w-transpose-x with no intercept term; linearly separable data (Assumption 1); any positive, differentiable, beta-smooth, monotonically decreasing loss whose negative derivative has a tight exponential tail (Assumption 3 - logistic, exp-loss, probit); fixed stepsize below 2/(beta * sigma_max^2(X)); any starting point; full-batch gradient descent run to convergence with no early stopping. The iterates take the form w(t) = w-hat * log t + rho(t) with the residual bounded for almost all datasets and O(log log t) in general. Extended to multi-class cross-entropy under an added assumption that eq. 15 is solvable (Theorem 7), and to one weight layer of a ReLU network once the activation patterns stop switching (Corollary 8).
+falsifier: Run full-batch gradient descent on logistic loss over the paper's own four-support-vector 2D set, where the max-margin vector is known exactly, from two very different initializations and two admissible stepsizes; if the angle between w(t)/||w(t)|| and w-hat stops shrinking, or settles at different directions depending on the initialization or stepsize, the claim is dead. A single afternoon on a laptop, since the dataset is 16 points.
+later:
+- 'Ji and Telgarsky 2018, ''Risk and parameter convergence of logistic regression'': closes the degenerate-dataset gap with a O(sqrt(log log t / log t)) bound and extends the analysis to non-separable data where the iterates still diverge'
+- 'Gunasekar, Lee, Soudry, Srebro, ICML 2018, ''Characterizing implicit bias in terms of optimization geometry'': the limit direction of steepest descent under general norms, not just L2'
+- 'Lyu and Li, ICLR 2020, ''Gradient descent maximizes the margin of homogeneous neural networks'': margin maximization for homogeneous deep networks rather than linear predictors (unverified)'
+bind_hints:
+- the procedure that breaks a tie is itself a hidden preference
+- when many answers fit the stated requirements equally, look at what the search method favors
+- a constraint nobody wrote into the objective can still decide the outcome
+binds:
+- lex-fsazx
+agent-instruction: 'Recognize this when someone argues that an unregularized objective with many global minima gives no reason to expect any particular solution. On separable data with an exponential-tailed loss there is no finite minimizer, so the weights must run off to infinity, and as every margin grows the gradient is dominated by the few smallest-margin points; the limit direction therefore ends up a non-negative combination of those points, which is exactly the KKT condition for the hard-margin SVM. The prediction is specific: the direction converges to the max-margin separator, independently of where you started and of the stepsize you used. It stops at the boundary of its assumptions - it needs separability, homogeneity (no intercept, or the intercept gets penalized too), an exponential tail, and gradient descent rather than an adaptive method. It says nothing about which minimum a non-separable problem or a squared loss reaches.'
+evokes:
+- implicit-bias
+- implicit-regularization
+- max-margin
+- hard-margin-svm
+- separable-data
+- logistic-regression
+- the-algorithm-picks-the-minimum
+- kkt-conditions
+- support-vectors
+- no-finite-minimizer
+lineage:
+- source: primary
+  text: soudry-2018-implicit-bias-gd
+  citation: Soudry et al., JMLR 2018, Abstract
+  quote: We show the predictor converges to the direction of the max-margin (hard margin SVM) solution.
+- source: primary
+  text: soudry-2018-implicit-bias-gd
+  citation: Soudry et al., JMLR 2018, Section 2, Theorem 3
+  quote: For any dataset which is linearly separable (Assumption 1), any β-smooth decreasing loss function (Assumption 2) with an exponential tail (Assumption 3)
+canonical-instances:
+- 'Synthetic 2D dataset with four support vectors x1 = (0.5, 1.5) and x2 = (1.5, 0.5) labelled +1, x3 = -x1 and x4 = -x2 labelled -1, plus 12 other random points (6 per class), so the L2 max-margin vector is known exactly as w-hat = (1,1)/sqrt(2) with margin sqrt(2). Trained from the origin with stepsize 1/sigma_max^2(X): ||w(t)|| grows logarithmically and both the angle gap and the margin gap to w-hat decay to zero over six decades of iterations (Fig. 1).'
+- 'Theorem 4: for almost all datasets whose support vectors span the data, the residual has a finite limit w-tilde solving eta * exp(-x_n-transpose-w-tilde) = alpha_n for every support vector n, so the offset from w-hat * log t is a fixed vector rather than a drift.'
+- 'Corollary 8: for a ReLU network in which only one weight layer is optimized and the ReLU inputs stop switching sign after some t0, that layer''s normalized weights converge to argmin ||w_l||^2 subject to y_n u_n(w_l) >= 1 - the same max-margin statement in the induced feature space.'
+critical-questions:
+- Is the data actually separable by the model at hand, and is training run far past zero training error? Below separability, or with early stopping, this result says nothing.
+- Is the predictor homogeneous? Adding an intercept the usual way (append a 1 to every input) gives the max-margin solution of the extended space, which penalizes b^2 and is not the SVM solution in the original space.
+- Is the optimizer plain gradient descent (or momentum/SGD, which are observed to behave the same), or an adaptive method, which has a different and less predictable bias?
+bind_detail:
+- id: lex-fsazx
+  name: limit-taking
+  tier: atomic
+  confidence: 0.92
+  why: The passage describes a sequence that never reaches a finite value but converges to a well-defined limit direction, exactly instantiating limit-taking.
+  evidence: there is no finite minimizer, so the weights must run off to infinity, and as every margin grows the gradient is dominated by the few smallest-margin points; the limit direction therefore ends up
+  gate_rank: 35
+  passages: 2

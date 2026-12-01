@@ -1,0 +1,68 @@
+name: guardrail-coverage-is-a-cliff-not-a-dial
+type-in: structure
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: docs/THESIS.md
+  cite: crystal, THESIS.md, 'current thesis (north star)'
+  date: 2026-06
+claim: A verifier-gated cascade's guardrail coverage against depth is a cliff at the point where g equals the demote/recover ratio, not a gradually-degrading dial — derived algebraically from the lattice sim as (1-lambda)^(d-1) >= demote/recover — and an earlier-reported extreme-depth-safe result ('depth 30') was traced back to a search-cap artifact in the simulator rather than a real property of the system.
+scope: 'Derived from internal/lattice, a deterministic topology simulation: algebra over a formula, not an emergent measurement from live model runs. Covers only the eval/promote/demote gate''s guardrail-coverage threshold; explicitly excludes drift in the un-checkable residual.'
+falsifier: Push the lattice sim's search past its current cap at the parameters that produced 'depth 30' and check whether a genuine high-depth safe region reappears once the cap artifact is removed. Per the source, the one time this was tried it came back as the artifact, not a real result.
+open_question: 'The source states plainly that the bound doesn''t cover the case that matters most: for drift in the un-checkable residual, g does not help. The cliff describes what a verifier-gated cascade can catch, and is silent on drift nothing can verify.'
+bind_hints:
+- a coverage requirement is a cliff at a threshold, not a dial you can partially satisfy
+- a manufactured extreme result traces back to a search-cap artifact in the instrument, not a real effect
+- an algebraic bound derived from a simulation still has a stated blind spot it doesn't cover
+agent-instruction: Recognize this when a system's coverage or safety property is being modeled as continuous ('mostly OK,' 'partially covered') when the underlying algebra says it's a threshold effect — below the bound, small amounts of loss compound to failure; above it, the system holds. Treat an extreme-looking simulated result (a very deep 'safe' depth, a very high tolerance) as a candidate instrumentation artifact before treating it as a discovery — this source found one that was a search-cap artifact, not a real property. Stops applying to drift in judgment that has no cheap verifier at all; the bound only describes what a verifier-gated cascade can catch, not the unverifiable residual.
+evokes:
+- lattice-cliff
+- guardrail-coverage-threshold
+- demote-recover-bound
+- search-cap-artifact
+- eval-promote-demote-gate
+- tamper-proofing-gap
+- algebra-not-emergent
+lineage:
+- source: primary
+  text: crystal-thesis
+  citation: crystal, THESIS.md, 'Reusable assets & what's proven vs. assumed'
+  quote: guardrail coverage is a **cliff at `g = demote/recover`, not a dial** (a manufactured "depth 30" was a search-cap artifact; see correction in `LATTICE_FINDINGS.md`).
+canonical-instances:
+- A manufactured 'depth 30' result in the lattice sim was traced to a search-cap artifact in the simulator, not a real property of the system, corrected in LATTICE_FINDINGS.md.
+- The eval/promote/demote gate, the lattice's unit cell, is built, tested, and tier-agnostic, but its value as a trust primitive still depends on tamper-proofing that isn't built yet.
+critical-questions:
+- Is 'cliff, not a dial' being read as a property of trust systems generally, when the source scopes it to this specific lattice algebra and states it doesn't help for drift in the un-checkable residual?
+- Was the corrected 'search-cap artifact' actually re-verified against ground truth, or just re-run once and accepted?
+id: lex-4u7q9
+binds:
+- lex-875gz
+- lex-n5cf6
+- lex-8v6ea
+bind_detail:
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.82
+  why: The passage reveals that what appears to be a smooth metric is actually discontinuous, analogous to how measurement choice induces apparent emergence at a threshold.
+  evidence: a cliff at the point where g equals the demote/recover ratio, not a gradually-degrading dial
+  gate_rank: 13
+  passages: 2
+- id: lex-n5cf6
+  name: extreme-proxy-values-leave-region-where-proxy-goal-link-was-measured
+  tier: atomic
+  confidence: 0.78
+  why: Extreme simulated values have moved outside the region where the proxy-goal relationship was measured, making them artifacts rather than real properties.
+  evidence: Treat an extreme-looking simulated result (a very deep 'safe' depth, a very high tolerance) as a candidate instrumentation artifact before treating it as a discovery
+  gate_rank: 16
+  passages: 1
+- id: lex-8v6ea
+  name: success-cannot-prove-safety-margin-only-failure-can-disprove-it
+  tier: atomic
+  confidence: 0.72
+  why: A prior 'safe' result is exposed as a measurement artifact, not real safety — success could not prove the safety margin, only investigation disproved it.
+  evidence: an earlier-reported extreme-depth-safe result ('depth 30') was traced back to a search-cap artifact in the simulator rather than a real property of the system
+  gate_rank: 5
+  passages: 1

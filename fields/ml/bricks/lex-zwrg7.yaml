@@ -1,0 +1,75 @@
+name: mistake-bounds-and-equivalence-query-bounds-interconvert-at-a-cost-of-one
+type-in: process
+type-out: process
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: doi:10.1007/BF00116827
+  cite: 'Littlestone, ''Learning Quickly When Irrelevant Attributes Abound: A New Linear-threshold Algorithm'', Machine Learning 2, 1988'
+  date: 1988-04
+claim: A deterministic on-line learner that makes at most M mistakes on any sequence converts into an algorithm that exactly identifies the target with at most M + 1 equivalence queries, by posing its current hypothesis as each query and feeding the returned counterexample back to the learner as a mistake; conversely, an algorithm that identifies every target in the class with at most Q equivalence queries converts into an on-line learner making at most Q mistakes, by predicting with the pending query's hypothesis until a mistake supplies the counterexample. Composed with Angluin's conversion of query learners to the probabilistic model, a mistake bound therefore also yields a learner in Valiant's pac model.
+scope: Deterministic algorithms, so that the current hypothesis (what the learner would answer next) is well defined between trials and a copy of the learner's state represents it. The query protocol must accept hypotheses from whatever class the on-line learner uses, which may be larger than the target class (the paper's footnote); the derived query hypotheses are efficiently evaluable only when the learner is. The reverse direction's running time depends on evaluating the query algorithm's hypotheses. Composing both directions turns any mistake-bounded learner into a conservative one, which changes hypothesis only on a mistake, at no cost in the bound after careful analysis.
+falsifier: Give a mistake-bounded learner whose derived query algorithm needs more than M + 1 queries on some target, or a query algorithm whose derived on-line learner makes more mistakes than queries on some sequence; a one-page trace of the simulation, since each query after the first is caused by a mistake and each mistake by a query response.
+later:
+- 'Angluin 1988, ''Queries and Concept Learning'', Machine Learning 2: the equivalence-query model and its conversion to the pac model that this bridge composes with (unverified)'
+- 'Alon, Livni, Malliaris, Moran 2019, ''Private PAC learning implies finite Littlestone dimension'', STOC: the same online-to-offline bridge run in the reverse direction from privacy (unverified)'
+bind_hints:
+- two protocols that look different are the same object seen through a one-step simulation
+- every failure in one protocol is exactly one round in the other
+- a guarantee in the harder setting converts to the easier ones for free
+- the learner's state is the proposal it is making
+agent-instruction: Use this when you have a result in one of three settings, worst-case mistakes on an adversarial sequence, exact identification by equivalence queries, or PAC-style accuracy on random examples, and need one in another. The mechanism is that a deterministic on-line learner's current hypothesis is well defined between trials as what it would answer next, and its state represents that hypothesis; posing it as an equivalence query and treating the counterexample as the next instance means every query after the first is caused by a mistake, so queries are at most mistakes plus one. In the other direction, keep answering with the query algorithm's pending hypothesis until it errs, then hand the error over as the counterexample; mistakes are at most queries. Angluin's conversion then carries equivalence-query learners into the pac model, which is why the mistake bound is the strongest of the three objects and why the paper can turn WINNOW2 into a polynomial pac learner for r-of-k
+  threshold functions despite a hardness result for learners restricted to the target class. It stops applying when the query protocol insists on hypotheses from the target class and the learner uses a larger one, and it preserves counts, not running time.
+evokes:
+- equivalence-query
+- angluin-queries-and-concept-learning
+- exact-identification
+- counterexample
+- current-hypothesis
+- conservative-algorithm
+- failure-bounded-algorithm
+- pac-learning
+- valiant-model
+- algorithm-transformation
+- r-of-k-threshold-hardness
+- kearns-li-pitt-valiant
+lineage:
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 4 General transformations
+  quote: We will show that the number of queries needed will be at most one more than the number of mistakes that the learning-from-examples algorithm would make. (Sec. 4)
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 4 General transformations
+  quote: The number of mistakes made by the transformed algorithm is bounded by the number of queries used by the query algorithm. (Sec. 4)
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 4, before Theorem 5
+  quote: 'Since every query after the first results from a mistake of A, we have the following theorem: (Sec. 4)'
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 4, after Theorem 6
+  quote: One can also convert a mistake-bounded algorithm into an algorithm that learns effectively in the probabilistic model introduced by Valiant (1984) (Sec. 4)
+canonical-instances:
+- 'Theorem 5: the query algorithm derived from a mistake-bounded learner A identifies target f with at most M_A(f) + 1 equivalence queries (Sec. 4).'
+- 'Theorem 6: the on-line learner derived from a query algorithm A makes at most as many mistakes on f as A needs queries to identify f (Sec. 4).'
+- 'Algorithm transformation 1: the first query is A''s initial hypothesis; each negative answer''s counterexample is given to A, which is told its prediction was wrong (it must be, since the query was A''s current hypothesis), and A''s new hypothesis becomes the next query (Sec. 4).'
+- 'The conclusion''s application: WINNOW2, which learns r-of-k threshold functions, converts into a polynomial learner in the Valiant model by choosing hypotheses from a larger class of Boolean functions, whereas Kearns, Li, Pitt and Valiant 1987 show r-of-k threshold functions are not polynomially learnable there if P ≠ NP and hypotheses must come from the target class (Sec. 7).'
+- 'The conservative-algorithm transformation: converting to a query algorithm and back yields a learner that changes hypothesis only on a mistake, with the bound rising by one under the theorems as stated and the increase disappearing under a more careful analysis of the double conversion (Sec. 4).'
+critical-questions:
+- Is the learner deterministic, so that its current hypothesis is well defined between trials and its state can stand in for it?
+- 'Whose hypothesis class is in force: the target class, or the larger class the learner actually represents? The conversion needs the query protocol to accept the larger one.'
+- Are you claiming efficiency or only a query or mistake count? The transformations preserve counts; running time depends on evaluating the hypotheses.
+id: lex-zwrg7
+binds:
+- lex-jkpj6
+bind_detail:
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.82
+  why: The passage explicitly frames polynomial PAC learnability as the tractability payoff, contrasting it with hardness, invoking the polynomial-vs-exponential qualitative boundary.
+  evidence: why the mistake bound is the strongest of the three objects and why the paper can turn WINNOW2 into a polynomial pac learner for r-of-k threshold functions despite a hardness result
+  gate_rank: 3
+  passages: 1

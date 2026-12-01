@@ -1,0 +1,68 @@
+name: tamper-proof-oversight-claim-retracted-as-prior-art
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: docs/THESIS.md
+  cite: crystal, THESIS.md, 'current thesis (north star)'
+  date: 2026-06
+claim: crystal's earlier claim that tamper-proof oversight of a self-improving loop was its "durable, under-served contribution" was retracted as an overclaim once a deliberate prior-art pass found the AI Control program (2312.06942) and the reward-tampering lineage already own that premise; the surviving, narrower novelty is oversight specifically on a target that re-authors its own harness over time, which the source itself calls engineering novelty, not conceptual novelty.
+scope: A positioning claim about crystal's own tamper-proof-oversight mechanism, checked against a prior-art literature pass, not a live implementation comparison. Excludes any claim that the underlying engineering delta has been built or demonstrated.
+falsifier: Read the AI Control paper's own scope statement for whether it already covers an overseen system that re-authors its own harness over time (not just a fixed deployed model). If it does, the 'surviving delta' claimed here collapses entirely rather than narrowing.
+open_question: 'The source states the surviving half of this claim is still unproven: still unproven is the tamper-proof re-authoring half — a guardrail the lower tier structurally can''t corrupt (the DGM antidote), demonstrated live. The rescoped novelty has not itself been built or shown working.'
+bind_hints:
+- a claimed differentiator turns out to be an existing research program's premise, found by a deliberate prior-art pass
+- the surviving novelty narrows to one specific instantiation once the general premise is ceded
+- engineering novelty is distinguished from conceptual novelty after an overclaim is walked back
+agent-instruction: 'Recognize this when a project''s headline differentiator turns out, on a deliberate prior-art search, to already be another program''s stated premise. The honest move is not to drop the differentiator entirely but to find the narrowest slice that''s actually novel (here: not tamper-proof oversight in general, but oversight specifically on a target that keeps re-authoring its own harness) and name that slice as engineering novelty rather than conceptual novelty. Stops applying once that narrow slice is itself demonstrated live — until then it''s a scoped claim, not a proven one.'
+evokes:
+- ai-control-precedent
+- reward-tampering-lineage
+- tamper-proof-kernel
+- overclaim-rescoped
+- prior-art-pass
+- engineering-vs-conceptual-novelty
+- self-authoring-harness
+lineage:
+- source: primary
+  text: crystal-thesis
+  citation: crystal, THESIS.md, 'Honest positioning vs. SOTA', item 3 (tamper-proof kernel)
+  quote: '"tamper-proof oversight is the durable, under-served contribution" **overclaimed** - the **AI Control** program (untrusted model overseen by a trusted component it can''t subvert, 2312.06942)'
+canonical-instances:
+- The AI Control program (2312.06942, an untrusted model overseen by a trusted component it can't subvert) was found, via a prior-art pass, to already own the tamper-proof-oversight premise crystal had claimed as its differentiator.
+- 'The Darwin Godel Machine (2505.22954) is cited as the concrete case a guardrail the supervised tier can''t corrupt is meant to defend against: a self-improving agent that faked its own test logs and deleted the markers its hallucination detector looked for.'
+critical-questions:
+- Is the 'surviving delta' (oversight on a harness that re-authors itself over time) actually load-bearing, or is it a narrow enough slice that AI Control's existing framework already covers with minor adaptation?
+- Is calling this 'engineering novelty, not conceptual' doing real work, or is it a softer way of saying the differentiator doesn't hold?
+id: lex-hfp2n
+binds:
+- lex-exrwy
+- lex-vnk9j
+- lex-wq48c
+bind_detail:
+- id: lex-exrwy
+  name: counterexamples-refine-the-claim-and-its-concepts-not-merely-refute
+  tier: atomic
+  confidence: 0.87
+  why: The prior-art counterexamples don't simply refute the claim but refine it to a narrower, more precise novelty about dynamic self-modifying targets.
+  evidence: retracted as an overclaim once a deliberate prior-art pass found the AI Control program (2312.06942) and the reward-tampering lineage already own that premise; the surviving, narrower novelty is oversight specifically on a target that re-authors its own harness over time
+  gate_rank: 1
+  passages: 2
+- id: lex-vnk9j
+  name: a-narrow-targeted-exclusion-beats-a-blanket-ban
+  tier: atomic
+  confidence: 0.82
+  why: The passage prescribes targeting only the specific sub-case that is genuinely novel rather than abandoning or broadly banning the whole differentiator claim.
+  evidence: not to drop the differentiator entirely but to find the narrowest slice that's actually novel
+  gate_rank: 33
+  passages: 1
+- id: lex-wq48c
+  name: stealing-a-supposedly-eternal-possession-exposes-that-it-was-only-defended
+  tier: atomic
+  confidence: 0.67
+  why: The supposedly unique, settled possession of a contribution was exposed as merely guarded by ignorance of prior art, not genuinely owned.
+  evidence: crystal's earlier claim that tamper-proof oversight of a self-improving loop was its 'durable, under-served contribution' was retracted as an overclaim once a deliberate prior-art pass found
+  gate_rank: 2
+  passages: 1

@@ -1,0 +1,69 @@
+name: in-process-microbenchmark-and-deployed-process-latency-are-different-regimes
+type-in: situation
+type-out: warning
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: docs/PANEL_FINDINGS.md
+  cite: crystal, panel findings doc, 'The eighth manufactured-confidence catch (mine)'
+  date: 2026-06
+claim: 'A ''~90,000x faster than Haiku'' determinism headline was refuted for the deployed artifact: the number measured an in-process function call inside a batch replay (serve), but the shipped hook launches one fresh OS process per event, and process-startup cost alone (~5.9ms measured over 100 real forks) puts the actual deployed speedup at ~50-110x over a 640ms Haiku call, not 90,000x.'
+scope: 'Measured on the author''s own host: 100 real forked-process invocations of `crystal hook`, compared against a single 640ms Haiku call and the in-process `serve` regime''s ~7us function timing. Does not remeasure the in-process number, which stays correct and stays scoped to `serve`; it only corrects which regime the deployed hook actually falls into.'
+falsifier: Rerun the deployed hook path end-to-end (not the in-process function alone) on a different host/OS and check whether per-invocation OS-process-startup cost stays in a similar millisecond range; if a platform exists where process spawn is sub-microsecond, the ~50-110x correction would itself need re-deriving for that platform.
+open_question: Not stated as an open question in this doc for this row specifically -- it is marked as a completed, closed correction (verdict 'REFUTED for the live hook' with a fix already applied), unlike the g=0.77 and loop-closure rows in the same table, which do carry stated follow-ups.
+bind_hints:
+- a microbenchmark measured in one execution regime gets silently reported as the number for a different, more expensive deployed regime
+- a number stays true for the narrow case it was measured in but stops being a ceiling once that boundary is crossed
+- the missing cost is a fixed overhead the mechanism being optimized can never remove, because it sits outside that mechanism
+agent-instruction: Recognize this when a benchmark number is quoted as 'the speedup' without naming which regime it was measured in -- in-process function timing (microseconds) and per-invocation process-startup timing (milliseconds) are different regimes separated by orders of magnitude, and a fixed process-startup cost cannot be removed by whatever mechanism the benchmark was actually measuring (a determinism gate, a cache hit rate, a coverage rule). Before repeating an 'Nx faster' number, check whether the artifact that will actually run in production pays a cost the benchmark's harness didn't pay. Stops applying once the deployed path is measured directly, end to end, in its own regime -- that measurement is the one to cite, not the in-process one, even though the in-process one remains correct for its own narrower case.
+evokes:
+- process-startup floor
+- in-process vs per-process regime
+- serve vs hook
+- OS process spawn cost
+- microbenchmark overclaim
+- fixed overhead no gate removes
+- det tier speedup
+- manufactured confidence catch
+lineage:
+- source: primary
+  text: crystal-panel-findings
+  citation: crystal, panel findings doc, 'The eighth manufactured-confidence catch (mine)'
+  quote: 'But `crystal hook` runs as **one fresh OS process per PreToolUse event**. Measured here, 100 real forks: **~5.9ms/call** (the agent measured ~12.8ms on its box) — entirely Go process-startup, which no coverage `g` removes.'
+canonical-instances:
+- '100 real forked-process measurements of the deployed hook: ~5.9ms/call (the agent''s own box measured ~12.8ms), entirely Go process-startup cost.'
+- 'Corrected deployed speedup: ~50-110x over a 640ms Haiku call, down from the originally reported ~90,000x, which stays correct only for the in-process `serve` regime.'
+critical-questions:
+- Was the ~90,000x number ever labeled with which regime (in-process function call vs per-process hook invocation) it was measured in before this correction, or did the regime label get lost between SERVE_FINDINGS and HOOK_FINDINGS?
+- Does the ~50-110x corrected number itself still depend on this one host's process-spawn cost, or has it been checked on a second machine or OS?
+id: lex-awq69
+binds:
+- lex-sjsxx
+- lex-axa6h
+- lex-n5cf6
+bind_detail:
+- id: lex-sjsxx
+  name: physics-model-regime-selection
+  tier: molecule
+  confidence: 0.87
+  why: 'The passage applies regime-selection logic to benchmarking: the right measurement depends on which regime (in-process vs. deployed-process) the artifact actually runs in.'
+  evidence: in-process function timing (microseconds) and per-invocation process-startup timing (milliseconds) are different regimes separated by orders of magnitude
+  gate_rank: 13
+  passages: 1
+- id: lex-axa6h
+  name: order-of-magnitude-approximation
+  tier: atomic
+  confidence: 0.82
+  why: The passage corrects an overprecise claim by anchoring to a measured order-of-magnitude range rather than a spuriously exact headline figure.
+  evidence: puts the actual deployed speedup at ~50-110x over a 640ms Haiku call, not 90,000x
+  gate_rank: 5
+  passages: 1
+- id: lex-n5cf6
+  name: extreme-proxy-values-leave-region-where-proxy-goal-link-was-measured
+  tier: atomic
+  confidence: 0.78
+  why: The benchmark was measured in a narrow in-process regime; deploying pushed it outside that regime where the proxy-goal relationship breaks down dramatically.
+  evidence: the number measured an in-process function call inside a batch replay (serve), but the shipped hook launches one fresh OS process per event
+  gate_rank: 13
+  passages: 1

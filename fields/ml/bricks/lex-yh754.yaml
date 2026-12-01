@@ -1,0 +1,100 @@
+name: adaptive-kl-penalty-recovers-stability-but-scores-below-clipping
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1707.06347'
+  cite: Schulman, Wolski, Dhariwal, Radford, Klimov, 'Proximal Policy Optimization Algorithms', arXiv 2017
+  date: 2017-07
+claim: A fixed KL penalty coefficient is not enough to make multi-epoch surrogate optimization stable because no single coefficient works across problems or across the course of one run, and a coefficient that halves when the measured KL falls below dtarg/1.5 and doubles when it exceeds 1.5·dtarg does stabilize training, yet across three target values it scores 0.68 to 0.74 normalized where the clipped surrogate scores 0.82 on the same seven MuJoCo tasks.
+scope: Seven MuJoCo-v1 tasks at one million timesteps, three seeds, with dtarg swept over 0.003, 0.01, 0.03 and fixed β over 0.3, 1, 3, 10 with β initialized at 1 (Table 1); the same policy architecture and schedule as the clipping runs. The adaptive variant was used in concurrent work on 3D locomotion and is presented by the authors as a baseline, not the recommended method.
+falsifier: Extend the dtarg sweep on the same seven tasks and find a target that averages at or above 0.82, or find a single fixed β that is competitive on all seven environments; a day of CPU with the Table 3 hyperparameters.
+later:
+- 'Ziegler et al. 2019, arXiv 1909.08593: an adaptive KL coefficient driven toward a target KL reappears as the reference-policy penalty in reinforcement learning from human preferences on language models'
+bind_hints:
+- one coefficient cannot serve every regime, so let the measurement set it
+- a controller that reacts to the observed overshoot instead of predicting it
+- the theory-backed variant loses to the crude one that removes the incentive
+agent-instruction: 'Recognize this when someone reaches for a penalty term with a hand-set weight to keep an iterative update from straying, and the weight that works on one problem fails on the next or fails later in the same run. The paper''s answer is a two-sided multiplicative controller: measure the mean KL after each update, halve β if it came in under two-thirds of target, double it if it came in over one and a half times target; the 1.5 and 2 are heuristic and the method is not sensitive to them, and the initial β does not matter because the controller corrects it within a few updates. Occasional updates still overshoot the target by a wide margin. The comparison against clipping is the point to keep: the penalty is the form the theory suggests, the clip is the form that scored best, and the authors kept the penalty in the paper because it is the important baseline. It stops applying when the KL being penalized is to a fixed reference rather than to the previous iterate, which changes
+  what the controller is regulating.'
+evokes:
+- adaptive-kl-penalty
+- kl-target
+- beta-coefficient
+- penalty-coefficient-schedule
+- dtarg
+- heess-2017-locomotion
+- fixed-kl-baseline
+- kl-controller
+- rlhf-kl-penalty
+- penalty-versus-constraint
+lineage:
+- source: primary
+  text: schulman-2017-ppo
+  citation: Schulman et al., arXiv 1707.06347, Sec. 2.2
+  quote: it is hard to choose a single value of β that performs well across different problems—or even within a single problem, where the the characteristics change over the course of learning. (Sec. 2.2)
+- source: primary
+  text: schulman-2017-ppo
+  citation: Schulman et al., arXiv 1707.06347, Sec. 2.2
+  quote: experiments show that it is not sufficient to simply choose a fixed penalty coefficient β and optimize the penalized objective Equation (5) with SGD; additional modifications are required. (Sec. 2.2)
+- source: primary
+  text: schulman-2017-ppo
+  citation: Schulman et al., arXiv 1707.06347, Sec. 4
+  quote: In our experiments, we found that the KL penalty performed worse than the clipped surrogate objective, however, we’ve included it here because it’s an important baseline. (Sec. 4)
+canonical-instances:
+- 'Sec. 4 update rule: after optimizing the KL-penalized objective of Eq. 8 for several epochs, compute d = mean KL between old and new policy; if d < dtarg/1.5 set β to β/2, if d > 1.5·dtarg set β to 2β, and carry β into the next update.'
+- 'Table 1: Adaptive KL with dtarg = 0.003, 0.01, 0.03 scores 0.68, 0.74, 0.71; fixed KL with β = 0.3, 1, 3, 10 scores 0.62, 0.71, 0.72, 0.69; clipping with ε = 0.2 scores 0.82.'
+- 'Sec. 6.3 and footnote 3: Heess et al. 2017 used the adaptive-KL variant of PPO to learn locomotion policies for 3D robots in concurrent work, and the vanilla-policy-gradient baseline in Fig. 3 adjusts its Adam step size after each batch by a rule similar to the Sec. 4 controller; Table 4''s Roboschool runs likewise set the Adam step size from a target KL.'
+critical-questions:
+- Is the gap between 0.74 and 0.82 larger than the seed-to-seed noise on 21 runs? The paper reports a single averaged scalar per setting.
+- Is the penalty on KL to the previous iterate or to a fixed reference policy? The controller in this paper regulates per-update movement; a reference-policy penalty regulates total drift, and the same doubling rule then means something different.
+id: lex-yh754
+binds:
+- lex-spm8x
+- lex-w5qfe
+- lex-da3g3
+- lex-4d53x
+- lex-gwu5b
+bind_detail:
+- id: lex-spm8x
+  name: feedback-loop-as-mechanism
+  tier: atomic
+  confidence: 0.87
+  why: 'The passage explicitly describes a feedback loop: KL divergence is measured, compared to target, and β is adjusted up or down accordingly.'
+  evidence: measure the mean KL after each update, halve β if it came in under two-thirds of target, double it if it came in over one and a half times target
+  gate_rank: 47
+  passages: 1
+- id: lex-w5qfe
+  name: iterative-refinement-of-a-provisional-target-against-feedback
+  tier: molecule
+  confidence: 0.72
+  why: The adaptive KL penalty iteratively refines the coefficient against measured KL feedback, treating each value as provisional.
+  evidence: a coefficient that halves when the measured KL falls below dtarg/1.5 and doubles when it exceeds 1.5·dtarg does stabilize training
+  gate_rank: 13
+  passages: 1
+- id: lex-da3g3
+  name: iteration
+  tier: atomic
+  confidence: 0.72
+  why: 'The adaptive penalty method embodies iteration: small step, check KL, adjust β, repeat until convergence regardless of starting point.'
+  evidence: the initial β does not matter because the controller corrects it within a few updates
+  gate_rank: 6
+  passages: 1
+- id: lex-4d53x
+  name: optimal-strategy-depends-on-measurement-horizon
+  tier: atomic
+  confidence: 0.67
+  why: The passage ranks two strategies on the same fixed measurement horizon, showing the adaptive method loses to clipping on that benchmark.
+  evidence: yet across three target values it scores 0.68 to 0.74 normalized where the clipped surrogate scores 0.82 on the same seven MuJoCo tasks
+  gate_rank: 7
+  passages: 1
+- id: lex-gwu5b
+  name: unstable-criterion-yields-to-each-passing-critic
+  tier: atomic
+  confidence: 0.66
+  why: The hand-set penalty weight reverses effectiveness across problems, yielding to each new problem's demands with no stable criterion — the unstable-criterion pattern.
+  evidence: Recognize this when someone reaches for a penalty term with a hand-set weight to keep an iterative update from straying, and the weight that works on one problem fails on the next or fails later in the same run
+  gate_rank: 44
+  passages: 1

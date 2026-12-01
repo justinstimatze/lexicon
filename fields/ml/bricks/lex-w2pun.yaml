@@ -1,0 +1,84 @@
+id: lex-w2pun
+name: the-implicit-bias-belongs-to-the-optimizer-not-to-the-objective
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1710.10345'
+  cite: Soudry, Hoffer, Nacson, Gunasekar, Srebro, 'The Implicit Bias of Gradient Descent on Separable Data', JMLR 19, 2018
+  date: 2017-10
+claim: 'The max-margin bias is a property of gradient descent rather than of the loss being minimized: adaptive methods such as ADAM reach zero training error on the same separable data but converge to a different direction, so changing the optimization algorithm changes the implicit bias.'
+scope: 'Shown empirically, not proved: the paper''s 2D separable dataset with all x2 values multiplied by 20, with ADAM run for 2 * 10^6 epochs against GD and GD with momentum (gamma = 0.9). Momentum (Fig. 1) and mini-batch SGD with batch size 4 (Fig. 4) are observed not to change the asymptotic bias. The theorems cover plain full-batch GD only; the characterization of what adaptive and other steepest-descent methods converge to is left to follow-up work.'
+falsifier: Train the same separable dataset to the same tiny training loss with ADAM and with plain GD and compare the two normalized weight vectors against the known w-hat. If ADAM's direction converges to the max-margin direction too, or if its limit direction turns out to be independent of stepsize and initialization, the claim that the bias is optimizer-specific weakens. Runnable in an hour on the paper's own 16-point set.
+later:
+- 'Gunasekar, Lee, Soudry, Srebro, ICML 2018, ''Characterizing implicit bias in terms of optimization geometry'': derives the limit direction of steepest descent for general norms on the exp-loss, and shows that for AdaGrad the limit direction can depend on the initial point and stepsize'
+- 'Nacson, Srebro, Soudry, AISTATS 2019, ''Stochastic Gradient Descent on Separable Data: Exact Convergence with a Fixed Learning Rate'': proves for SGD the asymptotic bias this paper only observed'
+bind_hints:
+- the tool leaves its fingerprint on the result
+- swapping in a faster method quietly changes what you get, not just how fast you get it
+- same destination on paper, different destination in practice, because the route decides
+binds:
+- lex-b97zn
+- lex-8yzhg
+- lex-gg87u
+- lex-tb3re
+agent-instruction: Recognize this when a training-recipe change is defended on the grounds that the objective is unchanged - same loss, same data, just a faster optimizer. On separable data the objective has no finite minimizer and infinitely many zero-error directions, so the objective does not pick the answer; the update rule does. Gradient descent, with or without momentum or mini-batching, picks the L2 max-margin direction; ADAM on the same data reaches zero training error and a visibly different direction. The practical prediction is that an optimizer swap can change generalization while leaving every training-set metric identical, and that the effect shows up in the direction of the weights rather than in the loss. The evidence for the adaptive case is a figure on a small synthetic set, not a theorem, so treat the negative result as demonstrated and the general characterization as open.
+evokes:
+- adam-does-not-max-margin
+- adaptive-methods-generalize-worse
+- optimizer-choice-is-an-inductive-bias
+- steepest-descent-geometry
+- momentum-does-not-change-the-bias
+- sgd-same-asymptotic-bias
+- algorithm-dependent-regularization
+lineage:
+- source: primary
+  text: soudry-2018-implicit-bias-gd
+  citation: Soudry et al., JMLR 2018, Section 1
+  quote: We emphasize that this bias is specific to gradient descent, and changing the optimization algorithm
+- source: primary
+  text: soudry-2018-implicit-bias-gd
+  citation: Soudry et al., JMLR 2018, Fig. 3 caption
+  quote: ADAM (red dashed line) does not converge to L2 max margin solution (black line), in contrast to GD (blue dashed line), or GDMO.
+canonical-instances:
+- 'Fig. 3: the Fig. 1 dataset rescaled by multiplying every x2 value by 20, trained with ADAM for 2 * 10^6 epochs. ADAM''s final weight direction sits visibly off the known max-margin separator, while GD and GD with momentum (gamma = 0.9) both align with it; all three reach zero training error, and ADAM''s loss falls furthest (below 10^-20 on the log-log loss panel).'
+- 'Fig. 4 (Appendix F): the Fig. 1 experiment repeated with stochastic gradient descent at mini-batch size 4 shows the same asymptotic bias as full-batch GD.'
+critical-questions:
+- Which optimizer actually produced the model being reasoned about? The theorem applies to GD, momentum and SGD; it does not apply to Adam, AdaGrad, or anything with per-coordinate scaling.
+- Is the comparison being made at equal training loss? Both methods reach zero training error, so any comparison that stops at 'both fit the data' cannot see the difference this brick is about.
+- Is the evidence for the adaptive case a proof or a figure? Here it is a single low-dimensional experiment plus follow-up theory on steepest descent, not a theorem about Adam.
+bind_detail:
+- id: lex-b97zn
+  name: inner-and-outer-alignment-are-independent-failure-points
+  tier: atomic
+  confidence: 0.82
+  why: The loss objective and the optimizer are two independent components, each capable of producing different alignment failures independently of the other.
+  evidence: the objective does not pick the answer; the update rule does. Gradient descent, with or without momentum or mini-batching, picks the L2 max-margin direction; ADAM on the same data reaches zero training error and a visibly different direction
+  gate_rank: 19
+  passages: 1
+- id: lex-8yzhg
+  name: a-rescue-is-legitimate-only-if-it-predicts-something-new
+  tier: atomic
+  confidence: 0.75
+  why: The passage distinguishes what is actually proven versus what remains an open claim, demanding new checkable predictions before accepting the general characterization.
+  evidence: The evidence for the adaptive case is a figure on a small synthetic set, not a theorem, so treat the negative result as demonstrated and the general characterization as open
+  gate_rank: 4
+  passages: 1
+- id: lex-gg87u
+  name: mechanistic-heterogeneity-can-hide-behind-causally-homogeneous-cases
+  tier: atomic
+  confidence: 0.72
+  why: Same loss objective, same data, same task — but different optimization algorithms produce different implicit biases, revealing mechanistic heterogeneity behind a seemingly homogeneous setup.
+  evidence: adaptive methods such as ADAM reach zero training error on the same separable data but converge to a different direction
+  gate_rank: 11
+  passages: 1
+- id: lex-tb3re
+  name: a-measure-pushed-as-a-target-ceases-to-be-a-good-measure
+  tier: atomic
+  confidence: 0.7
+  why: 'Treating the loss metric as the complete specification ignores implicit biases, so the metric detaches from what actually matters: the direction of learned weights.'
+  evidence: a training-recipe change is defended on the grounds that the objective is unchanged - same loss, same data, just a faster optimizer
+  gate_rank: 49
+  passages: 1

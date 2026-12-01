@@ -1,0 +1,96 @@
+name: label-memorization-is-the-leave-one-out-change-in-fitting-probability
+type-in: process
+type-out: frame
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1906.05271'
+  cite: Feldman, 'Does Learning Require Memorization? A Short Tale about a Long Tail', STOC 2020
+  date: 2019-06
+claim: The degree to which algorithm A memorizes the label of the i-th example of dataset S is mem(A, S, i), the probability that a predictor drawn from A(S) outputs y_i on x_i minus the probability that a predictor drawn from A trained on S with example i removed outputs y_i on x_i; a label counts as memorized when this exceeds a fixed constant such as 0.5; and the expectation over datasets of the average of mem over the n examples equals the expected generalization gap, so a large gap is the same fact as a large fraction of memorized labels.
+scope: Definition 4.1 and Lemma 4.2, stated for any distribution over examples and any possibly randomized learning algorithm with no distributional assumption; the equality with the gap holds up to the difference between the test error of A trained on n and on n minus 1 examples, typically under 1/n. It measures the fitted label only, not the loss and not the model, and it is bounded above in expectation by average leave-one-out stability. The value can in principle be negative.
+falsifier: 'Construct an algorithm and distribution for which the dataset-averaged mem and the empirical-minus-test error gap differ by more than the n-versus-(n minus 1) term: a half-page check against the proof of Lemma 4.2, which is one application of linearity of expectation. Or show the quantity cannot be estimated at scale; the subset-training proxy of Feldman and Zhang 2020 is the standing evidence that it can, at the cost of training a few thousand models.'
+later:
+- 'Feldman and Zhang 2020, arXiv 2008.03703: the memorization score estimated by training on random subsets, and its per-test-example influence counterpart'
+- 'Brown, Bun, Feldman, Smith, Talwar 2021, arXiv 2012.06421: memorization of information about the whole sample, beyond labels'
+bind_hints:
+- measure an item's contribution by removing it and seeing what changes
+- a per-item influence whose average is a global gap
+- separate fitting a point from being able to predict it without having seen it
+- define the thing before arguing whether it is necessary
+agent-instruction: 'Recognize this when memorization is being invoked loosely, as fitting random labels, as interpolation, or as a large train-test gap, and no one can say what would count as an instance. The definition makes memorization a per-example, per-algorithm quantity: remove the example, retrain, and measure how much the probability of predicting its label on its own input drops. The mechanism that makes it useful is the identity in Lemma 4.3, that the probability of misfitting x_i equals the probability of misfitting it when trained without it minus mem, so whatever the algorithm cannot predict from the rest of the data it must memorize in order to fit, whether the reason is statistical (a high-entropy labeling prior) or computational (a labeling that is simple but pseudo-random to polynomial-time learners). It stops at the label: memorization of inputs, secrets, or whole examples is a different and larger phenomenon this quantity does not see. The 0.5 threshold is a convention,
+  and the quantity is defined per dataset, so applications take its expectation over random datasets.'
+evokes:
+- leave-one-out-stability
+- influence-function
+- generalization-gap
+- membership-inference
+- self-influence
+- uniform-stability
+- feldman-zhang-memorization-score
+- bousquet-elisseeff
+- devroye-wagner
+- pseudo-random-labeling
+lineage:
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 1.1.1, Definition 4.1
+  quote: the label of an example is memorized if it is fit well by the algorithm despite being hard to predict based on the rest of the dataset. (Sec. 1.1.1)
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 1.1.1
+  quote: This definition is closely related to the classical leave-one-out notion of stability [DW79; BE02] but focuses on the change in the label and not in the incurred loss. (Sec. 1.1.1)
+- source: primary
+  text: feldman-2020-learning-requires-memorization
+  citation: Feldman, STOC 2020 (arXiv 1906.05271), Sec. 1.1.1, Lemma 4.2
+  quote: Indeed, the expectation over the choice of dataset of the average memorization value is equal to the expectation of the generalization gap. Thus a large generalization gap implies that a significant fraction of labels is memorized. (Sec. 1.1.1)
+canonical-instances:
+- 'Lemma 4.2: for every distribution and every learning algorithm, the expected average of mem(A, S, i) over i equals the expected empirical error on S minus the expected test error of A trained on n minus 1 examples (Sec. 4.1).'
+- 'Lemma 4.3: the probability that A(S) misfits x_i equals the probability that A(S without i) misfits x_i minus mem(A, S, i), summed over singletons to give the singleton misfit count errn(A, 1) (Sec. 4.1).'
+- Expected average memorization is bounded above by leave-one-out stability, LOOstab, as defined in eq. (9) (Sec. 4.1).
+- 'Definition 4.5: an algorithm is gamma-memorization limited if mem(A, S, i) is at most gamma for every dataset and index; regularization, model compression, and privacy constraints are named as sources of such limits (Sec. 4.2).'
+- The follow-up with Chiyuan Zhang uses an efficiently computable proxy for this score to find memorized examples in MNIST, CIFAR-10/100 and ImageNet, and finds them to be a mix of outliers, mislabeled points and correctly labeled atypical points (Sec. 1.2).
+critical-questions:
+- Is the quantity being reported the leave-one-out change in the label probability, or a proxy such as training loss, confidence, or random-label fitting? Only the former has the equality with the generalization gap.
+- Is the algorithm deterministic? Then each mem value is 0, 1 or minus 1 on a given dataset, and only its expectation over datasets is informative.
+- Is the concern labels or content? Extraction of planted secrets from language models is memorization this definition does not measure.
+id: lex-pjkmb
+binds:
+- lex-wgd7u
+- lex-bg3ad
+- lex-ut7kt
+- lex-jkpj6
+bind_detail:
+- id: lex-wgd7u
+  name: learning-tracks-prediction-error-not-the-outcome-itself
+  tier: atomic
+  confidence: 0.72
+  why: Memorization is defined as a leave-one-out difference in prediction probability, structurally a prediction-error signal comparing with vs. without the example.
+  evidence: the probability that a predictor drawn from A(S) outputs y_i on x_i minus the probability that a predictor drawn from A trained on S with example i removed outputs y_i on x_i
+  gate_rank: 16
+  passages: 1
+- id: lex-bg3ad
+  name: forgetting-particulars-is-the-mechanism-of-abstraction
+  tier: atomic
+  confidence: 0.72
+  why: The passage explicitly bounds what the memorization quantity captures, framing forgetting/excluding particulars as constitutive of the defined abstraction.
+  evidence: 'It stops at the label: memorization of inputs, secrets, or whole examples is a different and larger phenomenon this quantity does not see.'
+  gate_rank: 1
+  passages: 1
+- id: lex-ut7kt
+  name: differencing-against-a-shared-component-manufactures-a-trend-from-pure-noise
+  tier: atomic
+  confidence: 0.67
+  why: The generalization gap is shown to equal the average leave-one-out difference, linking a differencing-against-removed-example measure to a population-level trend.
+  evidence: the expectation over datasets of the average of mem over the n examples equals the expected generalization gap, so a large gap is the same fact as a large fraction of memorized labels
+  gate_rank: 25
+  passages: 1
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.67
+  why: The passage invokes polynomial-time learners as the tractability boundary determining what must be memorized versus computed.
+  evidence: a labeling that is simple but pseudo-random to polynomial-time learners
+  gate_rank: 10
+  passages: 1

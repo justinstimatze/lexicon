@@ -1,0 +1,205 @@
+# ML-theory field layer pilot: source papers.
+# role: canon = mined into bricks (the layer); frontier = traced against the layer + trunk.
+canon:
+  - id: "1611.03530"
+    title: "Understanding deep learning requires rethinking generalization"
+    authors: "Zhang, Bengio, Hardt, Recht, Vinyals"
+    year: 2017
+    venue: "ICLR 2017"
+    claim: "Standard nets fit random labels; capacity-based generalization bounds do not explain why they generalize on real labels."
+  - id: "1710.10345"
+    title: "The Implicit Bias of Gradient Descent on Separable Data"
+    authors: "Soudry, Hoffer, Nacson, Gunasekar, Srebro"
+    year: 2018
+    venue: "JMLR 2018"
+    claim: "Gradient descent on separable data converges in direction to the max-margin solution, logarithmically slowly."
+  - id: "1806.07572"
+    title: "Neural Tangent Kernel: Convergence and Generalization in Neural Networks"
+    authors: "Jacot, Gabriel, Hongler"
+    year: 2018
+    venue: "NeurIPS 2018"
+    claim: "In the infinite-width limit training is linear in a fixed kernel; feature learning vanishes."
+  - id: "1812.11118"
+    title: "Reconciling modern machine learning practice and the bias-variance trade-off"
+    authors: "Belkin, Hsu, Ma, Mandal"
+    year: 2019
+    venue: "PNAS 2019"
+    claim: "Test error descends again past the interpolation threshold (double descent)."
+    lineage_also: ["1912.02292"]
+  - id: "1803.03635"
+    title: "The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks"
+    authors: "Frankle, Carbin"
+    year: 2019
+    venue: "ICLR 2019"
+    claim: "Dense nets contain sparse subnetworks that, at their original initialization, train to matching accuracy."
+  - id: "2203.15556"
+    title: "Training Compute-Optimal Large Language Models"
+    authors: "Hoffmann et al."
+    year: 2022
+    venue: "NeurIPS 2022"
+    claim: "Compute-optimal training scales tokens and parameters equally; prior models were undertrained."
+    lineage_also: ["2001.08361"]
+  - id: "2201.02177"
+    title: "Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets"
+    authors: "Power, Burda, Edwards, Babuschkin, Misra"
+    year: 2022
+    venue: "arXiv 2022"
+    claim: "Validation accuracy can jump to perfect long after training accuracy saturates; weight decay controls the delay."
+    lineage_also: ["2301.05217"]
+  - id: "2209.11895"
+    title: "In-context Learning and Induction Heads"
+    authors: "Olsson et al."
+    year: 2022
+    venue: "Transformer Circuits 2022"
+    claim: "Induction heads form in a phase change that coincides with most of in-context learning ability."
+  - id: "2209.10652"
+    title: "Toy Models of Superposition"
+    authors: "Elhage et al."
+    year: 2022
+    venue: "Transformer Circuits 2022"
+    claim: "Models represent more features than dimensions by superposing sparse features at the cost of interference."
+  - id: "2304.15004"
+    title: "Are Emergent Abilities of Large Language Models a Mirage?"
+    authors: "Schaeffer, Miranda, Koyejo"
+    year: 2023
+    venue: "NeurIPS 2023"
+    claim: "Apparent emergence follows from discontinuous metrics; continuous metrics show smooth improvement."
+    lineage_also: ["2206.07682"]
+frontier:
+  - id: "2505.10465"
+    title: "Superposition Yields Robust Neural Scaling"
+    authors: "Liu, Liu, Gore"
+    year: 2025
+    venue: "NeurIPS 2025 (best paper runner-up)"
+    arxiv_v1: "2025-05"
+    claim: "Under strong superposition, loss scales inversely with model dimension regardless of feature-frequency distribution."
+  - id: "2505.17638"
+    title: "Why Diffusion Models Don't Memorize: The Role of Implicit Dynamical Regularization in Training"
+    authors: "Bonnaire, Urfin, Biroli, Mezard"
+    year: 2025
+    venue: "NeurIPS 2025 (best paper)"
+    arxiv_v1: "2025-05"
+    claim: "Two timescales in training: generalization arrives first, memorization later, and the gap grows linearly with dataset size."
+  - id: "2512.12567"
+    title: "Optimal Mistake Bounds for Transductive Online Learning"
+    authors: "Chase, Hanneke, Moran, Shafer"
+    year: 2025
+    venue: "NeurIPS 2025 (best paper runner-up)"
+    arxiv_v1: "2025-12"
+    claim: "Transductive online mistake bound is Theta(sqrt d) in Littlestone dimension; a quadratic gap from the standard setting."
+  - id: "2504.13837"
+    title: "Does Reinforcement Learning Really Incentivize Reasoning Capacity in LLMs Beyond the Base Model?"
+    authors: "Yue, Chen, Lu et al."
+    year: 2025
+    venue: "NeurIPS 2025 (oral, best paper runner-up)"
+    arxiv_v1: "2025-04"
+    claim: "RLVR improves pass@1 by sharpening sampling; at large k the base model covers more, so no new reasoning patterns are elicited."
+  - id: "2509.21519"
+    title: "Provable Scaling Laws of Feature Emergence from Learning Dynamics of Grokking"
+    authors: "Tian"
+    year: 2025
+    venue: "arXiv 2025-09"
+    arxiv_v1: "2025-09"
+    claim: "Grokking is a three-stage dynamics; feature emergence follows provable scaling laws in weight decay and learning rate."
+  - id: "2510.01098"
+    title: "Theory of Scaling Laws for In-Context Regression: Depth, Width, Context and Time"
+    authors: "Bordelon, Letey, Pehlevan"
+    year: 2025
+    venue: "arXiv 2025-10"
+    arxiv_v1: "2025-10"
+    claim: "Depth helps in-context regression only when context is short or task covariances vary; predicts compute-optimal shapes."
+  - id: "2510.19315"
+    title: "Transformers are Inherently Succinct"
+    authors: "Bergstrasser, Cotterell, Lin"
+    year: 2026
+    venue: "ICLR 2026 (outstanding paper)"
+    arxiv_v1: "2025-10"
+    claim: "Fixed-precision transformers are exponentially more succinct than LTL and RNNs; verification is EXPSPACE-complete."
+  - id: "2505.24832"
+    title: "How much do language models memorize?"
+    authors: "Morris, Sitawarin, Guo et al."
+    year: 2026
+    venue: "ICML 2026 (honorable mention, as 'How much can language models memorize?')"
+    arxiv_v1: "2025-05"
+    claim: "About 3.6 bits per parameter of capacity; models memorize until full, then generalization begins."
+  - id: "2605.26248"
+    title: "Unified Neural Scaling Laws"
+    authors: "Caballero, Jaini, Krueger"
+    year: 2026
+    venue: "arXiv 2026-05"
+    arxiv_v1: "2026-05"
+    claim: "One functional form extrapolates scaling across several simultaneously varying resources and domains."
+  - id: "2601.19791"
+    title: "To Grok Grokking: Provable Grokking in Ridge Regression"
+    authors: "Xu, Vardi, Safran"
+    year: 2026
+    venue: "ICML 2026 (oral, honorable mention)"
+    arxiv_v1: "2026-01"
+    claim: "End-to-end proof of overfit, plateau, then generalization in over-parameterized ridge regression under GD with weight decay."
+swap_candidates:
+  - id: "2606.30388"
+    title: "A Stochastic-Geometric Theory of Scaling Laws in Grokking"
+    note: "strict last-year arXiv date; swap for Tian or Xu if one grokking paper is enough"
+  - id: "2606.xxxxx"
+    title: "The Polar Express: Optimal Matrix Sign Methods and their Application to the Muon Algorithm"
+    note: "ICLR 2026 honorable mention; optimizer theory; id not looked up"
+# gaps: subfields the round-1 frontier trace left empty (online learning theory,
+# formal-language expressivity, policy-gradient objectives, information-theoretic
+# memorization). Mined into bricks like canon.
+gaps:
+  - id: "doi:10.1007/BF00116827"
+    title: "Learning Quickly When Irrelevant Attributes Abound: A New Linear-threshold Algorithm"
+    authors: "Littlestone"
+    year: 1988
+    venue: "Machine Learning 2, 1988"
+    gap: "mistake-bound online learning"
+    claim: "Winnow makes a number of mistakes logarithmic in the number of irrelevant attributes; the mistake bound is the right worst-case measure for incremental learning."
+  - id: "1806.00949"
+    title: "Private PAC learning implies finite Littlestone dimension"
+    authors: "Alon, Livni, Malliaris, Moran"
+    year: 2019
+    venue: "STOC 2019"
+    gap: "mistake-bound online learning (bridging: privacy <-> online)"
+    claim: "Any class learnable with differential privacy has finite Littlestone dimension, so private learnability implies online learnability."
+  - id: "1906.06755"
+    title: "Theoretical Limitations of Self-Attention in Neural Sequence Models"
+    authors: "Hahn"
+    year: 2020
+    venue: "TACL 2020"
+    gap: "formal-language expressivity of transformers"
+    claim: "Hard-attention transformers cannot model PARITY or 2DYCK; soft attention cannot model them robustly at length."
+  - id: "2207.00729"
+    title: "The Parallelism Tradeoff: Limitations of Log-Precision Transformers"
+    authors: "Merrill, Sabharwal"
+    year: 2023
+    venue: "TACL 2023"
+    gap: "formal-language expressivity of transformers"
+    claim: "Log-precision transformers are simulable in logspace-uniform TC0, so unless TC0 = P they cannot solve P-complete problems (linear equalities, CFG recognition, Horn-SAT). The regular-language/NC1 consequence is later work via Barrington."
+  - id: "1707.06347"
+    title: "Proximal Policy Optimization Algorithms"
+    authors: "Schulman, Wolski, Dhariwal, Radford, Klimov"
+    year: 2017
+    venue: "arXiv 2017"
+    gap: "policy-gradient objectives"
+    claim: "A clipped surrogate objective keeps policy updates in a trust region with first-order methods and allows multiple epochs per batch."
+  - id: "2402.03300"
+    title: "DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models"
+    authors: "Shao et al."
+    year: 2024
+    venue: "arXiv 2024"
+    gap: "policy-gradient objectives (GRPO)"
+    claim: "Group-relative baselines replace the value model; RL improves the top-1 ordering of outputs, not the underlying capability (Maj@K unchanged)."
+  - id: "1906.05271"
+    title: "Does Learning Require Memorization? A Short Tale about a Long Tail"
+    authors: "Feldman"
+    year: 2020
+    venue: "STOC 2020"
+    gap: "information-theoretic memorization"
+    claim: "When the data distribution is long-tailed, memorizing rare labels is necessary for near-optimal generalization."
+  - id: "2202.07646"
+    title: "Quantifying Memorization Across Neural Language Models"
+    authors: "Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang"
+    year: 2023
+    venue: "ICLR 2023"
+    gap: "information-theoretic memorization"
+    claim: "Extractable memorization grows log-linearly with model size, duplication count, and prompt length."

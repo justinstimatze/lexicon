@@ -1,0 +1,64 @@
+id: lex-vg3v3
+name: rising-validation-loss-with-falling-validation-error-under-continued-training
+type-in: situation
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1710.10345'
+  cite: Soudry, Hoffer, Nacson, Gunasekar, Srebro, 'The Implicit Bias of Gradient Descent on Separable Data', JMLR 19, 2018
+  date: 2017-10
+claim: Because the weight norm grows like log t while the direction settles, the validation loss grows as Omega(log t) whenever the max-margin predictor misclassifies even one validation point, while the validation 0-1 error can keep improving - so a rising validation loss is not evidence of overfitting and is the wrong signal to stop on.
+scope: 'Corollary 6: logistic loss, an independent validation set containing at least one x with x-transpose-w-hat < 0, and gradient descent in the separable regime of the main theorem. The population-loss version is the same argument with the expectation of the hinge-at-zero loss strictly positive. Demonstrated outside the proved setting on a convolutional network trained on CIFAR10 with SGD, momentum, a constant learning rate and cross-entropy loss.'
+falsifier: Train past zero training error, with a fixed learning rate and no weight decay, on any task whose final predictor misclassifies part of the validation set, and log validation loss and validation 0-1 error on the same axis. Validation loss that plateaus or falls rather than growing like log t, or validation error that worsens in step with the rising loss, kills the claim. This is one training run with two extra columns in the log.
+later: []
+bind_hints:
+- the proxy you monitor stops tracking the thing you actually care about
+- an alarm rising because the scale changed, not because the thing got worse
+- choose the stopping signal that matches the decision you are making
+binds:
+- lex-tb3re
+- lex-875gz
+agent-instruction: 'Recognize this in the familiar training-curve shape where validation loss bottoms out and starts climbing while validation accuracy is still slowly improving, and someone calls it overfitting and stops. In the separable regime the direction of the predictor is nearly fixed and its norm is growing like log t, so every point that the final predictor gets wrong contributes a loss that grows linearly in the norm; the total validation loss therefore rises logarithmically for arithmetic reasons, not because the model degraded. The prediction is a specific dissociation: validation loss up as log t, validation 0-1 error flat or improving. The response is to monitor the 0-1 error on validation instead, and to treat a rising validation loss with flat-or-improving error as benign. Where regularization, learning-rate decay, or a bounded loss stop the norm from growing, this argument no longer applies.'
+evokes:
+- validation-loss-goes-up-error-goes-down
+- wrong-early-stopping-signal
+- norm-growth-inflates-the-loss
+- monitor-zero-one-error
+- benign-rising-loss
+- hinge-at-zero-loss
+- do-not-stop-on-plateau
+lineage:
+- source: primary
+  text: soudry-2018-implicit-bias-gd
+  citation: Soudry et al., JMLR 2018, Section 3, preceding Corollary 6
+  quote: validation loss will increase logarithmically with t, if there is at least one sample in the validation set which is classified incorrectly by the max margin vector
+- source: primary
+  text: soudry-2018-implicit-bias-gd
+  citation: Soudry et al., JMLR 2018, Section 5, summary point 3
+  quote: as measures to decide when to stop. Instead, we should look at the 0–1 error on the validation dataset.
+canonical-instances:
+- 'Fig. 2 and Table 1: a convolutional network on CIFAR10 trained with SGD, constant learning rate, momentum and cross-entropy. From epoch 50 to epoch 4000 the last layer''s L2 norm rises 13.6 -> 16.5 -> 19.6 -> 20.3 -> 25.9 -> 27.54, training loss falls 0.1 -> 3e-5, training error reaches 0% by epoch 2000, validation loss rises 0.52 -> 0.55 -> 0.77 -> 0.77 -> 1.01 -> 1.18, and validation error nonetheless falls 12.4% -> 10.4% -> 11.1% -> 9.1% -> 8.92% -> 8.9%. The figure caption reports 8.3% final validation error.'
+- 'Corollary 6 itself is the worked statement: for logistic loss and a validation set containing one point with x-transpose-w-hat < 0, the validation loss is Omega(log t).'
+critical-questions:
+- Is the weight norm actually growing? With weight decay, a learning-rate schedule that decays to zero, or a bounded loss, the norm-growth mechanism behind the rising loss is absent and rising validation loss may mean something else.
+- Does the final predictor misclassify any validation point? If validation error is already zero the corollary's hypothesis fails and the loss need not rise.
+- Which metric drives the decision at hand - a calibrated probability or a decision boundary? If downstream use needs calibrated probabilities, a growing norm is a real problem even though the 0-1 error is improving.
+bind_detail:
+- id: lex-tb3re
+  name: a-measure-pushed-as-a-target-ceases-to-be-a-good-measure
+  tier: atomic
+  confidence: 0.82
+  why: The passage shows validation loss, used as a stopping signal, decouples from actual generalization due to weight-norm growth, exemplifying Goodhart's Law.
+  evidence: a rising validation loss is not evidence of overfitting and is the wrong signal to stop on
+  gate_rank: 12
+  passages: 2
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.82
+  why: The passage explains how a binarized/nonlinear metric (cross-entropy loss vs 0-1 error) makes a smoothly improving model appear to be degrading.
+  evidence: validation loss bottoms out and starts climbing while validation accuracy is still slowly improving, and someone calls it overfitting and stops
+  gate_rank: 8
+  passages: 1

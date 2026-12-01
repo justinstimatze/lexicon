@@ -1,0 +1,63 @@
+name: the-crystallization-loop-must-cost-under-a-tenth-of-what-it-saves
+type-in: claim
+type-out: warning
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: PROJECT_BRIEF.md
+  cite: crystal, 'Hybrid Loop Crystallization Engine — Project Brief' (original charter, superseded in part by docs/THESIS.md)
+  date: 2026-06
+claim: 'The project sets an explicit efficiency ceiling on its own measuring apparatus: the overhead of observing, clustering, and evaluating candidate patterns (LENS + SUBSTRATE + GATE + PROPOSER + EVAL) must cost less than 10% of what the crystallized work would otherwise have cost in frontier tokens, or the meta-loop isn''t earning its keep.'
+scope: One of five 'keep building' success thresholds for the MVP stated in the 2026-06 project brief, measured specifically against frontier-token cost — not wall-clock latency, GPU electricity, or the 3080's opportunity cost. No measurement against this ceiling is reported in this document.
+falsifier: Measure the actual compute/token cost of running LENS+GATE+PROPOSER+EVAL over a period and compare it to the frontier-token cost of the tool calls those components observed; a ratio at or above 10% would falsify the threshold as met, though the brief does not report having taken this measurement.
+open_question: 'The brief''s own preface flags the framing this threshold belongs to as superseded: ''The thesis has since evolved from the cost-gradient framing below to "a trust substrate for recursive self-authoring stacks"; the hard rules and value prop ... still hold.'' The value prop and hard rules are named as surviving; this specific numeric cost ceiling is not restated in the new framing''s own terms anywhere in this document, so whether it is still operative or a leftover of the framing that moved on is unresolved here.'
+bind_hints:
+- putting a cost ceiling on the very apparatus built to save cost, so the measuring instrument can't quietly become the biggest expense
+- an explicit ratio bound between two costs, one of which the project's own later thesis says isn't the actual point
+- a success threshold inherited from an earlier framing that a later revision says it has moved past, without the number itself being explicitly carried forward or retired
+agent-instruction: 'Recognize this when a system built to reduce or shift some cost (compute, tokens, human time) pays its own overhead out of the same budget it''s trying to shrink — check whether there''s a stated ceiling on that overhead relative to the savings, not just a savings target on the other side. Also check whether that overhead ceiling was defined under a framing the project itself has since disclaimed (here: ''NOT a cost-savings play'' elsewhere in the same document) — a bound stated in the old currency doesn''t automatically carry over once the framing changes. It stops applying once a later document restates the bound in the new framing''s own terms, or explicitly retires it.'
+evokes:
+- meta-loop-overhead
+- frontier-token-cost
+- overhead-ceiling
+- cost-gradient-framing-superseded
+- measuring-instrument-cost
+- trust-substrate-reframe
+- self-referential-cost-bound
+lineage:
+- source: primary
+  text: crystal-project-brief
+  citation: crystal, PROJECT_BRIEF.md, 'Success thresholds (keep building if all)'
+  quote: Meta-loop overhead is <10% of what the crystallized work would have cost in frontier tokens
+- source: primary
+  text: crystal-project-brief
+  citation: crystal, PROJECT_BRIEF.md, preface note
+  quote: The thesis has since evolved from the cost-gradient framing below
+canonical-instances:
+- 'Success threshold: ''Meta-loop overhead is <10% of what the crystallized work would have cost in frontier tokens.'''
+- 'Hardware the overhead is meant to run on instead of frontier tokens: RTX 3080 12GB, for ''LoRA training overnight + local model serving.'''
+critical-questions:
+- Given the same document's hard guardrail that this is 'NOT a cost-savings play' and tuning should target latency/determinism/reliability instead, why does a cost ratio remain one of the five success thresholds — leftover from the superseded framing, or a genuinely separate operational constraint?
+- Is frontier-token cost even the right denominator once local serving and LoRA training costs are counted, or does the 10% bound only look cheap because it's compared against just one side of the ledger?
+id: lex-gk363
+binds:
+- lex-xfda8
+- lex-sp7fa
+bind_detail:
+- id: lex-xfda8
+  name: optimize-only-when-amortized-savings-exceed-the-optimization-cost
+  tier: atomic
+  confidence: 0.88
+  why: 'The passage imposes an explicit amortized-savings threshold: the meta-loop must only run when its overhead is exceeded by savings, matching Knuth''s optimize-only-when-savings-exceed-cost rule.'
+  evidence: overhead of observing, clustering, and evaluating candidate patterns (LENS + SUBSTRATE + GATE + PROPOSER + EVAL) must cost less than 10% of what the crystallized work would otherwise have cost
+  gate_rank: 15
+  passages: 2
+- id: lex-sp7fa
+  name: every-framing-highlights-some-aspects-and-makes-others-invisible
+  tier: atomic
+  confidence: 0.82
+  why: The passage shows how adopting a new framing ('NOT a cost-savings play') hides the old overhead ceiling, which was visible under the prior framing.
+  evidence: a bound stated in the old currency doesn't automatically carry over once the framing changes. It stops applying once a later document restates the bound in the new framing's own terms
+  gate_rank: 50
+  passages: 1

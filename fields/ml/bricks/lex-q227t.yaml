@@ -1,0 +1,97 @@
+name: parallelizability-that-makes-transformers-scalable-caps-what-they-can-express
+type-in: structure
+type-out: frame
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2207.00729'
+  cite: 'Merrill, Sabharwal, ''The Parallelism Tradeoff: Limitations of Log-Precision Transformers'', TACL 11, 2023'
+  date: 2022-07
+claim: Log-precision transformers land in TC0 because TC0 is the class of problems solvable in constant parallel time with polynomially many processors and the transformer was designed to be exactly that parallel; the paper conjectures that any architecture as parallelizable as the transformer, whatever its details, will obey similar expressivity limits, so the parallelism that makes scaling feasible is itself the ceiling.
+scope: The complexity-theoretic half is a theorem (Theorem 2 together with the parallel-time reading of TC0); the extension to any massively scaled model, transformer or otherwise, is stated by the authors as speculative intuition, not proved. It concerns architectures whose forward pass is constant-depth, polynomial-size, bounded-precision computation; it is not a claim about training dynamics or about models with sequential decoding.
+falsifier: Exhibit an architecture with the transformer's parallel-training profile (constant depth per forward pass, polynomial width, log precision, fixed number of layers) that provably decides a language outside uniform TC0 for all n, a proof-level task; or, against the informal reading, show a parallel-trainable model family whose per-step computation escapes constant depth without giving up parallel training, which would cut the link the frame relies on.
+later:
+- 'Merrill, Sabharwal 2024, arXiv 2310.07923: chain-of-thought decoding buys back depth, so the tradeoff is escaped by paying sequential steps at inference'
+bind_hints:
+- the property that makes something fast to compute is the same property that limits what it can compute
+- a design choice made for efficiency shows up later as a ceiling on capability
+- a conjecture that generalizes from one instance to everything sharing its causal property
+- a limitation reframed as a possibly useful constraint on the hypothesis space
+agent-instruction: 'Reach for this when someone proposes that scale alone will carry a parallel-trained architecture past a reasoning limit, or when a new architecture is pitched as more expressive than transformers while keeping the same parallel-training profile. The mechanism: NC0, AC0, and TC0 are the problems solvable in constant time on polynomially many parallel processors; a transformer layer computes every position independently with a constant number of attention and feedforward steps, so the whole forward pass is a constant-depth parallel computation, and the log-precision bound makes each step a poly-size threshold circuit. Massive-scale pretraining depends on that parallelism, so the authors expect the limitation to travel with it to any architecture built to scale the same way. Treat the generalization as a hypothesis to test per architecture, not a theorem: the paper marks it speculative and even offers the opposite reading, that the constraint may be a blessing that shapes
+  the hypothesis space usefully. It stops applying to models whose depth grows with input length, recurrent or sequential decoding, or unbounded precision.'
+evokes:
+- parallelism-tradeoff
+- NC-hierarchy
+- constant-parallel-time
+- scaling-paradigm
+- inductive-bias-from-parallelism
+- depth-versus-width
+- recurrence-versus-attention
+- chain-of-thought-as-added-depth
+- TC0-NC1-separation-candidates
+lineage:
+- source: primary
+  text: merrill-2023-parallelism-tradeoff
+  citation: Merrill, Sabharwal, TACL 2023, Sec. 2, The Parallelism Tradeoff
+  quote: end up in TC0 because they were designed to be (Sec. 2)
+- source: primary
+  text: merrill-2023-parallelism-tradeoff
+  citation: Merrill, Sabharwal, TACL 2023, Sec. 2, parallel-time reading of the circuit classes
+  quote: solved in parallel in constant time with enough (Sec. 2)
+- source: primary
+  text: merrill-2023-parallelism-tradeoff
+  citation: Merrill, Sabharwal, TACL 2023, Sec. 2, The Parallelism Tradeoff
+  quote: tradeoff between the massive parallelizability of (Sec. 2)
+- source: primary
+  text: merrill-2023-parallelism-tradeoff
+  citation: Merrill, Sabharwal, TACL 2023, Sec. 8, Conclusion
+  quote: the heart of this result is that forcing a model (Sec. 8)
+canonical-instances:
+- The abstract introduces the term parallelism tradeoff for the conjecture that any model architecture as parallelizable as the transformer obeys limitations similar to it, framed as a potential inherent weakness of the scaling paradigm.
+- 'Sec. 2 reads NC0, AC0, and TC0 as the poly-time problems solvable in parallel in constant time with enough processors, and reads Theorem 2 as: log-precision transformers end up in TC0 because they were designed to be highly parallelizable.'
+- 'Sec. 1 raises the counter-reading the authors themselves offer: that the limits of parallelism might constrain the hypothesis space in a way useful for learning, with no evidence claimed either way.'
+- 'Sec. 2.1 turns the tradeoff into an experimental protocol for complexity theory: train a transformer on a candidate TC0-versus-NC1 separating problem and read perfect length generalization as evidence the problem is in TC0.'
+critical-questions:
+- Is the architecture under discussion constant-depth per forward pass with bounded precision, or does it buy back depth somewhere (recurrence, iterative refinement, sequential decoding) while advertising parallel training?
+- Are you treating the any-massively-scaled-model generalization as proved? The paper flags it as speculative and proves only the transformer case.
+- Is the limitation a cost here or a useful bias? The authors raise both readings and decide neither.
+id: lex-q227t
+binds:
+- lex-hfqw7
+- lex-8pv2b
+- lex-jkpj6
+- lex-cpgyd
+bind_detail:
+- id: lex-hfqw7
+  name: limitations-not-powers-make-a-system-narratively-and-design-generative
+  tier: atomic
+  confidence: 0.82
+  why: The passage argues that the transformer's defining strength—parallelism enabling scaling—simultaneously imposes its expressivity limitation, matching the pattern that limitations are generative/defining constraints.
+  evidence: the parallelism that makes scaling feasible is itself the ceiling
+  gate_rank: 9
+  passages: 2
+- id: lex-8pv2b
+  name: all-to-all-attention-trades-quadratic-cost-for-parallel-depth
+  tier: atomic
+  confidence: 0.82
+  why: The passage describes the all-to-all attention mechanism enabling parallel constant-depth computation as the core structural property of transformers.
+  evidence: a transformer layer computes every position independently with a constant number of attention and feedforward steps, so the whole forward pass is a constant-depth parallel computation
+  gate_rank: 3
+  passages: 2
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.72
+  why: The passage grounds its expressivity argument in a formal complexity-class boundary (TC0), invoking the qualitative tractability-boundary mechanism of complexity theory.
+  evidence: TC0 is the class of problems solvable in constant parallel time with polynomially many processors
+  gate_rank: 3
+  passages: 1
+- id: lex-cpgyd
+  name: principle-of-similitude-shifts-feasibility-with-scale
+  tier: atomic
+  confidence: 0.68
+  why: The passage reasons that scaling shifts which architectural properties dominate, extrapolating a constraint from one scale to another.
+  evidence: Massive-scale pretraining depends on that parallelism, so the authors expect the limitation to travel with it to any architecture built to scale the same way
+  gate_rank: 4
+  passages: 1

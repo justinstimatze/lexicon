@@ -1,0 +1,79 @@
+id: lex-m9xpp
+name: superposition-is-entered-through-a-first-order-phase-change
+type-in: situation
+type-out: typology
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2209.10652'
+  cite: Elhage et al., 'Toy Models of Superposition', Transformer Circuits Thread, Sept 2022
+  date: 2022-09
+claim: Whether a feature is not learned at all, learned and stored in superposition, or given a dedicated dimension is governed by a phase change in sparsity and relative importance, with the optimal weight configuration changing discontinuously at the boundary rather than sliding between strategies.
+scope: 'A toy model at its smallest: the ReLU output model with two features in one hidden dimension, and with three features in two dimensions. The extra feature''s importance is swept from 0.1 to 10 and sparsity from 1.0 to 0.01, ten models trained per grid point and averaged with the highest-loss run discarded, then compared against closed-form losses for a handful of candidate configurations. First order is confirmed analytically only in that closed-form toy of the toy, never in a real network.'
+falsifier: Re-run the two-feature, one-dimension sweep on a finer grid across the boundary and track the norm of W and the loss. A continuous change in the optimal configuration, with no jump in magnitude and no crossover between the candidate closed-form loss curves, kills the phase-change reading and leaves an ordinary smooth trade-off. The models are two parameters wide, so the whole grid runs in an afternoon.
+later:
+- 'Olsson et al. 2022, ''In-context Learning and Induction Heads'', arXiv 2209.11895: a phase change in a real transformer during training, cited by this paper as an analogue rather than a consequence'
+- 'Nanda et al. 2023, ''Progress Measures for Grokking via Mechanistic Interpretability'', arXiv 2301.05217: a sharp representational transition traced mechanistically in modular arithmetic (unverified)'
+- 'Henighan et al. 2023, ''Superposition, Memorization, and Double Descent'', Transformer Circuits: a further sharp transition in the same toy family, driven by dataset size (unverified)'
+bind_hints:
+- the best answer jumps rather than slides when two strategies swap places
+- map the regimes before tuning inside one of them
+- an all-or-nothing boundary means a small change in the inputs can flip the whole design
+binds:
+- lex-875gz
+- lex-fwegg
+- lex-jct7k
+agent-instruction: 'Use this when a design question sounds like how much of a resource a given item should get, and the honest answer may be all or nothing rather than a proportion. In the toy model the optimal encoding of an extra feature jumps between three strategies, drop it, share a direction with another feature, or give it a dimension of its own, and the jump is discontinuous in both sparsity and relative importance. The paper confirms this analytically in a closed-form version with two features and one dimension, where the candidate loss curves cross rather than blend. The practical consequence is that interpolating between two measured points is unsafe near a boundary, because a small change in how rare or how useful an item is can flip the encoding entirely. It also carries the corollary the paper leans on for its safety argument: because this is a phase change rather than an asymptote, there is a regime with no superposition at all, and the open question is only what it costs
+  to get there.'
+evokes:
+- phase-change
+- phase-diagram
+- first-order-transition
+- antipodal-solution
+- dedicated-dimension
+- feature-importance
+- sticky-points
+- three-outcomes-for-a-feature
+lineage:
+- source: primary
+  text: elhage-2022-toy-models-superposition
+  citation: Elhage et al. 2022, section 'Superposition as a Phase Change'
+  quote: But most interestingly, there appears to be a real phase change, observed in both the empirical and theoretical diagrams!
+- source: primary
+  text: elhage-2022-toy-models-superposition
+  citation: Elhage et al. 2022, section 'Superposition as a Phase Change', parenthetical on the analytic model
+  quote: In the theoretical model, we can analytically confirm that there's a first-order phase change
+canonical-instances:
+- 'Two features in one hidden dimension: the first feature has importance 1.0, the second is swept from 0.1 to 10 in importance and all features from 1.0 to 0.01 in sparsity, ten models per point with the worst discarded. The empirical diagram and a closed-form comparison of the three candidate solutions W = [1, 0], W = [0, 1] and the antipodal W = [1, -1] show the same discontinuous boundary.'
+- Three features in two dimensions with four candidate solutions, described by which direction W ignores, including the two distinct ways of making an antipodal pair, reproduces the phase structure one dimension up.
+- Five features in two dimensions at importance 1 and activation density 0.05 form a regular pentagon; making one feature progressively sparser deforms the pentagon smoothly and then collapses it to a pair of digons with the sparser point at zero, which is where the paper directly confirms the transition is first order.
+critical-questions:
+- Where is the boundary for the case at hand? The diagram was mapped for two features in one dimension and three in two; its location for any other configuration is not given by this paper.
+- Is the discontinuity claimed for the optimum or for what training actually finds? The analytic confirmation is about the optimal configuration, and the paper notes that two-dimensional hidden spaces were hard enough to optimize that clean results needed many restarts.
+- Does the three-outcome typology still hold once features are non-uniform and correlated? The later geometry section shows superposition itself splitting into many sub-regimes rather than one.
+bind_detail:
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.82
+  why: The passage describes a discontinuous jump in learned representations at a sparsity threshold, matching the mechanism of apparent emergence from a sharp metric boundary.
+  evidence: the optimal weight configuration changing discontinuously at the boundary rather than sliding between strategies
+  gate_rank: 3
+  passages: 2
+- id: lex-fwegg
+  name: when-moderation-fails-err-toward-the-safer-excess
+  tier: atomic
+  confidence: 0.7
+  why: The passage advises that near a phase boundary, the direction of error matters enormously—there is no safe middle ground between encoding strategies.
+  evidence: interpolating between two measured points is unsafe near a boundary, because a small change in how rare or how useful an item is can flip the encoding entirely
+  gate_rank: 3
+  passages: 1
+- id: lex-jct7k
+  name: the-limiting-case-is-not-the-default-the-messy-intermediate-is
+  tier: atomic
+  confidence: 0.67
+  why: The passage highlights that the clean limiting case (zero superposition) exists as a real regime, not merely a theoretical asymptote, pushing back against treating gradual blending as the default.
+  evidence: because this is a phase change rather than an asymptote, there is a regime with no superposition at all, and the open question is only what it costs to get there
+  gate_rank: 35
+  passages: 1

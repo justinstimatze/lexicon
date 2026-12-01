@@ -1,0 +1,72 @@
+name: recurrence-triggered-crystallization-differs-from-per-task-model-routing
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: README.md
+  cite: crystal, README.md, '…and it falls over repeated use'
+  date: 2026-06
+claim: crystal's shift-left mechanism triggers only on observed recurrence within one user's own transcripts and produces a persistent, inspectable, per-chore artifact that is demoted on drift; this is presented as differing in kind — not just implementation — from per-task model routers like RouteLLM or Copilot/Cursor's 'Auto', which learn a population-level routing policy offline and pick a model per prompt without producing any inspectable per-chore artifact.
+scope: A conceptual contrast drawn in the README against two named external systems (RouteLLM, Copilot/Cursor 'Auto') as of 2026-06; no head-to-head benchmark against either system is reported in this source — the comparison is about what gets amortized (a population policy vs. a per-chore verifiable replacement), not measured relative performance.
+falsifier: Show that a per-task router like RouteLLM also produces an inspectable, chore-specific, demotable artifact rather than an opaque learned policy — or that crystal's own 'artifact' is itself just a per-prompt classifier with no persistent inspectable object once serialized. Either would collapse the claimed difference in kind back into a difference in degree.
+open_question: The README's own Status section lists 'anything running unattended over time' under Not built — the recurrence-and-demote-on-drift lifecycle this contrast depends on has not been run continuously against real drift in production; only the eval/promote/demote gate and drift detector are marked built and tested, not the sustained loop the contrast implicitly claims for crystal.
+bind_hints:
+- amortizing over one actor's own observed recurrences into a per-instance artifact, vs. amortizing over a population into an opaque policy
+- an inspectable, demotable artifact is a different kind of thing than a black-box routing decision even when both pick a cheaper option
+- citing a named competing approach sharpens a design claim more than describing your own system in isolation
+agent-instruction: Recognize this when comparing a system that adapts to one specific recurring instance (a user, a chore, a bug pattern) against a system that learns a general policy over a population and applies it per-request. The load-bearing question is what gets amortized and whether the result is inspectable and revocable, not just whether both systems save cost or pick a cheaper option — two systems that look identical from the outside can differ completely in whether a human or a later process can see, audit, and demote the specific decision. Stops applying once the 'per-chore artifact' can't actually be inspected or demoted independently of the rest of the population policy — at that point it's routing with extra steps.
+evokes:
+- recurrence-trigger
+- RouteLLM
+- Copilot-Cursor-Auto
+- population-policy-vs-per-chore-artifact
+- offline-learned-routing
+- inspectable-demotable-artifact
+- watch-dont-ask
+lineage:
+- source: primary
+  text: crystal-readme
+  citation: crystal, README.md, '…and it falls over repeated use'
+  quote: 'That recurrence-trigger is the real contrast with per-task model routers (RouteLLM, Copilot/Cursor "Auto"): they amortize *offline* into a learned policy and pick a model per prompt'
+- source: primary
+  text: crystal-readme
+  citation: crystal, README.md, '…and it falls over repeated use'
+  quote: crystal amortizes over *one user's observed recurrences* into an inspectable, deterministically-gated artifact for a *specific* chore, and demotes it on drift. The difference is what gets amortized (a population policy vs a per-chore verifiable replacement)
+canonical-instances:
+- RouteLLM is named as a per-task router that amortizes offline into a learned policy, picking a model per prompt with no described per-chore inspectable artifact.
+- Copilot/Cursor's 'Auto' model-picker is named alongside RouteLLM as the same offline-learned-policy category crystal is contrasted against.
+critical-questions:
+- Does 'inspectable' mean a human can actually read and understand the artifact crystal produces, or only that it is structurally distinct from a router's weights — inspectable in principle vs. inspected in practice?
+- If RouteLLM or a similar router were retrained per-user on that user's own recurring prompts, would the stated distinction survive, or does it collapse into the same recurrence-triggered category?
+id: lex-fzxvj
+binds:
+- lex-x3j4b
+- lex-dtwkh
+- lex-nr8x9
+bind_detail:
+- id: lex-x3j4b
+  name: ubiquitous-surveillance-is-different-in-kind-not-just-in-degree
+  tier: atomic
+  confidence: 0.82
+  why: The passage explicitly claims crystal's mechanism differs in kind, not degree, from population-level routers, matching the catalog pattern's core move.
+  evidence: this is presented as differing in kind — not just implementation — from per-task model routers
+  gate_rank: 45
+  passages: 1
+- id: lex-dtwkh
+  name: an-inspectable-artifact-substitutes-for-statistical-replication
+  tier: atomic
+  confidence: 0.82
+  why: The passage makes inspectability and demotion of a specific artifact the load-bearing criterion distinguishing the two systems.
+  evidence: whether a human or a later process can see, audit, and demote the specific decision
+  gate_rank: 50
+  passages: 1
+- id: lex-nr8x9
+  name: externally-identical-changes-can-differ-in-hidden-structural-quality
+  tier: atomic
+  confidence: 0.72
+  why: The passage argues externally identical systems differ in hidden structural quality—specifically their auditability and revocability.
+  evidence: two systems that look identical from the outside can differ completely in whether a human or a later process can see, audit, and demote the specific decision
+  gate_rank: 16
+  passages: 1

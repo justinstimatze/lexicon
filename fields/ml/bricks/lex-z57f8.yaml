@@ -1,0 +1,68 @@
+id: lex-z57f8
+name: only-the-loss-tail-fixes-the-limit-direction-not-init-or-stepsize
+type-in: process
+type-out: structure
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1710.10345'
+  cite: Soudry, Hoffer, Nacson, Gunasekar, Srebro, 'The Implicit Bias of Gradient Descent on Separable Data', JMLR 19, 2018
+  date: 2017-10
+claim: As the margins grow, the gradient becomes dominated by the smallest-margin examples, so the limit direction is a non-negative combination of support vectors satisfying the SVM KKT conditions - and it is fixed by the exponential tail of the loss alone, independent of the loss's non-tail shape, of the stepsize, and of the initialization.
+scope: Separable data, homogeneous linear predictors, any beta-smooth monotone decreasing loss whose negative derivative has a tight exponential tail, any stepsize small enough for convergence, any starting point. The logistic and exponential losses, which behave very differently on non-separable problems, give the identical bias here. The independence from initialization is stated in contrast to underdetermined least squares, where gradient descent converges to the minimum-norm solution relative to where it started.
+falsifier: Train the same separable dataset four ways - logistic and exp loss, crossed with initialization at the origin and at a large random w(0), at two admissible stepsizes - and compare the limiting normalized directions. If they disagree by more than the bounded residual allows, or if the direction tracks the initialization the way least-squares does, the independence claim fails. One script over the paper's 16-point set.
+later:
+- 'Nacson, Lee, Gunasekar, Srebro, Soudry, AISTATS 2019, ''Convergence of Gradient Descent on Separable Data'': polynomial or heavier-tailed losses do not converge to the max-margin solution, so the exponential tail is necessary and not merely sufficient'
+- 'Gunasekar, Lee, Soudry, Srebro, NIPS 2018: with the exponential loss the matrix-factorization result becomes independent of initialization and nearly independent of stepsize, unlike the squared-loss version where both matter'
+bind_hints:
+- at the extreme, only the dominant term survives and everything else is noise
+- the boundary cases end up carrying all the weight
+- the starting point washes out once the process runs long enough
+binds:
+- lex-fsazx
+- lex-stppu
+agent-instruction: 'Recognize this when asking which details of a training setup actually determine the answer and which merely determine the route. With an exponential tail, each example''s contribution to the gradient decays like exp(-margin), so once all margins are large the sum is effectively over the smallest-margin points alone; the limit direction is therefore a non-negative combination of those points, which is exactly the SVM''s KKT structure. The consequence worth carrying: the non-tail shape of the loss, the stepsize, and the initialization all wash out, so tuning them cannot change the asymptotic solution, only how fast you reach it. This is the opposite of the least-squares picture, where the initialization sets which minimum-norm solution you land on. It holds only for exponential-type tails - heavier tails do not converge to max-margin at all - and only in the separable regime where all margins do grow without bound.'
+evokes:
+- support-vectors-dominate-the-gradient
+- exponential-tail
+- only-the-tail-matters
+- initialization-washes-out
+- kkt-conditions
+- winner-take-all-in-the-exponent
+- stepsize-independent-bias
+- logistic-and-exp-loss-agree
+lineage:
+- source: primary
+  text: soudry-2018-implicit-bias-gd
+  citation: Soudry et al., JMLR 2018, Section 2, proof sketch of Theorem 3
+  quote: only those samples with the largest (i.e., least negative) exponents will contribute to the gradient.
+- source: primary
+  text: soudry-2018-implicit-bias-gd
+  citation: Soudry et al., JMLR 2018, Section 5, summary point 1
+  quote: This implies that the non-tail part does not affect the bias. The bias is also independent of the step-size used (as long as it is small enough to ensure convergence)
+canonical-instances:
+- 'The proof sketch works the exponential-loss case explicitly: writing the gradient as a sum of exp(-g(t) * w_inf-transpose-x_n) * exp(-rho(t)-transpose-x_n) * x_n, the terms from non-minimal-margin points vanish relatively as g(t) grows, leaving the support-vector combination that satisfies eq. 6, the SVM KKT conditions (Section 2, eqs. 5 and 6).'
+- 'Theorem 4: on almost all datasets whose support vectors span the data, the residual limit w-tilde is pinned by eta * exp(-x_n-transpose-w-tilde) = alpha_n on the support vectors - the stepsize eta shifts this fixed offset but not the direction w-hat.'
+- 'Fig. 1 (B): with initialization at the origin and stepsize 1/sigma_max^2(X), the norm grows logarithmically and the direction converges to the known w-hat; the same convergence appears with momentum (GDMO), which changes the trajectory but not the limit.'
+critical-questions:
+- Does the loss in use actually have an exponential tail? Squared loss, polynomial-tailed losses, and label-smoothed or bounded objectives break the mechanism, and heavier tails are known not to reach max-margin.
+- Do all margins actually grow without bound? Any regularization, norm constraint, or non-separable data stops the exponential domination argument before it starts.
+- Is the question about the limit or about the trajectory? Stepsize and initialization are claimed irrelevant to the limiting direction, not to how many iterations it takes or where the residual offset sits.
+bind_detail:
+- id: lex-fsazx
+  name: limit-taking
+  tier: atomic
+  confidence: 0.92
+  why: The passage describes gradient descent converging to a limiting direction as margins grow to infinity, instantiating the limit operation mechanism.
+  evidence: the limit direction is a non-negative combination of support vectors satisfying the SVM KKT conditions
+  gate_rank: 2
+  passages: 2
+- id: lex-stppu
+  name: apparent-contradiction-marks-domain-boundary-not-rule-failure
+  tier: atomic
+  confidence: 0.72
+  why: The passage uses the contrast between separable-logistic and least-squares regimes to mark a domain boundary where different rules apply to initialization's role.
+  evidence: This is the opposite of the least-squares picture, where the initialization sets which minimum-norm solution you land on
+  gate_rank: 45
+  passages: 1

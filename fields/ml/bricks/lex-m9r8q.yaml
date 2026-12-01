@@ -1,0 +1,65 @@
+id: lex-m9r8q
+name: iterative-pruning-finds-smaller-winning-tickets-than-one-shot-pruning
+type-in: process
+type-out: process
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1803.03635'
+  cite: 'Frankle, Carbin, ''The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks'', ICLR 2019'
+  date: 2018-03
+claim: Iterative pruning, which repeatedly trains, prunes and resets the network over n rounds, finds winning tickets that match the accuracy of the original network at smaller sizes than does one-shot pruning.
+scope: Compared directly on Lenet-300-100/MNIST (one-shot in Fig. 4c against iterative pruning at 20% per round in Fig. 4a), and in Appendix B between iterative pruning with resetting and iterative pruning with continued training on Lenet and Conv-2/4/6; the metrics are early-stopping iteration and test accuracy at a given Pm, and the cost is training the network fifteen or more times consecutively.
+falsifier: One-shot prune Lenet to Pm = 3.6% in a single round and observe it matching the iteratively-pruned ticket at the same Pm on both early-stopping iteration and test accuracy across five seeds — or find any Pm at which the one-shot curve sits above the iterative one.
+later:
+- 'Renda, Frankle, Carbin, ''Comparing Rewinding and Fine-tuning in Neural Network Pruning'', ICLR 2020: learning-rate rewinding matches or beats fine-tuning across pruning schedules, which changes what the repeated rounds should reset'
+- 'Frankle, Dziugaite, Roy, Carbin, ''Pruning Neural Networks at Initialization: Why Are We Missing the Mark?'', ICLR 2021: single-shot prune-at-init methods turn out to be insensitive to the particular mask they produce (unverified)'
+bind_hints:
+- take many small cuts with a re-measurement between each, rather than one decisive cut
+- a staged search reaches positions a single pass cannot
+- spend repeated effort to end up somewhere a cheaper route cannot reach
+- let each round's outcome choose what the next round removes
+binds:
+- lex-4d53x
+- lex-w5qfe
+agent-instruction: 'Reach for this when a reduction has to be made and there is a choice between removing everything at once and removing a fraction at a time with a re-fit in between. The paper''s iterative procedure prunes one-nth of the surviving weights per round and resets the rest to their original values before retraining, and it reaches usable tickets at far smaller sizes than the same total pruning applied in one shot. One-shot pruning does still find winning tickets — over roughly 67.5% to 17.6% remaining on Lenet — so the claim is about how far each method reaches, not about one working and the other not. The cost is real and the paper names it as the reason it did not attempt ImageNet: fifteen or more consecutive training runs per trial. Appendix B adds that resetting to the original weights between rounds beats carrying the trained weights forward.'
+evokes:
+- iterative-magnitude-pruning
+- one-shot-pruning
+- prune-reset-repeat
+- iterative-pruning-with-resetting
+- continued-training-strategy
+- pruning-rounds
+- smallest-possible-winning-tickets
+- computationally-intensive
+lineage:
+- source: primary
+  text: frankle-2019-lottery-ticket
+  citation: Frankle & Carbin, ICLR 2019, Section 1, Identifying winning tickets
+  quote: Our results show that iterative pruning finds winning tickets that match the accuracy of the original network at smaller sizes than does one-shot pruning.
+canonical-instances:
+- 'Lenet on MNIST, one-shot pruning (Fig. 4c): winning tickets reach minimum validation accuracy earlier than the original network when 67.5% >= Pm >= 17.6%, and exceed its test accuracy when 95.0% >= Pm >= 5.17% — both windows narrower than the iterative curve''s, which holds to Pm = 3.6%.'
+- 'Lenet on MNIST, iterative pruning at 20% per round: early stopping occurs 38% earlier at Pm = 21% and test accuracy peaks at Pm = 13.5%, with the advantage persisting to far smaller Pm than one-shot (Fig. 4a).'
+- 'Appendix B, Figs. 9 and 10: on Lenet and Conv-2/4/6, iterative pruning with resetting maintains higher validation accuracy and faster early-stopping times down to smaller network sizes than iterative pruning with continued training.'
+critical-questions:
+- Is the extra accuracy worth fifteen training runs? The paper chose iterative pruning because its goal was the smallest possible ticket, which is not usually the practical goal.
+- Is the comparison at matched Pm? One-shot and iterative curves overlap at moderate sparsity and only separate as pruning deepens.
+- Between rounds, are the surviving weights reset to their original values or carried forward from the last round? Appendix B measures these as different procedures with different results.
+bind_detail:
+- id: lex-4d53x
+  name: optimal-strategy-depends-on-measurement-horizon
+  tier: atomic
+  confidence: 0.82
+  why: The passage explicitly frames the comparison between one-shot and iterative pruning as a question of measurement horizon — how small a ticket each method can reach — not binary success/failure.
+  evidence: The claim is about how far each method reaches, not about one working and the other not.
+  gate_rank: 16
+  passages: 1
+- id: lex-w5qfe
+  name: iterative-refinement-of-a-provisional-target-against-feedback
+  tier: molecule
+  confidence: 0.78
+  why: Iterative pruning refines the network through repeated feedback loops, treating each round's result as provisional input for the next cycle.
+  evidence: repeatedly trains, prunes and resets the network over n rounds, finds winning tickets that match the accuracy of the original network at smaller sizes
+  gate_rank: 47
+  passages: 2

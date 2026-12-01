@@ -1,0 +1,68 @@
+id: lex-u5cch
+name: ntk-parametrization-is-what-makes-the-width-limit-well-defined
+type-in: structure
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1806.07572'
+  cite: 'Jacot, Gabriel, Hongler, ''Neural Tangent Kernel: Convergence and Generalization in Neural Networks'', NeurIPS 2018'
+  date: 2018-06
+claim: The inverse-square-root-width factors in the layer definition are what give a consistent asymptotic behaviour as the widths grow, and since they rescale the derivatives of the realization function relative to the standard parametrization, a bias scale beta is introduced to keep the bias and the connection weights comparably influential.
+scope: Fully connected networks with parameters initialized iid N(0,1) and the explicit width factors, compared against LeCun-style parametrization, which represents the same set of functions but different derivatives; all the paper's experiments use beta = 0.1 and learning rate 1.0, which it states is comparable to a classical width-100 network at learning rate 0.01.
+falsifier: Run the same width sweep under standard LeCun parametrization and check whether the tangent kernel converges to the same deterministic limit and stays equally constant during training; or sweep beta at fixed everything else and check whether the gap between the first and second kernel principal eigenvalue moves. If the parametrization and beta make no difference to either, the claim that they are load-bearing is dead. Both are hours of compute at the paper's own scale.
+later:
+- 'Chizat, Oyallon, Bach 2019 (arXiv 1812.07956): the constant-kernel behaviour is produced by a scaling choice and can be turned on or off independently of width'
+- 'Yang, Hu, ''Feature Learning in Infinite-Width Neural Networks'': under the NTK parametrization the infinite-width limit has no feature learning, while a different parametrization keeps it, so the parametrization selects which limit you get (unverified)'
+bind_hints:
+- the units you choose decide whether a limit exists at all
+- normalize so the quantity of interest stays finite as the system grows
+- a result about a model is really a result about the coordinates it is written in
+- rescale before comparing two systems of different size
+binds:
+- lex-sjsxx
+- lex-hm8yx
+agent-instruction: 'Bring this up whenever an infinite-width result is quoted as a fact about neural networks in general rather than about a particular parametrization. The paper is explicit that its layer definition differs from the usual one: the width factors are what keep the asymptotics consistent as widths grow, and the same function class written the standard way has derivatives scaled differently, which is exactly what the tangent kernel is built from. A side effect the paper names is that these factors shrink the influence of the connection weights at large width, which is why the bias scale beta exists and is set to 0.1 rather than 1. The practical consequence is that learning rates, widths and initialization variances do not transfer between the two conventions without rescaling. This does not say the standard parametrization behaves badly, only that these theorems are not statements about it, and that a comparison across conventions has to be converted before it means anything.'
+evokes:
+- ntk-parametrization
+- lecun-initialization
+- standard-parametrization
+- bias-scale-beta
+- scaling-limit
+- learning-rate-equivalence
+- feature-learning-versus-lazy-training
+- choice-of-coordinates
+lineage:
+- source: primary
+  text: jacot-2018-ntk
+  citation: Jacot, Gabriel, Hongler, NeurIPS 2018, Section 2, Remark 1
+  quote: This gives a behaviour similar to that of a classical network of width 100 with a learning rate of 0.01.
+- source: primary
+  text: jacot-2018-ntk
+  citation: Jacot, Gabriel, Hongler, NeurIPS 2018, Section 6.3, footnote 3
+  quote: It can be observed numerically, that if we choose β = 1.0 instead of our recommended 0.1, the gap between the first and the second principal component is about ten times bigger, which makes training more difficult.
+canonical-instances:
+- All the paper's experiments take beta = 0.1 and learning rate 1.0, which the authors state gives behaviour similar to a classical network of width 100 at learning rate 0.01 (Section 2, Remark 1).
+- 'Footnote 3 to the MNIST experiment: choosing beta = 1.0 instead of the recommended 0.1 makes the gap between the first and second kernel principal component about ten times bigger, which the authors report makes training more difficult (Section 6.3).'
+critical-questions:
+- Which parametrization is the network in? An NTK-regime claim carried over to a standard-parametrization network without rescaling is not the same claim.
+- Has the learning rate been converted? The paper's learning rate of 1.0 corresponds to a much smaller one in the classical convention.
+- Is beta at the paper's value? Its own footnote reports that beta = 1.0 changes the kernel's spectrum by an order of magnitude in the leading gap and makes training harder.
+bind_detail:
+- id: lex-sjsxx
+  name: physics-model-regime-selection
+  tier: molecule
+  confidence: 0.78
+  why: The passage argues that NTK theorems apply only within a specific parametrization regime, not across all neural network conventions — a classic model-regime-selection argument.
+  evidence: infinite-width result is quoted as a fact about neural networks in general rather than about a particular parametrization
+  gate_rank: 22
+  passages: 1
+- id: lex-hm8yx
+  name: scale-separation
+  tier: atomic
+  confidence: 0.67
+  why: The passage identifies that conflating two parametrization conventions (scales) produces phantom cross-convention comparisons, requiring separation before results mean anything.
+  evidence: learning rates, widths and initialization variances do not transfer between the two conventions without rescaling
+  gate_rank: 30
+  passages: 1

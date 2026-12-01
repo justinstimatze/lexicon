@@ -1,0 +1,77 @@
+id: lex-79u7s
+name: datasets-too-large-to-interpolate-stay-in-the-classical-regime
+type-in: situation
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1812.11118'
+  cite: Belkin, Hsu, Ma, Mandal, 'Reconciling modern machine-learning practice and the classical bias-variance trade-off', PNAS 116(32), 2019
+  date: 2018-12
+claim: Reaching interpolation takes at least one parameter per training example and that count multiplies by the number of outputs, so for large multi-class datasets the interpolating regime is out of practical reach and the classical U-shaped curve is the right frame.
+scope: Stated for models trained to zero risk on the squared loss with capacity read off as raw parameter count, and measured on single-hidden-layer fully connected nets on MNIST and CIFAR-10 subsets. The ImageNet figure is the authors' arithmetic on dataset size and class count, not an experiment they ran.
+falsifier: Fix n and sweep parameter count on the same subset at K = 2, 10, and 48 classes. If the test-risk peak stays near n parameters instead of moving with n·K as K grows, the multiply-by-outputs threshold is wrong. A few net sweeps on one GPU.
+later:
+- 'Nakkiran, Kaplun, Bansal, Yang, Barak, Sutskever 2020, arXiv 1912.02292: effective model complexity replaces raw parameter count, so the threshold moves with the training procedure, the epoch budget, and the label-noise level rather than sitting at a fixed count'
+- Nakkiran et al. 2020 also report a sample-wise regime where adding training data raises test error near the threshold, which inverts the reading that a bigger dataset simply pushes you safely back into the classical regime
+bind_hints:
+- a rule of thumb has a size range, and outside it the older rule still governs
+- count the resource the threshold is actually measured in before deciding which side of it you are on
+- the same system obeys different laws at different scales
+- an argument that holds for the demonstration can be out of reach at working scale
+binds:
+- lex-sjsxx
+- lex-jkpj6
+- lex-exrwy
+agent-instruction: Reach for this when someone carries a double-descent argument over to a large production problem without checking whether that problem can be interpolated at all. The paper's arithmetic is one parameter per example as a floor, multiplied by the number of outputs for multi-class problems, which put ImageNet-scale interpolation around 10^9 parameters, more than the networks then in use. Below that line the classical trade-off is not a superseded picture, it is the operative one, and the sweet spot still exists. Note that the paper's own net experiments confirm the threshold sits at n·K rather than n, so the class count is not a rounding detail. Later work replaced raw parameter count with a measure that shifts with the training procedure, so treat n·K as the paper's estimate for its own setup rather than a general constant.
+evokes:
+- interpolation-threshold
+- over-parameterized-regime
+- classical-regime
+- parameter-count
+- multi-class-one-versus-rest
+- imagenet-scale
+- out-of-reach-regime
+lineage:
+- source: primary
+  text: belkin-2019-double-descent
+  citation: Belkin, Hsu, Ma, Mandal, PNAS 2019, Section 2, Neural networks and backpropagation
+  quote: In such cases, the classical regime of the U-shaped risk curve is more appropriate to understand generalization
+- source: primary
+  text: belkin-2019-double-descent
+  citation: Belkin, Hsu, Ma, Mandal, PNAS 2019, Section 2, Neural networks and backpropagation
+  quote: Moreover, if the prediction problem has more than one output (as in multi-class classification), then the number of parameters needed should be multiplied by the number of outputs
+canonical-instances:
+- 'Single-hidden-layer net on an MNIST subset with n = 4·10^3, d = 784, K = 10 (Fig. 4): parameter count is (d+1)·H + (H+1)·K and the interpolation threshold is observed at n·K = 4·10^4, ten times further out than n.'
+- 'The same architecture on a two-class CIFAR-10 subset, cat against dog, with 8x8 downsampled features and n = 960 (Fig. 9b): the sweep runs from 50 to 650,000 parameters and the threshold sits at n·K with K = 2.'
+- 'The authors'' ImageNet arithmetic (Section 2): about 10^6 examples and about 10^3 classes implies about 10^9 parameters to interpolate, which they note is larger than many of the ImageNet networks of the time.'
+critical-questions:
+- Can this problem be interpolated with the budget on hand at all? If not, the double-descent picture is a description of a regime you will not enter, and model selection stays a classical trade-off.
+- How many outputs does the loss actually have? A one-versus-rest encoding over K classes moves the threshold by a factor of K, and the same net can sit on opposite sides of it for binary and multi-class versions of the same data.
+- Is capacity being counted as raw parameters, which is what this threshold is stated in, or as something the training procedure modulates, in which case the number does not transfer?
+bind_detail:
+- id: lex-sjsxx
+  name: physics-model-regime-selection
+  tier: molecule
+  confidence: 0.82
+  why: The passage explicitly argues that the correct model (classical vs. modern) depends on which regime the problem sits in, determined by parameter count relative to dataset size.
+  evidence: Below that line the classical trade-off is not a superseded picture, it is the operative one, and the sweet spot still exists.
+  gate_rank: 31
+  passages: 1
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.72
+  why: The passage uses a parameter-count scaling argument to show interpolation becomes intractable at large dataset and output sizes.
+  evidence: Reaching interpolation takes at least one parameter per training example and that count multiplies by the number of outputs, so for large multi-class datasets the interpolating regime is out of practical reach
+  gate_rank: 1
+  passages: 1
+- id: lex-exrwy
+  name: counterexamples-refine-the-claim-and-its-concepts-not-merely-refute
+  tier: atomic
+  confidence: 0.7
+  why: Later findings refine rather than simply refute the n·K threshold, sharpening the concept's scope rather than discarding it.
+  evidence: Later work replaced raw parameter count with a measure that shifts with the training procedure, so treat n·K as the paper's estimate for its own setup rather than a general constant.
+  gate_rank: 45
+  passages: 1

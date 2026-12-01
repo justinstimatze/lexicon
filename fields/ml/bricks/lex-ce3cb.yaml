@@ -1,0 +1,82 @@
+name: taking-the-min-of-clipped-and-unclipped-makes-the-surrogate-pessimistic
+type-in: structure
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1707.06347'
+  cite: Schulman, Wolski, Dhariwal, Radford, Klimov, 'Proximal Policy Optimization Algorithms', arXiv 2017
+  date: 2017-07
+claim: Replacing the policy-gradient surrogate r·A with min(r·A, clip(r, 1-ε, 1+ε)·A) yields an objective that is a lower bound on the unclipped surrogate everywhere and equals it to first order at the old policy, because the clip discards a change in the probability ratio only when that change would raise the objective and keeps it whenever it would lower it.
+scope: Stated algebraically for the per-timestep surrogate in Eq. 7 and shown numerically on the first policy update of Hopper-v1 (Fig. 2), where the interpolated clipped objective sits below the unclipped one and peaks at a KL of about 0.02 from the initial policy; the empirical value of the bound was measured only on seven MuJoCo-v1 tasks at one million timesteps.
+falsifier: Reproduce Fig. 2 by interpolating between the old and updated parameters on any continuous-control task and find a point where the clipped objective exceeds the unclipped one, or where it keeps rising while the mean KL grows past the clip range; an afternoon on one CPU with an existing PPO implementation.
+later:
+- 'Wang, He, Tan 2020, UAI, arXiv 1903.07940 (Truly PPO): the clip removes the incentive to leave the ratio interval but does not bound the ratio itself, which can drift outside [1-ε, 1+ε] over the epochs'
+bind_hints:
+- a pessimistic bound lets you reuse data without overstepping
+- take the worse of two estimates so optimism cannot be exploited
+- ignore a gain that comes from leaving the trusted region, count every loss
+agent-instruction: 'Recognize this when someone asks why PPO takes a min rather than just clipping the ratio, or proposes an objective that credits the policy for moving far from where the data was collected. The mechanism is asymmetric: for a positive advantage the ratio is capped at 1+ε so pushing probability up past the clip earns nothing, for a negative advantage it is floored at 1-ε so pushing probability down past the clip earns nothing, and the outer min means that whenever the unclipped term is worse than the clipped one, the worse value is what gets optimized. Because min(a, b) is at most a, the result is a pessimistic bound on the conservative-policy-iteration surrogate, and the gradient is unchanged at r = 1 so nothing is lost near the old policy. It stops applying once you care about the true return rather than the surrogate: the bound is on the unclipped objective, not on the performance of the new policy, and the clip does not actually constrain how far the ratio moves during
+  several epochs.'
+evokes:
+- ppo-clip
+- clipped-surrogate-objective
+- probability-ratio
+- conservative-policy-iteration
+- kakade-langford
+- trust-region-policy-optimization
+- epsilon-0.2
+- lower-bound-objective
+- hopper-v1
+- surrogate-landscape
+lineage:
+- source: primary
+  text: schulman-2017-ppo
+  citation: Schulman et al., arXiv 1707.06347, Sec. 3, Eq. 7 and Figs. 1-2
+  quote: Finally, we take the minimum of the clipped and unclipped objective, so the final objective is a lower bound (i.e., a pessimistic bound) on the unclipped objective. (Sec. 3)
+- source: primary
+  text: schulman-2017-ppo
+  citation: Schulman et al., arXiv 1707.06347, Sec. 3
+  quote: With this scheme, we only ignore the change in probability ratio when it would make the objective improve, and we include it when it makes the objective worse. (Sec. 3)
+- source: primary
+  text: schulman-2017-ppo
+  citation: Schulman et al., arXiv 1707.06347, Fig. 2 caption
+  quote: The updated policy has a KL divergence of about 0.02 from the initial policy, and this is the point at which LCLIP is maximal. (Fig. 2)
+canonical-instances:
+- 'Eq. 7: the per-timestep term min(r_t·A_t, clip(r_t, 1-ε, 1+ε)·A_t) with ε = 0.2 as the suggested value; Fig. 1 plots the single term and shows the ratio clipped at 1+ε for positive advantage and at 1-ε for negative advantage.'
+- 'Fig. 2: on the first policy update of Hopper-v1, four curves (mean KL, the unclipped surrogate, the clipped-only term, and the min objective) are plotted along the linear interpolation from the old to the new parameters; the min objective lies below the unclipped surrogate and is maximal at the updated point, where the KL is about 0.02.'
+- 'Table 1: clipping with ε = 0.1, 0.2, 0.3 scores 0.76, 0.82, 0.70 normalized across seven MuJoCo tasks, versus -0.39 for the unclipped surrogate under the same ten-epoch schedule.'
+critical-questions:
+- Is the bound being read as a bound on the true policy performance? It is a bound on the surrogate, which is itself only a first-order proxy for the return near the old policy.
+- Does the ratio actually stay inside the clip interval across the K epochs, or has it drifted well outside while the gradient simply went to zero there? The clip removes an incentive; it does not enforce a constraint.
+id: lex-ce3cb
+binds:
+- lex-jjzh7
+- lex-zps52
+- lex-kxbm2
+bind_detail:
+- id: lex-jjzh7
+  name: state-by-state-dominance-bounds-value-without-a-probability-model
+  tier: atomic
+  confidence: 0.82
+  why: The min-of-clipped construction gives a state-by-state lower bound without requiring a probability model over future states.
+  evidence: min(r·A, clip(r, 1-ε, 1+ε)·A) yields an objective that is a lower bound on the unclipped surrogate everywhere
+  gate_rank: 11
+  passages: 1
+- id: lex-zps52
+  name: asymmetric-payoffs-not-amount-of-variability-create-value
+  tier: atomic
+  confidence: 0.82
+  why: The passage describes how asymmetric clipping creates a pessimistic bound — payoff shape (not symmetric variability) determines the optimization behavior of the PPO objective.
+  evidence: for a positive advantage the ratio is capped at 1+ε so pushing probability up past the clip earns nothing, for a negative advantage it is floored at 1-ε so pushing probability down past the clip earns nothing, and the outer min means that whenever the unclipped term is worse than the clipped one, the worse value is what gets optimized
+  gate_rank: 34
+  passages: 1
+- id: lex-kxbm2
+  name: convexity-bias
+  tier: atomic
+  confidence: 0.72
+  why: 'The clipping creates asymmetric payoffs: downside moves kept, upside moves discarded, which is the convexity-bias mechanism inverted into a pessimistic bound.'
+  evidence: the clip discards a change in the probability ratio only when that change would raise the objective and keeps it whenever it would lower it
+  gate_rank: 7
+  passages: 2

@@ -1,0 +1,79 @@
+id: lex-xx6jy
+name: current-large-language-models-are-oversized-and-undertrained
+type-in: situation
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2203.15556'
+  cite: Hoffmann et al., 'Training Compute-Optimal Large Language Models', arXiv 2203.15556, 2022
+  date: 2022-03
+claim: The current generation of large language models is significantly undertrained and considerably over-sized for its compute budget, so at the same compute a smaller model trained on more tokens performs better.
+scope: 'The largest dense transformers as of early 2022, all trained on roughly 300B tokens: LaMDA 137B, GPT-3 175B, Jurassic 178B, Gopher 280B, MT-NLG 530B (Table 1). The verdict comes from extrapolating fits made between roughly 1e18 and 3e21 FLOPs out to Gopher''s 5.76e23 FLOPs, and is directly tested at large scale by exactly one matched pair of runs, Chinchilla against Gopher, with no intermediate scales.'
+falsifier: At one fixed FLOP budget, train the model size the frontier predicts optimal alongside a model about four times larger on four times fewer tokens, with everything else held equal, and observe the larger model reaching lower held-out loss and higher downstream accuracy.
+later:
+- 'Touvron et al. 2023, arXiv 2302.13971 (LLaMA): accepts the diagnosis but trains 7B on 1T tokens, past the compute-optimal point, because serving cost dominates over the model''s life'
+- 'Besiroglu, Erdil, Barnett, You 2024, arXiv 2404.10102: an independent re-fit of the paper''s reported data that leaves the directional conclusion standing while disputing the Approach 3 fit'
+bind_hints:
+- an inherited default outlives the reasoning that produced it, and gets copied forward as if it were a measurement
+- when a field optimises the dimension it can see, the dimension it froze quietly becomes the error
+- a larger instance of a badly proportioned thing is still badly proportioned
+binds:
+- lex-5bufp
+- lex-gg87u
+- lex-2aded
+agent-instruction: 'Recognise this when a training plan takes its token count from what previous models used rather than from its own compute budget; in the 2022 setting the paper describes, that inherited number was about 300 billion tokens. Every model in the paper''s Table 1 sits off the fitted frontier in the same direction, too many parameters and too few tokens, which points at a shared cause rather than independent mistakes. The mechanism is historical: an earlier scaling result was read as licence to grow model size, the data was held constant, and the error compounded with each larger model. The concrete prediction is that at equal training compute a roughly four-times-smaller model trained on four times the tokens wins, which the paper checked once, with Chinchilla against Gopher at the same FLOP count. Read it as a claim about how to allocate a training budget only; it does not say where a model should sit once inference volume is priced in.'
+evokes:
+- undertrained-models
+- over-sized-models
+- chinchilla-versus-gopher
+- three-hundred-billion-token-default
+- same-compute-smaller-model
+- equal-flop-comparison
+- scaling-race
+- inference-cost-of-model-size
+lineage:
+- source: primary
+  text: hoffmann-2022-chinchilla
+  citation: Hoffmann et al., arXiv 2203.15556, Section 5 Discussion and Conclusion, p. 15
+  quote: All three approaches predict that Gopher is substantially over-sized and estimate that for the same compute budget a smaller model trained on more data will perform better.
+- source: primary
+  text: hoffmann-2022-chinchilla
+  citation: Hoffmann et al., arXiv 2203.15556, Section 3.4, p. 8
+  quote: large language models are considerably over-sized, given their respective compute budgets, as shown
+canonical-instances:
+- Chinchilla (70B parameters, 1.4T tokens) and Gopher (280B, 300B tokens) trained for the same number of FLOPs; Chinchilla reaches 67.6% average 5-shot MMLU accuracy against Gopher's 60.0% (Table 6, Section 4.2.2).
+- Chinchilla raises average BIG-bench accuracy to 65.1% from Gopher's 54.4% and loses to Gopher on only 4 of 62 tasks (Section 4.2.4, Figure 7).
+- Chinchilla reaches Wikitext103 perplexity 7.16 against Gopher's 7.75, and lower bits-per-byte than Gopher on every subset of The Pile (Section 4.2.1, Figure 5).
+- On Natural Questions, Chinchilla reaches 31.5% 5-shot and 35.5% 64-shot against Gopher's 24.5% and 28.2% (Table 9).
+- Approach 1 projects a compute-optimal 280B model at 9.90e24 FLOPs and 5.9 trillion tokens, against the 300 billion tokens Gopher actually saw (Table 3, Table 1).
+critical-questions:
+- Is the comparison held at equal training FLOPs, or at equal parameter count? The claim is only about the first, and it inverts if you fix parameters instead.
+- How much large-scale evidence supports this? Two runs, Chinchilla and Gopher, with no tests at intermediate scales, on top of fits made three orders of magnitude below Gopher's budget.
+- Is Chinchilla's language-modelling advantage partly train-test leakage? The authors raise this themselves, since Chinchilla saw four times more data, and lean on MMLU and BIG-bench instead.
+bind_detail:
+- id: lex-5bufp
+  name: loss-power-law-scaling-makes-optimal-compute-split-empirically-discoverable
+  tier: atomic
+  confidence: 0.92
+  why: The passage directly states the Chinchilla finding that optimal compute split favors more tokens over model size, the core empirical claim of loss-power-law scaling.
+  evidence: at the same compute a smaller model trained on more tokens performs better
+  gate_rank: 2
+  passages: 2
+- id: lex-gg87u
+  name: mechanistic-heterogeneity-can-hide-behind-causally-homogeneous-cases
+  tier: atomic
+  confidence: 0.72
+  why: Models showing the same deviation points to a shared historical cause rather than independent mechanistic errors, matching the pattern of homogeneous cases hiding a common mechanism.
+  evidence: Every model in the paper's Table 1 sits off the fitted frontier in the same direction, too many parameters and too few tokens, which points at a shared cause rather than independent mistakes
+  gate_rank: 32
+  passages: 1
+- id: lex-2aded
+  name: efficiency-gains-get-reinvested-as-growth-not-shrinkage
+  tier: atomic
+  confidence: 0.68
+  why: Each compute efficiency gain was reinvested into larger models rather than token efficiency, matching the pattern of gains captured as growth not shrinkage.
+  evidence: an earlier scaling result was read as licence to grow model size, the data was held constant, and the error compounded with each larger model
+  gate_rank: 26
+  passages: 1

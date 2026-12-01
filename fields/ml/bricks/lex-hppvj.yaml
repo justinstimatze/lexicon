@@ -1,0 +1,77 @@
+name: multiple-epochs-on-the-plain-surrogate-produce-destructively-large-updates
+type-in: situation
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1707.06347'
+  cite: Schulman, Wolski, Dhariwal, Radford, Klimov, 'Proximal Policy Optimization Algorithms', arXiv 2017
+  date: 2017-07
+claim: Running several epochs of stochastic gradient ascent on one batch of trajectories with the unclipped, unpenalized surrogate r·A produces policy updates large enough to wreck performance; under the same ten-epoch schedule the unmodified objective scores below a random policy on HalfCheetah and averages -0.39 normalized across seven tasks where the clipped version averages 0.82.
+scope: Seven MuJoCo-v1 locomotion and control tasks in OpenAI Gym (HalfCheetah, Hopper, InvertedDoublePendulum, InvertedPendulum, Reacher, Swimmer, Walker2d), one million timesteps each, three seeds, a two-hidden-layer 64-unit tanh MLP Gaussian policy with separate value network, horizon 2048, Adam at 3e-4, ten epochs, minibatch 64; scores shifted so a random policy is 0 and the best result is 1.
+falsifier: Run the no-clipping-no-penalty objective under Table 3's hyperparameters on the same seven tasks and obtain a normalized score comparable to clipping's, or show the collapse disappears with a single epoch at a proportionally larger step size, which would make it a learning-rate artifact rather than a reuse artifact; a day on a handful of CPUs.
+later:
+- 'Ilyas et al. 2020, ICLR, arXiv 1811.02553: within a single update the surrogate landscape stops tracking the true reward landscape, which is the mechanism by which further epochs on the same batch go wrong'
+bind_hints:
+- squeezing more from the same sample overshoots the sample's validity
+- a step that is safe once is not safe ten times
+- an estimator is unbiased at the point it was collected and nowhere else
+agent-instruction: Recognize this when a practitioner proposes getting more out of expensive samples by taking more gradient steps on them, in reinforcement learning or anywhere an estimate is only valid near the state it was computed in. The policy-gradient estimator is correct only at the parameters that generated the trajectories; every step moves the parameters away from that point, and by the second or third epoch the objective is being maximized in a region where the samples say nothing reliable, so the optimizer chases importance-ratio gains that do not correspond to real return. The paper reports the failure both in prose for the log-probability loss and in Table 1 for the ratio surrogate, where one environment goes below random. It stops applying when something restrains the step, which is the entire content of the clip and the KL penalty; it also stops applying if you take one gradient step per sample, which is the vanilla method the paper is trying to improve on for data efficiency.
+evokes:
+- sample-reuse
+- off-policy-drift
+- importance-ratio
+- minibatch-epochs
+- halfcheetah-collapse
+- vanilla-policy-gradient
+- table-1-ablation
+- data-efficiency
+- policy-collapse
+- on-policy-assumption
+lineage:
+- source: primary
+  text: schulman-2017-ppo
+  citation: Schulman et al., arXiv 1707.06347, Sec. 2.1
+  quote: doing so is not well-justified, and empirically it often leads to destructively large policy updates (Sec. 2.1)
+- source: primary
+  text: schulman-2017-ppo
+  citation: Schulman et al., arXiv 1707.06347, Sec. 6.1 and Table 1
+  quote: Note that the score is negative for the setting without clipping or penalties, because for one environment (half cheetah) it leads to a very negative score, which is worse than the initial random policy. (Sec. 6.1)
+canonical-instances:
+- 'Table 1: the ''No clipping or penalty'' row scores -0.39 average normalized reward over 21 runs (seven environments, three seeds), against 0.76 to 0.82 for clipping and 0.62 to 0.74 for the KL-penalty variants.'
+- 'Sec. 6.1: the HalfCheetah-v1 run under the unmodified surrogate ends worse than the initial random policy, which is what drags the average below zero.'
+- 'Algorithm 1: the schedule under which this matters, with each of N actors collecting T timesteps and the surrogate optimized for K epochs with minibatch size M ≤ NT before the old policy is replaced; Table 3 sets K = 10 for the MuJoCo benchmark.'
+critical-questions:
+- How many epochs are actually being run on each batch, and is the failure present at one epoch? If it is, the diagnosis is step size, not reuse.
+- Is the loss the log-probability form or the ratio form? The paper says both fail without a restraint, but only the ratio form is what the clip and penalty are defined on.
+id: lex-hppvj
+binds:
+- lex-4rx6s
+- lex-n5cf6
+- lex-6pd48
+bind_detail:
+- id: lex-4rx6s
+  name: iatrogenics
+  tier: atomic
+  confidence: 0.92
+  why: 'The optimization remedy itself causes harm: applying the standard gradient ascent update without clipping destroys rather than improves policy performance.'
+  evidence: Running several epochs of stochastic gradient ascent on one batch of trajectories with the unclipped, unpenalized surrogate r·A produces policy updates large enough to wreck performance
+  gate_rank: 32
+  passages: 1
+- id: lex-n5cf6
+  name: extreme-proxy-values-leave-region-where-proxy-goal-link-was-measured
+  tier: atomic
+  confidence: 0.92
+  why: The optimizer pushes importance ratios into tail regions where the proxy-goal link (sample estimate to true return) was never observed and breaks down.
+  evidence: by the second or third epoch the objective is being maximized in a region where the samples say nothing reliable
+  gate_rank: 21
+  passages: 1
+- id: lex-6pd48
+  name: intervention-and-observation-induce-different-distributions
+  tier: atomic
+  confidence: 0.78
+  why: Taking gradient steps on reused samples conflates observation distribution with intervention distribution, making the estimator incorrect off-policy.
+  evidence: The policy-gradient estimator is correct only at the parameters that generated the trajectories; every step moves the parameters away from that point
+  gate_rank: 3
+  passages: 1

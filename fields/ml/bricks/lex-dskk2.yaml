@@ -1,0 +1,90 @@
+id: lex-dskk2
+name: wide-network-training-is-kernel-gradient-descent-with-a-frozen-kernel
+type-in: process
+type-out: process
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1806.07572'
+  cite: 'Jacot, Gabriel, Hongler, ''Neural Tangent Kernel: Convergence and Generalization in Neural Networks'', NeurIPS 2018'
+  date: 2018-06
+claim: In the infinite-width limit the neural tangent kernel stays constant during training, so gradient descent on the parameters of a network is exactly kernel gradient descent in function space with respect to that fixed kernel, replacing a non-convex problem in parameters with a convex one in functions.
+scope: Lipschitz, twice differentiable nonlinearity with bounded second derivative; the paper's parametrization; the limit taken over hidden widths; and only on a time interval [0,T] over which the integral of the training direction's norm stays stochastically bounded, which the paper checks for least-squares regression. The training direction is allowed to come from elsewhere, for example another network in a GAN, not only from the loss gradient.
+falsifier: Track the relative change of the empirical NTK Gram matrix from initialization to the end of training, on a fixed batch, at three widths under the paper's parametrization and a bounded training direction. If that relative change does not shrink toward zero as width grows, or if the trained network's function differs from the closed-form kernel-gradient-descent prediction by a gap that does not shrink with width, the claim is dead.
+later:
+- 'Chizat, Oyallon, Bach 2019 (arXiv 1812.07956), ''On Lazy Training in Differentiable Programming'': the frozen-kernel regime is a consequence of a scaling choice rather than of width as such, and it can be induced or avoided'
+- 'Lee et al. 2019 (arXiv 1902.06720): finite wide networks are predicted by their linearization, with the residual measured'
+- 'Arora, Du, Hu, Li, Salakhutdinov, Wang 2019 (arXiv 1904.11955): finite convolutional networks still beat their own infinite-width kernel on CIFAR-10, which bounds what the frozen-kernel description accounts for'
+bind_hints:
+- change coordinates until a hard problem becomes an easy one
+- solve the problem in the space where the objective is convex
+- a coupling term that vanishes in the limit leaves linear dynamics behind
+- a moving target that stops moving once the system is large
+binds:
+- lex-fsazx
+- lex-jkpj6
+- lex-xrbzz
+- lex-kxbm2
+agent-instruction: 'Reach for this when someone says a network''s training is intractable to analyze because the loss surface in parameter space is non-convex. The paper''s move is to stop describing the trajectory in parameter space and describe it in function space instead, where the least-squares or cross-entropy cost is convex, and to show that the object connecting the two, the tangent kernel, stops changing as the width grows. The mechanism is in the paper''s own remark: each individual hidden activation moves less and less as width grows, while their collective movement stays significant, so the lower layers still contribute but the kernel they induce does not drift. The prediction is a closed-form trajectory: the network function evolves by a linear differential equation set by the fixed kernel. It stops where the training direction is unbounded, where the network is narrow enough for the kernel to visibly inflate during training, and wherever the network''s advantage over its own
+  kernel is the thing being explained, since in this limit there is no such advantage left to explain.'
+evokes:
+- lazy-training
+- frozen-kernel
+- function-space-dynamics
+- kernel-gradient-descent
+- linearized-training
+- convex-in-function-space
+- no-feature-learning
+- ntk-inflation
+lineage:
+- source: primary
+  text: jacot-2018-ntk
+  citation: Jacot, Gabriel, Hongler, NeurIPS 2018, Section 4.2, preamble to Theorem 2
+  quote: Our second key result is that the NTK stays asymptotically constant during training.
+- source: primary
+  text: jacot-2018-ntk
+  citation: Jacot, Gabriel, Hongler, NeurIPS 2018, abstract
+  quote: This makes it possible to study the training of ANNs in function space instead of parameter space.
+canonical-instances:
+- 'Least-squares regression on four points of the unit circle, depth 4, widths n = 50 and n = 1000, ten random initializations each, trained 1000 steps at learning rate 1.0: the spread of the trained network functions matches the 10th, 50th and 90th percentiles of the limiting Gaussian computed from the kernels of a width-10000 network, even at n = 50 (Section 6.2, Figure 2).'
+- 'Depth-4 networks of width 100, 1000 and 10000 trained on an MNIST batch: the component of the residual orthogonal to the targeted principal direction shrinks as width grows, so the wider the network the less its trajectory deviates from the straight line the fixed-kernel theory predicts (Section 6.3, Figure 3b).'
+- 'The same depth-4 network at width 500 versus 10000, after 200 gradient steps at learning rate 1.0 on a least-squares fit of f(x) = x1 x2: the kernel of the narrow network visibly inflates during training while the wide one stays almost fixed (Section 6.1, Figure 1).'
+critical-questions:
+- Is the width large relative to the effect being claimed? The paper's own experiments show a narrow network's kernel inflating during training, which is exactly the failure of this claim at finite width.
+- Does the training direction satisfy the boundedness hypothesis over the interval in question, or is this a long run, a growing loss, or an adversarial setup where it may not?
+- Is the phenomenon under discussion one that a fixed kernel could produce at all? Anything that requires the network's internal features to change during training is outside this description by construction.
+- Would a kernel method with the same limiting kernel be an acceptable substitute in practice? If not, the gap is the thing to explain, and this claim does not explain it.
+bind_detail:
+- id: lex-fsazx
+  name: limit-taking
+  tier: atomic
+  confidence: 0.87
+  why: The passage explicitly invokes a limit operation (infinite-width) that produces a qualitatively different, mathematically tractable regime.
+  evidence: In the infinite-width limit the neural tangent kernel stays constant during training
+  gate_rank: 40
+  passages: 1
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.72
+  why: The paper's move addresses tractability by shifting to a convex function-space view, invoking the tractability-boundary frame.
+  evidence: Reach for this when someone says a network's training is intractable to analyze because the loss surface in parameter space is non-convex
+  gate_rank: 4
+  passages: 1
+- id: lex-xrbzz
+  name: architecture-matched-to-problem-symmetry-collapses-stalled-domain
+  tier: atomic
+  confidence: 0.71
+  why: The NTK paper resolves a stalled analysis by matching architecture to the problem's symmetry — function space where the cost is convex.
+  evidence: The paper's move is to stop describing the trajectory in parameter space and describe it in function space instead, where the least-squares or cross-entropy cost is convex
+  gate_rank: 6
+  passages: 1
+- id: lex-kxbm2
+  name: convexity-bias
+  tier: atomic
+  confidence: 0.68
+  why: The infinite-width limit converts an asymmetric problem — hard non-convex vs. tractable convex — analogous to convexity bias favoring the option with better payoff structure.
+  evidence: replacing a non-convex problem in parameters with a convex one in functions
+  gate_rank: 13
+  passages: 1

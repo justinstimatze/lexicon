@@ -1,0 +1,80 @@
+name: soft-attention-dilutes-each-input-symbol-to-one-over-n-influence
+type-in: structure
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1906.06755'
+  cite: Hahn, 'Theoretical Limitations of Self-Attention in Neural Sequence Models', TACL 8, 2020
+  date: 2019-06
+claim: In a soft-attention transformer with fixed depth and Lipschitz-continuous position-wise maps, exchanging one input symbol other than the last changes the final decoder activation by O(1/n) in the input length n, with constants set by the parameter norms; consequently, as n grows, next-symbol cross-entropy on PARITY converges to unigram chance level and on 2DYCK stays a constant epsilon > 0 above the optimum, however the model is trained.
+scope: Softmax attention (dot-product or additive) with a fixed number L of layers, ReLU-MLP position-wise maps with finite Lipschitz constant, bounded parameter matrices, and a Lipschitz prediction head; PARITY under the two-state generator of Sec. 6 and 2DYCK under the Skachkova et al. 2018 PCFG; bounds on accuracy are explicitly not claimed (footnote 3).
+falsifier: 'Train or construct a fixed-depth softmax transformer whose PARITY next-symbol cross-entropy stays bounded away from chance as n grows without bound, with parameter norms that do not grow with n and no non-Lipschitz components: a length-generalization sweep to lengths well past training, an afternoon on one GPU. A construction whose norms scale with n, or that uses layer normalization, sits outside the lemma''s hypotheses and does not refute it.'
+later:
+- 'Chiang, Cholak 2022, arXiv 2202.12172: an explicit PARITY transformer whose cross-entropy decays toward chance with length as Lemma 5 predicts, and layer normalization as the escape from the Lipschitz hypothesis'
+- 'Bhattamishra, Ahuja, Goyal 2020, arXiv 2009.11264: trained transformers fail to learn PARITY while learning some counter languages'
+bind_hints:
+- averaging over more inputs dilutes each one's influence
+- a smooth aggregator cannot be sensitive to one of many
+- prove the bound you can and measure the loss it constrains, not the one you wish it did
+agent-instruction: 'Recognize this when a fixed-depth model that pools over all positions with normalized weights is asked to react sharply to a single token: a lone negation, an unmatched bracket, one flipped bit. Softmax weights sum to one, so with attention logits bounded by the parameter norms each non-final position''s weight is at most about exp(2A)/(n-1); pushing that through L Lipschitz layers gives O(1/n) total influence for any one such position. Two inputs differing in one bit are mapped to nearly the same activation, a Lipschitz head cannot give them very different next-symbol distributions, so PARITY collapses to unigram chance and 2DYCK loses at least P0(1-p)log 2 on the choice between '')'' and '']''. Recurrent networks are the contrast: an RNN tracking parity flips its hidden state on one bit at any length. It stops applying when depth grows with n, when parameter norms scale with n, when position-wise maps are not Lipschitz (layer normalization is the known escape), or when
+  the exchanged symbol is the last one, which reaches the output through the skip connection. The paper proves a cross-entropy bound rather than an accuracy bound on purpose: an accuracy impossibility for Boolean formula evaluation would separate LTC0 from NC1, so the tractable target was chosen.'
+evokes:
+- lipschitz-continuity
+- softmax-saturation
+- one-over-n-influence
+- cross-entropy-lower-bound
+- unigram-chance-level
+- next-symbol-prediction
+- layer-normalization-escape
+- ltc0-versus-nc1
+- average-pooling-convolutions
+- skachkova-2dyck-pcfg
+lineage:
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 6, Lemma 5
+  quote: given, and let n be the input length. If we exchange one input symbol xi (i < n), then the change in (Sec. 6, Lemma 5)
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 6, Theorem 6
+  quote: to unigram chance level (PARITY), or is at least (Sec. 6, Theorem 6)
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 6, the recurrent contrast
+  quote: hidden state if a single input bit is flipped. (Sec. 6)
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 6, footnote 3
+  quote: Showing that soft attention transformers cannot achieve (Sec. 6, footnote 3)
+canonical-instances:
+- 'Lemma 5: exchanging one input symbol x_i with i < n changes the final activation by O(1/n), proven by induction over layers with the bound H^k C^(2k) D / n on the activation difference at every position j other than i (Sec. 6).'
+- 'Theorem 6, PARITY case: under the two-state generator that terminates with probability p after an even count of 1s and otherwise emits 0 or 1 equiprobably, next-symbol cross-entropy converges to unigram chance level as n grows (Sec. 6).'
+- 'Theorem 6, 2DYCK case: under the PCFG S -> (S)S or [S]S with probability p/2 each and S -> empty with probability 1 - p, the asymptotic cross-entropy exceeds the optimum by at least P0(1-p)log 2, the at-chance cost of choosing between the two closing brackets (Sec. 6).'
+- 'Footnote 3: an accuracy impossibility for soft attention on Boolean formula evaluation would separate the complexity classes LTC0 and NC1, which is why the paper bounds cross-entropy instead (Sec. 6).'
+critical-questions:
+- Are the position-wise maps Lipschitz, and are parameter norms held fixed as n grows? Layer normalization or norms that scale with length step outside the lemma's hypotheses.
+- Is the quantity being reported accuracy or cross-entropy? Lemma 5 bounds the change in activation, which constrains calibrated probabilities but leaves accuracy provably open.
+- Is the sensitive symbol the last one? The O(1/n) bound is for i < n; the final position feeds the output through the skip connection with O(1) influence.
+id: lex-6ajct
+binds:
+- lex-8pv2b
+- lex-yx7ym
+bind_detail:
+- id: lex-8pv2b
+  name: all-to-all-attention-trades-quadratic-cost-for-parallel-depth
+  tier: atomic
+  confidence: 0.82
+  why: The passage explains how all-to-all normalized attention dilutes any single token's influence to O(1/n), the core limitation the pattern names.
+  evidence: Softmax weights sum to one, so with attention logits bounded by the parameter norms each non-final position's weight is at most about exp(2A)/(n-1)
+  gate_rank: 12
+  passages: 1
+- id: lex-yx7ym
+  name: simple-local-deterministic-rules-can-be-computationally-universal
+  tier: atomic
+  confidence: 0.72
+  why: Hahn shows PARITY and 2DYCK—simple formal languages—are beyond fixed-depth transformers, implying simple rules can encode complexity unreachable by the architecture.
+  evidence: next-symbol cross-entropy on PARITY converges to unigram chance level and on 2DYCK stays a constant epsilon > 0 above the optimum, however the model is trained
+  gate_rank: 49
+  passages: 1

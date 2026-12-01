@@ -1,0 +1,81 @@
+id: lex-2x49b
+name: features-in-uniform-superposition-pack-into-uniform-polytopes
+type-in: structure
+type-out: structure
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2209.10652'
+  cite: Elhage et al., 'Toy Models of Superposition', Transformer Circuits Thread, Sept 2022
+  date: 2022-09
+claim: Features in superposition do not spread evenly through the hidden space but organize into specific geometric structures such as antipodal pairs, triangles, tetrahedra, pentagons and square antiprisms, so that per-feature dimensionality clusters at the simple fractions those uniform polytopes imply.
+scope: 'A toy model, and the result the authors themselves flag as most likely idiosyncratic to it: uniform superposition in the ReLU output model with n = 400 features and m = 30 hidden dimensions, all features independent, equally important and equally sparse, with feature dimensionality computed from W, which is only knowable because the features were synthesized. The non-uniform case is shown only as deformations of these configurations in a few small examples.'
+falsifier: Retrain the uniform n = 400, m = 30 model across a grid of sparsities and histogram per-feature dimensionality. If the values spread smoothly with no mass concentrated at 1/2, 2/3, 3/4, 2/5 and 3/8, the discrete geometric story is gone and only the aggregate compression claim survives. One training sweep plus a histogram.
+later:
+- 'Engels et al. 2024, ''Not All Language Model Features Are Linear'': irreducible multi-dimensional feature manifolds, such as circular day-of-week and month features, in real language models, which a points-on-a-sphere picture does not describe (unverified)'
+- 'Bricken et al. 2023, ''Towards Monosemanticity'': features recovered from a real transformer are reported without the clean polytope structure, which is the outcome this brick''s scope caveat anticipates (unverified)'
+bind_hints:
+- an efficient packing settles on a few symmetric arrangements rather than a continuum
+- the symmetry of the constraint dictates the shape of the solution
+- a smooth-looking average can hide discrete states underneath
+- separate the pieces that must not interfere into independent subspaces
+binds:
+- lex-9w2e9
+- lex-w7fxz
+- lex-xrbzz
+agent-instruction: 'Hold this one loosely, because the paper''s own hedge is that it is too elegant to be true and may be partly an artifact of the toy setup. When all features are equally important and equally sparse, the model does not distribute them evenly over the hidden space; it places them at the vertices of specific symmetric polytopes, so each feature ends up owning a simple fraction of a dimension, a half for an antipodal pair, two thirds for a triangle, three quarters for a tetrahedron. The mechanism offered is that uniform features reduce the packing to a generalized Thomson problem, whose low-energy solutions are the uniform polytopes, often built as products of smaller ones sitting in orthogonal subspaces so that they cannot interfere across factors. What it predicts is discreteness rather than any particular shape: dimensionality should cluster at a few fractions, and changing one feature''s sparsity should deform a configuration until it snaps to a different one. Real features
+  are neither uniform nor independent, so treat the discreteness as the testable part and the specific polytopes as local to this model.'
+evokes:
+- uniform-polytopes
+- thomson-problem
+- antipodal-pairs
+- tetrahedron
+- pentagon
+- square-antiprism
+- tegum-product
+- feature-dimensionality
+- fractional-quantum-hall-analogy
+- too-elegant-to-be-true
+lineage:
+- source: primary
+  text: elhage-2022-toy-models-superposition
+  citation: Elhage et al. 2022, 'Key Results From Our Toy Models'
+  quote: Superposition organizes features into geometric structures such as digons, triangles, pentagons, and tetrahedrons.
+- source: primary
+  text: elhage-2022-toy-models-superposition
+  citation: Elhage et al. 2022, section 'The Geometry of Superposition', 'Why These Geometric Structures?'
+  quote: 'In the previous diagram, we found that there are distinct lines corresponding to dimensionality of: ¾ (tetrahedron), ⅔ (triangle), ½ (antipodal pair), ⅖ (pentagon), ⅜ (square antiprism), and 0 (feature not learned).'
+canonical-instances:
+- 'n = 400 features in m = 30 hidden dimensions with uniform importance and sparsity: the dimensions-per-feature curve is sticky at 1 and at 1/2, and the 1/2 point corresponds to features arranged in exact antipodal pairs, two per hidden dimension.'
+- 'The same run broken out per feature: dimensionalities cluster on distinct lines at 3/4 (tetrahedron), 2/3 (triangle), 1/2 (antipodal pair), 2/5 (pentagon), 3/8 (square antiprism) and 0 (not learned), several of which are known Thomson problem solutions.'
+- Five features in two dimensions at importance 1 and activation density 0.05 give a regular pentagon; making one feature denser pushes the others away and making it sparser pulls them in, until at sufficient sparsity the pentagon collapses into a pair of digons.
+critical-questions:
+- Are the features actually uniform in importance and sparsity? The clean polytopes are a uniform-superposition result, and the paper says openly that it is far from a comprehensive theory of the non-uniform case.
+- Is anything downstream depending on the exact geometry, or only on the fact that features are non-orthogonal? The paper's own hedge is that the geometry is the part least likely to survive contact with real models.
+- Would this even be measurable without ground-truth features? Feature dimensionality is computed from W, which is available here only because the features were synthesized rather than discovered.
+bind_detail:
+- id: lex-9w2e9
+  name: weak-assumptions-buy-agreement-strong-ones-buy-specificity
+  tier: atomic
+  confidence: 0.78
+  why: The passage separates what follows from minimal assumptions (discreteness) from what needs extra assumptions (specific polytope shapes), precisely the weak-vs-strong assumption split.
+  evidence: treat the discreteness as the testable part and the specific polytopes as local to this model
+  gate_rank: 44
+  passages: 1
+- id: lex-w7fxz
+  name: more-items-than-containers-forces-multiplicity-in-at-least-one
+  tier: atomic
+  confidence: 0.72
+  why: More features than dimensions forces multiple features per dimension, a pigeonhole-type structural argument about containers and items.
+  evidence: Features in superposition do not spread evenly through the hidden space but organize into specific geometric structures such as antipodal pairs, triangles, tetrahedra, pentagons and square antiprisms, so that per-feature dimensionality clusters at the simple fractions those uniform polytopes imply.
+  gate_rank: 5
+  passages: 2
+- id: lex-xrbzz
+  name: architecture-matched-to-problem-symmetry-collapses-stalled-domain
+  tier: atomic
+  confidence: 0.67
+  why: The model's symmetric architecture matches the uniform-feature symmetry, collapsing the packing problem to known geometric solutions.
+  evidence: uniform features reduce the packing to a generalized Thomson problem, whose low-energy solutions are the uniform polytopes, often built as products of smaller ones sitting in orthogonal subspaces
+  gate_rank: 12
+  passages: 1

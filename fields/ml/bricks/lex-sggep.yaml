@@ -1,0 +1,87 @@
+name: finite-littlestone-dimension-iff-no-embedded-thresholds
+type-in: structure
+type-out: typology
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1806.00949'
+  cite: Alon, Livni, Malliaris, Moran, 'Private PAC learning implies finite Littlestone dimension', STOC 2019
+  date: 2018-06
+claim: 'A hypothesis class has finite Littlestone dimension if and only if it does not contain arbitrarily long threshold chains, quantitatively: Ldim(H) ≥ d implies H contains ⌊log d⌋ thresholds, and H containing d thresholds implies Ldim(H) ≥ ⌊log d⌋. This is Shelah''s unstable formula theorem translated: Littlestone dimension is Shelah''s 2-rank and the model-theoretic order property is the threshold pattern.'
+scope: Theorem 3, for any binary class H ⊆ {±1}^X, where 'contains k thresholds' means there are x_1..x_k and h_1..h_k in H with h_i(x_j) = 1 iff i ≤ j. Attributed to Shelah 1978 (qualitative) and Hodges 1997 (quantitative), with the identification of Littlestone dimension and 2-rank credited to Chase and Freitag 2018; the paper supplies its own combinatorial proof in Appendix B. The logarithmic loss in each direction is part of the statement.
+falsifier: Exhibit a class with Littlestone dimension at least d and fewer than ⌊log d⌋ embedded thresholds, or a class with d thresholds and Littlestone dimension below ⌊log d⌋. Either is a finite object one could search for by computer at small d in an afternoon; the Appendix B proof (two pages, an induction plus a red-blue subtree lemma) says the search comes back empty.
+bind_hints:
+- the same invariant discovered independently in two fields under different names
+- an obstruction characterized by its minimal forbidden substructure
+- 'a dichotomy: either the structure is tame or it embeds one canonical wild pattern'
+- a correspondence that holds only up to a logarithm in each direction
+agent-instruction: 'Use this when a complexity measure is hard to bound directly but easy to recognize through a forbidden pattern. The theorem is a dichotomy: either a class has bounded Littlestone dimension (it is ''stable'' in the model theorist''s sense) or it contains a long chain of thresholds, an ordered sequence of points and hypotheses where each hypothesis flips from -1 to +1 exactly one step later than the previous one. In one direction the mechanism is binary search: 2^t thresholds let you build a shattered tree of depth t by placing the middle threshold at the root and recursing. In the other it is a two-colouring of a deep shattered tree by one hypothesis''s labels, a monochromatic-subtree lemma, and induction. The practical move: to show a class cannot be learned in some regime, look for the threshold chain inside it rather than computing its dimension; to show it can, show thresholds cannot embed. Two cautions. The correspondence loses a logarithm each way, so Littlestone
+  dimension and the number of embedded thresholds are equivalent up to exponentiation, not equal. And the same invariant carries two names in two fields; the NIP/VC-dimension analogue (Laskowski 1992) is a different theorem about a weaker parameter, so do not swap stability for NIP.'
+evokes:
+- shelah-unstable-formula-theorem
+- order-property
+- stable-theories
+- shelah-2-rank
+- chase-freitag-model-theory-and-machine-learning
+- nip-theories-and-vc-dimension
+- laskowski-1992
+- threshold-chain
+- hodges-shorter-model-theory
+- forbidden-substructure
+lineage:
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Sec. 1.1
+  quote: this follows from a seminal result in model theory by Shelah [1978]. (Sec. 1.1)
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Sec. 3.1
+  quote: Recently, Chase and Freitag [2018] noticed that the Littlestone dimension coincides with a model-theoretic measure of complexity, Shelah's 2-rank. (Sec. 3.1)
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Sec. 3.1
+  quote: The order property corresponds naturally to the concept of thresholds. (Sec. 3.1)
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Sec. 3.1
+  quote: In the context of model theory, Theorem 3 is used to establish an equivalence between finite Littlestone dimension and stable theories. (Sec. 3.1)
+canonical-instances:
+- 'Theorem 3: if Ldim(H) ≥ d then H contains ⌊log d⌋ thresholds; if H contains d thresholds then Ldim(H) ≥ ⌊log d⌋ (Sec. 3.1, proved in Appendix B).'
+- 'Appendix B, easy direction: given 2^t thresholds h_0..h_{2^t - 1} on points x_0..x_{2^t - 2}, the binary-search tree of height t with root labelled x_{2^{t-1} - 1} is shattered, each h_i leading to the i-th leaf from the right.'
+- 'Appendix B, hard direction: from a shattered tree of height 2^{t+1} - 1, colour each internal vertex red if a fixed h labels its point 1 and blue otherwise; Lemma 16 gives a monochromatic subtree of height 2^t, and induction extracts t + 2 thresholds.'
+- 'Sec. 3.1 remark: the NIP/VC-dimension analogue of this stability/Littlestone connection, observed by Laskowski 1992, earlier produced compression-scheme results (Livni and Simon 2013) and polynomial VC bounds for sigmoidal networks (Karpinski and Macintyre 1997).'
+critical-questions:
+- Which direction of the logarithmic loss are you relying on? d thresholds guarantee only Littlestone dimension ⌊log d⌋, so a chain of length 8 certifies dimension 3, not 8.
+- Is the pattern you found a threshold chain, with h_i(x_j) = 1 exactly when i ≤ j on one common point sequence, or merely nested hypotheses? Nesting alone does not give the order property.
+- Are you conflating stability (Littlestone dimension, 2-rank) with NIP (VC dimension)? Every stable class is NIP but not conversely; thresholds are the standard NIP-but-unstable example.
+id: lex-sggep
+binds:
+- lex-xcaqj
+- lex-jkpj6
+- lex-eehjz
+bind_detail:
+- id: lex-xcaqj
+  name: generalization-then-instantiation
+  tier: atomic
+  confidence: 0.72
+  why: The passage solves a learning-theory problem by importing the general model-theoretic solution (Shelah's theorem) then instantiating it in the PAC-learning setting.
+  evidence: 'This is Shelah''s unstable formula theorem translated: Littlestone dimension is Shelah''s 2-rank and the model-theoretic order property is the threshold pattern.'
+  gate_rank: 32
+  passages: 1
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.72
+  why: The passage explicitly marks the polynomial-vs-exponential gap as the key qualitative boundary between equivalence and equality in the complexity correspondence.
+  evidence: the correspondence loses a logarithm each way, so Littlestone dimension and the number of embedded thresholds are equivalent up to exponentiation, not equal
+  gate_rank: 1
+  passages: 1
+- id: lex-eehjz
+  name: assuming-the-opposite-leads-to-contradiction-establishes-the-claim
+  tier: atomic
+  confidence: 0.68
+  why: The proof in one direction constructs a shattered tree by recursive halving, instantiating a direct constructive argument rather than contradiction, while the other direction uses induction — together these are distinct proof shapes surfaced explicitly.
+  evidence: 'In one direction the mechanism is binary search: 2^t thresholds let you build a shattered tree of depth t by placing the middle threshold at the root and recursing'
+  gate_rank: 35
+  passages: 1

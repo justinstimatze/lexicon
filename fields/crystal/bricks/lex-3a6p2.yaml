@@ -1,0 +1,81 @@
+name: a-refused-crystallize-run-demonstrates-the-gate-not-a-failure
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: README.md
+  cite: crystal, README.md, 'Try it (30 seconds, no API key)'
+  date: 2026-06
+claim: Running crystal's crystallize lifecycle against a nondeterministic-output command (git status) causes the run to REFUSE promotion rather than silently shipping an unreliable artifact, while pointing the same lifecycle at a stable-output command (a --version flag or a fixed query) instead is described as reaching PROMOTE and writing a deployable artifact — the refusal on the nondeterministic case is presented as the gate correctly working, not a bug in the demo.
+scope: Describes the one worked example given in the README's 'Try it' section, run as `go run . crystallize --home ~ --match "git status"` as of the 2026-06 README; this is the shipped no-LLM-in-the-loop lifecycle (scan, propose, gate-on-determinism, serve holdout, demote-on-drift), demonstrated concretely on exactly one refusing case, with the promoting case described but not walked through in this source.
+falsifier: Run `crystallize --match` against a command whose output is provably stable across invocations (e.g. a pinned --version flag) and check whether it actually reaches PROMOTE and writes a deployable artifact as described, rather than refusing or erroring for an unrelated reason — if the promoting path doesn't behave as described, the demo's implied symmetry (refuse-on-nondeterministic / promote-on-deterministic) doesn't hold.
+open_question: The README states plainly that 'a more compelling, end-to-end demo is on the roadmap' — the shipped example only demonstrates the refusal path; the promote-and-deploy path for a genuinely stable command is asserted, not walked through step by step, in this source.
+bind_hints:
+- a system correctly refusing to act is evidence the check works, not evidence the demo failed
+- picking a deliberately-failing example to demonstrate a gate's honesty, rather than only showing the success path
+- a loud, visible refusal beats a silent pass when the underlying property can't be confirmed
+agent-instruction: 'Recognize this when evaluating whether a gate or check is working: a refusal on an input that genuinely fails the check''s own stated condition is a positive result for the gate, not a negative result for the demo — don''t read ''it didn''t produce an artifact'' as failure without first checking whether the input actually satisfied the precondition (here, output determinism). Use a known-failing case deliberately when demonstrating a gate, so a reader can see the refusal path with their own eyes rather than trusting a description of it. Stops applying once the system refuses on inputs that DO satisfy its own stated condition — that''s a real false-negative, not the gate working as intended.'
+evokes:
+- crystallize-lifecycle
+- deterministic-output-gate
+- PROMOTE-vs-REFUSE
+- loud-refusal-is-the-feature
+- git-status-nondeterminism
+- fail-loud
+- holdout-and-demote
+lineage:
+- source: primary
+  text: crystal-readme
+  citation: crystal, README.md, 'Try it (30 seconds, no API key)'
+  quote: '`git status` output depends on working-tree state, so this example **REFUSES** — that''s the gate working, not a failure.'
+- source: primary
+  text: crystal-readme
+  citation: crystal, README.md, 'Try it (30 seconds, no API key)'
+  quote: Point `--match` at a stable-output command (a `--version`, a fixed query) to see a PROMOTE write a deployable artifact. The loud refusal is the feature.
+canonical-instances:
+- '`go run . crystallize --home ~ --match "git status"` REFUSES because git status output depends on working-tree state.'
+- The README names a `--version` flag and 'a fixed query' as examples of stable-output commands that would instead reach PROMOTE.
+critical-questions:
+- Is a --version flag's output actually guaranteed stable across the environments crystal would run in (different installed versions, build flags), or could this example also refuse for a reason the README doesn't anticipate?
+- Does the demo's binary REFUSE/PROMOTE outcome generalize past the one shown case, or is there a third outcome (an ambiguous/ERR verdict) for borderline-deterministic commands that this source doesn't demonstrate?
+id: lex-3a6p2
+binds:
+- lex-33p2a
+- lex-hesjt
+- lex-evgxm
+- lex-8vcfb
+bind_detail:
+- id: lex-33p2a
+  name: demonstration-over-argument-as-conviction-vector
+  tier: atomic
+  confidence: 0.82
+  why: The passage uses observed run behavior — REFUSE vs PROMOTE — as the convincing demonstration that the gate works, not an argument.
+  evidence: the refusal on the nondeterministic case is presented as the gate correctly working, not a bug in the demo
+  gate_rank: 43
+  passages: 1
+- id: lex-hesjt
+  name: defeasibility-attach
+  tier: atomic
+  confidence: 0.82
+  why: The passage explicitly names the defeater that would retract the conclusion that a refusal is a positive result.
+  evidence: Stops applying once the system refuses on inputs that DO satisfy its own stated condition — that's a real false-negative, not the gate working as intended.
+  gate_rank: 45
+  passages: 1
+- id: lex-evgxm
+  name: verify-the-presupposition-before-building-on-it
+  tier: atomic
+  confidence: 0.78
+  why: The passage instructs verifying the presupposition (input satisfies precondition) before judging the outcome as failure.
+  evidence: don't read 'it didn't produce an artifact' as failure without first checking whether the input actually satisfied the precondition
+  gate_rank: 8
+  passages: 1
+- id: lex-8vcfb
+  name: absence-of-expected-event-as-positive-evidence
+  tier: atomic
+  confidence: 0.72
+  why: A non-occurrence (no artifact produced) is reframed as positive evidence that the gate is functioning correctly, not absence of success.
+  evidence: a refusal on an input that genuinely fails the check's own stated condition is a positive result for the gate, not a negative result for the demo
+  gate_rank: 9
+  passages: 1

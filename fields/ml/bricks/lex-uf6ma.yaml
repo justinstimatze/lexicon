@@ -1,0 +1,63 @@
+id: lex-uf6ma
+name: minimum-norm-implicit-bias-does-not-predict-generalization
+type-in: claim
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1611.03530'
+  cite: Zhang, Bengio, Hardt, Recht, Vinyals, 'Understanding deep learning requires rethinking generalization', ICLR 2017
+  date: 2016-11
+claim: Stochastic gradient descent from a zero initialization converges to the minimum l2-norm interpolant for linear models, which generalizes well with no regularization at all, yet the norm of that solution is not predictive of test error, so implicit regularization by minimum norm is only a small piece of the story.
+scope: Shown for linear and kernel models where the exact minimum-norm interpolant can be computed, namely solving the n by n Gram system K alpha equals y on MNIST and CIFAR10 with various preprocessings; the argument for why SGD lands there depends on starting from zero and on the update lying in the span of the data, and it is not carried over to nonlinear network training.
+falsifier: Solve the kernel system on MNIST or a CIFAR10 subset under several preprocessings, record the l2 norm of each minimum-norm solution alongside its test error, and observe the norm ordering tracking the error ordering. A workstation solve plus a norm computation, hours.
+later:
+- 'Belkin, Ma, Mandal 2018, ICML: kernel methods interpolate noisy data and still generalize, pushing the same puzzle into a setting with full theory'
+- 'Soudry, Hoffer, Nacson, Gunasekar, Srebro 2018, JMLR: gradient descent on separable data converges in direction to the max-margin solution, a sharper implicit bias than minimum norm'
+- 'Bartlett, Long, Lugosi, Tsigler 2020, PNAS: conditions under which minimum-norm interpolation in linear regression is benign'
+bind_hints:
+- a quantity that moves the wrong way across two cases is not the operating variable
+- test a proposed explanation where it is easy to measure before trusting it where it is not
+- the simplest model that still shows the puzzle is where to run the check
+- a mechanism that is real can still fail to be the predictor you wanted
+binds:
+- lex-n8w7m
+agent-instruction: 'Use this when someone explains deep generalization by saying the optimizer implicitly prefers simple solutions. The paper grants the first half: for linear models started at zero, SGD updates lie in the span of the data, so an interpolating solution must be the minimum l2-norm one, and that solution generalizes well on real benchmarks with no explicit regularization. Then it breaks the second half by measuring the norm directly: wavelet preprocessing on MNIST nearly doubles the norm of the minimum-norm solution while halving the test error. The lesson is that identifying an implicit bias is not the same as finding a quantity that ranks solutions by how well they generalize, and that changing the representation can dominate whatever the norm is doing. It is a result about linear and kernel models, so treat any extension to deep networks as an analogy rather than a demonstration.'
+evokes:
+- implicit-regularization
+- minimum-norm-solution
+- kernel-trick
+- gram-matrix
+- interpolation
+- gaussian-kernel
+- gabor-wavelet-preprocessing
+- appeal-to-linear-models
+- norm-based-capacity
+lineage:
+- source: primary
+  text: zhang-2017-rethinking-generalization
+  citation: 'Zhang et al., ICLR 2017, Section 5 ''Implicit regularization: an appeal to linear models'''
+  quote: Unfortunately, this notion of minimum norm is not predictive of generalization performance.
+- source: primary
+  text: zhang-2017-rethinking-generalization
+  citation: Zhang et al., ICLR 2017, Section 5, on solving the kernel system
+  quote: Quite surprisingly, fitting the training labels exactly yields excellent performance for convex models.
+canonical-instances:
+- Solving the kernel system on raw MNIST with no preprocessing and no regularization gives 1.2 percent test error; adding a Gabor wavelet transform first drops it to 0.6 percent, and adding regularization improves neither model (Section 5, Table 3).
+- The l2 norm of the minimum-norm MNIST solution is about 220 with no preprocessing and about 390 with wavelet preprocessing, so the norm rises by roughly three quarters while the test error halves (Section 5).
+- A Gaussian kernel on raw CIFAR10 pixels with no regularization gives 46 percent test error; preprocessing with a random 32,000-filter convolutional net drops it to 17 percent, and adding l2 regularization to that gives 15 percent (Section 5, Table 3).
+- The MNIST Gram matrix needs 30GB in memory and the system solves in under 3 minutes on a 24-core workstation with 256GB of RAM through a conventional LAPACK call (Section 5).
+critical-questions:
+- Is the setting one where the minimum-norm characterization actually holds, meaning a linear model started at zero with updates in the span of the data, or is it being asserted of a deep network by analogy?
+- Is the representation being held fixed across the comparison? Changing preprocessing moved test error more than the norm did, in the opposite direction.
+- Is the argument aimed at whether an implicit bias exists, which the paper accepts, or at whether the norm ranks solutions by generalization, which the paper denies?
+bind_detail:
+- id: lex-n8w7m
+  name: robust-graded-effect-does-not-specify-its-underlying-mechanism
+  tier: atomic
+  confidence: 0.82
+  why: The passage warns that a reliably-measured effect (minimum-norm bias) doesn't specify the mechanism linking it to generalization performance.
+  evidence: identifying an implicit bias is not the same as finding a quantity that ranks solutions by how well they generalize
+  gate_rank: 7
+  passages: 2

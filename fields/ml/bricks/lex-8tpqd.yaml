@@ -1,0 +1,93 @@
+id: lex-8tpqd
+name: the-majority-claim-is-correlational-only-for-large-models-with-mlps
+type-in: claim
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2209.11895'
+  cite: Olsson, Elhage, Nanda et al., 'In-context Learning and Induction Heads', Transformer Circuits Thread, 2022
+  date: 2022-09
+claim: The authors state that their evidence is strong and causal only for small attention-only models, that for large models with MLPs it is mainly correlational and could be confounded, and that the larger the model the harder it is to establish that induction heads account for the actual majority of in-context learning.
+scope: 'The paper''s own grading of its six arguments, argument by argument and regime by regime: ablations exist only for small models, the architectural intervention is graded Weak for large models, the generality examples in the 40-layer 13B model are graded only Plausibility, and the extrapolation from small to large is graded Analogy. The strong small-model case and the hedged large-model case rest on different evidence, not on the same evidence at different strengths.'
+falsifier: 'Run pattern-preserving ablations of the high-copying, high-prefix-matching heads in an open multi-billion-parameter model with MLPs and measure the in-context learning score: a large drop is exactly the direct causal evidence the paper says it lacks at that scale, and retires the hedge; a small drop with other composition heads carrying the score kills the extrapolation instead.'
+later:
+- 'von Oswald, Niklasson, Randazzo, Sacramento, Mordvintsev, Zhmoginov, Vladymyrov 2023, ''Transformers learn in-context by gradient descent'', ICML 2023: a competing mechanistic account of in-context learning that the induction-head story does not subsume'
+- 'Singh et al. 2023, ''The Transient Nature of Emergent In-Context Learning in Transformers'', NeurIPS 2023: evidence that the mechanism carrying in-context learning can change later in training, which is one of the paper''s own stated worries'
+bind_hints:
+- grade the evidence separately for each regime the claim covers
+- an extrapolation across scale is an assumption, not a result
+- name the alternative that would explain the same data
+- the headline sentence is usually stated at the strength of its best case, not its weakest
+binds:
+- lex-n3ayj
+- lex-zjmt6
+- lex-6pd48
+- lex-vgfgh
+agent-instruction: 'Apply this whenever the induction-head result is cited as settled for frontier models. The paper''s title claim is presented as preliminary and indirect, and its own summary table splits by regime: strong causal evidence for small attention-only models, medium causal once MLPs are added, and medium correlational for large models. The reason is structural rather than rhetorical - the ablations that carry the causal weight were never run above the small models, because their cost grows faster than model size. The authors name the alternative themselves: larger models can afford many more composition heads, and if those all form during the same phase change, non-induction heads could together account for more of the improvement. Treat the small-model result as established and the large-model version as an open extrapolation, and do not let a citation of the paper carry the strong reading into the weak regime.'
+evokes:
+- preliminary-and-indirect-evidence
+- correlational-evidence
+- evidence-grading-table
+- extrapolation-from-small-models
+- composition-heads
+- confounded
+- mesa-optimization
+- circumstantial-case
+- transformer-circuits-thread
+lineage:
+- source: primary
+  text: olsson-2022-induction-heads
+  citation: Olsson et al., Transformer Circuits Thread 2022, abstract
+  quote: For small attention-only models, we present strong, causal evidence; for larger models with MLPs, we present correlational evidence.
+- source: primary
+  text: olsson-2022-induction-heads
+  citation: Olsson et al., Transformer Circuits Thread 2022, Summary of Evidence for Sub-Claims
+  quote: However, the larger the models get, the harder it is to establish that induction heads account for the actual majority of in-context learning.
+- source: primary
+  text: olsson-2022-induction-heads
+  citation: Olsson et al., Transformer Circuits Thread 2022, Argument 6, alternative hypothesis
+  quote: non-induction composition heads could together account for more of the phase change and in-context learning improvement than induction heads do.
+canonical-instances:
+- The summary table grades 'contributes majority' as Strong, Causal for small attention-only models, Medium, Causal for small models with MLPs, and Medium, Correlational for large models (Summary of Evidence for Sub-Claims).
+- 'Per-argument grades fall off with scale in the same way: Argument 2 is Medium, Interventional for small models and Weak, Interventional for large; Argument 4 is graded Plausibility; Argument 6 is graded Analogy.'
+- No ablations were run on the full-scale models, and the paper says so directly in Argument 3 and again in the Appendix's data-collection section.
+- The confound the authors flag for Argument 1 is a shared latent variable, for instance the phase change being the point at which the model learns to compose layers through the residual stream, enabling induction heads and other mechanisms at once (Argument 1, Assessing the Evidence).
+critical-questions:
+- Which regime is the citation being used for? The paper's strong sentence and its hedged sentence are about different model classes.
+- Has anyone since run head ablations at scale? The hedge stands until direct causal evidence exists for large models with MLPs, and the answer changes what the citation supports.
+- Is 'in-context learning' here the loss-difference measure or few-shot task performance? The paper studies the first and says so; a claim transferred to the second is not the claim it tested.
+bind_detail:
+- id: lex-n3ayj
+  name: refuse-to-fill-evidence-gaps-with-untested-speculation
+  tier: atomic
+  confidence: 0.87
+  why: The passage explicitly instructs treating the gap in large-model evidence as a genuine gap rather than filling it with the small-model result.
+  evidence: Treat the small-model result as established and the large-model version as an open extrapolation, and do not let a citation of the paper carry the strong reading into the weak regime.
+  gate_rank: 22
+  passages: 1
+- id: lex-zjmt6
+  name: replication-failure-tracking-a-known-structural-difference-validates-both-findings
+  tier: atomic
+  confidence: 0.82
+  why: The causal finding holds for small models but weakens for large models with MLPs — a known structural difference tracking the replication limit.
+  evidence: strong and causal only for small attention-only models, that for large models with MLPs it is mainly correlational and could be confounded
+  gate_rank: 44
+  passages: 1
+- id: lex-6pd48
+  name: intervention-and-observation-induce-different-distributions
+  tier: atomic
+  confidence: 0.82
+  why: The passage distinguishes causal ablation evidence (intervention) from correlational evidence (observation), noting the two support different strength claims.
+  evidence: the ablations that carry the causal weight were never run above the small models, because their cost grows faster than model size
+  gate_rank: 14
+  passages: 1
+- id: lex-vgfgh
+  name: causal-cognition-stratifies-into-association-intervention-and-counterfactual-as-distinct-question-classes
+  tier: atomic
+  confidence: 0.72
+  why: The passage explicitly stratifies evidence into causal vs. correlational levels, instantiating Pearl's hierarchy of association versus intervention.
+  evidence: their evidence is strong and causal only for small attention-only models, that for large models with MLPs it is mainly correlational
+  gate_rank: 3
+  passages: 2

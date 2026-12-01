@@ -1,0 +1,77 @@
+name: product-over-relevant-weights-bounds-promotions-and-total-mass-bounds-eliminations
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: doi:10.1007/BF00116827
+  cite: 'Littlestone, ''Learning Quickly When Irrelevant Attributes Abound: A New Linear-threshold Algorithm'', Machine Learning 2, 1988'
+  date: 1988-04
+claim: 'WINNOW1''s mistake bound is the sum of two counts bounded by two separate potentials. The number of promotions u is at most k(log_α θ + 1) using only the k relevant attributes: every promotion multiplies the product of their weights by at least α, the product starts at 1 and is untouched by eliminations, and no weight ever exceeds αθ. The number of eliminations v is at most n/θ + (α − 1)u using only the total weight mass: it starts at n, each promotion adds at most (α − 1)θ, each elimination removes at least θ, and it can never go negative. The number of relevant literals k appears only in the product lemma; the number of attributes n appears only in the mass lemma.'
+scope: Lemmas 3, 4, 5 and the proof of Theorem 7, for WINNOW1 on monotone disjunctions with weights initialized to 1, threshold θ > 1/α, and weights changed only on mistakes and only for active attributes. The WINNOW2 proof (Lemmas 7 to 9) runs the same two-potential argument with the weighted log-sum Σ μ_i log w_i in place of the product and demotion (divide by α) in place of elimination; the same structure yields its 1/δ² dependence on the separation.
+falsifier: 'A two-page check on the invariants: exhibit a promotion step in which no relevant weight is multiplied (impossible if the target is a disjunction, since a promotion happens only when the target is 1, so some relevant attribute is active), or an elimination that lowers the total mass by less than θ (impossible, since elimination happens only when the active mass exceeds θ). Or run WINNOW1 on a monotone disjunction and count more than k(log_α θ + 1) promotions on some sequence; a short script.'
+bind_hints:
+- a potential that moves in only one direction on each kind of error
+- track one quantity over the relevant few and a different one over the whole
+- a cap on how far any single component can rise limits how often it can rise
+- split the failures into two types and bound each with its own invariant
+agent-instruction: 'Use this when you need to bound how many corrections a multiplicative-update rule can make, or when you want to see why the update is multiplicative rather than additive. There are two invariants. The product of the relevant weights only ever goes up, by at least a factor α per promotion, and is capped because no single weight can exceed αθ (a weight is only multiplied when the active sum containing it is at most θ); that bounds promotions by k times the number of multiplications a weight can take before the cap. The total mass of all weights goes down by at least θ on every elimination, up by at most (α − 1)θ on every promotion, and cannot go negative; that bounds eliminations by n/θ plus a multiple of promotions. Under additive updates a relevant weight climbs linearly, so the number of steps to reach the threshold is proportional to it rather than to its logarithm, and the cap does no work. The argument stops holding once a weight can be pushed to a floor it cannot
+  leave, which is why WINNOW1 is not robust to label errors: a zeroed weight leaves the product forever. It bounds counts of update events, not which weights end large; attributes that always co-occur stay tied.'
+evokes:
+- potential-function-argument
+- promotion-step
+- elimination-step
+- demotion-step
+- weight-cap-alpha-theta
+- lemma-3-lemma-4-lemma-5
+- log-weight-potential
+- multiplicative-weights
+- weighted-majority-precursor
+- exponentiated-gradient-precursor
+- sum-versus-product-invariant
+- amortized-analysis
+lineage:
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 5, Algorithm 3 (WINNOW1)
+  quote: The weights are changed only if the learner makes a mistake, and then only the weights corresponding to non-zero xi are changed. (Sec. 5)
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 5, after Lemma 5
+  quote: Note that only the last of these lemmas depends on the form of the target function and it is only there that k appears. (Sec. 5)
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 7 Conclusion
+  quote: 'Finally, when the input data to the learner contains errors, WINNOW1 is not robust: if a weight is mistakenly set to zero, the mistake will never be undone. (Sec. 7)'
+canonical-instances:
+- 'Lemma 3: after u promotions and v eliminations, v ≤ n/θ + (α − 1)u, from 0 ≤ Σ w_i ≤ n + (α − 1)θu − θv (Sec. 5).'
+- 'Lemma 4: every weight satisfies w_i ≤ αθ, because a weight is only multiplied in a trial where the active sum, which includes it, is at most θ (Sec. 5).'
+- 'Lemma 5: after u promotions there is a relevant index i with log_α w_i ≥ u/k, because the product over the k relevant weights starts at 1, is unchanged by eliminations, and gains a factor of at least α per promotion (Sec. 5).'
+- The proof of Theorem 7 combining Lemmas 4 and 5 into u ≤ k(log_α θ + 1), then Lemma 3 into v ≤ n/θ + (α − 1)k(log_α θ + 1), and adding (Sec. 5).
+- 'Lemma 9 for WINNOW2: after u promotions and v demotions some weight has log w_i ≥ (u − (1 − δ)v) log α / Σ μ_i, the log-weighted analogue of the product argument (Sec. 5).'
+critical-questions:
+- Which quantity is your monotone potential, and what caps it? Without a cap on each relevant weight the product argument gives no bound at all.
+- Does each kind of mistake move only one potential in a known direction, or does some update move a potential both ways so the accounting leaks?
+- Can a weight be driven to a floor it cannot leave? If so the bound holds only for noiseless data, and the WINNOW2 demotion rule is the fix.
+id: lex-kmp4g
+binds:
+- lex-yg484
+- lex-jkpj6
+bind_detail:
+- id: lex-yg484
+  name: multiplicative-decomposition
+  tier: atomic
+  confidence: 0.82
+  why: The passage analyzes a multiplicative decomposition where the product of relevant weights drives the bound on promotions, exemplifying chain/multiplicative structure.
+  evidence: The product of the relevant weights only ever goes up, by at least a factor α per promotion, and is capped because no single weight can exceed αθ
+  gate_rank: 13
+  passages: 1
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.72
+  why: The passage contrasts multiplicative (logarithmic) vs additive (linear) scaling to show a qualitative tractability difference in mistake bounds.
+  evidence: Under additive updates a relevant weight climbs linearly, so the number of steps to reach the threshold is proportional to it rather than to its logarithm
+  gate_rank: 23
+  passages: 1

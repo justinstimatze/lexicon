@@ -1,0 +1,71 @@
+name: repeated-manual-threshold-tuning-is-itself-a-stop-condition
+type-in: state
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: PROJECT_BRIEF.md
+  cite: crystal, 'Hybrid Loop Crystallization Engine — Project Brief' (original charter, superseded in part by docs/THESIS.md)
+  date: 2026-06
+claim: 'Among the four listed conditions for stopping and rethinking the whole project, one measures the operator''s own recurring workload rather than the artifact''s behavior: needing to manually retune eval thresholds more than once a week counts as confirming an ''accessibility/complexity gap,'' on the same list as the eval harness missing a regression or a hook silently failing for over 24 hours.'
+scope: One of four MVP 'failure thresholds' stated in the 2026-06 project brief as a design-time stop condition, before the project had been run; 'more than once per week' and 'accessibility/complexity gap' are not independently defined elsewhere in this document.
+falsifier: Find a build log or later doc showing eval thresholds were in fact retuned more than once in some week without the project being paused to rethink — that would show the stated stop condition wasn't actually honored as a trigger.
+open_question: The brief names the trigger and its label ('accessibility/complexity gap confirmed') but doesn't say what changes once that gap is confirmed — the section's own name for the response, 'stop and rethink,' is left unspecified beyond naming the four triggers themselves. Not resolved further in this document.
+bind_hints:
+- treating your own repeated hands-on intervention as evidence against the system's design, not just as evidence the system needs a tweak
+- putting an operator-workload metric in the same list as artifact-behavior metrics, so a human bottleneck counts as a system failure the same way a wrong output does
+- how often a fix has to be reapplied is itself data about whether the thing being fixed is fixable at all
+agent-instruction: Recognize this when a system is supposed to run with reduced supervision and its plan includes explicit stop conditions — check whether those conditions include anything about how often a human has to intervene, not just whether the automated output looks correct. A support burden that recurs on a schedule (weekly, daily) is itself a signal that the automation hasn't actually reduced the judgment required, even on the days its output looks fine. It stops applying once the intervention frequency is just normal maintenance for a mature system rather than a sign the automation's core assumptions don't hold — the brief doesn't say where that line falls.
+evokes:
+- accessibility-complexity-gap
+- operator-workload-as-signal
+- manual-retuning-frequency
+- stop-and-rethink-threshold
+- maintenance-burden-diagnostic
+- four-failure-thresholds
+lineage:
+- source: primary
+  text: crystal-project-brief
+  citation: crystal, PROJECT_BRIEF.md, 'Failure thresholds (stop and rethink if any)'
+  quote: Failure thresholds (stop and rethink if any)
+- source: primary
+  text: crystal-project-brief
+  citation: crystal, PROJECT_BRIEF.md, 'Failure thresholds (stop and rethink if any)'
+  quote: Manually tuning eval thresholds more than once per week (= accessibility/complexity gap confirmed)
+canonical-instances:
+- 'Named failure trigger: ''Manually tuning eval thresholds more than once per week (= accessibility/complexity gap confirmed).'''
+- 'Sibling stop conditions in the same list: ''Eval harness misses synthetic regressions in Phase 1''; ''Substrate doesn''t surface clusterable patterns after 2+ weeks of normal use''; ''A crystallized hook silently produces wrong output for >24 hours.'''
+critical-questions:
+- Is 'more than once per week' calibrated to anything, or an arbitrary cadence picked before the project had any real tuning history to measure against?
+- Does treating manual-retuning frequency as a stop condition risk pausing a system that's actually converging (retuning less over successive weeks) because of one bad early week, rather than looking at the trend?
+id: lex-qc82j
+binds:
+- lex-p54n2
+- lex-tb3re
+- lex-agxhu
+bind_detail:
+- id: lex-p54n2
+  name: a-systems-death-is-masked-by-its-continued-correct-operation
+  tier: atomic
+  confidence: 0.82
+  why: The passage warns that correct automated output masks the real signal — recurring human intervention — that the system's assumptions have failed.
+  evidence: even on the days its output looks fine
+  gate_rank: 35
+  passages: 1
+- id: lex-tb3re
+  name: a-measure-pushed-as-a-target-ceases-to-be-a-good-measure
+  tier: atomic
+  confidence: 0.72
+  why: Frequent manual threshold retuning signals the metric is being managed rather than reflecting genuine system behavior, echoing Goodhart's mechanism.
+  evidence: needing to manually retune eval thresholds more than once a week counts as confirming an 'accessibility/complexity gap'
+  gate_rank: 30
+  passages: 1
+- id: lex-agxhu
+  name: a-measurable-threshold-decides-repair-support-or-surgical-intervention
+  tier: atomic
+  confidence: 0.67
+  why: A specific, measurable frequency threshold decides whether the project crosses into a stop-and-rethink condition, analogous to a measurable line triggering intervention.
+  evidence: needing to manually retune eval thresholds more than once a week counts as confirming an 'accessibility/complexity gap,' on the same list as the eval harness missing a regression or a hook silently failing
+  gate_rank: 3
+  passages: 1

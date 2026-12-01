@@ -1,0 +1,64 @@
+name: promotion-is-a-high-bar-demotion-is-a-low-bar
+type-in: structure
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: PROJECT_BRIEF.md
+  cite: crystal, 'Hybrid Loop Crystallization Engine — Project Brief' (original charter, superseded in part by docs/THESIS.md)
+  date: 2026-06
+claim: 'The eval/demotion gate is deliberately asymmetric: promoting a crystallized artifact into deployment requires a sustained >95% fidelity match against frontier behavior over a minimum of 30 samples, while demoting an already-deployed artifact back out requires only 3 consecutive divergences from frontier output.'
+scope: Design-time thresholds stated in the 2026-06 project brief for the EVAL + DEMOTION GATE component, written before any crystallization had actually been attempted end to end; the brief does not report having exercised either threshold against a real deployed artifact. Distinct from the GATE component's own N=30 sample threshold, which gates candidate surfacing, not fidelity.
+falsifier: Find a later revision (THESIS.md, NEXT.md, or a subsequent commit) that sets the demotion bar equal to or stricter than the promotion bar, or that requires the same sample count or consecutive-failure count on both sides — that would show the deliberate asymmetry never survived contact with implementation.
+open_question: 'Listed under the brief''s own ''Open questions to resolve while building'': the exact thresholds are explicitly tentative, not just their direction — ''Promotion threshold tuning. Start at >95% fidelity / N=30. Loosen or tighten based on what false-positive and false-negative rates actually look like in Phase 4.'' The asymmetry is committed to; its magnitude is not.'
+bind_hints:
+- making one side of a grant/revoke decision structurally harder to satisfy than the other, on purpose, because the two kinds of error cost differently
+- treating an already-granted trust as more expensive to revoke than to grant would be the opposite design, and this rejects it
+- a threshold pair chosen before any real case has been run through it is a design decision, not yet a measurement
+agent-instruction: Recognize this when a system grants some form of trust or automation (a promotion, an access grant, a cached shortcut) based on demonstrated reliability, and separately decides when to revoke it. Check whether the bar to revoke is set lower than the bar to grant — if a false grant is costlier than a false revoke (a silent bad output is worse than a missed optimization), the revoke bar should require less evidence, not the same amount. It stops applying once thresholds are empirically retuned from real false-positive/false-negative rates rather than picked in advance; at that point the number to check is the retuned one, not this one.
+evokes:
+- promotion-threshold
+- demotion-threshold
+- fidelity-match
+- eval-demotion-gate
+- asymmetric-trust-revocation
+- consecutive-divergence-count
+- minimum-sample-threshold
+- silent-degradation-guard
+lineage:
+- source: primary
+  text: crystal-project-brief
+  citation: crystal, PROJECT_BRIEF.md, 'EVAL + DEMOTION GATE'
+  quote: Promotes only on >95% fidelity match against frontier behavior, minimum 30 samples
+- source: primary
+  text: crystal-project-brief
+  citation: crystal, PROJECT_BRIEF.md, 'EVAL + DEMOTION GATE'
+  quote: Demotes on 3 consecutive divergences from frontier
+canonical-instances:
+- 'Promotion bar: ''Promotes only on >95% fidelity match against frontier behavior, minimum 30 samples.'''
+- 'Demotion bar: ''Demotes on 3 consecutive divergences from frontier.'''
+critical-questions:
+- Is 30 samples actually enough to establish >95% fidelity with any statistical confidence, or is that sample size borrowed from the GATE's unrelated candidate-surfacing threshold (also N=30) without independent justification for a fidelity claim?
+- Does '3 consecutive divergences' presuppose a working divergence detector that itself has been validated, or does the demotion bar's apparent strictness rest on a judge that doesn't exist yet at design time?
+id: lex-5pxjg
+binds:
+- lex-9eprx
+- lex-mupf5
+bind_detail:
+- id: lex-9eprx
+  name: loss-aversion
+  tier: atomic
+  confidence: 0.82
+  why: 'The gate is explicitly asymmetric: losses (demotion) are triggered far more easily than gains (promotion), mirroring loss-aversion''s asymmetric weighting of negative outcomes.'
+  evidence: promoting a crystallized artifact into deployment requires a sustained >95% fidelity match against frontier behavior over a minimum of 30 samples, while demoting an already-deployed artifact back out requires only 3 consecutive divergences
+  gate_rank: 49
+  passages: 1
+- id: lex-mupf5
+  name: high-significance-thresholds-buy-false-positive-safety-with-false-negatives
+  tier: atomic
+  confidence: 0.82
+  why: The passage explicitly reasons about trading off false-positive versus false-negative costs to set asymmetric thresholds, the core mechanism of that pattern.
+  evidence: Check whether the bar to revoke is set lower than the bar to grant — if a false grant is costlier than a false revoke (a silent bad output is worse than a missed optimization), the revoke bar should require less evidence, not the same amount.
+  gate_rank: 1
+  passages: 1

@@ -1,0 +1,78 @@
+id: lex-uqteq
+name: sparsity-plus-an-output-nonlinearity-is-what-makes-superposition-pay
+type-in: state
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2209.10652'
+  cite: Elhage et al., 'Toy Models of Superposition', Transformer Circuits Thread, Sept 2022
+  date: 2022-09
+claim: A linear model never finds it worthwhile to represent more features than it has dimensions at any sparsity level, but adding a single nonlinearity at the output makes superposition pay once features are sparse, and more features are packed in as sparsity increases.
+scope: 'A toy model: two networks differing only in the final activation, linear x-prime = W-transpose W x + b against ReLU of the same, on synthetic independent features with a single shared sparsity S swept from dense (1 - S = 1.0) to very sparse, geometric importance I_i, importance-weighted mean squared error. Sparsity is a dial the experimenter sets, not something measured from data, and no real network is involved.'
+falsifier: 'Sweep S at fixed n, m and importance curve for both models and plot the squared Frobenius norm of W, which counts represented features. Two observations kill it: the linear model''s count rising above m at some sparsity, or the ReLU output model''s count failing to rise as S goes to 1. Both come from one training sweep of the paper''s published toy-model notebook.'
+later:
+- 'Scherlis, Sachan, Jermyn, Benton, Shlegeris 2023, ''Polysemanticity and Capacity in Neural Networks'': recasts the same trade-off as an allocation of a fixed capacity budget across features (unverified)'
+- 'Henighan et al. 2023, ''Superposition, Memorization, and Double Descent'', Transformer Circuits: the same toy setup shows a transition between memorizing datapoints and representing features as data quantity varies (unverified)'
+- 'Bricken et al. 2023, ''Towards Monosemanticity'': the sparsity assumption is what the sparse-autoencoder decoding approach depends on in real models'
+bind_hints:
+- overbooking pays exactly when the demands rarely arrive at the same time
+- a cleanup step downstream changes what it is worth risking upstream
+- the same resource supports a different optimal strategy once a background condition crosses a line
+binds:
+- lex-w7fxz
+- lex-cpgyd
+- lex-2aded
+agent-instruction: 'Reach for this when deciding whether a compressed representation should be expected to hold more items than it has slots. Two things have to hold together in the paper''s account: the items must be sparse, so collisions are rare, and there must be a nonlinearity downstream that can clip small interference away. Remove either and the model falls back to representing at most as many features as it has dimensions, which is exactly what the linear baseline does at every sparsity level tested. The prediction is directional and monotone: as features get sparser, more of them get packed in, and the least important ones go into superposition first. The measurement was made in a small synthetic setup where sparsity is set by hand, so carry the direction across and leave the specific numbers behind.'
+evokes:
+- sparsity-drives-superposition
+- relu-output-model
+- feature-benefit-versus-interference
+- pca-baseline
+- dimensions-per-feature
+- nonlinear-filtering
+- dense-regime
+- negative-bias-cuts-noise
+lineage:
+- source: primary
+  text: elhage-2022-toy-models-superposition
+  citation: Elhage et al. 2022, introduction
+  quote: When features are sparse, superposition allows compression beyond what a linear model would do, at the cost of "interference" that requires nonlinear filtering.
+- source: primary
+  text: elhage-2022-toy-models-superposition
+  citation: Elhage et al. 2022, section 'Mathematical Understanding'
+  quote: In fact, this makes it never worthwhile for the linear model to represent more features than it has dimensions.
+canonical-instances:
+- 'n = 20 features in m = 5 dimensions, linear against ReLU output at several sparsity levels: the linear model always learns the top-m most important features, analogous to the top principal components, at every sparsity, while the ReLU output model matches it in the dense regime (1 - S = 1.0) and diverges into superposition as sparsity rises.'
+- 'n = 400 features in m = 30 dimensions with uniform importance: dimensions per feature falls as sparsity rises and sticks at 1 and at 1/2, the latter corresponding to antipodal pairs that put two features in each hidden dimension.'
+- 'Six features in three correlated pairs: at high sparsity the model uses superposition and arranges the features in a hexagon, and as sparsity decreases the pairs progressively collapse into their principal components until the solution is equivalent to PCA in the dense regime.'
+critical-questions:
+- Is there a filtering nonlinearity after the compressed representation? Without one, small interference cannot be discarded and the packing does not pay, which is the entire difference between the two models here.
+- How sparse is sparse enough for the case at hand? The transition happens over a range, and the toy sets sparsity by hand rather than estimating it from data; the paper lists estimating real feature sparsity as an open question.
+- Is the importance ordering known? The model gives up on unimportant features first, so which features land in superposition depends on a weighting that is usually unavailable outside a synthetic setup.
+bind_detail:
+- id: lex-w7fxz
+  name: more-items-than-containers-forces-multiplicity-in-at-least-one
+  tier: atomic
+  confidence: 0.82
+  why: The passage describes packing more features (items) than dimensions (containers), which is the pigeonhole-superposition mechanism.
+  evidence: adding a single nonlinearity at the output makes superposition pay once features are sparse, and more features are packed in
+  gate_rank: 11
+  passages: 2
+- id: lex-cpgyd
+  name: principle-of-similitude-shifts-feasibility-with-scale
+  tier: atomic
+  confidence: 0.72
+  why: The passage explicitly warns against directly extrapolating specific numeric results from a small synthetic setup to other scales, keeping only the directional trend.
+  evidence: so carry the direction across and leave the specific numbers behind
+  gate_rank: 5
+  passages: 1
+- id: lex-2aded
+  name: efficiency-gains-get-reinvested-as-growth-not-shrinkage
+  tier: atomic
+  confidence: 0.68
+  why: Each increase in sparsity yields more representational capacity reinvested as more features, not fewer dimensions — efficiency gain becomes growth.
+  evidence: more features are packed in as sparsity increases
+  gate_rank: 22
+  passages: 1

@@ -1,0 +1,77 @@
+id: lex-p75sx
+name: kernel-positive-definiteness-is-the-convergence-condition
+type-in: structure
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1806.07572'
+  cite: 'Jacot, Gabriel, Hongler, ''Neural Tangent Kernel: Convergence and Generalization in Neural Networks'', NeurIPS 2018'
+  date: 2018-06
+claim: Convergence of training to a global minimum is guaranteed when the limiting kernel is positive definite, and the limiting NTK restricted to the unit sphere is positive definite for any non-polynomial Lipschitz nonlinearity at depth at least two.
+scope: Kernel gradient descent on a cost that is convex and bounded from below, with the input distribution the empirical distribution on the data; the positive-definiteness result assumes data supported on the unit sphere, a non-polynomial Lipschitz nonlinearity, and L at least 2 (Proposition 2, proved with dual-activation techniques). Remark 5 supplies the converse for polynomial nonlinearities at certain input dimensions.
+falsifier: Take a few hundred distinct points on the unit sphere, form the limiting NTK Gram matrix at depth 2 or more with ReLU (the recursion is closed form for ReLU), and find a zero or negative eigenvalue; equivalently, train a wide network with a non-polynomial nonlinearity on such data and observe training error that plateaus above zero with the kernel well conditioned. Either observation kills it, and both are minutes of compute.
+later:
+- 'Du, Zhai, Poczos, Singh 2019 (arXiv 1810.02054), ''Gradient Descent Provably Optimizes Over-parameterized Neural Networks'': at finite width the least eigenvalue of the Gram matrix sets the convergence rate and the width required, and distinct inputs are needed for it to be positive'
+- 'Allen-Zhu, Li, Song 2019, ''A Convergence Theory for Deep Learning via Over-Parameterization'': convergence for deep networks with an explicit width requirement (unverified)'
+bind_hints:
+- a guarantee that holds exactly where a degeneracy is ruled out
+- look for the case that breaks the mechanism before trusting the mechanism
+- an exception class marks where a rule's boundary actually is
+- a smallest eigenvalue is where a system's slowest direction hides
+binds:
+- lex-fsazx
+- lex-pnnv6
+- lex-n6t4u
+agent-instruction: 'Use this when a convergence claim for wide networks is stated flatly, without saying what the guarantee rests on. In this framework training descends the cost at a rate given by the kernel norm of the loss derivative, so if the kernel has a null direction the cost can stall with a nonzero residual in that direction, and the guarantee is precisely that the kernel has no null direction on the data. The paper proves this for data on a sphere with a non-polynomial nonlinearity at depth at least two, which covers ReLU and the usual activations. The boundary is stated in the same paper: for a polynomial nonlinearity the depth-two kernel is not positive definite in certain input dimensions, so the guarantee genuinely fails there rather than merely being unproved. Note also that this is a statement about reaching the global minimum of the training cost, not about test error.'
+evokes:
+- positive-definite-kernel
+- global-convergence-guarantee
+- non-polynomial-nonlinearity
+- degenerate-kernel
+- gram-matrix-least-eigenvalue
+- data-on-the-sphere
+- dual-activation-functions
+- polynomial-counterexample
+lineage:
+- source: primary
+  text: jacot-2018-ntk
+  citation: Jacot, Gabriel, Hongler, NeurIPS 2018, abstract
+  quote: Convergence of the training can then be related to the positive-definiteness of the limiting NTK. We prove the positive-definiteness of the limiting NTK when the data is supported on the sphere and the non-linearity is non-polynomial.
+- source: primary
+  text: jacot-2018-ntk
+  citation: Jacot, Gabriel, Hongler, NeurIPS 2018, Section 4.2, following Theorem 2
+  quote: As discussed in Section 3, the convergence of kernel gradient descent to a critical point of the cost C is guaranteed for positive definite kernels.
+canonical-instances:
+- 'Proposition 2: for a non-polynomial Lipschitz nonlinearity and any input dimension, the limiting NTK restricted to the unit sphere is positive definite once the depth is at least 2, proved via Gaussian integration and a Schoenberg-type criterion (Section 4.2 statement, Appendix A.4 proof).'
+- 'Remark 5, the worked converse: for a polynomial nonlinearity the depth-2 limiting NTK fails to be positive definite on the sphere at certain input dimensions, so depth 2 plus non-polynomial is not a convenience assumption.'
+critical-questions:
+- Is the nonlinearity non-polynomial and the depth at least 2? Those are the two hypotheses that carry the positive-definiteness result.
+- Is the data actually distinct and on or near a sphere? Repeated or near-repeated inputs make the Gram matrix singular or ill-conditioned regardless of the nonlinearity.
+- Is the claim being used for training convergence or for generalization? This guarantees only that the training cost reaches its minimum.
+bind_detail:
+- id: lex-fsazx
+  name: limit-taking
+  tier: atomic
+  confidence: 0.82
+  why: The passage explicitly invokes a limit (the limiting NTK) whose convergence properties determine training outcomes, instantiating the limit-taking mechanism.
+  evidence: the limiting kernel is positive definite, and the limiting NTK restricted to the unit sphere
+  gate_rank: 31
+  passages: 1
+- id: lex-pnnv6
+  name: escaping-an-impossibility-result-can-just-relocate-the-problem
+  tier: atomic
+  confidence: 0.72
+  why: The passage shows the workaround (positive-definiteness condition) doesn't merely relocate the problem — it has explicit boundary cases where the guarantee truly fails.
+  evidence: 'the boundary is stated in the same paper: for a polynomial nonlinearity the depth-two kernel is not positive definite in certain input dimensions, so the guarantee genuinely fails there rather than merely being unproved'
+  gate_rank: 46
+  passages: 1
+- id: lex-n6t4u
+  name: inference-by-constraint-not-computation
+  tier: atomic
+  confidence: 0.7
+  why: Convergence is derived from a kernel constraint (no null directions) rather than computed forward, exemplifying inference by constraint.
+  evidence: training descends the cost at a rate given by the kernel norm of the loss derivative, so if the kernel has a null direction the cost can stall with a nonzero residual in that direction, and the guarantee is precisely that the kernel has no null direction on the data
+  gate_rank: 31
+  passages: 1

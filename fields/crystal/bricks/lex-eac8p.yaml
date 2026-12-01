@@ -1,0 +1,77 @@
+name: relay-signal-loss-concentrates-at-hop-one-not-depth
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: docs/THESIS.md
+  cite: crystal, THESIS.md, 'current thesis (north star)'
+  date: 2026-06
+claim: 'In a live multi-hop relay stack, up-signal loss concentrates at the first hop rather than compounding with depth: measured across four grounding experiments through 6 relay hops, a content-bearing channel held detection recall at 1.00 and content fidelity flat around 0.70, contradicting the closed-form lattice model''s default assumption that loss degrades with depth.'
+scope: Measured across four live experiments (ground-hop, uncover-hop, depth-sweep, content-sweep) through 6 relay hops, using cooperative relay nodes. Excludes non-cooperative/adversarial relays, larger N, and greater depth.
+falsifier: Run the relay experiment with a non-cooperative or adversarial relay node instead of the cooperative ones tested, or extend N and depth well past 6 hops, and check whether loss still concentrates at hop 1. The source names this exact extension as untested.
+open_question: 'The source narrows the open question explicitly to what wasn''t tested: whether the hop-1-not-depth finding holds for non-cooperative relays, larger N, and greater depth — all three are named as unmeasured extensions, not ruled out.'
+bind_hints:
+- signal loss in a relay chain concentrates at the first hop instead of accumulating with depth
+- a live grounding experiment overturns what a closed-form model had assumed by default
+- a finding scoped to cooperative conditions is flagged as untested for the adversarial case
+agent-instruction: 'Recognize this when evaluating a multi-hop relay or pipeline (a signal, a summary, a delegated sub-task) for degradation risk, where the working assumption is that loss compounds with each additional hop. Check hop 1 specifically before assuming a smooth decay curve — this source''s live measurement found the loss concentrated at the first transition and flat afterward through 6 hops, the opposite of what a naive depth-pessimism model predicts. Stops applying outside the tested regime: cooperative relays, this depth, this N — the source explicitly leaves non-cooperative relays, larger N, and greater depth as unmeasured.'
+evokes:
+- hop-1-signal-loss
+- up-signal-lambda
+- relay-grounding-experiment
+- content-vs-verdict-axis
+- depth-pessimism-overturned
+- cooperative-relay-scope
+- detection-recall-vs-content-fidelity
+lineage:
+- source: primary
+  text: crystal-thesis
+  citation: crystal, THESIS.md, 'Honest positioning vs. SOTA', item 2 (per-hop signal loss)
+  quote: neither detection nor content fidelity compounds-loses through 6 relays - the loss sits at **hop 1**, not in depth.
+canonical-instances:
+- Across four experiments (ground-hop, uncover-hop, depth-sweep, content-sweep), lambda measured near 0 at hop 1 and stayed flat through depth 6, correcting depth-sweep's earlier 'content erodes with depth' finding.
+- Through 6 relay hops, a content-bearing up-channel held recall at 1.00 for detection and roughly 0.70 flat for content fidelity.
+critical-questions:
+- Is 'loss sits at hop 1, not depth' being generalized past its tested regime, when the source itself narrows the open question to cooperative relays at the measured N and depth?
+- Does 'content fidelity ~0.70 flat' mean fidelity is good, or that 30% of content is already lost by hop 1 and simply doesn't get worse after that?
+id: lex-eac8p
+binds:
+- lex-8yzhg
+- lex-tgqrf
+- lex-gwj9f
+- lex-hfcae
+bind_detail:
+- id: lex-8yzhg
+  name: a-rescue-is-legitimate-only-if-it-predicts-something-new
+  tier: atomic
+  confidence: 0.78
+  why: Empirical results contradict the prior model's assumption, implicitly demanding the model earn its rescue by predicting something new beyond this anomaly.
+  evidence: contradicting the closed-form lattice model's default assumption that loss degrades with depth
+  gate_rank: 11
+  passages: 1
+- id: lex-tgqrf
+  name: outcomes-cluster-heavily-in-a-vital-few-causes
+  tier: atomic
+  confidence: 0.78
+  why: Degradation outcome clusters almost entirely in one input (hop 1), not distributed uniformly across all hops.
+  evidence: loss concentrated at the first transition and flat afterward through 6 hops
+  gate_rank: 30
+  passages: 1
+- id: lex-gwj9f
+  name: exhaust-mundane-causes-before-reporting-a-residual-as-real
+  tier: atomic
+  confidence: 0.72
+  why: The passage reports careful empirical measurement before claiming the residual pattern (concentration at hop one) is real, not artifact.
+  evidence: measured across four grounding experiments through 6 relay hops, a content-bearing channel held detection recall at 1.00 and content fidelity flat around 0.70
+  gate_rank: 8
+  passages: 1
+- id: lex-hfcae
+  name: expectancy-violation-as-learning-mechanism
+  tier: atomic
+  confidence: 0.68
+  why: The empirical finding violates the prediction of the naive model, framing the violation itself as the informative learning signal.
+  evidence: the opposite of what a naive depth-pessimism model predicts
+  gate_rank: 36
+  passages: 1

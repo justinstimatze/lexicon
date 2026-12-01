@@ -1,0 +1,78 @@
+name: a-self-authored-trigger-gate-proves-consistency-not-recipe-correctness
+type-in: structure
+type-out: warning
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: docs/NEXT.md
+  cite: crystal, 'Working priorities (rolling)' (NEXT.md, reranked 2026-06-30)
+  date: 2026-06
+claim: The library-hook gate checks only that an authored recipe entry's triggering condition serves on realistic positives, abstains via the too-much guard, and never fires on benign unrelated contexts -- passing it proves the trigger is self-consistent and not benign-broad, but says nothing about whether the recipe body it dispatches is actually correct.
+scope: Coverage is checked against model-authored positive and negative examples only; no non-authored realistic serve corpus exists to test the gate against. On its first live run the gate caught three distinct authoring defects (descriptive rather than literal-context positives; discovery evidence-lines folded in as self-contradicting positives; generic avoid tokens like 'all' or 'everything' suppressing the entry's own positives) before an entry passed.
+falsifier: Build or collect a non-authored realistic serve corpus (real prompts or tool calls not written by the same model that authored the library entry) and re-run the gate against it; if pass rates drop relative to the model-authored corpus, the gate was overfit to its own author's assumptions about what a realistic positive looks like.
+open_question: 'The source states this as its own honest caveat directly: coverage is gated against model-authored positives because ''no non-authored realistic serve corpus exists yet,'' so the gate proves trigger self-consistency but ''does not yet prove the recipe body is correct'' -- that correctness gap is named as the fuzzy residual, by design, not yet closed.'
+bind_hints:
+- a gate validated only against self-authored test cases proves internal consistency, not real-world correctness
+- splitting a cheap-to-verify triggering layer from an unverified fuzzy content layer so imprecision in one doesn't block precision in the other
+- abstain-over-wrong bounds the blast radius of a payload that hasn't itself been verified yet
+agent-instruction: Recognize this whenever a gate or verifier is validated only against test cases the same system, or the same model, that authored the thing under test also authored. That gate can legitimately prove internal self-consistency (the trigger fires where it says it will and not elsewhere) without proving the payload behind the trigger is actually correct -- those are two different claims, and a gate built for the first should not be reported as evidence for the second. It stops applying once an independent, non-authored corpus is used to validate the same gate; passing that is real evidence of generalization, not just self-consistency.
+evokes:
+- library.GateEntry
+- triggering-vs-recipe-body
+- self-consistent-not-benign-broad
+- abstain-over-wrong
+- too-much-guard
+- fuzzy-residual
+- non-authored-serve-corpus
+- .crystal-proposals
+lineage:
+- source: primary
+  text: crystal-next
+  citation: 'crystal, ''Working priorities (rolling)'', ''What #1 looks like, built'''
+  quote: coverage is gated against model-authored positives (no non-authored realistic serve corpus exists yet), so the gate proves the trigger is self-consistent and not benign-broad — it does not yet prove the recipe body is correct
+canonical-instances:
+- 'The gate rejected three distinct authoring defects on its first live run: positives written as descriptions instead of literal firing contexts; discovery evidence-lines folded in as positives that self-contradicted an avoid token; and generic avoid tokens (''all''/''everything'') that suppressed the entry''s own positives.'
+- crystal sweep --emit-library writes a passing entry to .crystal-proposals/, never auto-adding it to the live library.
+critical-questions:
+- Does passing the gate on model-authored positives correlate at all with real-world serve accuracy, or is that correlation itself unmeasured?
+- If the recipe body is wrong but the trigger is self-consistent, what actually catches that at serve time, given abstain-over-wrong only bounds harm, not error rate?
+id: lex-ztdbq
+binds:
+- lex-6bycb
+- lex-ccaxt
+- lex-kxg3s
+- lex-bvz98
+bind_detail:
+- id: lex-6bycb
+  name: necessity-and-sufficiency-of-evidence-classify-process-tracing-tests
+  tier: atomic
+  confidence: 0.88
+  why: 'The passage explicitly distinguishes necessary-not-sufficient evidence: self-consistency testing is not sufficient to prove correctness, matching hoop vs smoking-gun test logic.'
+  evidence: gate can legitimately prove internal self-consistency (the trigger fires where it says it will and not elsewhere) without proving the payload behind the trigger is actually correct -- those are two different claims, and a gate built for the first should not be reported as evidence for the second
+  gate_rank: 17
+  passages: 1
+- id: lex-ccaxt
+  name: everyday-feedback-cannot-falsify-a-wrong-mechanism-behind-a-real-effect
+  tier: atomic
+  confidence: 0.82
+  why: The gate confirms a surface property (trigger consistency) while leaving the underlying mechanism (recipe body correctness) untested, exactly the everyday-feedback-cannot-falsify-a-wrong-mechanism pattern.
+  evidence: passing it proves the trigger is self-consistent and not benign-broad, but says nothing about whether the recipe body it dispatches is actually correct
+  gate_rank: 33
+  passages: 1
+- id: lex-kxg3s
+  name: a-self-contained-system-cannot-generate-its-own-fundamental-change
+  tier: atomic
+  confidence: 0.72
+  why: A self-contained system validating itself can only rearrange internal structure, not generate evidence of external correctness — the self-authored gate cannot escape its own closure.
+  evidence: a gate or verifier is validated only against test cases the same system, or the same model, that authored the thing under test also authored
+  gate_rank: 36
+  passages: 1
+- id: lex-bvz98
+  name: bias-the-classification-against-your-own-thesis-to-earn-the-finding
+  tier: atomic
+  confidence: 0.68
+  why: The passage prescribes using independent evidence biased against the hypothesis's home turf to earn genuine confirmation, matching the pattern of designing tests against one's own thesis.
+  evidence: once an independent, non-authored corpus is used to validate the same gate; passing that is real evidence of generalization, not just self-consistency
+  gate_rank: 39
+  passages: 1

@@ -1,0 +1,80 @@
+id: lex-3w4u6
+name: ablating-induction-heads-removes-most-in-context-learning-in-small-models
+type-in: structure
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2209.11895'
+  cite: Olsson, Elhage, Nanda et al., 'In-context Learning and Induction Heads', Transformer Circuits Thread, 2022
+  date: 2022-09
+claim: Knocking out induction heads at test time greatly decreases in-context learning, and in small attention-only models almost all of it appears to come from those heads.
+scope: 'Pattern-preserving ablation, one head at a time, in the small models only: 1- to 6-layer attention-only and MLP models, each ablation evaluated on 10,000 examples per checkpoint. The paper grades this Strong, Causal for the majority claim in attention-only models but only Medium, Causal once MLPs are present, and no ablations at all were run on the full-scale models. Two stated limits: with MLPs, in-context learning is not a sum of head contributions, and marginal single-head ablation can hide redundancy between heads.'
+falsifier: 'In a trained small attention-only model, pattern-preserving-ablate every head that scores high on both copying and prefix matching and measure the in-context learning score: if it stays near the unablated value, or if ablating an equal number of randomly chosen other heads costs as much, the attribution fails.'
+later:
+- 'Wang, Variengien, Conmy, Shlegeris, Steinhardt 2022, ''Interpretability in the Wild: a Circuit for Indirect Object Identification in GPT-2 small'', ICLR 2023: a circuit found by ablation in a larger model, including backup heads that take over when a head is knocked out'
+- 'McGrath, Rahtz, Kramar, Mikulik, Legg 2023, ''The Hydra Effect: Emergent Self-repair in Language Model Computations'': downstream components compensate for an ablated head, so a single-head ablation understates its role'
+bind_hints:
+- remove the part and see what stops working
+- a knockout beats a correlation but only covers the case it was run on
+- the marginal effect of one piece understates it when pieces are redundant
+- the strongest evidence is usually the most expensive, so it exists only for the small cases
+binds:
+- lex-v6nqz
+- lex-6pd48
+- lex-gg87u
+agent-instruction: 'Reach for this when a candidate mechanism has been identified by correlation and the question is whether it actually carries the function. The paper zeroes out one attention head''s contribution to the residual stream while freezing attention patterns, reruns the model, and measures how much of the in-context learning score disappears; for induction heads in small attention-only models nearly all of it does. Two supporting details matter: ablating an induction head moves the model back along the same direction in per-token-loss space that the phase change moved it forward along, and ablating most non-induction heads actually raises the in-context learning score, because a model made worse at ordinary prediction leans harder on context. The result is strongest exactly where the model is simplest, since in an attention-only model the logits decompose into a sum over heads and ablation measures a contribution cleanly. Once MLPs are in the loop that decomposition fails, and
+  the authors call the same evidence only suggestive.'
+evokes:
+- knockout-experiment
+- pattern-preserving-ablation
+- attention-head-ablation
+- before-and-after-vector
+- attention-only-model
+- redundancy-masks-importance
+- direct-path-term
+- transformer-circuits-thread
+lineage:
+- source: primary
+  text: olsson-2022-induction-heads
+  citation: Olsson et al., Transformer Circuits Thread 2022, Argument 3
+  quote: In fact, almost all the in-context learning in small attention-only models appears to come from these induction heads!
+- source: primary
+  text: olsson-2022-induction-heads
+  citation: Olsson et al., Transformer Circuits Thread 2022, Argument 3, closing assessment
+  quote: we feel comfortable concluding from this that induction heads are the primary mechanism for in-context learning in small attention-only models, but see this evidence as only suggestive for the MLP case.
+canonical-instances:
+- More than 50,000 attention head ablations across the model set, each evaluated on 10,000 examples per checkpoint; ablations were run only on the small models, since cost scales as O(N^1.33) in parameters (Introduction; Appendix, Data Collection; footnote 18).
+- The dot product between a head's ablation change vector and the model's normalized before-and-after vector is negative for induction heads, meaning removing them undoes the behavior change the phase change produced (Appendix, ablation attribution to phase change).
+- Ablating most other attention heads increases the in-context learning score, which the authors explain as in-context learning picking up tokens that ordinary prediction no longer covers (footnote 17).
+- 'Two named anomalies survive in the table: a 6-layer attention-only head that is not an induction head but whose ablation looks like reversing the phase change, and a lone 6-layer MLP induction head whose ablation moves the score the wrong way (Unexplained Curiosities).'
+critical-questions:
+- Is the ablation pattern-preserving or full? They answer different questions, and the reported figures are pattern-preserving.
+- Does the model have MLPs? The clean sum-over-heads reading of an ablation holds only in attention-only models.
+- Are several heads doing the same job? Single-head ablation understates a function that two heads both support, and the layer norm before the logits can rescale away part of the effect.
+bind_detail:
+- id: lex-v6nqz
+  name: eliminative-paired-comparison-isolates-cause-by-presence-absence-of-circumstances
+  tier: atomic
+  confidence: 0.92
+  why: The paper isolates induction heads' causal role by comparing ablation of induction heads versus non-induction heads, a paired presence/absence comparison that cleanly attributes the function.
+  evidence: ablating most non-induction heads actually raises the in-context learning score, because a model made worse at ordinary prediction leans harder on context
+  gate_rank: 49
+  passages: 2
+- id: lex-6pd48
+  name: intervention-and-observation-induce-different-distributions
+  tier: atomic
+  confidence: 0.88
+  why: The experiment intervenes (do(head=0)) rather than merely observing correlation, distinguishing the causal contribution from associational evidence.
+  evidence: zeroes out one attention head's contribution to the residual stream while freezing attention patterns, reruns the model, and measures how much of the in-context learning score disappears
+  gate_rank: 16
+  passages: 1
+- id: lex-gg87u
+  name: mechanistic-heterogeneity-can-hide-behind-causally-homogeneous-cases
+  tier: atomic
+  confidence: 0.72
+  why: The passage warns that larger models may achieve the same in-context learning score via mechanistically different pathways, hiding heterogeneity behind a causally homogeneous-looking effect.
+  evidence: Once MLPs are in the loop that decomposition fails, and the authors call the same evidence only suggestive
+  gate_rank: 21
+  passages: 1

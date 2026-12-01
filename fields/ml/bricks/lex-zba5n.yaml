@@ -1,0 +1,107 @@
+name: optimal-mistake-bound-is-the-height-of-the-largest-complete-mistake-tree
+type-in: question
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: doi:10.1007/BF00116827
+  cite: 'Littlestone, ''Learning Quickly When Irrelevant Attributes Abound: A New Linear-threshold Algorithm'', Machine Learning 2, 1988'
+  date: 1988-04
+claim: 'For any finite target class C, the best possible worst-case mistake count opt(C), minimized over all deterministic learners regardless of computational cost, equals K(C), the largest k for which C has a complete k-mistake tree: a complete binary tree of height k whose nodes are non-empty subsets of C and whose internal nodes are labeled with instances that split their subset into the functions valued 0 and 1 there. The lower bound is forced by an adversary that presents the root''s instance, declares whatever the learner predicts wrong, and descends into the surviving subtree; the upper bound is achieved by the standard optimal algorithm, which predicts toward the side with the taller tree. The chain VCdim(C) ≤ opt(C) ≤ M_HALVING(C) ≤ log2|C| holds, and both outer gaps can be arbitrarily large.'
+scope: 'Finite classes of {0,1}-valued functions on any instance space (or infinite instance space with finite class), deterministic learners, computational cost ignored: the standard optimal algorithm must evaluate K on subclasses. Example 3 gives a class with VC dimension 1 and opt n; Example 1 gives a class of 2^n singletons with opt 1; Example 2 gives nine functions on eight points where the halving algorithm makes 3 mistakes and the standard optimal algorithm never more than 2.'
+falsifier: Produce a finite class C and a deterministic learner that makes fewer than K(C) mistakes on every sequence, or a complete k-mistake tree whose adversary walk fails to force k mistakes; either is a short combinatorial check on a class small enough to enumerate by hand. Or show a class where VC dimension exceeds opt, contradicting Theorem 4.
+later:
+- 'Ben-David, Pal, Shalev-Shwartz 2009, ''Agnostic Online Learning'', COLT: the same tree dimension, under the name Littlestone dimension, characterizes online learnability without realizability (unverified)'
+- 'Alon, Livni, Malliaris, Moran 2019, ''Private PAC learning implies finite Littlestone dimension'', STOC: the tree dimension as the bridge between differential privacy and online learning (unverified)'
+bind_hints:
+- the opponent always says you were wrong and moves to the branch where that is true
+- a lower bound built by describing the opponent's strategy, not by counting cases
+- the worst case is the depth of the deepest tree the opponent can keep you inside
+- two familiar measures bound the true one from either side and neither is tight
+agent-instruction: 'Reach for this when asked how many mistakes any learner, however clever, can be forced into on a class, or when someone offers VC dimension or log of class size as the answer. The adversary''s move is simple: keep a complete mistake tree, ask the instance at the root, say the prediction was wrong, and continue in the child consistent with that answer; as long as both children are non-empty the target is still unfixed and the next mistake can be forced. The matching learner keeps the set of functions consistent with the past and answers so that a mistake leaves the subclass with the smaller tree. The consequence is that opt(C) is a combinatorial invariant of the class, not of any algorithm, sandwiched between VC dimension and log2|C|. Do not read either end as the answer: the initial segments of {1, ..., 2^n − 1} have VC dimension 1 and opt n, and the 2^n singletons have log2|C| = n and opt 1. Halving is not optimal either: majority vote and the tree-depth rule can disagree
+  on the first instance. It stops applying when computation matters, since evaluating K(C) grows with the class, and when the learner may randomize.'
+evokes:
+- mistake-tree
+- complete-k-mistake-tree
+- littlestone-dimension
+- standard-optimal-algorithm
+- halving-algorithm
+- version-space
+- vapnik-chervonenkis-dimension
+- shattered-set
+- opt-of-a-class
+- adversary-argument
+- log-cardinality-bound
+- mitchell-version-space
+lineage:
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 3, after Definition 2
+  quote: These trees provide a way to characterize the number of mistakes made by an optimal learning algorithm. (Sec. 3)
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 3, proof of Lemma 1
+  quote: Whatever the algorithm predicts, the adversary tells the algorithm that its prediction is wrong. (Sec. 3)
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 3, after Theorem 4
+  quote: In fact, as the following example shows, opt(C) can be arbitrarily large for classes for which VCdim(C) = 1. (Sec. 3)
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 3, Example 2
+  quote: Hence the halving algorithm is not optimal for this target class. (Sec. 3)
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 3, Definition 1
+  quote: Thus opt(C) represents the best possible worst case mistake bound for any algorithm learning C. (Sec. 3)
+canonical-instances:
+- 'Theorem 3: opt(C) = M_SOA(C) = K(C) for any finite class, from Lemma 1 (the adversary walk down a complete K(C)-mistake tree forces K(C) mistakes on any deterministic learner) and Lemma 2 (SOA makes at most K(CONSIST_i) further mistakes from trial i on) (Sec. 3).'
+- 'Theorem 4: VCdim(C) ≤ opt(C), because a set of k shattered points yields a complete k-mistake tree with every node at depth j labeled by the (j+1)th point (Sec. 3).'
+- 'Example 3: the 2^n functions f_j(x) = 1 iff x < j on X = {1, ..., 2^n − 1} have VCdim 1 and opt n, the mistake tree built by labeling the root with 2^(n−1) and halving recursively (Sec. 3).'
+- 'Example 2 and Table 1: nine functions on eight points where the halving algorithm, shown a_6, a_7, a_8 in that order, makes three mistakes on one target while SOA never makes more than two (Sec. 3).'
+- 'Figure 1: the complete 2-mistake tree for the five projection functions f_i(x_1, ..., x_5) = x_i on {0,1}^5, root labeled (0,0,1,1,1) (Sec. 3).'
+- 'Theorem 1 and Theorem 2: the halving algorithm makes at most log2|C| mistakes, since every mistake removes at least half the consistent functions, so opt(C) ≤ log2|C| (Sec. 3).'
+critical-questions:
+- Have you described the adversary's strategy explicitly? A lower bound here is a tree plus a walk down it, not a counting argument.
+- Are you quoting VC dimension or log of class size as if it were the online optimum? Both are bounds with unbounded gaps, in opposite directions.
+- Does the argument need the learner to be deterministic, and does it ignore the cost of computing the tree?
+id: lex-zba5n
+binds:
+- lex-ts4qp
+- lex-exrwy
+- lex-78u8g
+- lex-n6t4u
+bind_detail:
+- id: lex-ts4qp
+  name: diairesis-recursive-definitional-bisection
+  tier: atomic
+  confidence: 0.82
+  why: The mistake-tree structure is literally a recursive binary bisection of the target class, matching diairesis's mechanism of splitting into parts until uniquely identified.
+  evidence: a complete binary tree of height k whose nodes are non-empty subsets of C and whose internal nodes are labeled with instances that split their subset into the functions valued 0 and 1
+  gate_rank: 7
+  passages: 1
+- id: lex-exrwy
+  name: counterexamples-refine-the-claim-and-its-concepts-not-merely-refute
+  tier: atomic
+  confidence: 0.82
+  why: The two counterexamples refine which measure (VC dim or log class size) correctly captures optimal mistake bound, sharpening the concepts rather than merely refuting them.
+  evidence: the initial segments of {1, ..., 2^n − 1} have VC dimension 1 and opt n, and the 2^n singletons have log2|C| = n and opt 1
+  gate_rank: 36
+  passages: 1
+- id: lex-78u8g
+  name: forcing-moves-narrow-branching-enough-for-deep-calculation
+  tier: atomic
+  confidence: 0.75
+  why: The adversary forces the learner into a narrow corridor by always descending into the surviving subtree, collapsing branching exactly as forcing-moves do.
+  evidence: an adversary that presents the root's instance, declares whatever the learner predicts wrong, and descends into the surviving subtree
+  gate_rank: 36
+  passages: 2
+- id: lex-n6t4u
+  name: inference-by-constraint-not-computation
+  tier: atomic
+  confidence: 0.7
+  why: Both bounds are derived from structural constraints on the tree rather than computed forward, characterizing opt(C) purely by constraint inference.
+  evidence: The lower bound is forced by an adversary that presents the root's instance, declares whatever the learner predicts wrong, and descends into the surviving subtree; the upper bound is achieved by the standard optimal algorithm
+  gate_rank: 48
+  passages: 2

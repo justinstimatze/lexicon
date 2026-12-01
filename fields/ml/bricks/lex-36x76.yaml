@@ -1,0 +1,59 @@
+id: lex-36x76
+name: infinite-width-ntk-converges-to-a-deterministic-limit-at-initialization
+type-in: structure
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1806.07572'
+  cite: 'Jacot, Gabriel, Hongler, ''Neural Tangent Kernel: Convergence and Generalization in Neural Networks'', NeurIPS 2018'
+  date: 2018-06
+claim: For a network of depth L at initialization, as the hidden layer widths go to infinity, the neural tangent kernel converges in probability to an explicit deterministic limiting kernel that depends only on the depth, the nonlinearity and the initialization variance.
+scope: Fully connected feedforward networks, Lipschitz nonlinearity, parameters iid N(0,1) under the paper's own parametrization with the inverse-square-root-width factors and bias scale beta; widths n1 to n_{L-1} sent to infinity in sequence; the statement is about initialization only (Theorem 1), and the input distribution is the empirical distribution on a finite dataset.
+falsifier: 'Compute the empirical NTK Gram matrix on a fixed small batch at initialization, over many seeds, at widths spanning two orders of magnitude in the paper''s parametrization: if the seed-to-seed spread does not shrink toward zero with width, or the mean does not approach the value the paper''s recursion gives for that depth and nonlinearity, the claim is dead. Depth-4 ReLU on a few hundred points at widths up to 10000 runs on one machine.'
+later:
+- 'Lee, Xiao, Schoenholz, Bahri, Novak, Sohl-Dickstein, Pennington 2019 (arXiv 1902.06720): the limit made quantitative for finite wide networks, with the deviation from linearized dynamics measured'
+- 'Yang, Tensor Programs (2019 onward): the same deterministic limit derived for architectures beyond fully connected nets, including convolution and attention (unverified)'
+bind_hints:
+- a randomly drawn system stops being random once it is large enough
+- averaging over many independent parts replaces a draw with its expectation
+- the limit object depends only on coarse structure, not on the particular sample
+- an object that varies wildly at small scale can be exactly predictable at large scale
+binds:
+- lex-fsazx
+agent-instruction: 'Recognize this when someone argues that a wide network''s behaviour at initialization is unpredictable because the weights are random. The paper shows that the quantity governing training, the tangent kernel formed from the network''s parameter derivatives, is an average over the width, so by a law-of-large-numbers argument its randomness vanishes as width grows and it converges to a kernel written down in closed form by a recursion over depth. What the limit predicts is that two independently initialized wide networks of the same depth and nonlinearity have effectively the same kernel, and that the architecture alone fixes it. It stops at initialization: Theorem 1 says nothing about whether the kernel stays put once training starts, which is a separate theorem. It also stops outside the parametrization the paper uses, and the limit is taken layer width by layer width, not jointly with depth.'
+evokes:
+- neural-tangent-kernel
+- infinite-width-limit
+- law-of-large-numbers
+- gaussian-process-limit
+- deterministic-limit
+- kernel-methods
+- architecture-fixes-the-kernel
+- randomness-averages-out
+lineage:
+- source: primary
+  text: jacot-2018-ntk
+  citation: Jacot, Gabriel, Hongler, NeurIPS 2018, Section 4.1, preamble to Theorem 1
+  quote: 'The first key result of our paper (proven in the appendix) is the following: in the same limit, the Neural Tangent Kernel (NTK) converges in probability to an explicit deterministic limit.'
+- source: primary
+  text: jacot-2018-ntk
+  citation: Jacot, Gabriel, Hongler, NeurIPS 2018, Section 6.1, Figure 1
+  quote: For the wider network, the NTK shows less variance and is smoother.
+canonical-instances:
+- 'Depth-4 ReLU network on inputs taken on the unit circle in R^2, widths n = 500 and n = 10000, ten independent initializations each: the kernel is plotted for a fixed x0 = (1,0) against x on the circle, and at t = 0 the wider network''s kernel shows visibly less spread across seeds while the expectation is very close for both widths (Section 6.1, Figure 1).'
+- The limiting kernels for a depth-4 ReLU network are approximated numerically by a single width-10000 network and then used to compute the predicted limiting distribution against which finite networks are compared (Section 6.2).
+critical-questions:
+- Is the network in the paper's parametrization, with the inverse-square-root-width factors and iid N(0,1) parameters, or in the standard one? The limit statement is about the first.
+- Is the width actually large relative to depth and to the dataset, or is this being applied to a network where the finite-width spread is the effect being discussed?
+- Is the claim being used at initialization, where Theorem 1 lives, or extended to training, which needs Theorem 2 and its boundedness hypothesis?
+bind_detail:
+- id: lex-fsazx
+  name: limit-taking
+  tier: atomic
+  confidence: 0.92
+  why: The passage describes a mathematical limit operation where widths approaching infinity yield a deterministic convergent value, the core mechanism of limit-taking.
+  evidence: as the hidden layer widths go to infinity, the neural tangent kernel converges in probability to an explicit deterministic limiting kernel
+  gate_rank: 15
+  passages: 2

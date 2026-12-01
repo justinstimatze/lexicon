@@ -1,0 +1,77 @@
+name: openness-and-placement-are-independent-axes-not-one-spectrum
+type-in: structure
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: README.md
+  cite: crystal, README.md, 'The menu, and which way it falls'
+  date: 2026-06
+claim: crystal's shift-left menu treats executor, placement, and openness as three independent axes rather than one collapsed spectrum ('open implies local' or 'local implies open'); the menu figure's own worked crossing — a hosted OLMo/Apertus deployment being the most open-source tier while this project's own local box runs only an open-weight model — shows openness and placement can point in opposite directions from what a single shift-left ladder would predict.
+scope: Describes the menu/gravity structure as presented in the README's own axis figure and caption (docs/menu-axes.svg), covering the five-tier table (frontier LLM, cheaper LLM, open-source hosted, local model, deterministic hook) as of the 2026-06 README. The crossing example names one specific deployment (a hosted OLMo/Apertus gateway vs. this project's own local GPU box); it does not claim the crossing holds for every open-source/local combination, only that at least one exists, which is enough to disprove a single-spectrum reading.
+falsifier: Find a deployment landscape where openness and placement can't actually be chosen independently — e.g. no hosted gateway anywhere serves a fully open-source (weights+data+recipe) model, so 'open-source' only ever occurs on hardware you own. If true, the axes collapse back toward correlated rather than independent, and the README's crossing example is the exception, not a real second dimension.
+open_question: The README states 'gravity' toward open/local/cheap is a tendency (quality held only where the verifier passes), not a required path, and its own built-status table marks the open-source-hosted tier only 'wired + probed' — so whether this axis crossing survives a drifted or unverified tier is not separately measured here.
+bind_hints:
+- a design's stated dimensions turn out to be independent, not one collapsed spectrum
+- one concrete counterexample crossing is enough to disprove a naive single-axis ordering
+- position and color encode different variables so a reader doesn't collapse them into one ranking
+agent-instruction: Recognize this whenever a project frames a set of tradeoffs as a single ladder or spectrum ('more X means less Y') and someone reaches for a concrete instance that moves on one axis without moving on the other. The move is to name the specific crossing case, not just assert independence in the abstract — 'this deployment is open-source but hosted, and that one is open-weight but local' is what makes the independence checkable. It stops applying once every observed instance actually does covary — at that point the 'independent axes' framing is unfalsifiable decoration, and a single spectrum is the more honest model.
+evokes:
+- menu-not-ladder
+- executor-placement-openness-axes
+- open-weight-vs-open-source
+- gravity-as-tendency
+- wired-and-probed
+- single-spectrum-fallacy
+- axis-crossing-counterexample
+lineage:
+- source: primary
+  text: crystal-readme
+  citation: crystal, README.md, 'The menu, and which way it falls', figure caption
+  quote: 'Note the crossing the colors reveal: the most-open tier here (OLMo/Apertus, open-**source**) is hosted, while this deployment''s local box runs an open-**weight** model — so openness and placement genuinely decouple'
+canonical-instances:
+- A hosted open-model gateway serving OLMo/Apertus (weights + data + recipe, Apache-2.0 for OLMo) sits at the open-source end of the openness axis while running on someone else's cloud placement.
+- This deployment's own local GPU box runs an open-weight-only model (downloadable and runnable, training data/recipe withheld) — open on placement but not on the openness axis's top tier.
+critical-questions:
+- Is the crossing genuinely a structural property of the menu, or an artifact of which two specific models (OLMo/Apertus vs. this author's local model) happened to be available when the README was written?
+- Does 'wired + probed' for the open-source-hosted tier mean the crossing was verified against the same drift/verifier discipline as the built tiers, or only that it runs?
+id: lex-fgrg3
+binds:
+- lex-9hapj
+- lex-stppu
+- lex-5a87w
+- lex-m2cwp
+bind_detail:
+- id: lex-9hapj
+  name: isolate-a-conflated-property-by-excluding-its-rival-failure-mode
+  tier: atomic
+  confidence: 0.82
+  why: The passage describes isolating two conflated axes by finding a concrete instance that varies on one without varying on the other.
+  evidence: name the specific crossing case, not just assert independence in the abstract — 'this deployment is open-source but hosted, and that one is open-weight but local' is what makes the independence checkable
+  gate_rank: 23
+  passages: 1
+- id: lex-stppu
+  name: apparent-contradiction-marks-domain-boundary-not-rule-failure
+  tier: atomic
+  confidence: 0.72
+  why: The passage dissolves an apparent contradiction by showing the 'rule' fails only because a false single-spectrum domain was assumed; separating axes resolves it.
+  evidence: treats executor, placement, and openness as three independent axes rather than one collapsed spectrum ('open implies local' or 'local implies open')
+  gate_rank: 6
+  passages: 1
+- id: lex-5a87w
+  name: opposites-can-be-complementary-and-cyclical-rather-than-antagonistic-and-exclusive
+  tier: atomic
+  confidence: 0.7
+  why: The passage shows two properties (openness, placement) that appear opposed on one axis are actually independent, complementary, not mutually exclusive as assumed.
+  evidence: openness and placement can point in opposite directions from what a single shift-left ladder would predict
+  gate_rank: 34
+  passages: 1
+- id: lex-m2cwp
+  name: pivot-from-dualist-cue-to-multifactorial-frame
+  tier: molecule
+  confidence: 0.7
+  why: The passage prescribes pivoting from a single-spectrum (dualist) framing to a two-axis (multifactorial) frame.
+  evidence: a project frames a set of tradeoffs as a single ladder or spectrum ('more X means less Y') and someone reaches for a concrete instance that moves on one axis without moving on the other
+  gate_rank: 29
+  passages: 1

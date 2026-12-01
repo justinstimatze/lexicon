@@ -1,0 +1,87 @@
+id: lex-76j9m
+name: making-induction-heads-expressible-moves-the-in-context-learning-jump
+type-in: structure
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2209.11895'
+  cite: Olsson, Elhage, Nanda et al., 'In-context Learning and Induction Heads', Transformer Circuits Thread, 2022
+  date: 2022-09
+claim: Changing the architecture so that induction heads become easy to express - a trainable interpolation between the current token's key and the previous token's key - makes one-layer models develop in-context learning, which they otherwise never do, and makes deeper models develop it earlier.
+scope: An intervention on one- and two-layer smeared-key models, otherwise proportioned and trained exactly like the small models and on the same data in the same order. The paper grades it Medium, Interventional for small models and Weak, Interventional for large ones, and says explicitly that it shows induction heads are the minimal mechanism for the increase, not that they remain the whole story at scale or across training.
+falsifier: 'Train one- and two-layer smeared-key models against vanilla twins on identical data and ordering: if the one-layer smeared-key model still never develops an in-context learning jump, or the two-layer smeared-key model''s jump does not arrive earlier than its vanilla twin''s, the intervention link fails.'
+later:
+- 'Bietti, Cabannes, Bouchacourt, Jegou, Bottou 2023, ''Birth of a Transformer: A Memory Viewpoint'', NeurIPS 2023: a controlled setting where the induction circuit''s components are manipulated and their formation order measured'
+- 'Chan et al. 2022, ''Data Distributional Properties Drive Emergent In-Context Learning in Transformers'', NeurIPS 2022: the complementary intervention, on the data rather than the architecture'
+bind_hints:
+- move the supposed cause on purpose and see whether the effect moves with it
+- change what the system is able to express rather than what it is trained on
+- a mechanism's structural prerequisites predict where it cannot appear
+- the minimal requirement for an effect is a testable prediction
+binds:
+- lex-xrbzz
+- lex-v6nqz
+- lex-6pd48
+- lex-vgfgh
+agent-instruction: 'Use this as the template for turning a timing correlation into an intervention. The argument starts from a structural fact - an induction head needs the key at a position to depend on the token before it, which a single attention layer cannot produce - and then removes that requirement directly, by letting each head learn how much of the previous token''s key to mix into the current one. The prediction was specific and directional: one-layer models should gain the phase change they never had, and deeper models should reach it sooner. Both happened, which is stronger than co-occurrence because the experimenter set the timing. Its reach is limited: it was run only at one and two layers, it shows a minimal mechanism rather than a complete one, and it says nothing about whether other mechanisms take over later in training or at larger scale.'
+evokes:
+- smeared-key
+- k-composition
+- previous-token-head
+- architectural-intervention
+- minimal-mechanism
+- one-layer-model
+- co-perturbation
+- transformer-circuits-thread
+lineage:
+- source: primary
+  text: olsson-2022-induction-heads
+  citation: Olsson et al., Transformer Circuits Thread 2022, Argument 2, results
+  quote: when we use the smeared-key architecture, in-context learning does indeed form for one-layer models (when it didn’t before), and it forms earlier for two-layer and larger models.
+- source: primary
+  text: olsson-2022-induction-heads
+  citation: Olsson et al., Transformer Circuits Thread 2022, Argument 2, caveat
+  quote: However, we probably shouldn't make too strong an inference about large models on this evidence.
+canonical-instances:
+- Smeared-key models are one- and two-layer only, with a trainable real parameter per head used as sigma(alpha) in [0,1] to interpolate between the key of the current token and that of the previous token, the first token's key left unchanged (Argument 2; Model Details).
+- 'The prediction under test came from the composition requirement: an attention head computes scores only from the source and destination token, so without a second earlier head writing into the key, the score cannot depend on the token preceding the attended one (footnote 15).'
+- 'The vanilla comparison is the paper''s own baseline: in-context learning and the phase change occur only in transformers with more than one layer (Argument 2, opening observation).'
+critical-questions:
+- Is there a matched vanilla twin trained on the same tokens in the same order? Without it, an earlier jump is not attributable to the architecture change.
+- Does the experiment reach the size you care about? This one stops at two layers, and the paper grades its large-model implication Weak.
+- Does making a mechanism easy to express prove it was the mechanism before? Showing it is sufficient and minimal is not the same as showing nothing else contributes.
+bind_detail:
+- id: lex-xrbzz
+  name: architecture-matched-to-problem-symmetry-collapses-stalled-domain
+  tier: atomic
+  confidence: 0.92
+  why: Restructuring the model architecture to match the problem's symmetry unlocks a capability (in-context learning) that was previously absent.
+  evidence: Changing the architecture so that induction heads become easy to express - a trainable interpolation between the current token's key and the previous token's key - makes one-layer models develop in-context learning, which they otherwise never do
+  gate_rank: 38
+  passages: 1
+- id: lex-v6nqz
+  name: eliminative-paired-comparison-isolates-cause-by-presence-absence-of-circumstances
+  tier: atomic
+  confidence: 0.87
+  why: The intervention isolates the suspected structural cause by directly removing it and observing the predicted effect, matching the presence/absence isolation mechanism.
+  evidence: 'removes that requirement directly, by letting each head learn how much of the previous token''s key to mix into the current one. The prediction was specific and directional: one-layer models should gain the phase change they never had, and deeper models should reach it sooner. Both happened, which is stronger than co-occurrence because the experimenter set the timing.'
+  gate_rank: 19
+  passages: 1
+- id: lex-6pd48
+  name: intervention-and-observation-induce-different-distributions
+  tier: atomic
+  confidence: 0.78
+  why: The passage explicitly contrasts observing co-occurrence with forcing a variable via intervention, naming the intervention as producing a different and stronger distribution of evidence.
+  evidence: which is stronger than co-occurrence because the experimenter set the timing
+  gate_rank: 17
+  passages: 1
+- id: lex-vgfgh
+  name: causal-cognition-stratifies-into-association-intervention-and-counterfactual-as-distinct-question-classes
+  tier: atomic
+  confidence: 0.68
+  why: The passage moves from association (timing correlation) through intervention to a causal claim, implicitly stratifying Pearl's levels of causal reasoning.
+  evidence: The argument starts from a structural fact...and then removes that requirement directly...The prediction was specific and directional...Both happened
+  gate_rank: 3
+  passages: 1

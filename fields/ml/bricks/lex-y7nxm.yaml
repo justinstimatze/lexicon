@@ -1,0 +1,59 @@
+name: littlestone-dimension-characterizes-online-learnability-of-binary-classes
+type-in: structure
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1806.00949'
+  cite: Alon, Livni, Malliaris, Moran, 'Private PAC learning implies finite Littlestone dimension', STOC 2019
+  date: 2018-06
+claim: 'Online learnability of a binary-labelled hypothesis class, in both the realizable and agnostic settings, is characterized by one combinatorial parameter, the Littlestone dimension: the depth of the largest complete mistake tree (a binary decision tree whose internal nodes are labelled by domain points) that the class shatters.'
+scope: Stated in the paper as cited background (Littlestone 1987 for the realizable mistake-bound model, Ben-David, Pál, Shalev-Shwartz 2009 for the agnostic regret model), not re-proved; the paper's own contribution is to use the parameter as the invariant on the privacy side. Binary labels only; the definition via shattered trees is given in Sec. 3.1.
+falsifier: Exhibit a binary class with finite Littlestone dimension d on which every online learner can be forced to more than d mistakes in the realizable setting, or one with infinite Littlestone dimension that admits a mistake-bounded learner. Either is a short combinatorial argument against a forty-year-old theorem; the realistic cost is an afternoon of counterexample hunting that fails.
+bind_hints:
+- a single combinatorial parameter characterizes what an adversarial sequential game allows
+- the adversary's best strategy is a decision tree, and its depth is the price
+- worst-case sequential difficulty is a different quantity from average-case sample difficulty
+agent-instruction: 'Reach for this when the question is how hard a class is to learn when examples arrive one at a time and an adversary picks them, rather than how many i.i.d. samples it takes. The VC dimension answers the second; the Littlestone dimension answers the first, and it is always at least the VC dimension, often strictly and sometimes infinitely so (thresholds over the naturals have VC dimension 1 and infinite Littlestone dimension). The mechanism: a mistake tree of depth d is a strategy for the adversary. Each internal node is a query point, each branch is a label the adversary may answer, and shattering means every root-to-leaf path is consistent with some hypothesis in the class, so the adversary can answer ''wrong'' for d rounds while staying realizable. The depth of the largest such tree is therefore the worst-case mistake count, and Littlestone''s Standard Optimal Algorithm achieves it. Stop applying it outside binary labels without checking the multiclass and real-valued
+  extensions, and remember it is a worst-case, sequential, adversarial quantity that says nothing about learning from a fixed distribution.'
+evokes:
+- mistake-tree
+- shattered-tree
+- mistake-bound-model
+- standard-optimal-algorithm
+- agnostic-online-learning
+- regret-bounds
+- ben-david-pal-shalev-shwartz-2009
+- littlestone-1987
+- vc-dimension-versus-littlestone-dimension
+- sequential-adversary
+lineage:
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Sec. 1.1
+  quote: The Littlestone dimension [Littlestone, 1987] is a combinatorial parameter that characterizes learnability of binary-labelled classes within Online Learning both in the realizable case (Sec. 1.1)
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Sec. 3.1
+  quote: The Littlestone dimension of H, denoted by Ldim(H), is the depth of largest complete tree that is shattered by H. (Sec. 3.1)
+canonical-instances:
+- 'The definition in Sec. 3.1: a mistake tree is a binary decision tree whose internal nodes are labelled by elements of X; a root-to-leaf path reads as a sequence (x_1, y_1), ..., (x_d, y_d) with y_i = +1 when the path continues to the right child; the tree is shattered by H if every such path is realized by some h in H; Ldim(H) is the depth of the largest complete shattered tree.'
+- 'Thresholds over the naturals: the class h_t(x) = +1 iff x ≥ t has VC dimension 1 but, by the binary-search construction in Appendix B (root labelled by the middle threshold point, children by the quarter points, and so on), shatters a mistake tree of every finite depth, so its Littlestone dimension is infinite.'
+- 'Footnote 2 and Sec. 3.1: Chase and Freitag 2018 observed that the Littlestone dimension coincides with Shelah''s 2-rank from model theory, a fact the authors remark had not previously appeared in the machine-learning literature.'
+critical-questions:
+- Is the learning setting sequential and adversarial, or i.i.d. from a fixed distribution? The Littlestone dimension governs the first; using it to bound the second overstates the difficulty.
+- Can you write down the mistake tree? If the depth-d tree cannot be exhibited, the claim that an adversary forces d mistakes is not established.
+- Are the labels binary? The clean characterization is stated for {±1}-valued classes.
+id: lex-y7nxm
+binds:
+- lex-jkpj6
+bind_detail:
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.67
+  why: The passage characterizes learnability by worst-case depth of adversarial trees, implicitly marking the polynomial/exponential tractability boundary that defines the Littlestone dimension's complexity-theoretic significance.
+  evidence: a mistake tree of depth d is a strategy for the adversary. Each internal node is a query point, each branch is a label the adversary may answer, and shattering means every root-to-leaf path is consistent with some hypothesis
+  gate_rank: 1
+  passages: 1

@@ -1,0 +1,78 @@
+name: verify-an-autonomy-claim-against-the-call-graph-not-the-prose
+type-in: claim
+type-out: warning
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: docs/PANEL_FINDINGS.md
+  cite: 'crystal, panel findings doc, ''The load-bearing casualty: the live loop does not close'''
+  date: 2026-06
+claim: 'A claim that crystal''s detect-then-re-author loop ''closes live'' -- autonomously, without a human step -- was falsified by grepping the actual call graph: the function that re-authors rules (`authorRules`) is called only from three offline entry points (`author`, `author_drift`, `amortize`) and is called nowhere in `hook.go`, so the live hook can flag drift but nothing in the running system reads that flag or triggers re-authoring -- the described loop was, in the doc''s own words, prose one wire ahead of the implementation.'
+scope: Applies to the state of `hook.go` and the related author/amortize entry points as they stood during this pressure-test session, before the fix. The doc reports the gap was closed in the same session (`hook-loop`, HOOK_LOOP_FINDINGS.md, 8/8 recovery across real processes) -- this brick is about the verification method (grep the call graph) that caught the gap, not a claim that the gap still exists.
+falsifier: Grep the current call graph for any path from the live hook's drift-detection code to the re-authoring function; if such a call path exists and is exercised by a live, un-mocked run, the prose-ahead-of-implementation gap this brick describes has been closed, which the source itself reports happened later in the same session via `hook-loop`.
+open_question: The source itself flags that closing this loop was, at the time of this finding, 'now the sharpest open build, ahead of A5' -- naming the fix as the next priority rather than treating the gap as already resolved; a later update appended to the same doc reports the fix landed, but the doc preserves the original open item rather than deleting it.
+bind_hints:
+- an integration is described in prose as though it were wired, when the actual call graph has no edge connecting the two halves
+- grepping for who calls a function is a cheaper and more decisive check than reading the doc that claims the function gets called
+- a system is honestly a case statement with a manual escape hatch until the automated path is actually exercised end to end
+agent-instruction: Recognize this when a doc or commit message describes two pieces of a system as already connected ('the loop closes', 'X now triggers Y') -- before accepting it, grep for an actual call from the trigger side to the target function. If the function is only reachable from manual or offline entry points and never from the live path being described, the claim is prose ahead of the implementation, not a completed integration, however confidently it is phrased. It stops applying once you find (or write) the actual call edge and can trace it from the live trigger to the target function, ideally exercised in a real run rather than only unit-tested in isolation.
+evokes:
+- prose ahead of implementation
+- call graph verification
+- authorRules never called
+- demote-and-flag not demote-and-fix
+- self-demoting case statement
+- hook-loop wired shut
+- grep-verified
+- manual escape hatch
+lineage:
+- source: primary
+  text: crystal-panel-findings
+  citation: 'crystal, panel findings doc, ''The load-bearing casualty: the live loop does not close'''
+  quote: 'Grep-verified: `authorRules` is called only by `author` / `author_drift` / `amortize`. **Nothing in `hook.go` calls it.**'
+canonical-instances:
+- '`Demoted = false` appears nowhere in the codebase at the time of this finding -- demotion was terminal, with the only recovery being deleting the `--state` file by hand.'
+- The gap was closed in the same session by `crystal hook-loop`, verified across 24 real processes with 8/8 recovery, per HOOK_LOOP_FINDINGS.md.
+critical-questions:
+- Does 'grep-verified' fully rule out an indirect call path (through an interface, reflection, or a dynamically dispatched handler) that a plain grep for the function name would miss?
+- Is the fixed `hook-loop` path now itself claimed as autonomous in prose again, and if so, has that claim been grep-verified the same way this one was caught not to be?
+id: lex-j9bv6
+binds:
+- lex-wsccz
+- lex-t28ya
+- lex-n3ayj
+- lex-9cuew
+bind_detail:
+- id: lex-wsccz
+  name: dropping-a-component-and-seeing-no-change-shows-it-was-inert
+  tier: atomic
+  confidence: 0.82
+  why: Grepping the call graph shows the re-authoring component is never invoked from the live hook, proving it contributes nothing to the claimed live loop.
+  evidence: the function that re-authors rules (`authorRules`) is called only from three offline entry points (`author`, `author_drift`, `amortize`) and is called nowhere in `hook.go`
+  gate_rank: 7
+  passages: 2
+- id: lex-t28ya
+  name: execution-state-as-existence
+  tier: atomic
+  confidence: 0.78
+  why: The passage tests whether the loop 'really exists' by checking if it is currently executing; it is not, so the live loop does not exist in the execution-state sense.
+  evidence: the live hook can flag drift but nothing in the running system reads that flag or triggers re-authoring
+  gate_rank: 26
+  passages: 1
+- id: lex-n3ayj
+  name: refuse-to-fill-evidence-gaps-with-untested-speculation
+  tier: atomic
+  confidence: 0.68
+  why: The doc's autonomy claim filled a gap with untested prose rather than confirmed wiring, treating description as evidence of a closed loop that wasn't there.
+  evidence: prose one wire ahead of the implementation
+  gate_rank: 39
+  passages: 1
+- id: lex-9cuew
+  name: fake-a-verifiable-completion-condition-to-stall-decision
+  tier: atomic
+  confidence: 0.67
+  why: The passage describes a false completion claim where prose asserts closure before the actual call edge exists, paralleling a fake verifiable condition.
+  evidence: the claim is prose ahead of the implementation, not a completed integration, however confidently it is phrased
+  gate_rank: 16
+  passages: 1

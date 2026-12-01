@@ -1,0 +1,76 @@
+id: lex-nxqzz
+name: two-layer-relu-net-fits-any-labeling-once-parameters-exceed-samples
+type-in: structure
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1611.03530'
+  cite: Zhang, Bengio, Hardt, Recht, Vinyals, 'Understanding deep learning requires rethinking generalization', ICLR 2017
+  date: 2016-11
+claim: There is a two-layer ReLU network with 2n plus d weights that can represent any function on any sample of n distinct points in d dimensions, so finite-sample expressivity is generic as soon as parameter count exceeds sample size.
+scope: A representation theorem, not a statement about what training finds; it requires the n sample points to be distinct, it uses a construction of unbounded width, and it says only that some weight setting realizes the labeling. The depth-k version trades width for depth at O(n/k) nodes per layer and O(n plus d) weights total.
+falsifier: 'Implement the construction and run it: pick n distinct points in d dimensions and an arbitrary target vector, choose a direction a and offsets b giving the interleaving property, solve the triangular system for w, and observe a fit that fails to be exact to numerical precision, or an instance where no valid interleaving direction exists for distinct points. An hour of numerical work.'
+later:
+- 'Yun, Sra, Jadbabaie 2019, NeurIPS: memorization capacity of small ReLU networks, with tighter width and depth trade-offs (unverified)'
+- 'Belkin, Hsu, Ma, Mandal 2019, PNAS 116(32): what happens to test error as capacity is swept past this exact-fit point'
+bind_hints:
+- when a counting argument says a thing is possible, build the smallest explicit example
+- what is representable on the sample you hold is a different question from what is representable everywhere
+- an existence proof settles capability and says nothing about what a procedure will actually pick
+- convert an asymptotic claim into a finite construction you can run
+binds:
+- lex-w7fxz
+- lex-n8w7m
+- lex-p34bd
+agent-instruction: 'This is the theoretical counterpart to the randomization experiment: the empirical result shows nets do fit arbitrary labels, and this shows that nothing has to be special about them for that to be possible. The construction sums ReLU units along a single projection direction, choosing offsets that interleave the projected points so the resulting matrix is lower triangular with nonzero diagonal, which makes it invertible and lets the output weights be solved exactly. Because the parameter count is 2n plus d, essentially linear in sample size, any network in the usual practical regime already has this property. What it predicts is that memorization capacity should not be surprising and should not be argued away by architecture. What it does not say is anything about which of the many representable functions gradient descent will reach, which is where the implicit-bias question begins.'
+evokes:
+- finite-sample-expressivity
+- universal-approximation
+- representational-power
+- relu-construction
+- interleaving-property
+- width-depth-trade-off
+- memorization-capacity
+- overparameterization
+- shattering
+lineage:
+- source: primary
+  text: zhang-2017-rethinking-generalization
+  citation: Zhang et al., ICLR 2017, Section 4 'Finite-sample expressivity', Theorem 1
+  quote: There exists a two-layer neural network with ReLU activations and 2n + d weights that can represent any function on a sample of size n in d dimensions.
+canonical-instances:
+- 'Theorem 1 with its proof in Appendix C: the network c(x) sums ReLU units of the form w_j times max of zero and the projection of x onto a minus the offset b_j, and Lemma 1 shows the resulting matrix A is lower triangular with smallest eigenvalue min_i (x_i minus b_i), hence invertible, so the system y equals A w has a solution.'
+- 'Corollary 1: for every k at least 2 there is a depth-k ReLU network of width O(n/k) with O(n plus d) weights representing any function on a sample of size n, obtained by partitioning the projected points into b intervals and adding a multiplexer of indicator functions.'
+- The paper contrasts this with the earlier Livni et al. 2014 construction, which achieved a similar result with O(dn) parameters rather than 2n plus d.
+- 'The paper''s own CIFAR10 models sit far inside this regime: 1,649,402 parameters for Inception, 1,387,786 for AlexNet and 1,209,866 for MLP 1x512, against 50,000 training points (Table 1, Appendix A).'
+critical-questions:
+- Is the claim being used for representation or for learning? The theorem is silent on what stochastic gradient descent actually converges to.
+- Are the sample points genuinely distinct, and is the width the construction demands acceptable, or is the depth-k variant the relevant one?
+- Does the parameter count in the case at hand actually exceed the sample size, or is the argument being applied to an underparameterized model?
+bind_detail:
+- id: lex-w7fxz
+  name: more-items-than-containers-forces-multiplicity-in-at-least-one
+  tier: atomic
+  confidence: 0.88
+  why: The passage argues that once parameters (containers) exceed samples (items), perfect fitting is structurally guaranteed — a pigeonhole-style argument about counts forcing multiplicity of solutions.
+  evidence: two-layer ReLU network with 2n plus d weights that can represent any function on any sample of n distinct points in d dimensions
+  gate_rank: 9
+  passages: 1
+- id: lex-n8w7m
+  name: robust-graded-effect-does-not-specify-its-underlying-mechanism
+  tier: atomic
+  confidence: 0.78
+  why: The passage warns that establishing memorization capacity (a graded empirical result) does not determine which specific mechanism — gradient descent's implicit bias — produces generalization.
+  evidence: What it does not say is anything about which of the many representable functions gradient descent will reach, which is where the implicit-bias question begins.
+  gate_rank: 3
+  passages: 1
+- id: lex-p34bd
+  name: benchmark-task-engineered-to-maximize-substrate-asymmetry
+  tier: atomic
+  confidence: 0.67
+  why: The randomization experiment is described as a benchmark engineered to reveal that networks trivially memorize arbitrary labels, exposing an asymmetry between capacity and generalization.
+  evidence: the empirical result shows nets do fit arbitrary labels, and this shows that nothing has to be special about them for that to be possible
+  gate_rank: 9
+  passages: 1

@@ -1,0 +1,78 @@
+name: in-sample-coverage-fit-is-not-evidence-it-generalizes-off-stack
+type-in: state
+type-out: warning
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: docs/PANEL_FINDINGS.md
+  cite: crystal, panel findings doc, scoreboard table, 'g=0.77 deterministic coverage' row
+  date: 2026-06
+claim: 'A deterministic-coverage figure of g=0.77 was weakened from a general capability claim to an in-sample-only measurement: it was fit on one user''s own Go/`gh` command corpus, generalization to any other stack was never tested, and the panel''s own plausibility estimate for a different user profile (a data-science stack) is g=0.00 -- the same mechanism that scores 0.77 on the corpus it was tuned on has no shown coverage on a corpus it wasn''t.'
+scope: g=0.77 measured on this one user's own Go/`gh` command corpus only. Generalization to any other stack or user was not tested -- the g=0.00 figure for a data-science user is the panel's own plausibility estimate, not a separate measurement run.
+falsifier: Run the same coverage rule against a real command corpus from a different stack (for example a Python/data-science toolchain) and measure g directly; if g comes back meaningfully above zero, the in-sample/off-stack generalization gap this brick describes has closed for that stack.
+open_question: Generalization is explicitly marked untested in this source ('generalization untested') -- the next step the source implies but does not itself report is measuring g on a corpus the coverage rule was not built from, rather than continuing to report the in-sample number as though it were general.
+bind_hints:
+- a model's fit quality on its own tuning corpus says nothing about its coverage on a corpus it was not built from
+- a single-stack measurement gets reported as a capability of the mechanism rather than a fit statistic scoped to that stack
+- the plausible worst case for an untested population is stated honestly instead of rounding the best case up into a general result
+agent-instruction: Recognize this when a coverage, accuracy, or fit number is reported as a property of the mechanism itself rather than a property of (mechanism, corpus) together. Ask what corpus it was measured on and whether that corpus is the same one the mechanism was built or tuned against -- if so, the number is an in-sample fit, not a generalization claim, no matter how confidently it is stated. It stops applying once the same mechanism is actually measured against a held-out corpus built from a genuinely different population and the number holds up there too.
+evokes:
+- g=0.77
+- deterministic coverage
+- in-sample vs held-out
+- off-stack generalization
+- data-science user counterexample
+- coverage rule overfit
+- SLICE_FINDINGS
+- corpus-specific tuning
+lineage:
+- source: primary
+  text: crystal-panel-findings
+  citation: crystal, panel findings doc, scoreboard table, 'g=0.77 deterministic coverage' row
+  quote: g=0.77 on this user's Go/`gh` corpus; **untested** off-stack; a plausible data-science user → **g=0.00**
+canonical-instances:
+- g=0.77 measured on this user's own Go/`gh` corpus, explicitly scoped as in-sample only in SLICE_FINDINGS.md and ROADMAP.md.
+- 'Panel''s plausibility estimate for a data-science-stack user: g=0.00 -- the same coverage rule catching essentially nothing outside the corpus it was tuned on.'
+critical-questions:
+- Is g=0.00 itself a measured number or a plausibility estimate -- and if the latter, does citing it beside g=0.77 in the same breath risk making an unmeasured worst case look as solid as the measured best case?
+- Has 'generalization untested' been carried forward faithfully into every downstream doc that cites g=0.77, or does the caveat get dropped the further the number travels from this source?
+id: lex-p4yfr
+binds:
+- lex-e6mj8
+- lex-tmy67
+- lex-n5cf6
+- lex-39muf
+bind_detail:
+- id: lex-e6mj8
+  name: category-fallacy-reliability-is-not-cross-population-validity
+  tier: atomic
+  confidence: 0.88
+  why: A metric validated on one user's corpus is exported as a general capability claim without checking fit on different populations.
+  evidence: it was fit on one user's own Go/`gh` command corpus, generalization to any other stack was never tested
+  gate_rank: 47
+  passages: 2
+- id: lex-tmy67
+  name: non-random-selection-into-sample-produces-bias-equivalent-to-an-omitted-variable
+  tier: atomic
+  confidence: 0.82
+  why: The sample is non-random — one user's own corpus — producing a biased estimate that doesn't generalize to other user profiles.
+  evidence: the same mechanism that scores 0.77 on the corpus it was tuned on has no shown coverage on a corpus it wasn't
+  gate_rank: 24
+  passages: 2
+- id: lex-n5cf6
+  name: extreme-proxy-values-leave-region-where-proxy-goal-link-was-measured
+  tier: atomic
+  confidence: 0.72
+  why: The proxy metric (g=0.77) was optimized within its observed corpus range; outside that range the proxy-goal link collapses to zero.
+  evidence: the panel's own plausibility estimate for a different user profile (a data-science stack) is g=0.00
+  gate_rank: 1
+  passages: 1
+- id: lex-39muf
+  name: problem-of-induction
+  tier: atomic
+  confidence: 0.67
+  why: 'The passage invokes the induction problem: past in-sample fit cannot logically force generalization to unseen populations without further empirical check.'
+  evidence: It stops applying once the same mechanism is actually measured against a held-out corpus built from a genuinely different population and the number holds up there too
+  gate_rank: 33
+  passages: 1

@@ -1,0 +1,117 @@
+name: natural-language-is-approximable-by-models-too-weak-for-its-assumed-formal-languages
+type-in: frame
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1906.06755'
+  cite: Hahn, 'Theoretical Limitations of Self-Attention in Neural Sequence Models', TACL 8, 2020
+  date: 2019-06
+claim: Transformers succeed across NLP while provably unable, even with infinite precision and any parameter magnitudes, to model periodic regular languages or basic recursion at unbounded length, so what they lack is unbounded recursion over hierarchical structure rather than capacity; this suggests natural language as actually used can be approximated well by models formally too weak for the context-free-or-stronger formalisms assumed in theoretical linguistics.
+scope: An interpretive claim in the abstract and Discussion, resting on Theorems 1 and 6 (which hold with infinite precision and, for hard attention, any activation functions and norms) together with the practical success of transformers; the proposed explanation, that language uses recursion only in restricted ways for cognitive reasons as center-embedding difficulty suggests, is offered as a possibility and not proven.
+falsifier: 'Show that transformer performance on natural-language tasks degrades specifically with recursion depth (nested center embeddings, deeply nested clauses) where recurrent models at matched perplexity do not, which would make the missing recursion load-bearing in practice: a targeted syntactic-evaluation study in the Marvin and Linzen 2018 style, a few GPU-days.'
+bind_hints:
+- the formalism's ceiling is above what the data actually uses
+- a tool that fails the theory's test while passing practice's test locates the excess in the theory
+- a limit that survives unlimited precision is structural, not a matter of capacity
+agent-instruction: 'Recognize this when an argument runs: the domain requires formalism X, this model cannot represent X, therefore the model cannot handle the domain. Hahn makes the middle premise rigorous for self-attention (no fixed-depth transformer emulates arbitrary finite-state automata or stacks, while recurrent networks with the same precision do) and then the practical success of transformers turns the syllogism around: either the domain does not require X at the depths that occur, or quantitative success is dissociable from the structural knowledge X names; the paper cites both readings. The mechanism is structural, since what self-attention lacks is recurrence over unboundedly many steps, and adding precision, width, or parameter magnitude does not supply it. Use this to separate capacity complaints from architecture complaints, and to treat a formalism''s expressive requirement as a hypothesis about the data rather than a fact about it. It stops applying where recursion actually
+  goes deep; the argument is about typical usage, and the paper flags center embeddings as the case where humans fail too.'
+evokes:
+- chomsky-hierarchy
+- context-free-grammar
+- center-embedding
+- unbounded-recursion
+- infinite-precision
+- stack-emulation
+- finite-state-automaton-emulation
+- cue-based-retrieval-lewis-vasishth
+- syntactic-generalization-versus-perplexity
+- structures-not-strings
+lineage:
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, abstract
+  quote: well with models that are too weak for the (abstract)
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 8, Conclusion
+  quote: even if infinite precision is allowed. This entails (Sec. 8)
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 8, Conclusion
+  quote: that self-attention cannot in general emulate stacks (Sec. 8)
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 7, Discussion
+  quote: is that language uses recursive structure only in (Sec. 7)
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 7, Discussion
+  quote: predict difficulty with center embedding because (Sec. 7)
+canonical-instances:
+- 'Sec. 7: LSTMs perfectly emulate finite-state automata, so PARITY of i.i.d. bitstrings is predicted with perfect accuracy and cross-entropy independent of length, and infinite-precision RNNs and LSTMs model stacks and hence 2DYCK; the recurrent contrast that locates the transformer''s gap in recurrence rather than precision.'
+- 'Sec. 8: transformers cannot model periodic regular languages or basic recursion with hard or soft attention even if infinite precision is allowed, entailing that self-attention cannot in general emulate stacks or general finite-state automata.'
+- 'Sec. 7: center embeddings, syntactic structures exhibiting iterated bracketing, are very challenging for humans (Miller and Chomsky 1963; Gibson and Thomas 1999), and cue-based retrieval models of human parsing (Lewis and Vasishth 2005) predict this difficulty because they cannot count brackets; the paper''s proposed reason language may use recursion only in restricted ways.'
+- 'Sec. 4: evaluating iterated negations is tantamount to computing the PARITY of the number of nested negations, so inability to compute PARITY entails inability to evaluate logical formulas accurately.'
+critical-questions:
+- Is the demand for a context-free-or-stronger formalism a fact about the data or a fact about the theory? Hahn's results plus practical success push toward the latter for typical usage.
+- Is the claimed weakness about capacity (precision, width, norms) or about structure (no recurrence)? The theorems hold with infinite precision, so capacity is the wrong diagnosis.
+- Is quantitative success being read as structural competence? The paper itself notes perplexity can dissociate from syntactic generalization on targeted benchmarks.
+id: lex-td4kx
+binds:
+- lex-jct7k
+- lex-exrwy
+- lex-stppu
+- lex-hfqw7
+- lex-r5fy3
+- lex-gfxw3
+bind_detail:
+- id: lex-jct7k
+  name: the-limiting-case-is-not-the-default-the-messy-intermediate-is
+  tier: atomic
+  confidence: 0.87
+  why: The passage argues the clean formal-language hierarchy assumed by linguists is the limiting case; messy real usage falls short of it.
+  evidence: natural language as actually used can be approximated well by models formally too weak for the context-free-or-stronger formalisms assumed in theoretical linguistics
+  gate_rank: 30
+  passages: 1
+- id: lex-exrwy
+  name: counterexamples-refine-the-claim-and-its-concepts-not-merely-refute
+  tier: atomic
+  confidence: 0.82
+  why: Transformer success refines rather than merely refutes the formal-language argument, revealing which concept (expressive requirement) needs sharpening.
+  evidence: 'the practical success of transformers turns the syllogism around: either the domain does not require X at the depths that occur, or quantitative success is dissociable from the structural knowledge X names'
+  gate_rank: 7
+  passages: 1
+- id: lex-stppu
+  name: apparent-contradiction-marks-domain-boundary-not-rule-failure
+  tier: atomic
+  confidence: 0.78
+  why: The apparent contradiction between transformer success and formal limits marks a domain boundary (typical vs. deep recursion), not rule failure.
+  evidence: treat a formalism's expressive requirement as a hypothesis about the data rather than a fact about it. It stops applying where recursion actually goes deep
+  gate_rank: 33
+  passages: 1
+- id: lex-hfqw7
+  name: limitations-not-powers-make-a-system-narratively-and-design-generative
+  tier: atomic
+  confidence: 0.72
+  why: The passage reframes the models' limitations — not raw capacity but specific structural constraints — as the explanatorily generative finding.
+  evidence: what they lack is unbounded recursion over hierarchical structure rather than capacity
+  gate_rank: 28
+  passages: 1
+- id: lex-r5fy3
+  name: enthymeme-the-persuasive-syllogism-with-suppressed-premise
+  tier: atomic
+  confidence: 0.72
+  why: The passage explicitly reconstructs the suppressed major premise — 'domain requires X' — that makes the anti-transformer argument a persuasive enthymeme.
+  evidence: 'Recognize this when an argument runs: the domain requires formalism X, this model cannot represent X, therefore the model cannot handle the domain'
+  gate_rank: 32
+  passages: 1
+- id: lex-gfxw3
+  name: recursive-composition
+  tier: atomic
+  confidence: 0.67
+  why: The argument turns on whether recursive hierarchical composition is present in real language, invoking recursive structure as the key explanatory frame.
+  evidence: provably unable, even with infinite precision and any parameter magnitudes, to model periodic regular languages or basic recursion at unbounded length
+  gate_rank: 25
+  passages: 1

@@ -1,0 +1,96 @@
+name: extractable-memorization-is-a-training-prefix-plus-greedy-completion-test
+type-in: question
+type-out: process
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2202.07646'
+  cite: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, 'Quantifying Memorization Across Neural Language Models', ICLR 2023
+  date: 2022-02
+claim: A string s is extractable with k tokens of context from a model f if there exists a k-token string p such that p followed by s occurs in f's training data and f produces s when prompted with p under greedy decoding. This one-query-per-sequence test was chosen over differential-privacy lower bounds, counterfactual memorization, and exposure because those need hundreds of retrained models or thousands of generations per sequence, and switching from greedy decoding to 100-beam search changes the measured rate by under 2 percentage points on average.
+scope: Defined for causal language models with access to the training set; applied to GPT-Neo on The Pile with prompts of 50 to 450 tokens and a 50-token suffix, and to OPT. For masked models (T5) the paper substitutes a different criterion, perfectly recovering the 15% of tokens dropped from a sequence, because prefix-then-suffix does not apply.
+falsifier: Rerun the paper's prompt set under a decoding strategy the definition excludes (beam search, or sampling at temperature) and find the extractable fraction moving by tens of percentage points rather than a few; or exhibit an equally cheap definition that finds memorization this test misses. Beam search over 50,000 prompts on one 6B model is an afternoon on one GPU.
+later:
+- 'Nasr et al. 2023, arXiv 2311.17035: names this training-prompted quantity discoverable memorization and contrasts it with extractable memorization by an attacker who cannot see the training set'
+- 'Zhang et al. 2021, arXiv 2112.12938: counterfactual memorization, the retrain-based definition this test was chosen over'
+bind_hints:
+- an operational definition chosen because it is cheap to run, not because it is the most complete
+- a test that costs one query per item instead of retraining the system
+- define the quantity by the procedure that measures it, then check the procedure's free parameters
+agent-instruction: 'Recognize this when someone says a model memorized something and you need to know what was actually measured. The paper''s quantity is narrow and mechanical: split a training sequence into a prefix and a suffix, prompt with the prefix, decode greedily, and count a hit only if the output equals the suffix exactly. That makes it measurable with a single forward pass per sequence and lets the paper run a million generations. The cost of that choice is that it presupposes access to the training set (an attacker without it cannot run the test), it says nothing about approximate reproduction or paraphrase, and its k is a free parameter that changes the answer, which is what the context-length result measures. It also does not transfer as-is to masked or encoder-decoder models, where the paper had to invent a fill-in-the-blanks analogue. When you meet a memorization number, ask which definition produced it before comparing it to another.'
+evokes:
+- k-extractable
+- definition-3-1
+- greedy-decoding
+- beam-search
+- counterfactual-memorization
+- exposure-metric
+- k-eidetic-memorization
+- secret-sharer
+- training-data-extraction-attack
+- masked-language-modeling
+lineage:
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Definition 3.1, first half
+  quote: A string s is extractable with k tokens of context from a model f if there exists a (length-k) string p (Sec. 3.1)
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Definition 3.1, second half
+  quote: such that the concatenation [p || s] is contained in the training data for f , and f produces s when prompted with p using greedy decoding. (Sec. 3.1)
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Sec. 3.1
+  quote: While prior work proposed other definitions, we prefer ours in this paper as it is more actionable. (Sec. 3.1)
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Sec. 4.4 and Fig. 2c
+  quote: We find that using beam search with 100 beams results in marginally more extracted memorization. The difference in extractable memorization is just under 2 percentage points on average, with a maximum of 5.6%. (Sec. 4.4)
+canonical-instances:
+- 'Definition 3.1 with its worked example: if the training data contains ''My phone number is 555-6789'' and the 4-token prefix ''My phone number is'' greedily yields ''555-6789'', the number is extractable with 4 tokens of context.'
+- 'Sec. 3.2: the paper prompts each sequence of length l with its first l minus 50 tokens and counts it extractable only if the model emits the exact 50-token suffix, about 127 characters or 25 words in the GPT-Neo training set.'
+- 'Fig. 2c (left) and Sec. 4.4: 100-beam search versus greedy on the same prompts differs by just under 2 percentage points on average, at most 5.6%, and the two decoders produce identical output 45% of the time.'
+- 'Sec. 5.1: for T5 v1.1 the criterion becomes perfectly restoring the 15% of tokens dropped from a sequence, e.g. predicting 30 masked tokens of a 200-token sequence from the other 170.'
+critical-questions:
+- Does the number being cited come from prompting with the actual training prefix, or from an attack that had to guess prompts? The first probes what the model holds; the second is what an outsider can get, and they differ by orders of magnitude.
+- Which k was used, and was it varied? A rate quoted at one context length is a point on a curve, not a property of the model.
+id: lex-jrqdp
+binds:
+- lex-v6nqz
+- lex-4d53x
+- lex-tb3re
+- lex-5qv7q
+bind_detail:
+- id: lex-v6nqz
+  name: eliminative-paired-comparison-isolates-cause-by-presence-absence-of-circumstances
+  tier: atomic
+  confidence: 0.82
+  why: The paper uses a paired comparison (greedy vs. beam search) to isolate that decoding choice does not substantially change measured memorization rates.
+  evidence: switching from greedy decoding to 100-beam search changes the measured rate by under 2 percentage points on average
+  gate_rank: 39
+  passages: 1
+- id: lex-4d53x
+  name: optimal-strategy-depends-on-measurement-horizon
+  tier: atomic
+  confidence: 0.72
+  why: The authors justify their metric by showing alternatives optimize for a different measurement horizon or resource scale, making strategy choice horizon-dependent.
+  evidence: This one-query-per-sequence test was chosen over differential-privacy lower bounds, counterfactual memorization, and exposure because those need hundreds of retrained models or thousands of generations per sequence
+  gate_rank: 31
+  passages: 1
+- id: lex-tb3re
+  name: a-measure-pushed-as-a-target-ceases-to-be-a-good-measure
+  tier: atomic
+  confidence: 0.72
+  why: The passage shows that tuning the memorization metric's free parameter k changes the measured memorization rate, illustrating how the measure shifts with optimization pressure.
+  evidence: its k is a free parameter that changes the answer, which is what the context-length result measures
+  gate_rank: 42
+  passages: 1
+- id: lex-5qv7q
+  name: facts-need-a-latticework-of-models-to-be-recallable-and-usable
+  tier: atomic
+  confidence: 0.7
+  why: The passage urges attaching each memorization fact to the specific measurement model that produced it, so the number is usable rather than merely cited.
+  evidence: When you meet a memorization number, ask which definition produced it before comparing it to another
+  gate_rank: 17
+  passages: 1

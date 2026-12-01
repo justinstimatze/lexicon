@@ -1,0 +1,94 @@
+name: the-group-mean-reward-replaces-the-learned-value-baseline
+type-in: process
+type-out: structure
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2402.03300'
+  cite: 'Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu, Guo, ''DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models'', arXiv 2024'
+  date: 2024-02
+claim: For policy-gradient fine-tuning of a language model, the per-token advantage baseline that PPO gets from a learned value model can instead be the mean (and standard deviation) of the rewards of G outputs sampled for the same prompt; the resulting critic-free method improves an instruction-tuned model in and out of domain while removing a second policy-sized model from training.
+scope: Shown with GRPO on DeepSeekMath-Instruct 7B (G=64 outputs per question, KL coefficient 0.04, policy learning rate 1e-6, one policy update per exploration stage, reward model trained on rule-judged data) and on DeepSeekMath-Instruct 1.3B against RFT and Online RFT (Fig. 5). No head-to-head against PPO with a critic is reported; the memory argument is stated, not measured.
+falsifier: On the 1.3B setup of Fig. 5, run PPO with a learned value model at a matched sample budget, or run GRPO with the group baseline removed so raw reward is the advantage; if PPO wins by a clear margin or the baseline-free run matches, the group statistic is not doing the critic's job. A day or two on a small multi-GPU node.
+later:
+- 'DeepSeek-AI 2025, arXiv 2501.12948: DeepSeek-R1 scales the same critic-free objective with rule-based rewards'
+- 'Liu et al. 2025, arXiv 2503.20783: the std-normalization and length terms in the GRPO advantage carry biases of their own'
+bind_hints:
+- a baseline estimated from siblings replaces a learned predictor
+- compare against the group mean, not an absolute scale
+- drop the component that costs as much as the thing it serves
+- relative scoring matches the comparative form of the signal
+agent-instruction: Recognize this when a training pipeline carries a learned critic whose only job is variance reduction, and the critic is as large as the policy it serves. The mechanism has two parts. First, a baseline for the advantage only needs to be something correlated with expected reward at that prompt; the empirical mean of G sibling samples is such a thing and costs G forward passes of the policy rather than a second trained model. Second, in the language-model setting the reward model usually scores only the final token, so a value function that is supposed to be accurate at every intermediate token has a harder estimation problem than the policy itself; the group statistic sidesteps it by assigning one normalized reward to every token of an output under outcome supervision. The relative form also matches how reward models are trained, on comparisons between outputs of the same question. It stops applying when G is small or all G samples agree, where the group mean and standard
+  deviation are uninformative, and it says nothing about matching PPO's quality at equal compute, which the paper does not test.
+evokes:
+- grpo
+- group-relative-policy-optimization
+- ppo
+- critic-free
+- value-model
+- advantage-baseline
+- generalized-advantage-estimation
+- reward-model
+- deepseekmath
+- variance-reduction
+lineage:
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 1.1
+  quote: GRPO foregoes the critic model, instead estimating the baseline from group scores, significantly reducing training resources compared to Proximal Policy Optimization (PPO). (Sec. 1.1)
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 4.1.1
+  quote: As the value function employed in PPO is typically another model of comparable size as the policy model, it brings a substantial memory and computational burden. (Sec. 4.1.1)
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 4.1.1
+  quote: usually only the last token is assigned a reward score by the reward model, which may complicate the training of a value function that is accurate at each token (Sec. 4.1.1)
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 4.1.2
+  quote: these rewards are normalized by subtracting the group average and dividing by the group standard deviation (Sec. 4.1.2)
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 4.1.1
+  quote: The group relative way that GRPO leverages to calculate the advantages, aligns well with the comparative nature of rewards models (Sec. 4.1.1)
+canonical-instances:
+- 'Figure 4: the PPO diagram runs policy, reference, reward, and value models with GAE; the GRPO diagram drops the value model and feeds the G rewards through a group computation to produce per-output advantages.'
+- 'Section 4.1.2, outcome supervision: every token of output i gets the same advantage, (r_i minus the group mean) divided by the group standard deviation, then the clipped surrogate of Eq. 3 is maximized.'
+- 'Section 4.2: 64 outputs per question, KL coefficient 0.04, policy learning rate 1e-6, batch size 1024, max length 1024, a single policy update after each exploration stage, reward model initialized from DeepSeekMath-Base 7B at learning rate 2e-5.'
+- 'Table 5: GRPO on chain-of-thought questions from GSM8K and MATH alone moves DeepSeekMath-Instruct 7B from 82.9% to 88.2% on GSM8K, 46.8% to 51.7% on MATH, and out-of-domain CMATH from 84.6% to 88.8%.'
+critical-questions:
+- With a single policy update per exploration stage the PPO clipping is inert; does the critic-free advantage still behave when several updates per batch reintroduce off-policy drift?
+- Dividing by the group standard deviation blows up when the G samples nearly agree; what does the method do on prompts where every sample is right or every sample is wrong, and how many such prompts are there at G=64?
+- Is the memory saving load-bearing at 7B, or does it only bite at scales where a second policy-sized model cannot fit, and is G=64 forward passes per prompt actually cheaper than one critic update?
+id: lex-ac9mp
+binds:
+- lex-ry4x3
+- lex-sgd2s
+- lex-hbknh
+bind_detail:
+- id: lex-ry4x3
+  name: pairwise-comparison-elicits-more-reliable-preferences-than-absolute-scoring-from-humans
+  tier: atomic
+  confidence: 0.82
+  why: The passage explicitly justifies the group-relative advantage by noting it mirrors pairwise comparison training of reward models.
+  evidence: The relative form also matches how reward models are trained, on comparisons between outputs of the same question.
+  gate_rank: 3
+  passages: 1
+- id: lex-sgd2s
+  name: prefer-the-explanation-with-fewest-assumptions
+  tier: atomic
+  confidence: 0.72
+  why: Replacing the learned value model with a simple group mean removes an entire model, instantiating parsimony as a design principle that also improves performance.
+  evidence: the resulting critic-free method improves an instruction-tuned model in and out of domain while removing a second policy-sized model from training
+  gate_rank: 49
+  passages: 1
+- id: lex-hbknh
+  name: selecting-on-a-noisy-proxy-also-selects-for-the-noise
+  tier: atomic
+  confidence: 0.68
+  why: A learned critic trained on a noisy proxy (final-token reward) selects for noise at intermediate tokens, degrading its baseline quality.
+  evidence: a value function that is supposed to be accurate at every intermediate token has a harder estimation problem than the policy itself
+  gate_rank: 27
+  passages: 1

@@ -1,0 +1,85 @@
+id: lex-xcxr3
+name: claimed-emergence-concentrates-in-a-handful-of-big-bench-metrics
+type-in: claim
+type-out: typology
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2304.15004'
+  cite: Schaeffer, Miranda, Koyejo, 'Are Emergent Abilities of Large Language Models a Mirage?', NeurIPS 2023
+  date: 2023-04
+claim: 'At the population level of task-metric-model-family triplets, emergent abilities appear predominantly on particular metrics rather than on particular task-model-family pairs: of BIG-Bench''s 39 preferred metrics at most 5 display emergence at all, hand-annotated data narrows that to 4, and two of them, Multiple Choice Grade and Exact String Match, account for over 92 percent of claimed emergent abilities.'
+scope: A meta-analysis of published BIG-Bench results across roughly 10 model families, scoring published curves rather than re-running models, using the emergence score defined in Srivastava et al. and a separate hand-annotated list of claimed emergent abilities. The denominator is the metrics BIG-Bench task authors marked as preferred, so it says nothing about metrics no task selected.
+falsifier: Recount emergence over the same published BIG-Bench data with the same emergence score and find a substantial share of claimed emergent abilities sitting on linear or continuous metrics, or find one task-model-family pair that displays emergence under every metric BIG-Bench scores it with. Both are a day of work against public data.
+later:
+- 'Schaeffer et al. 2024, ''Why Has Predicting Downstream Capabilities of Frontier AI Models with Scale Remained Elusive?'': traces lost predictability to the discretisation step that collapses a continuous per-token distribution onto a single correct choice, which is the mechanism behind the two metrics named here (unverified)'
+bind_hints:
+- if an effect tracks the choice of instrument rather than the subject, it belongs to the instrument
+- count where the claims cluster before proposing a mechanism for them
+- a phenomenon visible under only a few of many available measures is suspect
+binds:
+- lex-875gz
+- lex-pp5wq
+- lex-tgqrf
+- lex-8vcfb
+agent-instruction: 'Reach for this when a body of emergence claims is offered as a pattern about models rather than about measurement. The census asks a simple question of the whole published set: does emergence follow the task-and-model-family pair, or does it follow the metric? It follows the metric. Because BIG-Bench often scores one task with several metrics at once, the absence of emergence under the others is direct evidence within the same task. The practical use is a filter: when a claimed emergent ability is reported under Multiple Choice Grade or Exact String Match, expect it not to reproduce under another metric, and check before treating it as a fact about capability.'
+evokes:
+- big-bench
+- multiple-choice-grade
+- exact-string-match
+- rouge-l-sum
+- emergence-score
+- preferred-metrics
+- task-metric-model-family-triplet
+- hand-annotated-emergent-abilities
+- the-effect-follows-the-instrument
+lineage:
+- source: primary
+  text: schaeffer-2023-emergence-mirage
+  citation: Schaeffer, Miranda, Koyejo, NeurIPS 2023, Sec. 4 and Fig. 5A
+  quote: of the 39 preferred metrics in BIG-Bench, at most 5 display emergence
+- source: primary
+  text: schaeffer-2023-emergence-mirage
+  citation: Schaeffer, Miranda, Koyejo, NeurIPS 2023, Sec. 4 and Fig. 5C
+  quote: '2 metrics account for > 92% of claimed emergent abilities (Fig. 5C): Multiple Choice Grade and Exact String Match.'
+canonical-instances:
+- 'Applying the Srivastava et al. emergence score across all BIG-Bench tasks: of 39 preferred metrics, at most 5 have any task-model-family pair displaying emergence, and among those 5 are the nonlinear or discontinuous Exact String Match, Multiple Choice Grade and ROUGE-L-Sum (Fig. 5A).'
+- On the hand-annotated set of claimed emergent abilities, emergence appears under 4 of the 39 preferred metrics, with Multiple Choice Grade (discontinuous) and Exact String Match (nonlinear) together carrying more than 92 percent of them (Fig. 5B and 5C).
+critical-questions:
+- Is the metric list the right denominator? A preferred metric is chosen by the task's author, so a metric no task prefers cannot appear in this count either way.
+- Does the emergence score favour discontinuous metrics by construction, given that it divides the total range by the median squared step between adjacent scales?
+- Would the concentration hold on a benchmark whose scoring is not dominated by multiple-choice and exact-match answer formats?
+bind_detail:
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.97
+  why: The paper shows that nonlinear/binarized metrics like exact-match grading concentrate apparent emergence, matching the pattern's core mechanism exactly.
+  evidence: Multiple Choice Grade and Exact String Match, account for over 92 percent of claimed emergent abilities
+  gate_rank: 2
+  passages: 2
+- id: lex-pp5wq
+  name: binarized-metric-makes-smooth-capability-look-like-sudden-emergence
+  tier: atomic
+  confidence: 0.92
+  why: The passage warns that binary/nonlinear metrics create the illusion of sudden capability jumps that vanish under alternative metrics.
+  evidence: when a claimed emergent ability is reported under Multiple Choice Grade or Exact String Match, expect it not to reproduce under another metric
+  gate_rank: 2
+  passages: 2
+- id: lex-tgqrf
+  name: outcomes-cluster-heavily-in-a-vital-few-causes
+  tier: atomic
+  confidence: 0.72
+  why: Out of 39 metrics, only 2 account for 92% of claimed emergent abilities — outcomes cluster heavily in a vital few causes.
+  evidence: of BIG-Bench's 39 preferred metrics at most 5 display emergence at all
+  gate_rank: 20
+  passages: 1
+- id: lex-8vcfb
+  name: absence-of-expected-event-as-positive-evidence
+  tier: atomic
+  confidence: 0.72
+  why: The non-emergence under alternative metrics on the same task is treated as positive evidence against the capability claim.
+  evidence: the absence of emergence under the others is direct evidence within the same task
+  gate_rank: 46
+  passages: 1

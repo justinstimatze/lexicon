@@ -1,0 +1,69 @@
+id: lex-qtekj
+name: a-coarse-capacity-sweep-misses-the-narrow-interpolation-peak
+type-in: process
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1812.11118'
+  cite: Belkin, Hsu, Ma, Mandal, 'Reconciling modern machine-learning practice and the classical bias-variance trade-off', PNAS 116(32), 2019
+  date: 2018-12
+claim: The interpolation peak occupies a narrow band of parameter values, so a sweep that samples capacity coarsely, or that lets under-parameterized optimization fail, produces the false impression that enlarging the network simply improves performance.
+scope: A claim about experimental design for neural nets specifically, where ERM is non-convex and SGD from a random start is initialization-sensitive below the threshold. It does not apply to the random-feature and tree models in the same paper, whose fits are solved directly and show the peak without this care.
+falsifier: Run one capacity sweep on the MNIST subset twice from random initialization, once at a handful of widths per decade and once densely bracketing n·K. If the coarse sweep resolves the peak just as clearly, the narrow-band claim is wrong. Hours, not days.
+later:
+- 'Nakkiran, Kaplun, Bansal, Yang, Barak, Sutskever 2020, arXiv 1912.02292: the same peak appears along training epochs, so a capacity sweep run at one fixed epoch budget can place identical models on either side of it, which widens this measurement warning rather than settling it'
+- 'd''Ascoli, Sagun, Biroli 2020: a further peak in random-feature models at a second characteristic scale, so a sweep that resolves one peak can still mis-locate the regime (unverified)'
+bind_hints:
+- an effect sampled too coarsely reads as an effect that is not there
+- the measuring procedure can manufacture the trend it reports
+- check the instrument before believing the curve
+- a failure of the search can be mistaken for a property of the thing searched
+binds:
+- lex-875gz
+- lex-pp5wq
+agent-instruction: 'Apply this whenever a capacity or scale sweep is offered as evidence that bigger is monotonically better. The paper''s warning is that the peak lives in a narrow band around the threshold, so a sweep whose grid straddles that band without landing in it shows a clean downward trend that is an artifact of the grid. A second artifact comes from the other side: below the threshold, non-convex optimization from a random start does not reliably reach the minimum, so training risk itself need not decrease with capacity and the extra variance blurs the curve. The paper handles this by initializing each larger net from the trained weights of the next smaller one below the threshold, and by random initialization above it, where reaching near-zero training risk is easy. Before believing any such sweep, check the grid spacing near the predicted threshold and check that training risk actually reached zero on the over-parameterized side.'
+evokes:
+- narrow-peak
+- sampling-the-parameter-space
+- weight-reuse
+- initialization-sensitivity
+- non-convex-erm
+- capacity-sweep
+- measurement-artifact
+- misleading-monotone-trend
+lineage:
+- source: primary
+  text: belkin-2019-double-descent
+  citation: Belkin, Hsu, Ma, Mandal, PNAS 2019, Section 4, Historical absence
+  quote: Sampling of the parameter space that misses that range may lead to the misleading impression that increasing the size of the network simply improves performance
+- source: primary
+  text: belkin-2019-double-descent
+  citation: Belkin, Hsu, Ma, Mandal, PNAS 2019, Appendix C.3, results without weight reuse
+  quote: While the variance is significantly larger, and the training loss is not monotonically decreasing, the double descent behavior is still clearly discernible
+canonical-instances:
+- 'The same MNIST net sweep run two ways at n = 4·10^3, d = 784, K = 10 (Fig. 9a against Fig. 9c): with weight reuse below the threshold the training risk decreases monotonically, while with random initialization at every width the variance is much larger and the training loss is not monotone, though the shape survives.'
+- 'The training protocol behind those curves (Appendix C.3): below the threshold the step size decays 10% after each of 500 epochs and training stops at zero classification error or 6000 epochs; above it the step size is fixed and training runs the full 6000 epochs.'
+- Random ReLU features on SVHN (Fig. 8) needed ridge regularization of 4·10^-6 for numerical stability near the threshold, while the matching MNIST run needed none, and the net and ensemble experiments were each repeated five times and averaged.
+critical-questions:
+- Where does the predicted threshold fall for this setup, and does the sweep have points on both sides of it within a factor of two?
+- Did training risk actually reach zero at every point past the threshold, or is a rising test curve there just an optimization failure?
+- Is the reported curve a single run or an average, and what is the spread? The paper averaged five runs for nets and ensembles because the under-parameterized variance is large.
+bind_detail:
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.87
+  why: Coarse sampling misses the narrow interpolation peak, making a non-monotone curve appear monotone — exactly how measurement granularity manufactures apparent smooth improvement.
+  evidence: a sweep that samples capacity coarsely, or that lets under-parameterized optimization fail, produces the false impression that enlarging the network simply improves performance
+  gate_rank: 7
+  passages: 2
+- id: lex-pp5wq
+  name: binarized-metric-makes-smooth-capability-look-like-sudden-emergence
+  tier: atomic
+  confidence: 0.72
+  why: Coarse sweeping obscures the double-descent peak, making a non-monotone phenomenon look like a simple smooth trend, analogous to binarized metrics hiding real structure.
+  evidence: The interpolation peak occupies a narrow band of parameter values, so a sweep that samples capacity coarsely
+  gate_rank: 12
+  passages: 2

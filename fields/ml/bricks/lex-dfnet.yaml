@@ -1,0 +1,93 @@
+name: hard-attention-fails-where-fixing-a-few-symbols-cannot-force-the-answer
+type-in: claim
+type-out: typology
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1906.06755'
+  cite: Hahn, 'Theoretical Limitations of Self-Attention in Neural Sequence Models', TACL 8, 2020
+  date: 2019-06
+claim: The depth-reduction argument applies to any language that is sensitive in the sense that, for some C in (0,1), fixing Cn input symbols cannot force a word to be inside or outside the language, and fixed-depth hard-attention transformers cannot recognize such languages; languages where a few fixed symbols already force non-membership, such as 1* (one zero anywhere) and a^n b^n (one a in the second half), are immune to the method and are recognized by hard-attention transformers with suitable positional embeddings.
+scope: Hard-attention transformers with depth and heads fixed independently of n; sensitivity is Hahn's restriction-based notion from the Sec. 5 Discussion, stated as a sufficient condition for failure and illustrated with 1* and a^n b^n as immune, modelable languages; the connection to average-sensitivity measures from Boppana 1997 and Gopalan et al. 2016 is named as future work, not proven.
+falsifier: Find a language that is sensitive in Hahn's sense yet recognized at all lengths by a fixed-depth hard-attention transformer, which would contradict Theorem 1; or find an immune language, one where fixing a constant fraction of symbols can force the answer, that provably has no such transformer, showing immunity is not sufficient for modelability. Either is a construction plus a short proof.
+later:
+- 'Hahn, Rofin 2024, arXiv 2402.09963: sensitivity as the reason high-sensitivity functions are also hard for transformers to learn, not just to express'
+bind_hints:
+- the hard cases are the ones where every input matters and none can be shortcut
+- immunity to a lower-bound method is itself a classifier
+- an existence check for one bad symbol is cheap; a global count is not
+agent-instruction: 'Use this to predict, before running anything, whether a fixed-depth attention model can even in principle solve a formal task. Ask: can a constant fraction of the input be pinned to fixed values without settling the answer? If yes (parity, balanced brackets, anything that counts), a hard-attention model of bounded depth is out. If a single well-placed symbol settles the answer (a forbidden symbol anywhere, a symbol in the wrong half), one head can hunt for that symbol and the model is fine; the paper gives the two constructions. Do not compare on automaton size: 1* and PARITY both have two-state minimal automata, and one is modelable while the other is not. The typology is a sufficient condition for impossibility plus two worked immune examples, not a proven dichotomy, and the paper only speculates about the link to circuit-complexity sensitivity measures. For soft attention the analogous notion is being sensitive to individual input symbols, which drives the O(1/n) argument
+  instead.'
+evokes:
+- sensitivity
+- counter-free-languages
+- star-free-languages
+- a-n-b-n
+- one-star-language
+- existence-versus-counting
+- boppana-average-sensitivity
+- mcnaughton-papert
+- forbidden-symbol-detection
+- chomsky-hierarchy
+lineage:
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 5, Discussion
+  quote: not force a word to be inside or outside of the (Sec. 5)
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 5, Discussion
+  quote: easily force nonmembership, e.g. a single 0 for (Sec. 5)
+- source: primary
+  text: hahn-2020-self-attention-limits
+  citation: Hahn, TACL 2020, Sec. 5, Discussion
+  quote: has two states, like PARITY. A transformer can (Sec. 5)
+canonical-instances:
+- '1* over {0,1}: a single attention head attends to a position holding 0 if one exists and the model rejects if it found one; the minimal automaton has two states, the same as PARITY''s, yet one language is modelable and the other is not (Sec. 5, Discussion).'
+- 'a^n b^n: one head attends to the largest position n, a second uses it to attend to any b at position < n/2 or any a at position >= n/2, rejecting if found (Sec. 5, Discussion).'
+- 'PARITY and 1DYCK: Theorem 1 with C = 0.9 (after fixing the outer 0.2n positions of a 1DYCK input) leaves membership undetermined while the output depends on c positions (Sec. 5, Corollary 2).'
+- 'Footnote 2: inability to compute PARITY entails inability to recognize any regular language whose syntactic morphism is not quasi-aperiodic, citing Barrington et al. 1992 (Sec. 4).'
+critical-questions:
+- Can the answer be forced by pinning a constant fraction of the input? If a single symbol in the right place decides membership, the impossibility argument does not apply and the model may well succeed.
+- Is the comparison being made on automaton size or on sensitivity? State count is the wrong axis; 1* and PARITY tie on it and split on sensitivity.
+- Is 'immune to the method' being read as 'proven modelable'? The paper shows two immune languages are modelable by construction; it does not prove immunity suffices in general.
+id: lex-dfnet
+binds:
+- lex-vnk9j
+- lex-w9yzj
+- lex-78u8g
+- lex-jkpj6
+bind_detail:
+- id: lex-vnk9j
+  name: a-narrow-targeted-exclusion-beats-a-blanket-ban
+  tier: atomic
+  confidence: 0.82
+  why: The passage shows narrow structural exceptions (a few forced symbols) that escape the blanket limitation, paralleling a targeted exclusion beating a blanket ban.
+  evidence: languages where a few fixed symbols already force non-membership, such as 1* (one zero anywhere) and a^n b^n (one a in the second half), are immune to the method
+  gate_rank: 6
+  passages: 1
+- id: lex-w9yzj
+  name: hard-case-as-tractable-proxy
+  tier: atomic
+  confidence: 0.78
+  why: The passage uses a hard extremal case (PARITY vs 1*) where the answer is forced to reveal where the general classification must diverge.
+  evidence: 'Do not compare on automaton size: 1* and PARITY both have two-state minimal automata, and one is modelable while the other is not.'
+  gate_rank: 25
+  passages: 1
+- id: lex-78u8g
+  name: forcing-moves-narrow-branching-enough-for-deep-calculation
+  tier: atomic
+  confidence: 0.72
+  why: The argument turns on whether fixing symbols can narrow the decision space enough — a forcing-moves logic applied to formal language recognition.
+  evidence: fixing Cn input symbols cannot force a word to be inside or outside the language, and fixed-depth hard-attention transformers cannot recognize such languages
+  gate_rank: 23
+  passages: 1
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.7
+  why: The passage uses a structural boundary condition to mark which tasks are tractably solvable vs impossibly out of reach for bounded-depth models.
+  evidence: can a constant fraction of the input be pinned to fixed values without settling the answer? If yes (parity, balanced brackets, anything that counts), a hard-attention model of bounded depth is out
+  gate_rank: 4
+  passages: 1

@@ -1,0 +1,89 @@
+id: lex-m5u73
+name: label-blind-complexity-measures-cannot-explain-neural-generalization
+type-in: claim
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1611.03530'
+  cite: Zhang, Bengio, Hardt, Recht, Vinyals, 'Understanding deep learning requires rethinking generalization', ICLR 2017
+  date: 2016-11
+claim: Because the same network with the same optimizer generalizes well on true labels and at chance on random labels, any complexity measure that does not depend on the labels, including Rademacher complexity, VC dimension, fat-shattering dimension and uniform stability, cannot account for the difference.
+scope: An argument about a-priori, label-independent capacity measures of a hypothesis class or of an algorithm, instantiated on the paper's own CIFAR10 and ImageNet randomization runs; it does not cover a-posteriori measures computed from the weights a particular run actually reached, and it does not cover the weakest data-dependent stability notions, which the paper notes are equivalent to bounding generalization error and hard to use.
+falsifier: Compute a capacity measure or bound for one architecture trained on true and on random CIFAR10 labels and report values that clearly separate the two runs, for example a bound instantiated at the trained weights that is non-vacuous on the true-label run and vacuous on the random-label run. Two training runs plus a norm computation, a day.
+later:
+- 'Bartlett, Foster, Telgarsky 2017, arXiv 1706.08498: spectrally-normalized margin bounds computed at the trained weights, which do separate true-label from random-label runs'
+- 'Dziugaite, Roy 2017, arXiv 1703.11008: non-vacuous PAC-Bayes bounds for stochastic nets on MNIST, computed after training'
+- 'Jiang, Neyshabur, Mobahi, Krishnan, Bengio 2020, arXiv 1912.02178: a large-scale comparison of candidate generalization measures against actual generalization'
+bind_hints:
+- a measure that cannot vary with the thing it is meant to explain cannot explain it
+- test an explanation by finding two cases it must score identically that visibly differ
+- an upper bound sitting at its trivial maximum carries no information
+- when a general account fails, ask what input it was never given
+binds:
+- lex-v6nqz
+- lex-jjbt3
+- lex-pnnv6
+- lex-p34bd
+agent-instruction: 'Use this against any argument that bounds generalization from a property of the model family or of the optimizer alone. The randomization experiment produces two runs that differ only in the labels, so every quantity computed without looking at the labels takes the same value on both, while their test accuracies are roughly 89 percent and 10 percent. The paper works the argument through explicitly: since these nets fit random labels perfectly, the empirical Rademacher complexity of the class is about 1, which is the trivial upper bound and yields no useful guarantee, and the same reasoning carries to VC dimension and fat-shattering dimension. Uniform stability fails for the same structural reason, being a property of the algorithm that ignores the data distribution and the labels entirely. The argument does not show that no bound can work; it shows that a useful one has to look at the data, the labels, or the specific solution reached.'
+evokes:
+- rademacher-complexity
+- vc-dimension
+- fat-shattering-dimension
+- uniform-stability
+- vacuous-bounds
+- capacity-control
+- label-independence
+- trivial-upper-bound
+- statistical-learning-theory
+lineage:
+- source: primary
+  text: zhang-2017-rethinking-generalization
+  citation: Zhang et al., ICLR 2017, Section 1.2 'Related work'
+  quote: uniform stability of a learning algorithm is independent of the labeling of the training data.
+- source: primary
+  text: zhang-2017-rethinking-generalization
+  citation: Zhang et al., ICLR 2017, Section 6 'Conclusion'
+  quote: This situation poses a conceptual challenge to statistical learning theory as traditional measures of model complexity struggle to explain the generalization ability of large artificial neural networks.
+canonical-instances:
+- Small Inception on CIFAR10 reaches 85.75 percent test accuracy on true labels and 9.78 percent on random labels with identical architecture, optimizer and hyperparameters, so any label-independent measure assigns both runs the same value (Table 1, Section 2.2).
+- Because the tested networks fit random labels perfectly, the empirical Rademacher complexity of the corresponding class is approximately 1, the trivial upper bound, which yields no useful generalization bound in these settings (Section 2.2, equation 1).
+- The paper notes that Bartlett's 1998 fat-shattering bound in terms of the l1 norm of the weights does not apply to the ReLU networks tested, and that the norm-based generalizations of Neyshabur et al. 2015 do not appear to explain the observed behavior (Section 2.2).
+critical-questions:
+- Is the measure under discussion computed before training over a whole model class, or after training from the particular weights reached? The argument bites the first and not the second.
+- Does the proposed bound remain non-vacuous at realistic parameter counts, or does it only hold asymptotically or under norm constraints the trained network violates?
+- Is the conclusion being overstated as 'no theory can explain deep generalization' rather than 'a label-blind theory cannot'?
+bind_detail:
+- id: lex-v6nqz
+  name: eliminative-paired-comparison-isolates-cause-by-presence-absence-of-circumstances
+  tier: atomic
+  confidence: 0.88
+  why: 'The paired comparison isolates label-dependence: two runs matched on everything except labels expose what the complexity measures miss.'
+  evidence: The randomization experiment produces two runs that differ only in the labels, so every quantity computed without looking at the labels takes the same value on both, while their test accuracies are roughly 89 percent and 10 percent.
+  gate_rank: 24
+  passages: 1
+- id: lex-jjbt3
+  name: individually-mild-conditions-can-be-jointly-impossible
+  tier: atomic
+  confidence: 0.82
+  why: The passage shows that individually reasonable complexity measures jointly fail to explain the observed generalization gap, revealing their collective impossibility as explanations.
+  evidence: any complexity measure that does not depend on the labels, including Rademacher complexity, VC dimension, fat-shattering dimension and uniform stability, cannot account for the difference
+  gate_rank: 9
+  passages: 1
+- id: lex-pnnv6
+  name: escaping-an-impossibility-result-can-just-relocate-the-problem
+  tier: atomic
+  confidence: 0.82
+  why: Showing existing complexity measures fail doesn't solve generalization — it just relocates the problem to finding label-aware bounds.
+  evidence: The argument does not show that no bound can work; it shows that a useful one has to look at the data, the labels, or the specific solution reached.
+  gate_rank: 16
+  passages: 1
+- id: lex-p34bd
+  name: benchmark-task-engineered-to-maximize-substrate-asymmetry
+  tier: atomic
+  confidence: 0.7
+  why: The randomization experiment is engineered to maximize asymmetry between label-blind measures and actual generalization, benchmarking the measures' failure.
+  evidence: two runs that differ only in the labels, so every quantity computed without looking at the labels takes the same value on both, while their test accuracies are roughly 89 percent and 10 percent
+  gate_rank: 35
+  passages: 1

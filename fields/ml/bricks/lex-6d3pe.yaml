@@ -1,0 +1,86 @@
+name: on-policy-samples-and-signed-graded-coefficients-each-beat-their-cheaper-alternative
+type-in: composition
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2402.03300'
+  cite: 'Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu, Guo, ''DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models'', arXiv 2024'
+  date: 2024-02
+claim: Holding the model and questions fixed and turning the unified paradigm's knobs one at a time, sampling outputs from the live policy beats sampling from the frozen SFT model with the gap opening only late in training, and a gradient coefficient that penalizes wrong outputs and scales with reward magnitude beats a 0/1 keep-the-correct filter, with step-level rewards adding a further margin over outcome-level ones.
+scope: DeepSeekMath-Instruct 1.3B trained about 8000 steps with RFT, Online RFT, GRPO with outcome supervision, and GRPO with process supervision on GSM8K and MATH questions, rule-judged rewards for the RFT variants and a reward model for the GRPO variants (Fig. 5); the iterative-RL gain is measured separately on the 7B model over two iterations (Fig. 6).
+falsifier: Repeat Fig. 5 on a different SFT model and find RFT matching Online RFT at the end of training, or Online RFT matching GRPO with outcome supervision at the same step count; a few GPU-days on a model of about 1B parameters.
+bind_hints:
+- feedback from the current state beats feedback from a stale snapshot
+- signed graded feedback beats a binary keep-or-discard filter
+- the gap between live and stale data opens late, not early
+- finer-grained credit beats end-of-episode credit
+agent-instruction: 'Recognize this when someone proposes the cheaper variant of a training loop on the grounds that it is almost the same: reuse samples from the initial model instead of resampling from the current one, or keep only the correct outputs instead of scoring every output. The paper measures each substitution in isolation. Offline and online sampling track each other at first because the policy has not yet moved from the SFT model, and diverge once it has, so an early checkpoint comparison will miss the difference. A 0/1 correctness filter reinforces every correct answer equally and never pushes down a wrong one; a coefficient that is negative for below-group-mean rewards and scaled by how far above or below adds both the push-down and the grading, and wins. Step-level rewards add a further increment. It stops applying to the ordering across scales and question distributions, which were not varied, and it does not separate the sign structure of the GRPO coefficient from its magnitude
+  scaling, since both change at once between Online RFT and GRPO.'
+evokes:
+- online-rft
+- rejection-sampling-fine-tuning
+- on-policy-versus-off-policy
+- process-supervision
+- outcome-supervision
+- process-reward-model
+- gradient-coefficient
+- star-self-taught-reasoner
+- iterative-rl
+- deepseekmath-instruct-1.3b
+lineage:
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 5.2.1 and Fig. 5
+  quote: Online RFT is comparable to RFT in the early stage of training but gains an absolute advantage in the later stage, demonstrating the superiority of online training. (Sec. 5.2.1)
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 5.2.1
+  quote: GRPO uniquely adjusts its gradient coefficient based on the reward value provided by the reward model. This allows for differential reinforcement and penalization of responses according to their varying magnitudes. (Sec. 5.2.1)
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 5.2.1
+  quote: In contrast, Online RFT lacks this feature; it does not penalize incorrect responses and uniformly reinforces all responses with correct answers at the same level of intensity. (Sec. 5.2.1)
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 5.2.1 and Fig. 5
+  quote: GRPO surpasses online RFT, thereby highlighting the efficiency of altering positive and negative gradient coefficients. In addition, GRPO+PS shows superior performance compared to GRPO+OS (Sec. 5.2.1)
+canonical-instances:
+- 'Figure 5: DeepSeekMath-Instruct 1.3B trained with RFT, Online RFT, GRPO+OS, and GRPO+PS over 8000 steps on GSM8K (about 56-66% range) and MATH (about 27-30% range); the curves order RFT below Online RFT below GRPO+OS below GRPO+PS on both.'
+- 'Equation 10 versus Equation 21: Online RFT''s coefficient is the 0/1 correctness indicator; GRPO''s is the group-normalized reward plus the KL term, so below-mean outputs receive a negative coefficient.'
+- 'Figure 6: two rounds of iterative RL on DeepSeekMath-Instruct 7B, with the largest gain at the first iteration, the reward model retrained each round on fresh policy samples with a 10% replay of historical data.'
+critical-questions:
+- The ladder was run on a 1.3B model for 8000 steps; do the orderings hold at 7B, or does the late-opening online advantage need more steps than a larger model gets?
+- Online RFT and GRPO differ in both the sign structure and the magnitude scaling of the coefficient; which of the two carries the gain, and would a signed 0/plus-minus-1 coefficient recover most of it?
+- The step-level gain rests on a process reward model trained on rule-derived labels; given the paper's own note that PRM800K carries roughly 20% incorrect annotations, how much of the GRPO+PS margin survives a noisier step labeler?
+id: lex-6d3pe
+binds:
+- lex-4d53x
+- lex-wgd7u
+- lex-gg87u
+bind_detail:
+- id: lex-4d53x
+  name: optimal-strategy-depends-on-measurement-horizon
+  tier: atomic
+  confidence: 0.82
+  why: The passage explicitly warns that ranking the two sampling strategies depends on when you measure, not which is intrinsically better.
+  evidence: offline and online sampling track each other at first because the policy has not yet moved from the SFT model, and diverge once it has, so an early checkpoint comparison will miss the difference
+  gate_rank: 45
+  passages: 1
+- id: lex-wgd7u
+  name: learning-tracks-prediction-error-not-the-outcome-itself
+  tier: atomic
+  confidence: 0.72
+  why: The signed graded coefficient uses reward magnitude as a learning signal rather than binary correct/incorrect outcome, matching the prediction-error-drives-learning mechanism.
+  evidence: a gradient coefficient that penalizes wrong outputs and scales with reward magnitude beats a 0/1 keep-the-correct filter
+  gate_rank: 11
+  passages: 1
+- id: lex-gg87u
+  name: mechanistic-heterogeneity-can-hide-behind-causally-homogeneous-cases
+  tier: atomic
+  confidence: 0.7
+  why: The passage identifies that two distinct mechanistic changes are confounded, so the causal attribution to either mechanism remains ambiguous.
+  evidence: it does not separate the sign structure of the GRPO coefficient from its magnitude scaling, since both change at once between Online RFT and GRPO
+  gate_rank: 14
+  passages: 1

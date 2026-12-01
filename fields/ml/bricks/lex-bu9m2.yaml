@@ -1,0 +1,83 @@
+name: ramsey-homogenization-tames-an-improper-learner-before-the-lower-bound
+type-in: question
+type-out: process
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1806.00949'
+  cite: Alon, Livni, Malliaris, Moran, 'Private PAC learning implies finite Littlestone dimension', STOC 2019
+  date: 2018-06
+claim: 'For any mapping from m-example samples to hypotheses over an ordered domain of size n, privacy not assumed, there is a subdomain of size at least log^{(m)}(n) / 2^{O(m log m)} on which the learner is m-homogeneous: the probability it labels a fresh point +1 depends, up to 1/(100m), only on which gap between the sample points the point falls in. This structure lemma is what lets the privacy lower bound handle improper learners.'
+scope: Lemma 9, proved by colouring the (m+1)-subsets of X by the rounded probability list of the learner's outputs and applying the Erdős-Rado hypergraph Ramsey theorem (Theorem 11) with subsets of size m + 1 and (100m + 1)^{m+1} colours. The learner may be randomized and arbitrary; only its behaviour on increasing balanced realizable samples is constrained. The size guarantee is an m-fold iterated logarithm of n, which is why the final bound is log* rather than anything stronger.
+falsifier: Exhibit an algorithm over an ordered domain of size n and a value of m for which every m-homogeneous subset (Definition 8) has size below log^{(m)}(n) / 2^{O(m log m)}. Since the lemma is a direct instance of Erdős-Rado, this would refute a 1952 Ramsey bound; the cheaper live question is whether the constant in the exponent can be improved, a one-page recomputation of the colouring count.
+bind_hints:
+- tame an arbitrary adversary by finding a large sub-instance where it behaves uniformly
+- 'a lower bound in two parts: a structure lemma that ignores the constraint, then an argument that uses it'
+- buy structure with size, and pay for it in a tower-type loss
+- reduce the unrestricted case to the restricted case before arguing
+agent-instruction: 'Use this when the object you need to lower-bound is allowed to be arbitrary (an improper learner, an adversary with no structural restriction, a black-box procedure) and every direct argument founders on the objection that it could do anything. The move is to stop fighting the freedom and buy structure with size: partition the inputs into finitely many behavioural types, invoke a Ramsey-type theorem to find a large sub-instance on which all inputs have the same type, and run the real argument only there. In the paper the type of an (m+1)-subset is the list of rounded probabilities the learner assigns to each left-out point, and Erdős-Rado guarantees a subdomain on which those probabilities are constant per gap, so a randomized improper learner starts to look like a deterministic proper one that is piecewise constant between its sample points (Figure 1). Only after this does the privacy-specific counting argument (Lemmas 10 through 13) begin. The authors note the first
+  half uses nothing about privacy and may serve other sample-complexity lower bounds, and that Bun 2016 used a similar argument for the proper case. The cost is severe: Ramsey bounds are tower-type, so the sub-instance is only an m-times-iterated logarithm of the original, and whatever you prove on it comes back as a log*-type bound. Use it when finite-versus-infinite is the question; do not expect a polynomial bound out of this route.'
+evokes:
+- erdos-rado-hypergraph-ramsey
+- homogeneous-set
+- m-homogeneous-set
+- probabilities-list
+- improper-learner
+- structure-lemma-then-counting
+- tower-function
+- iterated-logarithm
+- mubayi-suk-survey
+- bun-2016-thesis
+lineage:
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Sec. 4.1 Proof overview
+  quote: 'We note that the Ramsey argument in the first part is quite general: it does not use the definition of differential privacy and could perhaps be useful in other sample complexity lower bounds. (Sec. 4.1)'
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Sec. 4.1 Proof overview
+  quote: The derivation of a large homogeneous set follows by a standard application of Ramsey Theorem for hyper-graphs using an appropriate coloring (Sec. 4.1)
+- source: primary
+  text: alon-2019-private-pac-littlestone
+  citation: Alon, Livni, Malliaris, Moran, STOC 2019, Sec. 4.1 Proof overview
+  quote: A central challenge in the proof follows because A may be improper and output arbitrary hypotheses (Sec. 4.1)
+canonical-instances:
+- 'Lemma 9: for any (possibly randomized) algorithm over samples of size m from X ⊆ R with |X| = n there is an m-homogeneous X'' ⊆ X with |X''| ≥ log^{(m)}(n) / 2^{O(m log m)} (Sec. 4.2).'
+- 'The colouring in the proof of Lemma 9 (Sec. 4.3): for an (m+1)-subset D = {x_1 < ... < x_{m+1}}, remove each x_i in turn, run the learner on the balanced increasing sample over the rest, round the probability it labels x_i as +1 to the nearest multiple of 1/(100m), and colour D by the resulting list; (100m + 1)^{m+1} colours in all, fed into Theorem 11 (Erdős and Rado 1952).'
+- 'Definition 8 (m-homogeneous set): numbers p_0..p_m such that for every increasing balanced realizable sample S from X'' and every x in X'' outside S, |A_S(x) - p_i| ≤ 1/(100m) where i = ord_S(x), the number of sample points at or below x.'
+- 'Figure 1: two outputs of a learner on a homogeneous set differing only in the fourth example; only the interval boundaries move, the per-interval probabilities p_i do not, up to a small additive error.'
+critical-questions:
+- Is a tower-type loss in the instance size acceptable for the conclusion you want? If you need a polynomial lower bound, Ramsey homogenization is the wrong tool.
+- What is the finite type space you are colouring by, and is it genuinely finite? Rounding to multiples of 1/(100m) is what makes the colour count finite here.
+- After homogenizing, does the remaining argument actually use the constraint you care about? The paper is explicit that only its second half uses privacy; a lower bound that never invokes the constraint is proving something about all algorithms.
+id: lex-bu9m2
+binds:
+- lex-n6t4u
+- lex-w7fxz
+- lex-jkpj6
+bind_detail:
+- id: lex-n6t4u
+  name: inference-by-constraint-not-computation
+  tier: atomic
+  confidence: 0.82
+  why: The structure lemma derives existence of a well-behaved subdomain by applying combinatorial constraints (Ramsey-type homogenization), not by forward computation.
+  evidence: there is a subdomain of size at least log^{(m)}(n) / 2^{O(m log m)} on which the learner is m-homogeneous
+  gate_rank: 16
+  passages: 1
+- id: lex-w7fxz
+  name: more-items-than-containers-forces-multiplicity-in-at-least-one
+  tier: atomic
+  confidence: 0.82
+  why: 'The Ramsey argument works by forcing multiplicity: finitely many types with many inputs guarantees a large monochromatic sub-instance — exactly the pigeonhole mechanism.'
+  evidence: partition the inputs into finitely many behavioural types, invoke a Ramsey-type theorem to find a large sub-instance on which all inputs have the same type
+  gate_rank: 10
+  passages: 2
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.75
+  why: The passage explicitly marks the tower-type vs polynomial boundary as the qualitative cost determining what class of bound this route can produce.
+  evidence: Ramsey bounds are tower-type, so the sub-instance is only an m-times-iterated logarithm of the original, and whatever you prove on it comes back as a log*-type bound
+  gate_rank: 1
+  passages: 1

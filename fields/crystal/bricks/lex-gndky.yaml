@@ -1,0 +1,77 @@
+name: model-tool-choice-tracks-training-frequency-not-quality
+type-in: situation
+type-out: warning
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: docs/THESIS.md
+  cite: crystal, THESIS.md, 'current thesis (north star)'
+  date: 2026-06
+claim: 'A model''s default tool/library choice tracks training-set popularity rather than task-fitness quality: measured concretely by the companion tool weir across 25,216 real Bash invocations, about half (~49.7%) used a pipe and none reached for a modern CLI tool (rg, fd, sd, bat) even though better options existed on disk, so closing the gap requires deterministically supplying better-than-default capability knowledge rather than trusting the model to already know it.'
+scope: Measured across 25,216 real Bash invocations captured by weir on the author's own provisioned host (~20 modern CLI tools installed). Excludes any measurement of whether supplying the 'prefer rg over grep' manifest actually changes model behavior in practice — that is stated as the proposed fix, not shown as tested here.
+falsifier: Re-run weir's invocation audit on a host that ships a modern-tool manifest by default rather than user-provisioned, and check whether pipe/1995-toolbox usage still dominates. If it doesn't, the missing manifest — not the training-frequency prior alone — was doing the work.
+open_question: 'The source states the fix is not free: the offload win is bounded by what''s installed, and names a portability dependency directly — a crystallized chore that leans on `rg` breaks on a host without it — so the harness still needs to detect host capability and fall back or declare the dependency, described as a requirement, not yet as something built.'
+bind_hints:
+- a system's prior is popularity-weighted, not quality-weighted, so it reaches for the common answer over the best one
+- the fix is supplying deterministic capability knowledge the actor won't retrieve on its own, not more training
+- a mass-market system defaults to the median environment because it can't see the actual one it's running in
+agent-instruction: Recognize this whenever a cheap or cost-optimized layer is left to pick its own tools, libraries, or approaches without guidance — its choice will track training-set popularity, not quality, because that's what its prior encodes. Supply the better-than-default knowledge deterministically (a preference manifest, an antipattern lint) rather than hoping a bigger model 'just knows better'; the source names two separable causes (a statistical prior, and a product design that targets the median environment), and only the manifest fix addresses both. Stops applying once the preferred tool is actually verified better for the task at hand, not just less common — and the fix itself needs the tool installed plus a fallback when it isn't.
+evokes:
+- training-frequency-prior
+- popularity-weighted-not-quality-weighted
+- weir-manifest
+- 1995-toolbox
+- tool-selection-bias
+- median-environment-default
+- capability-provisioning-cost
+lineage:
+- source: primary
+  text: crystal-thesis
+  citation: crystal, THESIS.md, 'Training data ≠ best solutions (the tool-selection bias)'
+  quote: across **25,216 real Bash invocations, ~49.7% used a pipe and 0 reached for a modern tool**
+canonical-instances:
+- 'weir measured 25,216 real Bash invocations: about 49.7% used a pipe and 0 reached for a modern tool (rg, fd, sd, bat).'
+- weir's manifest ('prefer rg over grep' plus antipattern lints) only functions because roughly 20 modern CLI tools were provisioned on the host first.
+critical-questions:
+- Is the fix (a curated tool manifest) being credited with closing the gap, when the source states the win is bounded by what's installed and breaks portability on a host without those tools?
+- Is the training-frequency explanation excusing the model, when the source names a second, structural cause (a mass-market model optimizing for the median environment) that a bigger model wouldn't fix either?
+id: lex-gndky
+binds:
+- lex-hbknh
+- lex-m43kg
+- lex-jmnap
+- lex-96qnn
+bind_detail:
+- id: lex-hbknh
+  name: selecting-on-a-noisy-proxy-also-selects-for-the-noise
+  tier: atomic
+  confidence: 0.82
+  why: The model selects on a noisy proxy (training frequency) instead of the true goal (task fitness), exactly the selecting-on-noisy-proxy mechanism.
+  evidence: A model's default tool/library choice tracks training-set popularity rather than task-fitness quality
+  gate_rank: 18
+  passages: 2
+- id: lex-m43kg
+  name: ability-barriers-are-cheaper-to-remove-than-motivation-is-to-boost
+  tier: atomic
+  confidence: 0.78
+  why: The fix proposed is removing an ability barrier (supply the knowledge) rather than boosting motivation, matching the cheaper-to-remove-ability-barrier mechanism.
+  evidence: closing the gap requires deterministically supplying better-than-default capability knowledge rather than trusting the model to already know it
+  gate_rank: 1
+  passages: 1
+- id: lex-jmnap
+  name: capability-boundary-is-jagged-not-smooth
+  tier: atomic
+  confidence: 0.72
+  why: 'The model''s capability boundary is jagged: it consistently fails to use superior tools that are available, illustrating non-smooth capability degradation across similar-looking tasks.'
+  evidence: none reached for a modern CLI tool (rg, fd, sd, bat) even though better options existed on disk
+  gate_rank: 10
+  passages: 1
+- id: lex-96qnn
+  name: ladder-past-the-first-why-before-accepting-a-training-fix
+  tier: atomic
+  confidence: 0.72
+  why: The passage diagnoses two root causes and says the manifest fix addresses both, not just patching surface behavior with more training.
+  evidence: Supply the better-than-default knowledge deterministically (a preference manifest, an antipattern lint) rather than hoping a bigger model 'just knows better'
+  gate_rank: 46
+  passages: 1

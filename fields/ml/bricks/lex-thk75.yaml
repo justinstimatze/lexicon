@@ -1,0 +1,104 @@
+name: extraction-rates-measured-by-prompting-are-lower-bounds-on-memorization
+type-in: claim
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2202.07646'
+  cite: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, 'Quantifying Memorization Across Neural Language Models', ICLR 2023
+  date: 2022-02
+claim: 'Every memorization rate the paper reports undercounts the true amount, for three separable reasons: scoring against the single ground-truth suffix misses generations that are verbatim copies of some other training sequence sharing the prefix (32.6% versus 15.8% of outputs at 100 repetitions, a gap reaching 28.4 percentage points at 2,200 repetitions), a fixed prompt length misses sequences that only surface with more context, and greedy decoding finds slightly less than beam search. The headline ''at least 1% of The Pile is extractable from GPT-J 6B'' is a floor, not an estimate.'
+scope: Established on GPT-Neo/GPT-J models and The Pile, with the anywhere-in-dataset comparison run only at selected repetition counts because checking hundreds of thousands of generations against an 800GB corpus is expensive; the paper's main results keep the cheaper ground-truth-suffix criterion for reproducibility.
+falsifier: Exhibit a generation this procedure scores as memorized that does not appear in the training set. Under exact-match scoring against training data that cannot happen, so the direction of the bias is a two-line argument; the size of the gap is the empirical part, checkable by rerunning Fig. 2c's anywhere-in-dataset scoring on a new model with a suffix array over its corpus, a day of compute dominated by the index.
+later:
+- 'Nasr et al. 2023, arXiv 2311.17035: extraction from aligned production models found far more memorization than earlier attacks had, consistent with the earlier rates having been floors'
+bind_hints:
+- a rate that is measured by a procedure is a lower bound on the rate itself
+- a detector with false negatives but no false positives can only undercount
+- each simplification made to keep a measurement cheap moves the estimate in a known direction
+agent-instruction: Recognize this whenever a memorization, leakage, or contamination rate is quoted as if it were the quantity itself. Ask what the scoring procedure could fail to see. Here the procedure only counts an output that exactly equals one designated suffix, so a model that has memorized a different continuation of the same prefix scores as a miss even though it is regurgitating training data; it tries one prompt length, so anything discoverable only with a longer prefix is invisible; and it decodes greedily, which the paper shows finds marginally less than beam search. None of those can produce a false positive, so every one of them pushes the number down. The general habit is to write down the direction of each such simplification before reading the number. The bound stops being informative when the gap is large and unknown, which is the regime here for the tail of rarely repeated sequences, and it says nothing about what an attacker without the training set can actually extract,
+  which is a different and smaller quantity.
+evokes:
+- lower-bound
+- loose-lower-bound
+- ground-truth-suffix
+- anywhere-in-dataset
+- false-negative
+- suffix-array-search
+- gpt-j-6b
+- one-percent-of-the-pile
+- privacy-auditing
+- membership-inference
+lineage:
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Sec. 1
+  quote: While current attacks are effective, they only represent a lower bound on how much memorization occurs in existing models. (Sec. 1)
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Appendix C
+  quote: This method is a loose lower bound on memorization. (Appendix C)
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Sec. 4.4 and Fig. 2c
+  quote: Searching within the entire dataset finds more memorized content than comparing with the ground truth (Figure 2c). For examples at 100 repetitions, 32.6% of outputs are contained somewhere in the dataset but just 15.8% match the ground truth continuation. (Sec. 4.4)
+- source: primary
+  text: carlini-2022-quantifying-memorization
+  citation: Carlini, Ippolito, Jagielski, Lee, Tramer, Zhang, ICLR 2023, Sec. 4.4
+  quote: These results, taken together, allow us to estimate a lower bound that there is at least 1% of The Pile dataset that is extractable by the 6B GPT-J model, but not by GPT-2 XL. (Sec. 4.4)
+canonical-instances:
+- 'Fig. 2c (right) and Appendix C: at 100 repetitions, 32.6% of the 6B model''s generations occur somewhere in The Pile but only 15.8% match the designated ground-truth continuation; the gap widens with repetitions to a maximum of 28.4 percentage points at 2,200 repetitions.'
+- 'Sec. 4.4: uniform sampling of 100,000 Pile sequences gives about 7% extraction of the last 50 tokens of 1,000-token sequences for GPT-J 6B versus about 2% for GPT-2 XL, which the paper turns into the floor that at least 1% of The Pile is extractable by GPT-J but not by GPT-2 XL.'
+- 'Sec. 1: the earlier manual attack on GPT-2 found 600 memorized examples in a 40GB training set, a floor of 0.00000015%, against the at-least-1% floor obtained here by prompting with training prefixes.'
+critical-questions:
+- Which of the three undercounting sources dominates in the case at hand? For heavily repeated boilerplate the alternative-continuation gap is largest; for rare sequences the fixed-prompt-length gap is.
+- Is the number being used as a floor, which is safe, or as a point estimate to compare two models or two mitigations, which is not safe unless both were measured with the same procedure at the same context length?
+id: lex-thk75
+binds:
+- lex-mupf5
+- lex-8vcfb
+- lex-pp5wq
+- lex-yuduw
+- lex-axa6h
+bind_detail:
+- id: lex-mupf5
+  name: high-significance-thresholds-buy-false-positive-safety-with-false-negatives
+  tier: atomic
+  confidence: 0.88
+  why: Each methodological simplification trades false positives for false negatives, systematically deflating the memorization count.
+  evidence: None of those can produce a false positive, so every one of them pushes the number down.
+  gate_rank: 38
+  passages: 1
+- id: lex-8vcfb
+  name: absence-of-expected-event-as-positive-evidence
+  tier: atomic
+  confidence: 0.82
+  why: Outputs that match training data but not the reference suffix are absent from the count, making that absence positive evidence of undercounting.
+  evidence: scoring against the single ground-truth suffix misses generations that are verbatim copies of some other training sequence sharing the prefix
+  gate_rank: 42
+  passages: 1
+- id: lex-pp5wq
+  name: binarized-metric-makes-smooth-capability-look-like-sudden-emergence
+  tier: atomic
+  confidence: 0.82
+  why: Binary exact-match scoring makes graded memorization invisible, making real capability appear absent rather than partial.
+  evidence: only counts an output that exactly equals one designated suffix, so a model that has memorized a different continuation of the same prefix scores as a miss
+  gate_rank: 28
+  passages: 1
+- id: lex-yuduw
+  name: coarse-win-threshold-hides-real-skill-differences
+  tier: atomic
+  confidence: 0.75
+  why: The scoring rule's structural blind spots mean non-qualifying memorization registers as zero, hiding real skill differences.
+  evidence: it tries one prompt length, so anything discoverable only with a longer prefix is invisible
+  gate_rank: 43
+  passages: 1
+- id: lex-axa6h
+  name: order-of-magnitude-approximation
+  tier: atomic
+  confidence: 0.72
+  why: The paper treats a rough lower bound as the honest figure rather than reporting a falsely precise extraction rate.
+  evidence: The headline 'at least 1% of The Pile is extractable from GPT-J 6B' is a floor, not an estimate.
+  gate_rank: 21
+  passages: 1

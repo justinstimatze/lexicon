@@ -1,0 +1,79 @@
+id: lex-f8mhj
+name: pruning-improves-generalization-up-to-a-sparsity-then-reverses
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1803.03635'
+  cite: 'Frankle, Carbin, ''The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks'', ICLR 2019'
+  date: 2018-03
+claim: Winning tickets exceed the test accuracy of the original network while matching its training accuracy, and test accuracy rises and then falls as pruning continues, forming an Occam's Hill.
+scope: Measured on Lenet-300-100/MNIST and Conv-2/4/6 on CIFAR-10 under iterative layer-wise magnitude pruning, both at the early-stopping iteration and at the original network's final training iteration, where training accuracy is about 100% for Pm >= 2%; the margin is a fraction of a percentage point on MNIST and a few points on CIFAR-10, and the paper offers this as an observation, not a mechanism.
+falsifier: Sweep Pm on Lenet or Conv-6 with training run long enough that every arm reaches 100% training accuracy, and observe test accuracy that never exceeds the unpruned network at any sparsity — or a train-test gap that fails to shrink for the winning tickets once training accuracy is equalized.
+later:
+- 'Gale, Elsen, Hooker, ''The State of Sparsity in Deep Neural Networks'', arXiv 1902.09574, 2019: at scale, sparse subnetworks match rather than exceed dense baselines (unverified)'
+- 'Renda, Frankle, Carbin, ''Comparing Rewinding and Fine-tuning in Neural Network Pruning'', ICLR 2020: rewinding-based pruning recovers full dense accuracy at high sparsity, framing the effect as recovery rather than improvement (unverified)'
+bind_hints:
+- there is an interior optimum, so both more and less are worse than the middle
+- removing capacity improves the outcome up to a point and then stops
+- the benefit curve and the cost curve peak at different settings
+- measure the gap between how well something does on what it has seen and on what it has not
+binds:
+- lex-uqghr
+- lex-pp5wq
+- lex-n5cf6
+agent-instruction: 'Use this when someone reports that a compression step improved a result and wants to know whether to compress further. The paper finds that pruned tickets both learn faster and end up more accurate, and it separates the two effects: at the early-stopping iteration training accuracy also rises, which would only mean better optimization, but at the end of training every arm has reached about 100% training accuracy and the tickets are still ahead on test, which is a smaller train-test gap. The curve turns over — on Lenet the accuracy gain peaks at Pm = 13.5% and is gone by Pm = 3.6%, where the ticket has regressed to the original network''s performance. The paper reads this as an Occam''s Hill between an overparameterized model with too much complexity and an over-pruned one with too little. It reports the shape without explaining it, so treat the location of the peak as something to measure per setting, never to assume.'
+evokes:
+- occams-hill
+- generalization-gap
+- train-test-gap
+- sparsity-sweep
+- early-stopping-iteration
+- compression-and-generalization
+- too-much-complexity
+- non-monotone-in-sparsity
+lineage:
+- source: primary
+  text: frankle-2019-lottery-ticket
+  citation: Frankle & Carbin, ICLR 2019, Section 5, The improved generalization of winning tickets
+  quote: We reliably find winning tickets that generalize better, exceeding the test accuracy of the original network while matching its training accuracy.
+- source: primary
+  text: frankle-2019-lottery-ticket
+  citation: Frankle & Carbin, ICLR 2019, Section 5, The improved generalization of winning tickets
+  quote: Test accuracy increases and then decreases as we prune, forming an Occam’s Hill
+canonical-instances:
+- 'Lenet on MNIST: test accuracy improves by more than 0.3 percentage points at Pm = 13.5%, then falls, returning to the original network''s level at Pm = 3.6% — the same point at which early-stopping speed returns to baseline (Section 2, Fig. 4a).'
+- 'Lenet on MNIST at iteration 50,000, with training accuracy at 100% for nearly all networks: iteratively-pruned winning tickets still show a test accuracy improvement of up to 0.35 percentage points, which is the train-test gap narrowing rather than better optimization (Fig. 4b, Appendix D Fig. 12).'
+- 'Conv-2/4/6 on CIFAR-10 at iterations 20,000 / 25,000 / 30,000: training accuracy reaches 100% for all networks when Pm >= 2% and winning tickets still hold higher test accuracy (Fig. 5 bottom right, Appendix D Fig. 13).'
+- 'Lenet on MNIST, Fig. 3: a ticket at Pm = 51.3% beats the original but is slower than one at Pm = 21.1%; below 21.1% learning slows, and at Pm = 3.6% the ticket regresses to the original network''s performance.'
+critical-questions:
+- Are the arms compared at equal training accuracy? At the early-stopping iteration the gain is confounded with faster optimization; the generalization claim only holds at the end of training, where every arm has fit the training set.
+- Where is the peak in this setting? It moved between architectures in the paper — Pm = 13.5% for Lenet, Pm = 26.4% for Conv-6 — so it is a measurement, not a constant.
+- Is the margin larger than the seed-to-seed spread? On MNIST the improvement is about a third of a percentage point over five trials.
+bind_detail:
+- id: lex-uqghr
+  name: complexity-yields-declining-marginal-returns-eventually-driving-collapse
+  tier: atomic
+  confidence: 0.78
+  why: The passage describes diminishing returns from complexity (overparameterization) giving way to degraded performance, matching the complexity-yields-declining-marginal-returns mechanism.
+  evidence: The paper reads this as an Occam's Hill between an overparameterized model with too much complexity and an over-pruned one with too little.
+  gate_rank: 3
+  passages: 1
+- id: lex-pp5wq
+  name: binarized-metric-makes-smooth-capability-look-like-sudden-emergence
+  tier: atomic
+  confidence: 0.72
+  why: The passage describes a smooth, continuous accuracy curve that peaks and then falls, explicitly named as a hill shape rather than a sudden phase transition — partially relevant as the underlying phenomenon is a smooth optimum, not a binary jump, but the passage names the hill shape rather than warning about metric binarization.
+  evidence: test accuracy rises and then falls as pruning continues, forming an Occam's Hill
+  gate_rank: 2
+  passages: 1
+- id: lex-n5cf6
+  name: extreme-proxy-values-leave-region-where-proxy-goal-link-was-measured
+  tier: atomic
+  confidence: 0.68
+  why: Pushing pruning past the optimal sparsity moves into a region where the proxy (sparsity) diverges from the goal (generalization), matching the mechanism of extreme proxy values leaving the measured region.
+  evidence: test accuracy rises and then falls as pruning continues
+  gate_rank: 1
+  passages: 1

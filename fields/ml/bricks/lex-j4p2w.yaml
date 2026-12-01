@@ -1,0 +1,82 @@
+id: lex-j4p2w
+name: standard-nets-fit-random-labels-with-zero-training-error
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1611.03530'
+  cite: Zhang, Bengio, Hardt, Recht, Vinyals, 'Understanding deep learning requires rethinking generalization', ICLR 2017
+  date: 2016-11
+claim: Standard image-classification networks trained by stochastic gradient descent with unchanged hyperparameters fit a completely random labeling of the training set to zero training error, so the generalization gap can be driven to chance level by a data transformation alone.
+scope: Shown for a small Inception, a small AlexNet and MLPs on CIFAR10 (50,000 training images), and Inception v3 on ImageNet ILSVRC 2012 (1,281,167 training images), trained with plain SGD with momentum 0.9 and no explicit regularization, with labels replaced uniformly at random and held fixed across epochs; the same holds for shuffled pixels, per-image random pixel permutations, and Gaussian noise inputs.
+falsifier: Train any of those architectures on CIFAR10 with all labels replaced by uniform random labels, same hyperparameters and no regularization, and observe training accuracy that plateaus well below 100 percent, or that needs an order of magnitude more steps than the true-label run rather than a small constant factor. One GPU, an afternoon.
+later:
+- 'Arpit et al. 2017, arXiv 1706.05394: nets fit real patterns before they memorize noise, so the memorization is time-ordered rather than simultaneous'
+- 'Zhang, Bengio, Hardt, Recht, Vinyals 2021, CACM 64(3): the authors'' own five-year restatement, with the randomization result unchanged'
+- 'Nakkiran et al. 2020, arXiv 1912.02292: label noise makes the double-descent peak in model size and epochs much more pronounced (unverified)'
+bind_hints:
+- remove the signal from the input and check whether the machinery still runs
+- a control condition that changes exactly one thing and holds the rest fixed
+- a system that performs identically on real and scrambled input is not using the structure you credited it with
+- capacity you can demonstrate beats capacity you can bound
+binds:
+- lex-b6kvs
+- lex-39muf
+- lex-n8w7m
+agent-instruction: 'Recognize this whenever someone argues that a model must be learning real structure because it fits its training data, or that a family of models is small enough to be safe from memorizing. The paper''s method is a randomization test: keep the architecture, size, hyperparameters and optimizer fixed, replace only the labels with random ones, and retrain. The nets still reach zero training error, so their effective capacity is large enough to shatter the training set, and fitting the data therefore says nothing about whether they learned anything. It predicts that the same setup will also fit shuffled pixels and pure Gaussian noise, and that partial label corruption will degrade test error smoothly while training error stays at zero. It does not say the network generalizes badly on real labels, and it does not identify what makes the real-label run generalize.'
+evokes:
+- randomization-test
+- fitting-random-labels
+- effective-capacity
+- memorization
+- shattering-the-training-set
+- brute-force-fitting
+- deep-neural-networks-easily-fit-random-labels
+- label-corruption
+- zero-training-error
+lineage:
+- source: primary
+  text: zhang-2017-rethinking-generalization
+  citation: Zhang et al., ICLR 2017, Section 1.1 'Our contributions', boxed finding
+  quote: Deep neural networks easily fit random labels.
+- source: primary
+  text: zhang-2017-rethinking-generalization
+  citation: Zhang et al., ICLR 2017, Section 1.1, paragraph on randomization tests
+  quote: by randomizing labels alone we can force the generalization error of a model to jump up considerably without changing the model, its size, hyperparameters, or the optimizer.
+canonical-instances:
+- 'Small Inception on CIFAR10, no augmentation and no weight decay, trained on random labels: 100.0 percent train accuracy and 9.78 percent test accuracy, against 100.0 / 85.75 for the same configuration on true labels (Table 1).'
+- 'Inception v3 on ImageNet with random labels and all regularizers off: 95.20 percent top-1 and 99.14 percent top-5 train accuracy, 0.11 percent top-1 and 0.56 percent top-5 test accuracy, with no hyperparameter retuning (Table 2).'
+- Small AlexNet on CIFAR10 random labels reaches 99.82 percent train / 9.86 percent test; MLP 3x512 reaches 100.0 / 10.48 and MLP 1x512 reaches 99.34 / 10.61 (Table 1).
+- 'Sweeping label corruption from 0 to 1 on CIFAR10: the training set is fit perfectly at every level, convergence time grows by only a small factor, and the generalization error rises smoothly to 90 percent, the random-guessing rate (Figure 1b, 1c).'
+- Replacing the images themselves with shuffled pixels, per-image random pixel permutations, or Gaussian noise with matched mean and variance still drives the Inception training loss to zero, and the random-pixel and Gaussian runs start converging faster than the random-label run (Figure 1a).
+critical-questions:
+- Is the claim being used to say the model learned nothing, or only that fitting the training data is not evidence that it learned something? The paper supports the second.
+- Was the random-label run given the same hyperparameters, optimizer and schedule as the true-label run? If it was retuned, the comparison no longer isolates the data transformation.
+- Does the architecture in question actually have more parameters than training examples? All the CIFAR10 models here carry roughly 1.2 to 1.7 million parameters against 50,000 training points.
+bind_detail:
+- id: lex-b6kvs
+  name: randomization-controls-for-unknown-confounders-that-no-other-design-can-address
+  tier: atomic
+  confidence: 0.82
+  why: The randomization test controls for all factors except labels, isolating capacity as the confounding variable no other design addresses.
+  evidence: keep the architecture, size, hyperparameters and optimizer fixed, replace only the labels with random ones, and retrain
+  gate_rank: 1
+  passages: 1
+- id: lex-39muf
+  name: problem-of-induction
+  tier: atomic
+  confidence: 0.78
+  why: The passage argues that finite training-data fit cannot logically force the inference that real structure was learned.
+  evidence: fitting the data therefore says nothing about whether they learned anything
+  gate_rank: 2
+  passages: 2
+- id: lex-n8w7m
+  name: robust-graded-effect-does-not-specify-its-underlying-mechanism
+  tier: atomic
+  confidence: 0.68
+  why: The reliably-measured zero-training-error effect does not specify whether or how the network's real-label generalization mechanism works.
+  evidence: It does not say the network generalizes badly on real labels, and it does not identify what makes the real-label run generalize
+  gate_rank: 3
+  passages: 1

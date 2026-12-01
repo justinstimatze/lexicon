@@ -1,0 +1,71 @@
+id: lex-hpa57
+name: models-can-compute-on-features-held-in-superposition-not-only-store-them
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2209.10652'
+  cite: Elhage et al., 'Toy Models of Superposition', Transformer Circuits Thread, Sept 2022
+  date: 2022-09
+claim: 'Superposition is not only a storage trick: a network can perform computation on features that are in superposition, computing absolute value for more features than it has neurons once the features are sparse.'
+scope: 'A toy model and a single function: h = ReLU(W1 x) and y-prime = ReLU(W2 h + b) with untied weights, target y = abs(x), each feature zero with probability S and otherwise uniform on [-1,1], n = 100 features against m = 40 neurons with importance I_i = 0.8^i, sparsity swept. Absolute value was chosen precisely because ReLU(x) + ReLU(-x) implements it directly, and the paper lists whether that is representative of computation in general as an open question.'
+falsifier: Retrain the n = 100, m = 40 absolute-value model at high sparsity and count how many features are recovered at better than the trivial baseline error. If the count never exceeds the 40 neurons available, or if every neuron carrying meaningful weight turns out to serve exactly one feature at the achieved loss, then the model is storing and computing within its width and this claim dies. It is a forty-neuron network; the sweep is an afternoon.
+later:
+- 'Haenni, Mendel, Vaintrob, Chan 2024, ''Mathematical Models of Computation in Superposition'': explicit constructions and parameter counts for computing many boolean gates in superposition (unverified)'
+- 'Adler and Shavit 2024, ''On the Complexity of Neural Computation in Superposition'': lower bounds on the neurons and parameters such computation requires (unverified)'
+- 'Bricken et al. 2023, ''Towards Monosemanticity'': documents the primary-plus-secondary activation profile this model predicts, in features extracted from a real transformer (unverified)'
+bind_hints:
+- a shared resource can do the work, not only hold it
+- make the interference one-directional so only the cheap side pays
+- convert an expensive error into a cheap one instead of trying to remove it
+binds:
+- lex-w7fxz
+- lex-n8w7m
+agent-instruction: 'Recognize this when someone argues that a compressed or shared representation can only be storage, and that real work has to happen on dedicated units. The paper trains a small ReLU network to compute absolute value and finds that once inputs are sparse it computes the function for more features than it has neurons, with the same neurons taking part in several features'' computations. The mechanism it identifies is asymmetric superposition: two features share a neuron with reciprocal weight magnitudes so that interference runs mostly one way, and a second neuron inhibits the case where the leftover interference would have been positive and therefore costly, converting it into negative interference that the output ReLU discards. That predicts a specific readable signature, a neuron with one large primary weight and several small secondary ones, which looks cleanly interpretable at its strongest activations and polysemantic lower down. The evidence is one function on synthetic
+  data, chosen because ReLU makes it easy, so the claim is that computation in superposition is possible, not that it is how any particular real circuit works.'
+evokes:
+- computation-in-superposition
+- asymmetric-superposition
+- inhibition-neuron
+- absolute-value-circuit
+- monosemantic-versus-polysemantic-neurons
+- primary-and-secondary-features
+- privileged-basis
+- relu-hidden-layer
+- noisily-simulating-a-larger-network
+lineage:
+- source: primary
+  text: elhage-2022-toy-models-superposition
+  citation: Elhage et al. 2022, section 'Computation in Superposition', opening
+  quote: we think that neural networks can perform computation entirely in superposition rather than just using it as storage.
+- source: primary
+  text: elhage-2022-toy-models-superposition
+  citation: Elhage et al. 2022, section 'Computation in Superposition', 'Superposition vs Sparsity'
+  quote: Remember that the model is required to use the hidden layer ReLU in order to compute an absolute value; gradient descent manages to find solutions that usefully approximate the computation even when each neuron encodes a mix of multiple features.
+canonical-instances:
+- 'n = 3 features on m = 6 hidden neurons: with two neurons per feature available, the model implements absolute value the expected way, building a positive-side neuron ReLU(x_i) and a negative-side neuron ReLU(-x_i) for each feature and summing them, which fixes the no-superposition baseline of two neurons per feature.'
+- 'n = 100 features on m = 40 neurons with I_i = 0.8^i across a sparsity sweep: in the dense regime each neuron represents a single feature and values can be read straight off neuron activations, while at sufficient sparsity the model uses superposition to compute absolute value for more features than it has neurons, with the neurons carrying the most important features staying monosemantic.'
+- 'The asymmetric superposition motif found by reading the weights of one such model: a neuron stores two features with reciprocal magnitudes, for example weights of 2 and -1/2 in with 1/2 and 2 out, so interference is one-directional, and a paired neuron inhibits the feature in the case that would otherwise have produced positive interference.'
+critical-questions:
+- Is the function in question decomposable the way absolute value is? It was picked because ReLU(x) + ReLU(-x) implements it directly, and the paper asks openly what class of computation is amenable to being performed in superposition.
+- Is the comparison against a matched baseline? The claim is that more features are computed than there are neurons, which needs the monosemantic alternative measured at the same neuron count, not just the appearance of polysemantic neurons.
+- How much accuracy is being traded away? The superposed solution usefully approximates the computation rather than performing it exactly, and whether that is acceptable is a property of the downstream task, not of this result.
+bind_detail:
+- id: lex-w7fxz
+  name: more-items-than-containers-forces-multiplicity-in-at-least-one
+  tier: atomic
+  confidence: 0.87
+  why: The passage describes more features than neurons, directly instantiating the pigeonhole-style argument that containers must hold multiple items.
+  evidence: computes the function for more features than it has neurons, with the same neurons taking part in several features' computations
+  gate_rank: 5
+  passages: 2
+- id: lex-n8w7m
+  name: robust-graded-effect-does-not-specify-its-underlying-mechanism
+  tier: atomic
+  confidence: 0.72
+  why: The passage explicitly warns that a demonstrated mechanism doesn't establish it as the underlying mechanism in real circuits.
+  evidence: The evidence is one function on synthetic data, chosen because ReLU makes it easy, so the claim is that computation in superposition is possible, not that it is how any particular real circuit works
+  gate_rank: 43
+  passages: 1

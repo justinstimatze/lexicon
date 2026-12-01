@@ -1,0 +1,72 @@
+id: lex-5n8bd
+name: validation-accuracy-can-jump-to-perfect-long-after-training-accuracy-saturates
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2201.02177'
+  cite: 'Power, Burda, Edwards, Babuschkin, Misra, ''Grokking: Generalization Beyond Overfitting on Small Algorithmic Datasets'', arXiv 2201.02177, 2022'
+  date: 2022-01
+claim: Long after a network has severely overfit a small algorithmic dataset, validation accuracy sometimes begins to rise from chance level toward perfect generalization, a phenomenon the authors call grokking.
+scope: A 2-layer decoder-only transformer, width 128, 4 heads, about 4e5 non-embedding parameters, trained on binary operation tables a op b = c over abstract symbols (modular arithmetic mod 97 and products in S5), at dataset fractions close to the smallest for which the network generalizes at all, with optimization budgets up to 1e6 steps.
+falsifier: Train that transformer on division mod 97 at 50% of the data with Adam and no weight decay for 1e6 steps across a few seeds, and observe validation accuracy that never leaves chance level, or that rises in step with training accuracy rather than roughly three orders of magnitude later.
+later:
+- 'Nanda, Chan, Lieberum, Smith, Steinhardt 2023, arXiv 2301.05217: the mechanistic account of grokking on modular addition, with progress measures that rise during the apparent plateau'
+- 'Liu, Kitouni, Nolte, Michaud, Tegmark, Williams 2022, arXiv 2205.10343: an effective theory of representation learning that ties the delay to representation quality'
+- 'Barak, Edelman, Goel, Kakade, Malach, Zhang 2022, arXiv 2207.08799: hidden progress during a flat loss plateau on sparse parity (unverified)'
+bind_hints:
+- a lagging measure can reverse long after the leading one has settled
+- keep running past the point where the visible metric says the work is finished
+- fitting the examples and finding the rule are separate achievements, reached at different times
+- absence of a signal within a budget is not evidence the signal will not come
+binds:
+- lex-875gz
+- lex-pp5wq
+agent-instruction: Recognize this when a model has already fit its training set exactly, the validation curve has sat at chance for a long stretch, and someone concludes the run has converged and stops it. On these small algorithmic tables the paper shows validation accuracy can stay at chance roughly a thousand times longer than it took training accuracy to saturate, and then climb to perfect. The paper does not explain why; it reports the phenomenon and notes it is most pronounced when the training set is near the smallest size at which the network generalizes within the budget at all. What it predicts is that a converged training curve carries no information about generalization in this setting, so the decision to stop should rest on a step or wall-clock budget rather than on the training loss flattening. It stops at larger dataset fractions, where the paper says training and validation curves track each other closely, and it is demonstrated only on algorithmically generated binary-operation
+  tables with a small transformer, not on natural data.
+evokes:
+- grokking
+- generalization-beyond-overfitting
+- delayed-generalization
+- late-generalization
+- memorization-then-understanding
+- double-descent-of-validation-loss
+- small-algorithmic-datasets
+- binary-operation-table
+- filling-in-the-blanks-like-sudoku
+lineage:
+- source: primary
+  text: power-2022-grokking
+  citation: Power, Burda, Edwards, Babuschkin, Misra, arXiv 2201.02177, Section 1, contributions list
+  quote: long after severely overfitting, validation accuracy sometimes suddenly begins to increase from chance level toward perfect generalization
+- source: primary
+  text: power-2022-grokking
+  citation: Power et al., arXiv 2201.02177, Section 3.1, describing Figure 1 (left)
+  quote: validation accuracy starts increasing beyond chance level only after 1000 times more optimization steps than are required for training accuracy to get close to optimal.
+canonical-instances:
+- 'Division mod 97 with 50% of the equations as the training set: training accuracy is close to perfect before 1e3 optimization steps, there is very little evidence of generalization until 1e5 steps, and validation accuracy reaches that level near 1e6 steps (Figure 1, left; Adam with no weight decay and a 1e6-step budget, Appendix A.1.2).'
+- 'The matching loss curves for modular division: validation loss increases from about 1e2 to about 1e5 optimization steps before beginning a second descent (Figure 4).'
+- The operation x^3 + xy^2 + y (mod 97) did not generalize within the budget at any training fraction up to 95%; those models memorized the training set without finding any pattern (Section 3.2).
+critical-questions:
+- Is the dataset fraction near the minimum at which this setup generalizes at all? The paper reports the effect as typical there, and says training and validation curves track each other closely at larger fractions.
+- Is the step budget large enough for the claim to be testable? A run stopped at 1e5 steps cannot distinguish a network that will never generalize from one that groks at 1e6.
+- Do the symbols carry structure the network could recover, and is the operation one the authors got to generalize? Several of their operations never did.
+bind_detail:
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.82
+  why: The passage describes a sudden discontinuous jump in validation accuracy long after training saturates, which is exactly the emergent-capability pattern this entry addresses.
+  evidence: validation accuracy sometimes begins to rise from chance level toward perfect generalization, a phenomenon the authors call grokking
+  gate_rank: 7
+  passages: 2
+- id: lex-pp5wq
+  name: binarized-metric-makes-smooth-capability-look-like-sudden-emergence
+  tier: atomic
+  confidence: 0.68
+  why: The passage warns that treating the flat training curve as a binary convergence signal misreads a smooth process as a sudden endpoint, matching the binarized-metric warning.
+  evidence: a converged training curve carries no information about generalization in this setting, so the decision to stop should rest on a step or wall-clock budget rather than on the training loss flattening
+  gate_rank: 10
+  passages: 1

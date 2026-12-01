@@ -1,0 +1,71 @@
+id: lex-czpaz
+name: on-deeper-nets-the-ticket-finding-method-fails-without-learning-rate-warmup
+type-in: situation
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '1803.03635'
+  cite: 'Frankle, Carbin, ''The Lottery Ticket Hypothesis: Finding Sparse, Trainable Neural Networks'', ICLR 2019'
+  date: 2018-03
+claim: 'In deeper networks the pruning-based strategy for finding winning tickets is sensitive to the learning rate: at the standard higher rate it finds nothing better than random reinitialization, and it requires learning-rate warmup to find winning tickets there.'
+scope: Shown for VGG-19 (20 million parameters) and Resnet-18 (271,000 parameters) on CIFAR-10, trained with SGD, momentum 0.9, batchnorm, weight decay, augmented data and step learning-rate schedules, using global rather than per-layer magnitude pruning; the shallower Lenet and Conv-2/4/6 experiments show no comparable sensitivity.
+falsifier: Run iterative global magnitude pruning on Resnet-18/CIFAR-10 at learning rate 0.1 with no warmup and find winning tickets that match the unpruned network's 90.5% test accuracy at any Pm below 50%. Conversely, reproduce the same high-learning-rate failure on Conv-2, which would mean depth is not the operative variable.
+later:
+- 'Frankle, Dziugaite, Roy, Carbin, ''Stabilizing the Lottery Ticket Hypothesis'', arXiv 1903.01611, 2019: rewinding to a small iteration k replaces warmup as the fix for deeper networks'
+- 'Frankle, Dziugaite, Roy, Carbin, ''Linear Mode Connectivity and the Lottery Ticket Hypothesis'', ICML 2020: the deeper-network failure is tied to instability of SGD to data order early in training'
+bind_hints:
+- a result demonstrated at one scale is not yet a result at another scale
+- the failure may belong to the search procedure rather than to the thing being searched for
+- a gentle opening makes an otherwise unsurvivable setting survivable
+- a knob outside the claim can quietly decide whether the claim reproduces
+binds:
+- lex-2n7b8
+- lex-pnnv6
+agent-instruction: 'Read this as the paper''s own statement of where its method stops. On VGG-19 and Resnet-18 at the learning rates their original authors used, iterative pruning returns subnetworks no better than randomly reinitialized ones; drop the learning rate and the usual pattern returns but the network never quite matches the high-rate baseline, so the subnetworks are not winning tickets by the paper''s own definition. Linear warmup over the first k iterations recovers both — it is what makes tickets findable at the higher rate at all — and even so, no hyperparameters were found that produced winning tickets for Resnet-18 at 0.1. The paper does not claim to know why, and lists this as open work. When someone cites the lottery ticket hypothesis for a large modern network, this is the boundary to ask about first: whether the finding procedure was tuned, not whether tickets exist.'
+evokes:
+- learning-rate-warmup
+- global-pruning
+- vgg-19
+- resnet-18
+- deeper-networks
+- hyperparameter-sensitivity
+- warmup-k-iterations
+- sensitive-to-the-learning-rate
+- scale-boundary
+lineage:
+- source: primary
+  text: frankle-2019-lottery-ticket
+  citation: Frankle & Carbin, ICLR 2019, Section 1, Results
+  quote: 'In deeper networks, our pruning-based strategy for finding winning tickets is sensitive to the learning rate: it requires warmup to find winning tickets at higher learning rates.'
+- source: primary
+  text: frankle-2019-lottery-ticket
+  citation: Frankle & Carbin, ICLR 2019, Section 4, Resnet-18
+  quote: Even with warmup, however, we could not find hyperparameters for which we could identify winning tickets at the original learning rate, 0.1.
+canonical-instances:
+- 'VGG-19 on CIFAR-10 at learning rate 0.1: iterative pruning does not find winning tickets, and performance is no better than when the pruned networks are randomly reinitialized (Fig. 7).'
+- 'VGG-19 at learning rate 0.01: subnetworks stay within 1 percentage point of the original accuracy while Pm >= 3.5%, but never match it, so they are not winning tickets; with linear warmup k = 10000 at learning rate 0.1 they exceed the original accuracy while Pm >= 1.5% (Fig. 7).'
+- 'Resnet-18 on CIFAR-10: the best tickets at learning rate 0.01 reach 89.5% for 41.7% >= Pm >= 21.9%, below the original network''s 90.5% at learning rate 0.1; with learning rate 0.03 and warmup k = 20000, a ticket reaches 90.5% at Pm = 27.1%, and tickets are still found for Pm >= 11.8% (Fig. 8).'
+- 'Appendix I.1: pruning the lowest-magnitude weights globally across all convolutional layers, rather than per layer at a fixed rate, identifies smaller winning tickets for both Resnet-18 and VGG-19, because the small early layers otherwise become bottlenecks.'
+critical-questions:
+- Is the learning rate the one the architecture's own authors used, or one chosen so that tickets appear? The paper found tickets only at rates below the standard one, or with warmup.
+- Is the pruning per-layer or global? On deep networks with very uneven layer sizes, per-layer pruning at a fixed rate makes the smallest layers the binding constraint.
+- Is the failure being read as evidence against the hypothesis, or against this method of finding tickets? The paper explicitly treats it as the latter and leaves the question open.
+bind_detail:
+- id: lex-2n7b8
+  name: judge-a-new-methodology-by-evidence-base-difficulty-tiers-and-prospective-tests
+  tier: atomic
+  confidence: 0.82
+  why: The passage directs readers to check a specific procedural condition before accepting the hypothesis, evaluating methodology by evidence-base difficulty rather than theoretical plausibility.
+  evidence: whether the finding procedure was tuned, not whether tickets exist
+  gate_rank: 28
+  passages: 1
+- id: lex-pnnv6
+  name: escaping-an-impossibility-result-can-just-relocate-the-problem
+  tier: atomic
+  confidence: 0.75
+  why: The warmup workaround recovers tickets in some cases but relocates the problem to Resnet-18, where no hyperparameters succeed even with the fix.
+  evidence: the subnetworks are not winning tickets by the paper's own definition. Linear warmup over the first k iterations recovers both — it is what makes tickets findable at the higher rate at all — and even so, no hyperparameters were found that produced winning tickets for Resnet-18 at 0.1
+  gate_rank: 39
+  passages: 1

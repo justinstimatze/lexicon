@@ -1,0 +1,88 @@
+id: lex-ujnmh
+name: compute-optimal-training-makes-data-the-binding-constraint
+type-in: state
+type-out: warning
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2203.15556'
+  cite: Hoffmann et al., 'Training Compute-Optimal Large Language Models', arXiv 2203.15556, 2022
+  date: 2022-03
+claim: The amount of training data compute-optimal scaling projects is far beyond what large models are currently trained on, so further scaling calls for an increased focus on dataset collection, and larger datasets are expected to help only when the data is high quality.
+scope: Extrapolations of the paper's own power-law fits far past the roughly 3e21 FLOPs at which they were measured, out to 1e26 FLOPs and beyond. Every run behind the fits is under one epoch, so the projected token counts are counts of unique text rather than tokens seen; the multiple-epoch regime is explicitly left to future work. The quality condition is stated by the authors as speculation, not as a result.
+falsifier: 'At one small compute-optimal budget, train the same model twice: once on D unique tokens for one epoch, once on D/4 unique tokens for four epochs at the same total tokens seen and same schedule. Observe the two runs reaching the same final loss, and unique data is not the binding input at that budget.'
+later:
+- 'Muennighoff et al. 2023, ''Scaling Data-Constrained Language Models'', arXiv 2305.16264 (unverified): finds that up to roughly four epochs of repeated data is nearly as useful as fresh data, after which returns decay quickly, which softens the unique-token reading of these projections'
+- 'Villalobos et al., ''Will we run out of data?'' (unverified): estimates when the stock of public human text is exhausted at token rates like these'
+bind_hints:
+- relieving one bottleneck moves it somewhere else rather than removing it
+- an input that looked abundant becomes the scarce one as soon as you learn to use it efficiently
+- an extrapolation is a claim about a range you did not measure; price it as one
+binds:
+- lex-5bufp
+- lex-n5cf6
+- lex-cpgyd
+- lex-39muf
+agent-instruction: Recognise this when a scaling plan treats compute as the only scarce input and assumes the corpus will keep up. Because the projected token count grows with compute at the same rate as the parameter count, the paper's own tables put a compute-optimal trillion-parameter model in the tens of trillions of tokens, one to two orders of magnitude past what models were trained on at the time. Every run behind those fits took a single pass over its data, so the projection is a count of distinct text, not of tokens seen, which makes corpus size rather than throughput the constraint. The authors are explicit that they expect larger datasets to help only when the data is high quality, and they name train-test overlap, toxic language, bias, and private information as costs that grow with corpus size. Treat the token numbers as an extrapolation well past the measured range and the quality condition as a stated expectation rather than a finding.
+evokes:
+- dataset-scaling
+- data-wall
+- trillions-of-tokens
+- single-epoch-training
+- high-quality-data
+- train-test-overlap
+- dataset-introspection
+- unique-tokens-versus-tokens-seen
+- multiple-epoch-regime
+lineage:
+- source: primary
+  text: hoffmann-2022-chinchilla
+  citation: Hoffmann et al., arXiv 2203.15556, Section 5 Discussion and Conclusion, p. 16
+  quote: our analysis suggests an increased focus on dataset scaling is needed. Speculatively, we expect that scaling to larger and larger datasets is only beneficial when the data is high-quality.
+- source: primary
+  text: hoffmann-2022-chinchilla
+  citation: Hoffmann et al., arXiv 2203.15556, Section 5, limitations, p. 15
+  quote: Finally, the training runs for our analysis have all been trained on less than an epoch of data; future work may consider the multiple epoch regime.
+canonical-instances:
+- Approach 1 projects 5.9 trillion tokens for a compute-optimal 280B model, 11.0 trillion for 520B, and 21.2 trillion for 1 trillion parameters, against the roughly 300 billion tokens the models in Table 1 were actually trained on (Table 3).
+- 'Approach 3 projects larger still: 20.1 trillion tokens at 280B parameters and 94.1 trillion at 1 trillion parameters (Table A3).'
+- 'Chinchilla''s own 1.4T-token run already repeats subsets of MassiveText: Wikipedia 3.40 epochs and MassiveWeb 1.24 epochs within those 1.4 trillion tokens (Table A1).'
+- The IsoFLOP analysis repeated on C4 and GitHub gives nearly the same exponents, which the authors read as dataset-independence conditional on staying under one epoch (Table A2, Appendix C).
+critical-questions:
+- Are the projected token counts unique tokens or tokens seen? The fits come from single-pass runs, so read them as unique text unless you have a repeated-data correction.
+- Is data quality assumed to hold as the corpus grows? The paper flags that condition as speculation; a corpus that grows by scraping lower-quality text is not the corpus these projections assume.
+- Does the budget account for collecting, deduplicating and screening the extra data? The FLOP accounting covers training only.
+bind_detail:
+- id: lex-5bufp
+  name: loss-power-law-scaling-makes-optimal-compute-split-empirically-discoverable
+  tier: atomic
+  confidence: 0.87
+  why: The passage reports empirical findings from compute-optimal scaling that reveal data as the binding constraint, matching the pattern's mechanism of discovering optimal compute splits empirically.
+  evidence: The amount of training data compute-optimal scaling projects is far beyond what large models are currently trained on
+  gate_rank: 1
+  passages: 1
+- id: lex-n5cf6
+  name: extreme-proxy-values-leave-region-where-proxy-goal-link-was-measured
+  tier: atomic
+  confidence: 0.87
+  why: The passage explicitly warns that projected token counts push far outside the observed range where the proxy-goal relationship was measured.
+  evidence: Treat the token numbers as an extrapolation well past the measured range and the quality condition as a stated expectation rather than a finding.
+  gate_rank: 7
+  passages: 1
+- id: lex-cpgyd
+  name: principle-of-similitude-shifts-feasibility-with-scale
+  tier: atomic
+  confidence: 0.78
+  why: Scaling to trillions of tokens shifts which resource is the binding constraint, exactly the feasibility-shift-with-scale mechanism of similitude.
+  evidence: a compute-optimal trillion-parameter model in the tens of trillions of tokens, one to two orders of magnitude past what models were trained on at the time
+  gate_rank: 6
+  passages: 1
+- id: lex-39muf
+  name: problem-of-induction
+  tier: atomic
+  confidence: 0.7
+  why: The passage questions whether past observations about training runs logically force the projected generalization about future corpus requirements.
+  evidence: Every run behind those fits took a single pass over its data, so the projection is a count of distinct text, not of tokens seen
+  gate_rank: 42
+  passages: 1

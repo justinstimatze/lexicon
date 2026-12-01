@@ -1,0 +1,85 @@
+name: winnow-mistakes-grow-logarithmically-in-irrelevant-attributes-where-perceptron-grows-linearly
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: doi:10.1007/BF00116827
+  cite: 'Littlestone, ''Learning Quickly When Irrelevant Attributes Abound: A New Linear-threshold Algorithm'', Machine Learning 2, 1988'
+  date: 1988-04
+claim: WINNOW1, a linear-threshold learner that multiplies the weights of the active attributes by a fixed α > 1 after a false negative and sets them to zero after a false positive, learns any k-literal monotone disjunction over n Boolean attributes with at most αk(log_α θ + 1) + n/θ mistakes on every instance sequence; with θ = n/2 and α = 2 this is 2k log2 n + 2, logarithmic in n and independent of the number of examples, whereas classical additive perceptron training makes a number of mistakes that grows linearly with the number of irrelevant attributes.
+scope: Proved as Theorem 7 for monotone disjunctions over {0,1}^n with a fixed threshold θ > 1/α and weights initialized to 1; the algorithm does not need to know k. Extended by instance transformations to arbitrary disjunctions (one extra mistake), k-literal conjunctions, and l-term k-DNF (O(kl log n) mistakes), and by WINNOW2, which divides by α instead of zeroing, to linearly separable targets with separation δ, where the bound scales as 1/δ² and can be exponential in n. The perceptron comparison rests on Hampson and Volper's 1986 experiments and the perceptron convergence theorem, not on a lower bound proved here. Theorem 8 gives opt(C_k) ≥ k⌊log2(n/k)⌋ via VC dimension, so WINNOW1 specialized to C_k is within a constant factor of optimal.
+falsifier: Implement WINNOW1 with θ = n/2, α = 2 and search adversarially for a sequence on which it exceeds 2k log2 n + 2 mistakes for some k-literal monotone disjunction; an afternoon with a script and small n. Or exhibit a standard additive perceptron update whose worst-case mistakes on monotone disjunctions grow sublinearly in n, which would erase the contrast the paper draws.
+later:
+- 'Kivinen and Warmuth 1997, ''Exponentiated Gradient versus Gradient Descent for Linear Predictors'', Information and Computation: the additive-versus-multiplicative contrast made general for linear regression (unverified)'
+- 'Blum 1997, ''Empirical Support for Winnow and Weighted-Majority Algorithms'', Machine Learning: Winnow on a real calendar-scheduling task with many irrelevant features (unverified)'
+bind_hints:
+- a cost that grows with the log of the distractors rather than with their count
+- learn which few of many inputs matter without being told how many
+- the same machine with a different update rule changes the scaling law
+- irrelevant signals cost only logarithmically if you weight them multiplicatively
+agent-instruction: 'Recognize this when a learner faces many candidate features of which only a few matter and nobody knows in advance which or how many. WINNOW1 keeps one non-negative weight per attribute, predicts 1 when the weighted sum of the active attributes exceeds a fixed threshold, and changes weights only on a mistake: a false negative multiplies every active weight by α, a false positive sets every active weight to zero. The number of attributes n enters the bound only through n/θ, which is a constant once θ is proportional to n, and the logarithm comes from how many multiplications a weight can take before it hits the cap of αθ. The algorithm never needs k; the bound depends on the number of literals in the actual target. It stops applying when the target is far from a disjunction or r-of-k threshold (WINNOW2''s bound grows as 1/δ² and there are linearly separable classes where 1/δ is exponential in n), when labels are noisy (a zeroed weight never recovers), and it does not yield
+  a sparse hypothesis: attributes that agree on every instance keep identical weights. The comparison with perceptron is a proved log bound against cited empirical and convergence-theorem evidence for the linear growth, not a proved separation.'
+evokes:
+- winnow
+- winnow1
+- winnow2
+- multiplicative-weight-update
+- promotion-and-elimination-steps
+- irrelevant-attributes
+- monotone-disjunction
+- perceptron-convergence-theorem
+- hampson-volper-experiments
+- k-dnf-via-conjunction-features
+- linear-threshold-unit
+- attribute-efficient-learning
+- r-of-k-threshold-function
+lineage:
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, abstract
+  quote: A primary advantage of this algorithm is that the number of mistakes grows only logarithmically with the number of irrelevant attributes in the examples. (abstract)
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 1 Introduction
+  quote: In contrast, we will prove that the number of mistakes that our algorithm makes grows only logarithmically with the number of irrelevant attributes. (Sec. 1)
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 1 Introduction
+  quote: We know of no evidence that any other standard perceptron algorithm does better. (Sec. 1)
+- source: primary
+  text: littlestone-1988-winnow
+  citation: Littlestone, Machine Learning 2, 1988, Sec. 5, after Theorem 7
+  quote: The mistake bound depends on the number of literals in the actual target concept. (Sec. 5)
+canonical-instances:
+- 'Theorem 7: for a k-literal monotone disjunction, WINNOW1 run with α > 1 and θ > 1/α makes at most αk(log_α θ + 1) + n/θ mistakes on any sequence; with θ = n and α = 2 this is 2k(log2 n + 1) + 1, and the leading term is minimized at α = e, giving under 1.885 k log2 n + e (Sec. 5).'
+- 'Table 2: WINNOW1''s two update actions, elimination (predicted 1, correct answer 0: active weights set to 0) and promotion (predicted 0, correct answer 1: active weights multiplied by α), with the threshold never changed and inactive weights untouched (Sec. 5).'
+- 'Theorem 8: opt of the class of k-literal monotone disjunctions is at least k⌊log2(n/k)⌋, via the Vapnik-Chervonenkis dimension of the class (Lemma 6), so WINNOW1 specialized to C_k is within a constant factor of optimal (Sec. 5).'
+- 'Example 7: feeding WINNOW1 all conjunctions of at most k literals as (2n)^k + 1 derived attributes learns l-term k-DNF with O(kl log n) mistakes, against roughly n^k mistakes that Valiant''s 1984 and 1985 algorithm can be forced to make when l is small (Sec. 6).'
+- 'The r-of-k threshold bound for WINNOW2 with α = 1 + 1/(2r) and θ = n: 8r² + 5k + 14kr ln n mistakes, with no comparable lower bound known (Sec. 5).'
+critical-questions:
+- How many of the attributes are actually relevant, and is the target a disjunction, conjunction, or r-of-k threshold? The log-in-n bound is for those; for general linearly separable targets the WINNOW2 bound scales with 1/δ² and can be exponential in n.
+- Are the labels noisy? WINNOW1 sets weights to zero irrevocably; the WINNOW2 demotion rule is needed if a mistaken elimination must be recoverable.
+- Is the perceptron contrast being cited as a proved lower bound? The paper proves the log bound for WINNOW and cites 1986 experiments plus the convergence theorem for perceptron's linear growth.
+id: lex-uvp8e
+binds:
+- lex-jkpj6
+- lex-tgqrf
+bind_detail:
+- id: lex-jkpj6
+  name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
+  tier: atomic
+  confidence: 0.87
+  why: The passage explicitly marks the qualitative tractability boundary between logarithmic (WINNOW) and linear (perceptron) mistake growth as the key result.
+  evidence: logarithmic in n and independent of the number of examples, whereas classical additive perceptron training makes a number of mistakes that grows linearly with the number of irrelevant attributes
+  gate_rank: 1
+  passages: 2
+- id: lex-tgqrf
+  name: outcomes-cluster-heavily-in-a-vital-few-causes
+  tier: atomic
+  confidence: 0.7
+  why: WINNOW's mistake bound concentrates on the few relevant attributes (literals), instantiating the vital-few principle where outcomes cluster in a small number of inputs.
+  evidence: the bound depends on the number of literals in the actual target
+  gate_rank: 47
+  passages: 1

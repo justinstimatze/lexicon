@@ -1,0 +1,63 @@
+name: streaming-replaces-whole-file-buffering-to-bound-per-transcript-memory
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: internal/step (commit 56978f5)
+  cite: 'crystal, ''step: lift the substrate from the tool call to the MODEL''S NEXT MOVE'', commit 56978f5'
+  date: 2026-07
+claim: Replacing whole-file buffering with a streaming design (transcript.StreamFile emitting pairs as they complete, step.Streamer keeping only a one-record lookback) drops peak memory for parsing a single 2.6 GB transcript from 1.8 GB RSS to 98 MB, with TestStreamerMatchesBuild confirming the streamed output is identical to the whole-file build's output.
+scope: Measured against one representative transcript file in this corpus, described in the commit as 2.6 GB on disk; 'whole-file buffering peaked at 1.8 GB RSS' is the prior implementation's baseline, and 98 MB is the new streaming implementation's peak, both per this commit.
+falsifier: Run both the old whole-file-buffering path and the new StreamFile/step.Streamer path against a transcript larger than 2.6 GB, or many transcripts concurrently, and check whether streamed peak RSS stays flat while whole-file RSS keeps scaling with input size -- if streamed RSS also grows with input size, the bounded-memory claim doesn't hold beyond the tested case.
+open_question: 'Not explicitly stated for this fix: the commit presents the streaming migration as already verified (''TestStreamerMatchesBuild pins the two paths to identical output'') and raises no residual concern about it -- the only open caution stated anywhere in this commit belongs to the shiftable-ceiling result itself, not to this memory fix.'
+bind_hints:
+- swapping whole-input buffering for an incremental streaming pass once memory scales with corpus size rather than staying a fixed constant
+- keeping only a bounded lookback window instead of the full history when only local context is needed for the next comparison
+- pinning a performance refactor to an equivalence test against the pre-refactor path before trusting the new path's output
+binds:
+- lex-q77ce
+- lex-94bwk
+agent-instruction: 'Recognize this when a pipeline loads an entire input file into memory before processing it, and the input size is unbounded or grows over time, such as logs, transcripts, or event streams. The fix is to process the input as a stream, keeping only the minimal lookback window the comparison actually needs (here: a one-record lookback to pair call k with call k+1) rather than the whole file. Always pin the refactor with an equivalence test against the old whole-file path on at least one real input before trusting the new path''s output -- a streaming rewrite that silently reorders or drops boundary records is a real risk, not a hypothetical one. This stops applying once the working set genuinely needs random access across the whole input rather than a local window.'
+evokes:
+- transcript-streamfile
+- step-streamer
+- one-record-lookback
+- teststreamermatchesbuild
+- bounded-memory
+- whole-file-buffering
+- peak-rss
+lineage:
+- source: primary
+  text: crystal-step-reframe-commit
+  citation: crystal, commit 56978f5, commit message
+  quote: 'Bounded memory: a single transcript here is 2.6 GB, so whole-file buffering peaked at 1.8 GB RSS. transcript.StreamFile emits pairs as they complete and step.Streamer keeps a one-record lookback; peak is now 98 MB.'
+- source: primary
+  text: crystal-step-reframe-commit
+  citation: crystal, commit 56978f5, commit message
+  quote: TestStreamerMatchesBuild pins the two paths to identical output.
+canonical-instances:
+- Peak RSS for parsing one 2.6 GB transcript drops from 1.8 GB (whole-file buffering) to 98 MB (transcript.StreamFile + step.Streamer).
+- TestStreamerMatchesBuild is the named test pinning the streamed path's output as identical to the whole-file build's output.
+critical-questions:
+- Does the 98 MB figure hold as a flat ceiling across transcript sizes, or does it still scale, just with a much smaller constant, with something like the longest single record rather than the whole file?
+- Is TestStreamerMatchesBuild checked against more than one transcript, or does 'pins the two paths to identical output' rest on the same single 2.6 GB file used for the memory measurement?
+id: lex-ddtpv
+bind_detail:
+- id: lex-q77ce
+  name: marginal-cost-of-correction-grows-with-deferral-so-act-while-small
+  tier: atomic
+  confidence: 0.72
+  why: The passage prescribes acting immediately to verify correctness while cost is low, before a streaming rewrite silently introduces defects.
+  evidence: Always pin the refactor with an equivalence test against the old whole-file path on at least one real input before trusting the new path's output
+  gate_rank: 20
+  passages: 1
+- id: lex-94bwk
+  name: shrink-batch-size-before-hunting-for-bottlenecks
+  tier: atomic
+  confidence: 0.68
+  why: The passage advocates reducing the working batch to the minimal local window needed, analogous to shrinking batch size before other interventions.
+  evidence: 'The fix is to process the input as a stream, keeping only the minimal lookback window the comparison actually needs (here: a one-record lookback to pair call k with call k+1) rather than the whole file'
+  gate_rank: 46
+  passages: 1

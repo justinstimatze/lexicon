@@ -1,0 +1,77 @@
+name: tools-collapse-mechanical-difficulty-not-semantic-difficulty
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: docs/THESIS.md
+  cite: crystal, THESIS.md, 'current thesis (north star)'
+  date: 2026-06
+claim: Offloading a task to a cheap model plus a robust deterministic tool ("cheap model + good CLI tool > frontier from scratch") holds only on the tool-coverable, mechanical fraction of that task; the source's own worked failure (a cheap model grabbing the wrong entity, "Tom Bradley," as a distractor) shows the tool does nothing for the semantic-judgment residual, because tools collapse mechanical difficulty, not semantic difficulty.
+scope: One named worked case ("the payoff leak") from one claim-sourcing/verification agent, not a systematic sample; contrasted with one named success case (an auditing/playtesting agent using a checkable tool-menu language). Excludes any claim about what fraction of real-world tasks fall on which side of the mechanical/semantic split.
+falsifier: Find a task the source's own framework calls tool-coverable where the failure is a genuinely mechanical miss (wrong syntax, wrong file) rather than a misidentified entity or unsound-argument type judgment — that would show the mechanical/semantic split doesn't track the real failure boundary. Not attempted in this source; the one case cited is semantic.
+open_question: 'The source flags the broader generalization this belongs to as unvalidated: a hypothesis, grounded only where it touches measured ground, and explicitly not validated as "the law" for LLM systems. The payoff leak is a single named case, not a rate, so how often real tasks land on the semantic side of the split is not stated here.'
+bind_hints:
+- a decomposition that offloads the mechanical fraction to a tool still leaves a semantic-judgment residual no tool closes
+- one named failure case sets the boundary of a general claim, not a statistical sample
+- verification-shaped work decomposes cleanly because its output space is already checkable; generation-shaped work doesn't
+agent-instruction: Recognize this when deciding whether a task can go to a cheap model plus a deterministic tool instead of a frontier model outright. The tool closes the mechanical/searchable part (parsing, matching, lookup); it does nothing for the part requiring judgment about what something means (which entity is meant, whether an argument holds). Before claiming a task "decomposes," name which sub-step is actually semantic and confirm a tool genuinely covers the rest — a single named failure (a cheap model grabbing a plausible wrong entity) is enough to falsify an over-broad decomposition claim. Stops applying once the residual itself gets a cheap, reliable verifier — the boundary has moved, not disappeared.
+evokes:
+- mechanical-vs-semantic-residual
+- payoff-leak
+- tool-coverable-fraction
+- verification-shaped-tasks
+- producer-verifier-asymmetry
+- judgment-residual
+- decompose-and-offload
+lineage:
+- source: primary
+  text: crystal-thesis
+  citation: crystal, THESIS.md, 'Shift-left is intra-task decomposition, not just whole-task downshift'
+  quote: the `payoff` leak (Haiku grabbed the distractor `Tom Bradley`) was a **semantic judgment** error a grep tool would not fix. Tools collapse *mechanical* difficulty, not *semantic* difficulty.
+canonical-instances:
+- 'The payoff leak: a claim-sourcing/verification agent''s cheap model (Haiku) grabbed the distractor entity ''Tom Bradley'' instead of the correct subject, a semantic-judgment miss no grep-based tool caught.'
+- An auditing/playtesting agent given a tool-menu output language whose outputs are checkable ('almost a formal oracle') is cited as the contrasting case that does decompose cleanly.
+critical-questions:
+- Is this being read as 'most tasks decompose,' when the source scopes the tool-coverable fraction narrowly and flags the whole framework a hypothesis, not a validated law?
+- Does the tool actually being used (grep) cover the mechanical fraction claimed here, or is 'mechanical' being stretched to include a step that is actually semantic?
+id: lex-3mmqt
+binds:
+- lex-jmnap
+- lex-w4x7b
+- lex-xr5f5
+- lex-exrwy
+bind_detail:
+- id: lex-jmnap
+  name: capability-boundary-is-jagged-not-smooth
+  tier: atomic
+  confidence: 0.87
+  why: 'The passage shows capability is jagged: the tool covers mechanical sub-tasks but fails entirely on semantic-judgment residuals, not a smooth degradation.'
+  evidence: tools collapse mechanical difficulty, not semantic difficulty
+  gate_rank: 2
+  passages: 1
+- id: lex-w4x7b
+  name: decompose-an-unscorable-question-into-a-cluster-of-scorable-proxies
+  tier: atomic
+  confidence: 0.72
+  why: The passage instructs decomposing a task into scorable sub-steps (mechanical vs. semantic) before claiming a tool handles it.
+  evidence: name which sub-step is actually semantic and confirm a tool genuinely covers the rest
+  gate_rank: 3
+  passages: 1
+- id: lex-xr5f5
+  name: comprehensibility-of-mechanism-enables-non-arbitrary-instrumental-use
+  tier: atomic
+  confidence: 0.68
+  why: The passage argues that instrumental use of tools is non-arbitrary only where mechanism is comprehensible; semantic difficulty resists tool-based reduction precisely because the mechanism isn't there.
+  evidence: the tool does nothing for the semantic-judgment residual, because tools collapse mechanical difficulty, not semantic difficulty
+  gate_rank: 5
+  passages: 1
+- id: lex-exrwy
+  name: counterexamples-refine-the-claim-and-its-concepts-not-merely-refute
+  tier: atomic
+  confidence: 0.68
+  why: A counterexample (wrong entity grab) is used to refine the decomposition claim's concepts, not merely refute it.
+  evidence: a single named failure (a cheap model grabbing a plausible wrong entity) is enough to falsify an over-broad decomposition claim
+  gate_rank: 4
+  passages: 1

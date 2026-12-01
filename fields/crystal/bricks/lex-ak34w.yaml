@@ -1,0 +1,94 @@
+name: the-verifier-must-pass-a-synthetic-test-before-real-logging-starts
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: crystal
+source:
+  doc: PROJECT_BRIEF.md
+  cite: crystal, 'Hybrid Loop Crystallization Engine — Project Brief' (original charter, superseded in part by docs/THESIS.md)
+  date: 2026-06
+claim: 'The MVP build order is sequenced by risk rather than by ease: the eval/drift-detector is built and proven first, in isolation, against a synthetic test — a deliberately-wrong fake crystallized hook run over 100 already-logged historical interactions — and a failure on that synthetic test is a full stop on the rest of the project, before any real observation logging (Phase 2) begins.'
+scope: Phase 1 of a 4-phase MVP build order in the 2026-06 project brief, stated before implementation; the brief specifies the synthetic test but does not report its outcome. 'Riskiest' is the brief's own characterization of this component, not an independently measured claim.
+falsifier: Find a build log, commit history, or later doc showing LENS/SUBSTRATE logging (Phase 2) began before a passing Phase 1 synthetic-regression result was reported — that would show the stated risk-first ordering wasn't actually honored.
+open_question: 'Whether the eval harness actually catches a deliberately-injected synthetic regression is the brief''s own named next test, and its outcome isn''t reported in this document: ''Synthetic test: take 100 historical CC interactions I already have logs of, construct a fake "crystallized hook" that''s deliberately wrong in subtle ways, verify the eval catches the divergence reliably.'' The brief treats failing this as a full stop, not a tuning problem.'
+bind_hints:
+- build the component that will judge everything else before building the everything else it will judge, so a broken judge is caught before it has real cases to misjudge
+- a synthetic, deliberately-wrong test case is cheaper insurance than trusting an unexercised verifier's judgment on real data
+- sequencing work by which failure would be most expensive to discover late, not by which piece is easiest to build first
+agent-instruction: Recognize this when a pipeline has one component whose job is to judge or gate every other component downstream (a verifier, a linter, an eval harness, a review step). Before investing in the pipeline that depends on it, check whether the judge has actually been run against a known-bad case constructed on purpose. If nobody has fed the judge a deliberately wrong input and confirmed it gets flagged, the judge's reliability is unverified and everything gated behind it silently inherits that risk. It stops applying once the judge has been exercised against real, naturally-occurring divergence — the synthetic test is a floor, not a substitute for that.
+evokes:
+- eval-harness-first
+- synthetic-regression-test
+- verify-the-verifier
+- phase-1-gate
+- riskiest-component-first
+- build-order-by-risk
+- stop-and-rethink-threshold
+lineage:
+- source: primary
+  text: crystal-project-brief
+  citation: crystal, PROJECT_BRIEF.md, 'Architecture'
+  quote: Build the eval / drift detector first
+- source: primary
+  text: crystal-project-brief
+  citation: crystal, PROJECT_BRIEF.md, 'Build order, Phase 1'
+  quote: 'Synthetic test: take 100 historical CC interactions I already have logs of, construct a fake "crystallized hook" that''s deliberately wrong in subtle ways, verify the eval catches the divergence reliably.'
+- source: primary
+  text: crystal-project-brief
+  citation: crystal, PROJECT_BRIEF.md, 'Build order, Phase 1'
+  quote: stop and rethink. Do not proceed to logging.
+canonical-instances:
+- 'Named Phase 1 test: construct a deliberately-wrong fake ''crystallized hook'' and run it over 100 already-logged historical CC interactions, to check whether the eval harness flags the divergence.'
+- 'Explicit stop condition: a failing synthetic-regression test blocks Phase 2 (LENS + SUBSTRATE logging) entirely — ''Do not proceed to logging.'''
+critical-questions:
+- Does passing a synthetic, hand-constructed 'deliberately wrong' regression actually predict catching a real, naturally-occurring drift, or only prove the harness catches the specific kind of wrongness its author imagined?
+- Is 'riskiest' a measured claim here or an assumption — has any other candidate first component (LENS, GATE) been argued as equally or more likely to fail silently?
+id: lex-ak34w
+binds:
+- lex-6bycb
+- lex-evgxm
+- lex-wjwuc
+- lex-huwf3
+- lex-3u25r
+bind_detail:
+- id: lex-6bycb
+  name: necessity-and-sufficiency-of-evidence-classify-process-tracing-tests
+  tier: atomic
+  confidence: 0.82
+  why: 'The synthetic test is explicitly necessary-not-sufficient: failing it halts everything, making it a hoop test in process-tracing terms.'
+  evidence: a failure on that synthetic test is a full stop on the rest of the project
+  gate_rank: 11
+  passages: 1
+- id: lex-evgxm
+  name: verify-the-presupposition-before-building-on-it
+  tier: atomic
+  confidence: 0.82
+  why: The passage prescribes verifying a presupposition — that the judge works — before building the pipeline on top of it.
+  evidence: check whether the judge has actually been run against a known-bad case constructed on purpose
+  gate_rank: 29
+  passages: 2
+- id: lex-wjwuc
+  name: collision-with-error-as-load-bearing-for-living-truth
+  tier: atomic
+  confidence: 0.78
+  why: The passage argues a judge's reliability requires collision with a known-bad case, not just untested deployment — living truth needs disconfirmation attempts.
+  evidence: If nobody has fed the judge a deliberately wrong input and confirmed it gets flagged, the judge's reliability is unverified
+  gate_rank: 20
+  passages: 1
+- id: lex-huwf3
+  name: a-diagnostic-tools-value-is-conditional-on-real-misalignment
+  tier: atomic
+  confidence: 0.7
+  why: The passage warns that a gating tool only creates value when it has actually been tested to surface real failures; untested, it provides false assurance.
+  evidence: everything gated behind it silently inherits that risk
+  gate_rank: 16
+  passages: 1
+- id: lex-3u25r
+  name: disciplined-observation-of-actual-state-precedes-effective-intervention
+  tier: atomic
+  confidence: 0.68
+  why: Disciplined verification of the detection tool precedes real logging intervention, enforcing an observe-then-act sequencing discipline.
+  evidence: before any real observation logging (Phase 2) begins
+  gate_rank: 4
+  passages: 1

@@ -1,0 +1,81 @@
+id: lex-6be4f
+name: induction-heads-form-in-the-same-window-as-in-context-learning
+type-in: process
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2209.11895'
+  cite: Olsson, Elhage, Nanda et al., 'In-context Learning and Induction Heads', Transformer Circuits Thread, 2022
+  date: 2022-09
+claim: Attention heads that match a prefix and copy what followed it - induction heads - appear abruptly during exactly the window in which in-context learning improves, in models of every size the authors trained that have more than one layer.
+scope: 'Correlational, over training, for the same 34 models: head-level prefix-matching scores measured on repeated random-token sequences, plotted against the in-context learning score, for all heads in the small models and a 100-head sample in the full-scale models. The paper grades this argument Medium, Correlational for every model size, notes only 14 to 15 checkpoints for the large models, and names a shared latent variable - for instance the model learning to compose layers through the residual stream - as an unexcluded alternative.'
+falsifier: 'On the same checkpoints where the in-context learning score jumps, score every head for prefix matching on a repeated random sequence: a model whose score jumps in a window where no head''s prefix-matching score changes, or whose induction heads clearly form well before or well after the jump, breaks the co-occurrence.'
+later:
+- 'Bietti, Cabannes, Bouchacourt, Jegou, Bottou 2023, ''Birth of a Transformer: A Memory Viewpoint'', NeurIPS 2023: a two-layer setting where the previous-token circuit and the induction circuit are shown forming in sequence'
+- 'Chan et al. 2022, ''Data Distributional Properties Drive Emergent In-Context Learning in Transformers'', NeurIPS 2022: the same transition tied to properties of the training distribution'
+- Crosbie and Shutova 2024, 'Induction heads as an essential mechanism for pattern matching in in-context learning' (unverified)
+bind_hints:
+- two curves that turn at the same moment are evidence, not proof
+- the case where the mechanism is absent should also be the case where the effect is absent
+- rule out a shared cause before claiming a direct one
+- resolution of the measurement bounds the strength of the inference
+binds:
+- lex-rktsy
+- lex-vgfgh
+- lex-6pd48
+agent-instruction: 'Use this when a macroscopic training phenomenon needs a microscopic candidate mechanism and the only available link is timing. The paper scores each head for whether it attends back to tokens that were followed by the current token and whether it raises the logit of what it attends to, and finds those scores rising in the same narrow window as the in-context learning jump, across sizes and across two datasets. The strongest part of the correlation is the negative case: one-layer models, which cannot compose two attention heads, show neither the heads nor the jump. It predicts that anything shifting the formation of these heads should shift the in-context learning jump with it, which is what the architectural experiment tests. It stops short of causation - the authors say so explicitly - because a third change during the same window could produce both.'
+evokes:
+- induction-head
+- prefix-matching-score
+- previous-token-head
+- co-occurrence
+- one-layer-exception
+- shared-latent-variable
+- model-analysis-table
+- fuzzy-nearest-neighbor
+- transformer-circuits-thread
+lineage:
+- source: primary
+  text: olsson-2022-induction-heads
+  citation: Olsson et al., Transformer Circuits Thread 2022, Argument 1
+  quote: we find that induction heads form abruptly during exactly the same window where in-context learning develops
+- source: primary
+  text: olsson-2022-induction-heads
+  citation: Olsson et al., Transformer Circuits Thread 2022, Argument 1, on the one-layer case
+  quote: The exception is the one-layer model, where induction heads never form
+canonical-instances:
+- Prefix-matching scores across all heads of the 1- to 6-layer attention-only and MLP models, and a 100-head sample of the 4L/13M through 40L/13B models, rise in the same window as the in-context learning score; the Model Analysis Table shows all of them (Argument 1).
+- One-layer models never form induction heads and never substantially develop in-context learning - the paper's only negative case, and the one it leans on hardest (Argument 1).
+- Small models retrained on a different dataset, internet books only, show the same phase change (Argument 1, footnote on the dataset variation).
+- In small attention-only models induction heads form in the last layer; in 5- and 6-layer MLP models more in the second-to-last; in the 24L and 40L models the majority form before the halfway point in depth (Appendix, Where induction heads form).
+critical-questions:
+- How many checkpoints span the window? Co-occurrence with 15 points in time is much weaker than with 200, and the paper says so.
+- What else forms in the same window? If the transition is really the model learning to compose layers at all, the correlation is with the composition, not with these heads specifically.
+- Is the head score measured on repeated random tokens? The definition is behavioral, so a head that scores highly on natural text but not on random sequences is not an induction head by this paper's test.
+bind_detail:
+- id: lex-rktsy
+  name: causation-as-constant-conjunction-not-necessary-connexion
+  tier: atomic
+  confidence: 0.82
+  why: The passage explicitly limits the finding to constant conjunction (timing correlation) rather than necessary causal connection, echoing Hume's distinction.
+  evidence: It stops short of causation - the authors say so explicitly - because a third change during the same window could produce both.
+  gate_rank: 10
+  passages: 1
+- id: lex-vgfgh
+  name: causal-cognition-stratifies-into-association-intervention-and-counterfactual-as-distinct-question-classes
+  tier: atomic
+  confidence: 0.72
+  why: 'The passage stratifies the analysis: observational correlation, then interventional prediction tested architecturally, mapping Pearl''s association/intervention levels.'
+  evidence: It predicts that anything shifting the formation of these heads should shift the in-context learning jump with it, which is what the architectural experiment tests.
+  gate_rank: 2
+  passages: 1
+- id: lex-6pd48
+  name: intervention-and-observation-induce-different-distributions
+  tier: atomic
+  confidence: 0.68
+  why: The passage distinguishes observing co-occurrence from intervening to force the mechanism, the core observation/intervention distinction.
+  evidence: It stops short of causation - the authors say so explicitly - because a third change during the same window could produce both.
+  gate_rank: 37
+  passages: 1

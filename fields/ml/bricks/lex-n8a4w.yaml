@@ -1,0 +1,80 @@
+id: lex-n8a4w
+name: superposition-lets-a-layer-represent-more-features-than-it-has-dimensions
+type-in: situation
+type-out: frame
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2209.10652'
+  cite: Elhage, Hume, Olsson, Schiefer, Henighan, Kravec, Hatfield-Dodds, Lasenby, Drain, Chen, Grosse, McCandlish, Kaplan, Amodei, Wattenberg, Olah, 'Toy Models of Superposition', Transformer Circuits Thread, Sept 2022
+  date: 2022-09
+claim: Neural networks represent features as directions in activation space and can store more features than they have dimensions by giving each an almost-orthogonal direction and tolerating the resulting interference, which is what makes individual neurons polysemantic.
+scope: 'A toy model, not a real network: a two-layer ReLU output model x-prime = ReLU(W-transpose W x + b) with n synthetic input features and m < n hidden dimensions, trained on data where each feature is zero with probability S and otherwise uniform on [0,1], under importance-weighted mean squared error. Features are independent and their identities are known by construction, which is exactly what is unavailable in a real model.'
+falsifier: Train the paper's own ReLU output model at high sparsity with n = 400 and m = 30 and measure the Frobenius norm of W, which counts represented features. If it never exceeds m at any sparsity level, so that no more than 30 features ever get a non-zero embedding and the represented set stays orthogonal, the demonstration fails. This runs on a laptop in minutes.
+later:
+- 'Bricken et al. 2023, ''Towards Monosemanticity: Decomposing Language Models With Dictionary Learning'', Transformer Circuits: sparse autoencoders recover monosemantic features from a real one-layer transformer, moving the hypothesis off toy models'
+- 'Templeton et al. 2024, ''Scaling Monosemanticity'', Transformer Circuits: the same method at Claude 3 Sonnet scale'
+- 'Cunningham et al. 2023, ''Sparse Autoencoders Find Highly Interpretable Features in Language Models'': independent replication of the dictionary-learning route'
+- 'Gurnee et al. 2023, ''Finding Neurons in a Haystack: Case Studies with Sparse Probing'': sparse probing finds features spread across small sets of neurons in real language models (unverified)'
+bind_hints:
+- pack many rarely-used items into fewer slots and accept the occasional collision
+- a shared line carries more signals than it has channels when the signals seldom coincide
+- reading one part in isolation misleads you when the part is shared with others
+binds:
+- lex-w7fxz
+- lex-94nsz
+- lex-xr5f5
+agent-instruction: 'Recognize this when someone reads a single neuron or a single activation dimension as if it stood for one concept, and the unit turns out to fire on unrelated inputs. The paper''s account is that the layer is holding more features than it has dimensions by giving each feature its own nearly-orthogonal direction, so any one direction carries a little of several features. That reframes polysemanticity as the cheaper option whenever features are rare rather than as sloppiness to be trained away, and treats the interference it creates as a cost the model is paying on purpose. It predicts that the number of features a layer holds is not capped by its width. It stops at the edge of the toy setup: the demonstration is a small ReLU network on synthetic features, and the paper says plainly that it is unclear what generalizes to real networks, so use it to distrust neuron-level readings, not to estimate how much superposition a particular model has.'
+evokes:
+- superposition
+- polysemantic-neurons
+- linear-representation-hypothesis
+- almost-orthogonal-directions
+- johnson-lindenstrauss
+- compressed-sensing
+- privileged-basis
+- simulating-a-larger-network
+- distributed-representations
+lineage:
+- source: primary
+  text: elhage-2022-toy-models-superposition
+  citation: Elhage et al., 'Toy Models of Superposition', Transformer Circuits 2022, abstract
+  quote: This paper provides a toy model where polysemanticity can be fully understood, arising as a result of models storing additional sparse features in "superposition."
+- source: primary
+  text: elhage-2022-toy-models-superposition
+  citation: Elhage et al. 2022, section 'The Superposition Hypothesis'
+  quote: Concretely, in the superposition hypothesis, features are represented as almost-orthogonal directions in the vector space of neuron outputs.
+canonical-instances:
+- 'n = 20 features in m = 5 dimensions with importance I_i = 0.7^i: the linear model always represents exactly the top five features, while the ReLU output model on the same data represents more than five once features are sparse, starting with antipodal pairs among the least important features and working up.'
+- n = 80 features in m = 20 dimensions with I_i = 0.9^i reproduces essentially a rescaled version of the same picture, so the effect is not an artifact of the small size.
+- 'n = 400 features in m = 30 dimensions with uniform importance: dimensions per feature, m divided by the squared Frobenius norm of W, falls well below 1 as sparsity increases, which is the paper''s direct measurement of more features represented than dimensions available.'
+critical-questions:
+- Is the representation in a privileged basis at all? Asking whether a direction is monosemantic only makes sense where an activation function or similar breaks the rotational symmetry; in a word embedding or a residual stream, basis directions carry no special meaning.
+- Are the features actually sparse? The whole demonstration rests on features rarely being active together, and a dense feature set gives the linear, PCA-like solution instead.
+- Is superposition being used to explain an observation or to excuse the absence of one? Polysemantic neurons are consistent with several stories, and this toy model does not measure how much of any real network's polysemanticity it accounts for.
+bind_detail:
+- id: lex-w7fxz
+  name: more-items-than-containers-forces-multiplicity-in-at-least-one
+  tier: atomic
+  confidence: 0.92
+  why: The passage explicitly describes more features (items) than dimensions (containers), invoking the pigeonhole-style structural argument as the paper's core mechanism.
+  evidence: the layer is holding more features than it has dimensions by giving each feature its own nearly-orthogonal direction
+  gate_rank: 22
+  passages: 1
+- id: lex-94nsz
+  name: monolithic-category-bundles-multiple-independently-variable-dimensions
+  tier: atomic
+  confidence: 0.72
+  why: The passage challenges the monolithic 'one neuron = one concept' category by showing neurons bundle multiple independently variable features.
+  evidence: Recognize this when someone reads a single neuron or a single activation dimension as if it stood for one concept, and the unit turns out to fire on unrelated inputs
+  gate_rank: 43
+  passages: 1
+- id: lex-xr5f5
+  name: comprehensibility-of-mechanism-enables-non-arbitrary-instrumental-use
+  tier: atomic
+  confidence: 0.67
+  why: The passage limits instrumental use of the mechanism to cases where its comprehensible toy-model account applies, avoiding arbitrary extrapolation.
+  evidence: use it to distrust neuron-level readings, not to estimate how much superposition a particular model has
+  gate_rank: 50
+  passages: 1

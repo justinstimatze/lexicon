@@ -1,0 +1,89 @@
+name: rl-fine-tuning-raises-maj-at-k-but-not-pass-at-k
+type-in: situation
+type-out: claim
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2402.03300'
+  cite: 'Shao, Wang, Zhu, Xu, Song, Bi, Zhang, Zhang, Li, Wu, Guo, ''DeepSeekMath: Pushing the Limits of Mathematical Reasoning in Open Language Models'', arXiv 2024'
+  date: 2024-02
+claim: Policy-gradient fine-tuning of an instruction-tuned model on its own sampled outputs raises majority-vote accuracy (Maj@K) at every K but leaves Pass@K flat, so the gain comes from moving already-reachable correct answers up the ranking, not from adding answers the model could not previously produce.
+scope: 'Shown on DeepSeekMath 7B: the Instruct checkpoint versus the GRPO-trained RL checkpoint (about 144K GSM8K and MATH chain-of-thought questions, reward model, KL coefficient 0.04), evaluated on GSM8K and MATH at temperature 0.7 with K swept from 1 to 64 (Fig. 7). The paper names its own data source, in-distribution questions with naive nucleus sampling, as the likely reason the gain is Maj@K-only.'
+falsifier: Take any SFT checkpoint and its RL-trained successor, sample K up to 64 or more at the same temperature, and find Pass@K rising with Maj@K; an afternoon of sampling on one GPU per benchmark once the two checkpoints exist.
+later:
+- 'DeepSeek-AI 2025, arXiv 2501.12948: DeepSeek-R1 trains reasoning with GRPO and rule-based rewards at scale'
+- 'Yue et al. 2025, arXiv 2504.13837: pass@k at large k finds RLVR-trained models bounded by the base model''s reasoning support'
+bind_hints:
+- a method improves the ranking of what was already there, not the set
+- gains on a vote-based metric with flat gains on a coverage metric
+- sharpening a distribution versus widening its support
+- one measurement that tells reordering apart from discovery
+agent-instruction: 'Recognize this when a training step reports large gains on greedy or majority-vote accuracy and someone reads that as the model having learned to solve new problems. Ask for Pass@K alongside Maj@K on the same checkpoints. If Maj@K rises and Pass@K does not, the method has concentrated probability mass on answers the model could already sample; the set of solvable problems at that K is unchanged and the improvement is robustness of the output distribution, which is real and useful for single-sample deployment but is not new capability. The mechanism is that the reward signal only reinforces outputs the current policy already produces, so a policy trained on its own in-distribution samples cannot reward what it never generated. It stops applying when the data source changes: out-of-distribution prompts, tree-search or other exploration-heavy decoding, or a reward model that generalizes past the sampled support could in principle move Pass@K, and the paper leaves that untested.
+  It also says nothing about whether reranking is worth less than discovery for a given use; it only separates the two.'
+evokes:
+- pass-at-k
+- maj-at-k
+- self-consistency
+- majority-voting
+- deepseekmath-rl
+- gsm8k
+- math-benchmark
+- rlvr
+- distribution-sharpening
+- top-k-reranking
+lineage:
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 5.2.2 and Fig. 7
+  quote: RL enhances Maj@K's performance but not Pass@K. These findings indicate that RL enhances the model's overall performance by rendering the output distribution more robust (Sec. 5.2.2)
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 5.2.2
+  quote: it seems that the improvement is attributed to boosting the correct response from TopK rather than the enhancement of fundamental capabilities (Sec. 5.2.2)
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 5.2.3
+  quote: We think this is a potential reason that our RL pipeline only improves the Maj@K performance. (Sec. 5.2.3)
+- source: primary
+  text: shao-2024-deepseekmath-grpo
+  citation: Shao et al., DeepSeekMath, arXiv 2024, Sec. 5.2.3
+  quote: otherwise, reinforcement learning may merely stabilize the distribution of LLMs rather than improve their fundamental capabilities (Sec. 5.2.3)
+canonical-instances:
+- 'Figure 7: on GSM8K and MATH at temperature 0.7, the Maj@K curve of DeepSeekMath-RL 7B sits above that of DeepSeekMath-Instruct 7B for K from 1 to 64, while the two Pass@K curves lie on top of each other.'
+- 'Table 5: the same RL step lifts Top1 chain-of-thought accuracy from 82.9% to 88.2% on GSM8K and 46.8% to 51.7% on MATH; Fig. 7 diagnoses that gain as reordering rather than expanded reach.'
+- Section 5.2.3 attributes the Maj@K-only gain to the RL data source, questions from the instruction-tuning stage with naive nucleus sampling, and proposes out-of-distribution prompts and tree-search decoding as the untested remedy.
+critical-questions:
+- Is Pass@K measured at a K and temperature large enough to expose the base model's support, or is a flat Pass@K at K=64 an artifact of GSM8K saturating near the ceiling?
+- The training questions were in-distribution and the decoding was plain nucleus sampling; does the finding survive out-of-distribution prompts or exploration-heavy decoding, which the paper names as the untested case?
+- For a deployment that samples once, is a sharper distribution any less valuable than a wider one, and does calling it not-capability change any decision?
+id: lex-akysv
+binds:
+- lex-875gz
+- lex-v5sjy
+- lex-tb3re
+bind_detail:
+- id: lex-875gz
+  name: nonlinear-or-discontinuous-metric-choice-induces-apparent-emergence-in-smoothly-improving-capability
+  tier: atomic
+  confidence: 0.88
+  why: 'Pass@K flat but Maj@K rises: the metric''s aggregation mechanism makes a redistribution look like a capability gain, matching the nonlinear-metric-induces-apparent-emergence pattern.'
+  evidence: the gain comes from moving already-reachable correct answers up the ranking, not from adding answers the model could not previously produce
+  gate_rank: 11
+  passages: 2
+- id: lex-v5sjy
+  name: elaborating-existing-information-is-revelation-not-creation-of-newness
+  tier: atomic
+  confidence: 0.82
+  why: The passage distinguishes elaborating existing outputs (Maj@K improvement) from generating genuinely new solutions, matching the revelation-vs-creation distinction.
+  evidence: the method has concentrated probability mass on answers the model could already sample; the set of solvable problems at that K is unchanged
+  gate_rank: 42
+  passages: 1
+- id: lex-tb3re
+  name: a-measure-pushed-as-a-target-ceases-to-be-a-good-measure
+  tier: atomic
+  confidence: 0.78
+  why: The RL reward signal, optimized as a training target, cannot push Pass@K because it only measures what the policy already produces, illustrating Goodhart's degradation mechanism.
+  evidence: the reward signal only reinforces outputs the current policy already produces, so a policy trained on its own in-distribution samples cannot reward what it never generated
+  gate_rank: 28
+  passages: 1

@@ -1,0 +1,80 @@
+id: lex-bq3uz
+name: final-loss-decomposes-into-entropy-plus-two-power-law-terms
+type-in: process
+type-out: structure
+_tier: atomic
+status: under-review
+field: ml-theory
+source:
+  arxiv: '2203.15556'
+  cite: Hoffmann et al., 'Training Compute-Optimal Large Language Models', arXiv 2203.15556, 2022
+  date: 2022-03
+claim: Final pre-training loss is well described by L(N,D) = E + A/N^alpha + B/D^beta, an irreducible entropy term plus a function-approximation term in parameters and a stochastic-approximation term in tokens.
+scope: 'Fitted by minimising a Huber loss (delta = 1e-3) on log loss with L-BFGS from a grid of initialisations, over the final losses of all Approach 1 and Approach 2 runs: 70M to 16B parameters, single-pass MassiveText, roughly 1e18 to 3e21 FLOPs. Runs at C at or below 1e21 have the largest residuals and are effectively downweighted as outliers by the Huber loss. The exponent forms are motivated by, not derived from, approximation-rate and stochastic-convergence bounds.'
+falsifier: Fit the three-term form to runs below 1e20 FLOPs only, then predict the held-out losses of the larger runs; observe predictions falling outside the fit's own residual spread. Or fit a two-term form with E forced to zero on the same data under the same Huber objective and observe it fitting as well.
+later:
+- 'Besiroglu, Erdil, Barnett, You 2024, arXiv 2404.10102: reports the published values of A, B, E, alpha and beta do not reproduce the paper''s own Approach 3 exponents, and that the reported confidence intervals are implausibly tight'
+- 'Muennighoff et al. 2023, ''Scaling Data-Constrained Language Models'', arXiv 2305.16264 (unverified): adds a decay term for repeated data, which this single-epoch form does not contain'
+bind_hints:
+- split an error into the floor you cannot remove and the parts you can, before deciding what an improvement is worth
+- give each contributing cause its own term before fitting anything, so the fit can say which cause is binding
+- a fitted exponent summarises the regime you sampled; it is not a constant of nature
+binds:
+- lex-5bufp
+- lex-bj7ak
+- lex-kj5fh
+agent-instruction: 'Use this when you want to predict the loss of a run you have not done from runs you have. The form has three parts: a constant floor, a term that shrinks as parameters grow, and a term that shrinks as tokens grow, derived by splitting expected risk into Bayes risk, function-approximation error, and the suboptimality of taking a single pass over the data. Fitting it to the paper''s runs gives exponents of 0.34 on parameters and 0.28 on tokens over a floor of 1.69, and minimising it under a fixed FLOP constraint yields the compute-optimal split in closed form. What makes it useful also bounds it: the exponents summarise the compute range that was sampled, the fit downweights low-compute runs as outliers, and the authors report curvature at the high end that a pure power law cannot express. The floor is the fit''s intercept, argued to correspond to the entropy of text rather than measured independently.'
+evokes:
+- parametric-loss-fit
+- irreducible-loss
+- bayes-risk
+- entropy-of-natural-text
+- huber-loss-fitting
+- risk-decomposition
+- function-approximation-term
+- stochastic-approximation-term
+- closed-form-efficient-frontier
+lineage:
+- source: primary
+  text: hoffmann-2022-chinchilla
+  citation: Hoffmann et al., arXiv 2203.15556, Section 3.3 Approach 3, Eq. 2, p. 6
+  quote: The first term captures the loss for an ideal generative process on the data distribution, and should correspond to the entropy of natural text.
+- source: primary
+  text: hoffmann-2022-chinchilla
+  citation: Hoffmann et al., arXiv 2203.15556, Section 3.3, p. 6
+  quote: The final term captures the fact that the transformer is not trained to convergence, as we only make a finite number of optimisation steps, on a sample of the dataset distribution.
+canonical-instances:
+- Fitting Eq. 2 to all Approach 1 and 2 runs gives L(N,D) = E + A/N^0.34 + B/D^0.28 with E = 1.69, A = 406.4 and B = 410.7 (Section D.2, Eq. 10).
+- Minimising the fitted loss under the constraint FLOPs approximately 6ND gives closed-form exponents a = beta/(alpha+beta) = 0.46 and b = alpha/(alpha+beta) = 0.54 (Eq. 4, Section 3.3).
+- Contours of the fitted loss put the compute-optimal model at Gopher's 5.76e23 FLOP budget at 40B parameters, below the 67B Approach 1 gives and the 63B Approach 2 gives (Figure 4, Figure 2, Figure 3).
+- The fit was run from a grid of initialisations with alpha and beta in 0 to 2 in steps of 0.5, and the optimum was not on the boundary of the sweep (Section D.2).
+critical-questions:
+- Are the fitted exponents being treated as constants? They come from a fit over roughly 1e18 to 3e21 FLOPs, and the paper reports concavity in the frontier at higher budgets that this form cannot represent.
+- Is E being read as a measured entropy of text? It is the fit's intercept; the identification with Bayes risk is an argument about the decomposition, not an independent measurement.
+- Does the token term apply when data is repeated? The third term is derived from single-epoch optimisation suboptimality, so it has no repeated-data behaviour in it.
+- Which runs dominate the fit? The Huber loss deliberately discounts the low-compute points, so the fit is mostly reporting the high end of the sampled range.
+bind_detail:
+- id: lex-5bufp
+  name: loss-power-law-scaling-makes-optimal-compute-split-empirically-discoverable
+  tier: atomic
+  confidence: 0.95
+  why: The passage directly describes fitting empirical power-law scaling to discover the optimal compute split, which is exactly this pattern's mechanism.
+  evidence: minimising it under a fixed FLOP constraint yields the compute-optimal split in closed form
+  gate_rank: 1
+  passages: 2
+- id: lex-bj7ak
+  name: distributional-shape-claim-requires-positive-statistical-test-not-eyeballed-log-log-fit
+  tier: atomic
+  confidence: 0.72
+  why: The passage flags limits of the power-law fit—curvature, sampling range, outlier weighting—cautioning against naive acceptance of the distributional shape claim.
+  evidence: the exponents summarise the compute range that was sampled, the fit downweights low-compute runs as outliers, and the authors report curvature at the high end that a pure power law cannot express
+  gate_rank: 6
+  passages: 1
+- id: lex-kj5fh
+  name: a-locked-ratio-removal-process-leaves-an-irreducible-floor
+  tier: atomic
+  confidence: 0.67
+  why: A residual irreducible floor remains after fitting, analogous to a locked-ratio removal limit, here attributed to text entropy rather than directly measured.
+  evidence: The floor is the fit's intercept, argued to correspond to the entropy of text rather than measured independently
+  gate_rank: 38
+  passages: 1
