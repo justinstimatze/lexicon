@@ -47,18 +47,10 @@ if [[ "$skill_bad" == "1" ]]; then
     exit 1
 fi
 
-# Refs backup: refs/ is gitignored (~8GB of primary sources at this scale).
-# Incremental rsync to a sibling mirror dir — delta-only, so a typical
-# elements/-only commit is ms (rsync notices no changes); a procurement
-# drop transfers only the new bytes. Replaces the prior full-tar-on-any-
-# change scheme which blocked commits for >10min once refs/ exceeded a
-# few GB. The legacy ~/lexicon-refs-backup.tgz is left in place as
-# restoration insurance but no longer refreshed; rm it to reclaim space.
-BACKUP_MIRROR="$HOME/lexicon-refs-mirror"
-if [[ -d "$REPO_ROOT/refs" ]]; then
-    mkdir -p "$BACKUP_MIRROR"
-    rsync -a --delete --quiet "$REPO_ROOT/refs/" "$BACKUP_MIRROR/" \
-        || echo "pre-commit WARN: rsync refs mirror failed (non-blocking)"
+# Back up the citation pins and the list of works in refs/ (both gitignored)
+# when a local backup script is present. Never blocks the commit.
+if [[ -x "$REPO_ROOT/scripts/private/backup-refs-index.sh" ]]; then
+    "$REPO_ROOT/scripts/private/backup-refs-index.sh" || echo "pre-commit: refs index backup failed (commit continues)" >&2
 fi
 
 cd "$REPO_ROOT/render"
@@ -66,7 +58,7 @@ cd "$REPO_ROOT/render"
 # Only run elements checks if elements/ or source-mining-pass markdowns changed.
 changed_files="$(git diff --cached --name-only)"
 relevant=0
-echo "$changed_files" | grep -qE '(^elements/.*\.yaml$|^[^/]*-pass-?\d*.*\.md$|^[^/]*mining.*\.md$|^seed-primitives|^harvest-mining|^docs/working/.*\.md$|^docs/principles/.*\.md$)' && relevant=1 || true
+grep -qE '(^elements/.*\.yaml$|^[^/]*-pass-?\d*.*\.md$|^[^/]*mining.*\.md$|^seed-primitives|^harvest-mining|^docs/working/.*\.md$|^docs/principles/.*\.md$)' <<< "$changed_files" && relevant=1 || true
 
 if [[ "$relevant" == "0" ]]; then
     exit 0
@@ -127,7 +119,7 @@ fi
 
 lint_out="$("$LEX_BIN" lint 2>&1 || true)"
 lint_summary="$(echo "$lint_out" | grep "^lint:" | tail -1)"
-if echo "$lint_summary" | grep -qE "[0-9]+ error\(s\)"; then
+if grep -qE "[0-9]+ error\(s\)" <<< "$lint_summary"; then
     error_n="$(echo "$lint_summary" | sed -nE 's/.* ([0-9]+) error\(s\).*/\1/p')"
     if [[ "$error_n" != "0" ]]; then
         echo "pre-commit BLOCKED: lint errors detected"
@@ -277,7 +269,7 @@ echo "pre-commit OK: db lint ($dblint_err_n error(s)); $lint_summary; $xref_summ
 redact_block=1
 redact_out="$(cd "$REPO_ROOT/render" && "$LEX_BIN" redaction-audit --dir .. --quiet 2>&1 || true)"
 redact_summary="$(echo "$redact_out" | grep -E "^redaction-audit: " | tail -1 || true)"
-if echo "$redact_summary" | grep -qE "[0-9]+ hit\(s\)"; then
+if grep -qE "[0-9]+ hit\(s\)" <<< "$redact_summary"; then
     echo "pre-commit WARN: $redact_summary"
     echo "  Run \`cd $REPO_ROOT/render && go run ./cmd/lexicon redaction-audit --dir ..\` for details."
     if [[ "$redact_block" == "1" ]]; then
@@ -295,7 +287,7 @@ fi
 # unrelated commit on it would just train people to --no-verify.
 if [[ -x "$REPO_ROOT/scripts/private/clean-names.sh" ]]; then
     refs_out="$("$REPO_ROOT/scripts/private/clean-names.sh" --check 2>&1 || true)"
-    if ! echo "$refs_out" | grep -q "0 unscrubbed refs"; then
+    if ! grep -q "0 unscrubbed refs" <<< "$refs_out"; then
         echo "pre-commit WARN: $(echo "$refs_out" | head -1)"
         echo "  Run \`scripts/private/clean-names.sh --check\` for the list."
     fi

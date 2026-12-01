@@ -16,8 +16,10 @@ import (
 )
 
 var (
-	validTiers         = map[string]bool{"atomic": true, "molecule": true, "reaction": true}
-	validStatuses      = map[string]bool{"active": true, "under-review": true}
+	validTiers = map[string]bool{"atomic": true, "molecule": true, "reaction": true}
+	// deprecated is SCHEMA.md's retired-but-kept-for-provenance state; the
+	// gate and lens already drop it from retrieval.
+	validStatuses      = map[string]bool{"active": true, "under-review": true, "deprecated": true}
 	validSeverityTiers = map[string]bool{"": true, "info": true, "warning": true, "critical": true}
 	validLineageSrcs   = map[string]bool{
 		"primary":           true,
@@ -46,7 +48,7 @@ func taxonomyCheck(e *types.LexEntry) []assembly.Diagnostic {
 		emit("invalid-tier", fmt.Sprintf("_tier=%q not in {atomic, molecule, reaction}", e.Tier))
 	}
 	if !validStatuses[e.Status] {
-		emit("invalid-status", fmt.Sprintf("status=%q not in {active, under-review}", e.Status))
+		emit("invalid-status", fmt.Sprintf("status=%q not in {active, under-review, deprecated}", e.Status))
 	}
 	if !validSeverityTiers[e.SeverityTier] {
 		emit("invalid-severity-tier", fmt.Sprintf("severity-tier=%q not in {info, warning, critical}", e.SeverityTier))

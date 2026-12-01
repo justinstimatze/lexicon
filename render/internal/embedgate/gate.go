@@ -96,11 +96,11 @@ func TopK() int {
 // 1000+ chars (heavy cross-domain entries like lex-s2pjj). nomic-embed-text has
 // an 8k-token context but very long inputs slow batch embedding and bloat the
 // on-disk cache without proportional semantic gain. ~1200 chars covers
-// name + most canonical-instance + all evokes for the vast majority of atoms.
+// name + all evokes + most of the canonical-instance for the vast majority of atoms.
 const maxPrototypeChars = 1200
 
 // PrototypeText is the single-instance embedding input for an atom: name +
-// first canonical-instance + evokes (per V53 user-confirmed shape), truncated
+// evokes + first canonical-instance, truncated
 // to maxPrototypeChars on a word boundary. Kept for callers that only need
 // one representative text; the embedding path itself uses PrototypeTexts,
 // which scores against ALL of an atom's instances rather than just the
@@ -120,7 +120,7 @@ func PrototypeText(e *types.LexEntry) string {
 }
 
 // PrototypeTexts returns one embeddable text per canonical-instance (name +
-// that instance + evokes, each independently truncated). Atoms with zero
+// evokes + that instance, each independently truncated). Atoms with zero
 // canonical-instances (shouldn't happen per schema — required, ≥1 — but
 // handled) get a single name(+evokes)-only fallback text so they still get a
 // usable vector rather than silently dropping out of the gate.
@@ -137,14 +137,17 @@ func PrototypeTexts(e *types.LexEntry) []string {
 
 func buildPrototypeText(e *types.LexEntry, instance string) string {
 	var b strings.Builder
+	// Evokes go before the instance: they are the atom's short alternate
+	// phrasings, and placed last they were the part the length cap cut off
+	// whenever an instance ran long.
 	b.WriteString(e.Name)
-	if instance != "" {
-		b.WriteByte('\n')
-		b.WriteString(instance)
-	}
 	if len(e.Evokes) > 0 {
 		b.WriteByte('\n')
 		b.WriteString(strings.Join(e.Evokes, ", "))
+	}
+	if instance != "" {
+		b.WriteByte('\n')
+		b.WriteString(instance)
 	}
 	s := b.String()
 	if len(s) <= maxPrototypeChars {
@@ -274,7 +277,7 @@ func LoadOrBuildPrototypes(ctx context.Context, atoms []*types.LexEntry) (map[st
 			continue
 		}
 		h := protoTextsHash(texts)
-		if e, ok := pc.Entries[a.ID]; ok && e.Hash == h {
+		if e, ok := pc.Entries[a.ID]; ok && e.Hash == h && len(e.Vectors) == len(texts) {
 			cached[a.ID] = e.Vectors
 			continue
 		}
@@ -334,6 +337,11 @@ func LoadOrBuildPrototypes(ctx context.Context, atoms []*types.LexEntry) (map[st
 		persistCache(pc)
 	}
 
+	if buildErr != nil && len(cached) > 0 {
+		// Partial result is still returned (best-effort), but say so: a
+		// silently short cache makes every downstream rank look plausible.
+		fmt.Fprintf(os.Stderr, "embedgate: build stopped with %d of %d atoms embedded: %v\n", len(cached), len(atoms), buildErr)
+	}
 	if len(cached) == 0 {
 		if buildErr != nil {
 			return nil, fmt.Errorf("embedgate: build prototypes: %w", buildErr)
@@ -429,7 +437,11 @@ func loadCachedPrototypes(atoms []*types.LexEntry) map[string][][]float64 {
 	out := make(map[string][][]float64, len(atoms))
 	for _, a := range atoms {
 		e, ok := pc.Entries[a.ID]
-		if !ok || e.Hash != protoTextsHash(PrototypeTexts(a)) {
+		texts := PrototypeTexts(a)
+		// A hash match alone is not enough: entries with a matching hash and
+		// null vectors exist in older caches, and trusting them dropped those
+		// atoms from scoring and kept the build from ever refilling them.
+		if !ok || e.Hash != protoTextsHash(texts) || len(e.Vectors) != len(texts) {
 			continue
 		}
 		out[a.ID] = e.Vectors

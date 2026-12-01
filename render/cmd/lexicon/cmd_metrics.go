@@ -23,13 +23,13 @@ import (
 //   - "skipped-env"          LEXICON_SKIP=1 short-circuit
 //   - "skipped-empty-prompt" stdin had whitespace-only prompt
 //   - "skipped-system-event"  V54.2: stdin was a Claude Code system event
-//                             (task-notification) not user input
+//     (task-notification) not user input
 //   - "error-stdin"          JSON decode of stdin failed
 //   - "error-loader"         elements load failed (bad path, unreadable dir/file)
 //   - "error-loader-timeout" elements load was still running when
-//                            LEXICON_ELEMENTS_LOAD_BUDGET_MS ran out —
-//                            distinct from error-loader: this is disk/
-//                            memory pressure, not a config problem
+//     LEXICON_ELEMENTS_LOAD_BUDGET_MS ran out —
+//     distinct from error-loader: this is disk/
+//     memory pressure, not a config problem
 //   - "silence-lens-empty"   lens returned [] (nothing relevant)
 //   - "silence-conf"         lens top conf < LEXICON_LENS_MIN_CONFIDENCE
 //   - "silence-threshold"    gate top score < threshold (lens-disabled path)
@@ -41,8 +41,9 @@ type metricsRecord struct {
 	Ts          string  `json:"ts"`
 	SessionID   string  `json:"session_id,omitempty"`
 	Outcome     string  `json:"outcome"`
+	Deferred    bool    `json:"deferred,omitempty"` // ran as `hook --defer`, off the prompt path
 	TotalMs     int64   `json:"t_total_ms"`
-	ElementsMs int64   `json:"t_elements_ms,omitempty"`
+	ElementsMs  int64   `json:"t_elements_ms,omitempty"`
 	EmbedGateMs int64   `json:"t_embed_gate_ms,omitempty"` // V14: embedding pre-filter
 	EmbedActive bool    `json:"embed_active,omitempty"`    // true when embed gate narrowed the pool
 	EmbedTopSim float64 `json:"embed_top_sim,omitempty"`   // cosine of top match

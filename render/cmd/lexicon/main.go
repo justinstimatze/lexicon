@@ -364,6 +364,8 @@ func main() {
 		cmdLog(renderDir, os.Args[2:])
 	case "hook":
 		cmdHook(renderDir, os.Args[2:])
+	case "deliver":
+		cmdDeliver(os.Args[2:])
 	case "mark-fire":
 		cmdMarkFire(renderDir, os.Args[2:])
 	case "pivot":

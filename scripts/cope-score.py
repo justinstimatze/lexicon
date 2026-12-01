@@ -11,6 +11,7 @@ bare integer on stdout. Exits 1 with "parse-error" on stderr if the input
 doesn't parse as an atom (missing agent-instruction) -- callers must not
 treat a parse failure as a real zero.
 """
+import re
 import subprocess
 import sys
 
@@ -24,7 +25,9 @@ def load(source):
 
 def prose(doc):
     parts = [doc.get("agent-instruction", "") or ""]
-    parts += [str(x) for x in (doc.get("canonical-instances") or [])]
+    # "Hypothetical: " is a status label on invented instances, not prose; left
+    # in, every labeled atom with three entries reads as a repeated opening.
+    parts += [re.sub(r"^Hypothetical:\s*", "", str(x)) for x in (doc.get("canonical-instances") or [])]
     parts += [str(x) for x in (doc.get("critical-questions") or [])]
     return "\n\n".join(p for p in parts if p)
 

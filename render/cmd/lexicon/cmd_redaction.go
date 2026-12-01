@@ -139,6 +139,7 @@ func collectRedactionTargets(root string) []string {
 	roots := []string{
 		filepath.Join(root, "elements"),
 		filepath.Join(root, "docs"),
+		filepath.Join(root, "fields"),
 		filepath.Join(root, "README.md"),
 	}
 	for _, r := range roots {
@@ -161,7 +162,7 @@ func collectRedactionTargets(root string) []string {
 			// state that doesn't appear in the published repo.
 			if d.IsDir() {
 				base := filepath.Base(p)
-				if base == "passes" || base == "working" || base == "audits" {
+				if base == "passes" || base == "working" || base == "audits" || (p != r && strings.HasPrefix(base, ".")) {
 					return filepath.SkipDir
 				}
 				return nil
@@ -334,7 +335,7 @@ func redactionInScope(file string) bool {
 	if strings.HasPrefix(base, "SESSION-") && strings.HasSuffix(base, "-HANDOFF.md") {
 		return false
 	}
-	if strings.HasSuffix(abs, ".yaml") && strings.Contains(abs, string(filepath.Separator)+"elements"+string(filepath.Separator)) {
+	if strings.HasSuffix(abs, ".yaml") && (strings.Contains(abs, string(filepath.Separator)+"elements"+string(filepath.Separator)) || strings.Contains(abs, string(filepath.Separator)+"fields"+string(filepath.Separator))) {
 		return true
 	}
 	if !strings.HasSuffix(abs, ".md") {
@@ -345,6 +346,7 @@ func redactionInScope(file string) bool {
 	}
 	for _, seg := range []string{
 		string(filepath.Separator) + "docs" + string(filepath.Separator),
+		string(filepath.Separator) + "fields" + string(filepath.Separator),
 	} {
 		if strings.Contains(abs, seg) {
 			return true

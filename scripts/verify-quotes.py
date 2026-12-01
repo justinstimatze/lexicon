@@ -516,7 +516,10 @@ def extract(path, ocr=True):
         raise FileNotFoundError(
             f"{path} does not exist -- find it with `lexicon refs <query>`")
     os.makedirs(CACHE, exist_ok=True)
-    out = os.path.join(CACHE, os.path.basename(path) + ".txt")
+    # PDFs carry a second (-raw) extraction, so their cache key changed; the
+    # ".r2" keeps an older single-extraction entry from reading as fresh.
+    is_pdf = path.lower().endswith(".pdf")
+    out = os.path.join(CACHE, os.path.basename(path) + (".r2.txt" if is_pdf else ".txt"))
     # A cache entry older than the file it caches is not a cache entry, it is a
     # memory of a different file. Without this check the entry is authoritative
     # forever, and the way that goes wrong is quiet: Alexander's Timeless Way
@@ -542,10 +545,22 @@ def extract(path, ocr=True):
     ocr = ocr and OCR_ENABLED
     ext = os.path.splitext(path)[1].lower()
     text = ""
+    raw_text = ""
     try:
         if ext == ".pdf":
             text = subprocess.run(["pdftotext", path, "-"], capture_output=True,
                                   timeout=180).stdout.decode("utf-8", "replace")
+            # Default pdftotext reorders lines on some two-column journal PDFs
+            # (Chance 1967 in Man, Rutter 1985 in BJP), so a correct quote reads
+            # unmatched. -raw keeps content-stream order. Appending it only adds
+            # the same words in a second order; a quote still has to appear
+            # contiguous and in sequence in one of them.
+            # Held apart until after page-break repair: doubling the text would
+            # double every running header's recurrence count, and the text-layer
+            # tests should judge one copy.
+            raw_text = subprocess.run(["pdftotext", "-raw", path, "-"], capture_output=True,
+                                      timeout=180).stdout.decode("utf-8", "replace")
+            raw_text = repair_fi_ligature(raw_text) if raw_text.strip() else ""
             text = repair_fi_ligature(text)
         elif ext in (".epub", ".mobi", ".azw3"):
             text = subprocess.run(["pandoc", "-f", "epub", "-t", "plain", path, "-o", "-"],
@@ -622,6 +637,9 @@ def extract(path, ocr=True):
         needs_ocr = False
 
     text, _ = repair_page_breaks(text)
+    if raw_text:
+        raw_text, _ = repair_page_breaks(raw_text)
+        text = text + "\n\f" + raw_text
 
     # Do NOT cache an extraction we deliberately declined to complete. Writing
     # the empty text layer of an image-only scan into the cache would make the
@@ -1136,7 +1154,7 @@ SINGLE_OPEN, SINGLE_CLOSE, SINGLE_AMBIG = "‘", "’", "'"
 DOUBLE_OPEN, DOUBLE_CLOSE, DOUBLE_AMBIG = "“", "”", '"'
 
 
-def _track_quote_nesting(text):
+def _track_quote_nesting(text, state=None):
     """Nesting-aware replacement for flat QUOTE_CH parity counting.
 
     Flat counting treats every character in QUOTE_CH as one undifferentiated
@@ -1202,6 +1220,11 @@ def _track_quote_nesting(text):
     what closes off apostrophes and stray closes from splitting spans, the
     same job PLURAL_POSS/INWORD_APOS's blanket .sub() calls used to do.
 
+    state, when given, is a dict with "single" and "double" booleans: read as
+    the open state at the start of text and overwritten with the state at its
+    end. spans_of() uses it to carry a quotation across a [gloss] that sits
+    inside it.
+
     Today's "quoted" if (inside or not balanced) else "between" whole-part
     escape hatch (force every span in a part to quoted once ANY quote in
     that part is left unclosed, even spans positioned before the eventual
@@ -1218,8 +1241,8 @@ def _track_quote_nesting(text):
     text = INWORD_APOS.sub("\x02", text)
     chars = list(text)
     before_state = [False] * (len(text) + 1)
-    single_open = False
-    double_open = False
+    single_open = bool(state and state.get("single"))
+    double_open = bool(state and state.get("double"))
     for i, ch in enumerate(text):
         before_state[i] = single_open or double_open
         if ch == SINGLE_OPEN:
@@ -1244,6 +1267,8 @@ def _track_quote_nesting(text):
         elif ch == DOUBLE_AMBIG:
             double_open = not double_open
     before_state[len(text)] = single_open or double_open
+    if state is not None:
+        state["single"], state["double"] = single_open, double_open
     return "".join(chars), before_state
 
 
@@ -1328,6 +1353,12 @@ def spans_of(entry, with_kind=False):
     parts = re.split(r"(\[[^\]]*\])", q)
     foreign = False
     para = False
+    # Quote state survives a gloss. Reset per part, a gloss inside a quotation
+    # ("'... may ignore an enemy's progress if his own progress will be quicker
+    # or greater [than that of his enemy] or if there is ...'") left the text
+    # after it with no opening quote mark, so nothing captured it and the rest
+    # of the quotation went unchecked while the atom reported clean.
+    qstate = {"single": False, "double": False}
     for part in parts:
         if part.startswith("[") and part.endswith("]"):
             yrs = set(re.findall(r"\b(1[6-9]\d\d|20\d\d)\b", part))
@@ -1347,6 +1378,7 @@ def spans_of(entry, with_kind=False):
             para = bool(re.search(r"paraphrase\b|paraphrasing\s*:", part, re.I))
             continue
         if foreign or para:
+            _track_quote_nesting(part, qstate)
             continue
         # Captures ALTERNATE between inside-quotes and between-quotes. norm()
         # collapses every quote style to one marker so the pattern cannot tell
@@ -1374,11 +1406,18 @@ def spans_of(entry, with_kind=False):
         # lex-cgqta 'feminine', lex-ftu47 'openness-to-evidence', lex-vx867
         # 'psychopathic'. Counting the quote characters that precede a span
         # cannot be thrown off by a run the pattern declined to capture.
-        masked, before = _track_quote_nesting(part)
+        masked, before = _track_quote_nesting(part, qstate)
+        if before[0]:
+            # This part opens inside a quotation a gloss interrupted, so its
+            # leading run has no quote mark of its own to anchor on.
+            m = re.match(r"([^\"'‘’“”]{40,})", masked)
+            if m:
+                out.append((m.group(1).replace("\x02", "'"), "quoted"))
         for m in re.finditer(r"[\"'‘’“”]([^\"'‘’“”]{40,})", masked):
             kind = "quoted" if before[m.start(1)] else "between"
             out.append((m.group(1).replace("\x02", "'"), kind))
-        if not re.search(f"[{QUOTE_CH}]", masked) and len(masked.strip()) >= 60:
+        if (not before[0]
+                and not re.search(f"[{QUOTE_CH}]", masked) and len(masked.strip()) >= 60):
             # Unquoted connective prose between glosses, which in this house
             # style is the ATOM's editorial voice, not a claim about what the
             # source says. lex-we98d writes "Key claim: the change-cognition

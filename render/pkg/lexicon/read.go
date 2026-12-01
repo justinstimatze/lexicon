@@ -12,6 +12,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"os"
 	"path/filepath"
 	"strings"
 
@@ -128,6 +129,12 @@ func (corp *Corpus) FrameStatus() framestatus.Map { return corp.fsMap }
 // caller running from anywhere can point this at a specific checkout.
 func LoadCorpus(renderDir string) (*Corpus, error) {
 	elementsDir := filepath.Join(renderDir, loader.DefaultElementsDir)
+	if dir := os.Getenv("LEXICON_ELEMENTS_DIR"); dir != "" {
+		// Same override cmd_extrapolate honours: lets a caller point the
+		// corpus at a merged or alternate elements tree (a field layer
+		// alongside the trunk, a fixture set) without touching elements/.
+		elementsDir = dir
+	}
 	pool, err := loader.LoadAll(elementsDir)
 	if err != nil {
 		return nil, fmt.Errorf("lexicon: load elements: %w", err)

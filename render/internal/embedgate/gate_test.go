@@ -16,7 +16,7 @@ func TestPrototypeText(t *testing.T) {
 		Evokes:             []string{"alpha", "beta", "gamma"},
 	}
 	got := PrototypeText(e)
-	want := "test-atom\nfirst instance describing X\nalpha, beta, gamma"
+	want := "test-atom\nalpha, beta, gamma\nfirst instance describing X"
 	if got != want {
 		t.Errorf("PrototypeText = %q, want %q", got, want)
 	}
@@ -41,9 +41,9 @@ func TestPrototypeTexts_OneTextPerInstance(t *testing.T) {
 	}
 	got := PrototypeTexts(e)
 	want := []string{
-		"test-atom\nfirst instance describing X\nalpha, beta",
-		"test-atom\nsecond instance\nalpha, beta",
-		"test-atom\nthird\nalpha, beta",
+		"test-atom\nalpha, beta\nfirst instance describing X",
+		"test-atom\nalpha, beta\nsecond instance",
+		"test-atom\nalpha, beta\nthird",
 	}
 	if len(got) != len(want) {
 		t.Fatalf("PrototypeTexts returned %d texts, want %d: %v", len(got), len(want), got)
@@ -256,6 +256,20 @@ func TestLoadCachedPrototypes_PartialValidityKeepsRest(t *testing.T) {
 	}
 	if _, ok := got["lex-0003"]; ok {
 		t.Errorf("never-cached atom should be absent: got %v", got)
+	}
+}
+
+func TestLoadCachedPrototypes_NullVectorsExcluded(t *testing.T) {
+	t.Setenv("LEXICON_CACHE_DIR", t.TempDir())
+	a := &types.LexEntry{ID: "lex-0001", Name: "alpha"}
+	persistCache(protoCache{
+		Model: EmbedModel(),
+		Entries: map[string]protoEntry{
+			"lex-0001": {Hash: protoTextsHash(PrototypeTexts(a)), Vectors: nil},
+		},
+	})
+	if got := loadCachedPrototypes([]*types.LexEntry{a}); got != nil {
+		t.Errorf("hash-matching entry with no vectors must not count as cached: got %v", got)
 	}
 }
 

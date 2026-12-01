@@ -156,6 +156,28 @@ func cmdHook(renderDir string, args []string) {
 		rec.Outcome = "skipped-env"
 		return
 	}
+	// --defer: run off the prompt path (an async hook) and leave the
+	// injection for `lexicon deliver` on the next prompt (cmd_deliver.go).
+	deferred := false
+	for _, a := range args {
+		if a == "--defer" {
+			deferred = true
+		}
+	}
+	rec.Deferred = deferred
+	if deferred {
+		// The stage budgets protect the prompt's critical path. Off it, a
+		// slow load or embed under memory pressure should finish, so widen
+		// any budget the environment has not set explicitly.
+		for k, v := range map[string]string{
+			"LEXICON_ELEMENTS_LOAD_BUDGET_MS": "60000",
+			"LEXICON_EMBED_GATE_BUDGET_MS":    "30000",
+		} {
+			if os.Getenv(k) == "" {
+				os.Setenv(k, v)
+			}
+		}
+	}
 	var in hookInput
 	if err := json.NewDecoder(os.Stdin).Decode(&in); err != nil {
 		rec.Outcome = "error-stdin"
@@ -175,6 +197,10 @@ func cmdHook(renderDir string, args []string) {
 	// would.
 	if isSystemEventPrompt(in.Prompt) {
 		rec.Outcome = "skipped-system-event"
+		return
+	}
+	if isChorePrompt(in.Prompt) {
+		rec.Outcome = "skipped-chore"
 		return
 	}
 
@@ -393,7 +419,13 @@ func cmdHook(renderDir string, args []string) {
 		}
 		return
 	}
-	emitHookResponse(contextStr)
+	if deferred {
+		if err := writePendingInjection(in.SessionID, in.Prompt, contextStr); err != nil {
+			hookLog("hook", "defer: write pending: %s", err)
+		}
+	} else {
+		emitHookResponse(contextStr)
+	}
 
 	threshold := resolveHookThreshold()
 	if lensActive {
@@ -888,6 +920,43 @@ func snippet(s string, n int) string {
 func isSystemEventPrompt(prompt string) bool {
 	t := strings.TrimSpace(prompt)
 	return strings.HasPrefix(t, "<task-notification>")
+}
+
+// choreWords are the words session-steering prompts are made of ("continue",
+// "yes go ahead", "looks good, commit it", "run the tests again"). A prompt
+// built only from these carries no situation for a pattern to match.
+var choreWords = func() map[string]bool {
+	m := map[string]bool{}
+	for _, w := range strings.Fields(`
+		yes yeah yep yup ok okay sure no nope nah fine great good nice cool thanks thank you ty
+		continue proceed go ahead on do it that this those these them please pls now again
+		keep going next done stop wait hold looks look sounds lgtm perfect right correct
+		commit push merge run rerun retry test tests build ship deploy check fix try
+		the a an and or but then just all both too also as is are be with for to of in up
+		me my we our us let lets let's i i'm im you your it's its sounds
+		start ready sorry here recheck how's`) {
+		m[w] = true
+	}
+	return m
+}()
+
+// isChorePrompt reports whether a prompt is a short session-steering chore.
+// Skipping it before the element load saves the whole embed + lens job.
+// Six words or fewer, every one of them a chore word; anything that names a
+// thing outside that list (a file, a topic, a person) still runs.
+func isChorePrompt(prompt string) bool {
+	words := strings.FieldsFunc(strings.ToLower(prompt), func(r rune) bool {
+		return !(r >= 'a' && r <= 'z' || r == '\'')
+	})
+	if len(words) == 0 || len(words) > 6 {
+		return false
+	}
+	for _, w := range words {
+		if !choreWords[w] {
+			return false
+		}
+	}
+	return true
 }
 
 // formatHookInjection builds the V13 slimemold-shaped output.
