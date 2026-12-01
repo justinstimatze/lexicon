@@ -1,0 +1,23 @@
+id: lex-skc8j
+name: reserve-a-common-belt-beside-a-resource-people-flock-to
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when something valued (a waterfront, a trail, a shared dataset, a quiet room, a stretch of coast) draws people toward it and each of them wants a place right beside it. Their individual wish is natural, yet the sum of those wishes can wall the resource off or wear it out: roads and private buildings take the edge, and the access that attracted people is lost. The claim is that the resource's immediate edge must be kept as common land, with the roads that could damage it held back, and with dense development allowed to reach the edge only at infrequent points. The width of the belt scales with the type of resource, the density of use and the ecology: a simple promenade where use is dense, a deep common park where it is light. Use it to decide what to keep out of private or commercial use, and to explain why a resource open in principle can be closed in practice by the sum of ordinary building along its edge."
+related: [lex-dwt6g, lex-ka9qn, lex-z2fkk]
+evokes: [alexander-pattern-language-access-to-water, public-trust-doctrine, the-beach-belongs-to-everyone, riparian-buffer, loved-to-death, a-towpath-beside-the-canal]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 25 'Access to Water.'"
+    quote: "'Always preserve a belt of common land, immediately beside the water.'"
+canonical-instances:
+  - "The book's own case: people build near water because it is natural, but the land immediately along the edge must be preserved for common use, with roads kept back from it and dense settlement coming down to the water only at infrequent intervals. The belt may be a simple stone promenade along high-density development or common parkland hundreds of yards deep along low-density development. The authors note that the need for water is deep and persistent and that blocked access causes real loss."
+  - "A real instance of the same move: a state law that declares the whole of a stretch of ocean shore open to the public, so that building along the coast cannot close the beach to anyone."
+  - "Hypothetical: a team sets aside a shared edge of its main codebase, a public interface everyone may call, and forbids any individual feature from reaching into the internals beside it. Each team would find it convenient to go straight to the internals; the reserved edge keeps the shared resource usable and stable for all."
+critical-questions:
+  - "Who maintains the belt, and is the maintenance paid for? A common belt without upkeep tends to become a dump."
+  - "Is the belt wide enough for the demand? Too thin a belt is crowded and offers little."
+  - "Does keeping the edge common reduce the value of adjacent private land enough to push owners to resist?"
+severity-tier: info
+status: active

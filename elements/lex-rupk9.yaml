@@ -14,8 +14,8 @@ lineage:
     text: hoare-1969-axiomatic-basis
     citation: "C.A.R. Hoare 'An Axiomatic Basis for Computer Programming' CACM 12(10):576 (1969) — loop invariants are the CS analogue: properties preserved by each iteration that constrain reasoning about the loop's behavior independent of execution count"
   - source: practitioner
-    text: physics-decomposition-pass
-    citation: "promoted from cross-attestation: physics (energy/momentum/angular-momentum/charge conservation; entropy non-decrease), CS (loop invariants in Hoare logic; algebraic-data-structure invariants), accounting (double-entry: total-debits ≡ total-credits is the decisive invariant), software architecture (refactoring discipline: behavior-preserving transformations are invariant-preserving moves on the program semantics), abstract algebra (group/ring invariants under their operations)"
+    text: physics-decomposition
+    citation: "Cross-attestation: physics (energy/momentum/angular-momentum/charge conservation; entropy non-decrease), CS (loop invariants in Hoare logic; algebraic-data-structure invariants), accounting (double-entry: total-debits ≡ total-credits is the decisive invariant), software architecture (refactoring discipline: behavior-preserving transformations are invariant-preserving moves on the program semantics), abstract algebra (group/ring invariants under their operations)"
 canonical-instances:
   - "rolling-ball-down-incline: identify that energy is conserved (ignoring friction), so (1/2)mv² + mgh is constant — yields v at the bottom without solving the trajectory ODE"
   - "double-entry bookkeeping: every transaction must preserve the invariant 'total debits = total credits'; this single invariant catches the vast majority of recording errors as soon as they happen"

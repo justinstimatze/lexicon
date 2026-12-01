@@ -10,7 +10,7 @@ lineage:
   - source: primary
     tradition: gof
     text: gamma-helm-johnson-vlissides-1994
-    citation: "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, Design Patterns: Elements of Reusable Object-Oriented Software (Addison-Wesley 1994; the 'Gang of Four' / GoF) — chapter 1 introduces the canonical polymorphism principle ('Program to an interface, not an implementation,' p.18); the same principle recurs across Abstract Factory, Factory Method, Composite, Decorator, Strategy, State, Visitor, Iterator, Bridge, Observer (10 of 23 patterns). Verified verbatim from Wikipedia 'Design Patterns' article (en-wp; retrieved via local ZIM dump 2025-12 → local Wikipedia archive, 2026-05-04) which explicitly cites GoF 1995:18 for the principle below"
+    citation: "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, Design Patterns: Elements of Reusable Object-Oriented Software (Addison-Wesley 1994; the 'Gang of Four' / GoF) — chapter 1 introduces the canonical polymorphism principle ('Program to an interface, not an implementation,' p.18); the same principle recurs across Abstract Factory, Factory Method, Composite, Decorator, Strategy, State, Visitor, Iterator, Bridge, Observer (10 of 23 patterns). Quoted from Wikipedia 'Design Patterns' article, which explicitly cites GoF 1995:18 for the principle below"
     quote: "Program to an interface, not an implementation. [GoF 1995:18, as quoted in the Wikipedia 'Design Patterns' article introduction — the canonical polymorphism-as-extension-mechanism principle.] [Wikipedia confirms: book published Addison-Wesley 1994 with 1995 copyright, foreword by Grady Booch, 23 classic design patterns, sold over 500,000 copies in English and 13 other languages, authors collectively known as the Gang of Four (GoF).]"
   - source: practitioner
     text: liskov-substitution-principle-1987
@@ -19,7 +19,7 @@ lineage:
     text: meyer-1988
     citation: "Object-Oriented Software Construction, ch.14 (open-closed principle)"
   - source: practitioner
-    text: gof-decomposition-pass
+    text: gof-decomposition
     citation: "promoted from frequency analysis: appears in 10 of 23 GoF patterns"
 canonical-instances:
   - "given N variants of behavior and probable future additions: define a common interface, implement it once per variant, dispatch via the interface — adding the (N+1)th variant doesn't require modifying existing code"

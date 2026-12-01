@@ -4,12 +4,12 @@ type-in: claim
 type-out: process
 _tier: atomic
 agent-instruction: "Calling something 'imperfect' logically presupposes a standard of perfection it falls short of -- the very existence of a degraded or partial version of a thing is evidence that an undegraded, complete version of that same thing is conceptually possible, because privation can only be recognized against what it's a privation of. Philosophy states the principle directly: 'everything which is called imperfect is spoken of as imperfect by reason of the privation of some perfection; so it comes to pass that, whenever imperfection is found in any particular, there must necessarily be a perfection in respect of that particular also. For were there no such perfection, it is utterly inconceivable how that so-called imperfection should come into existence. Nature does not make a beginning with things mutilated and imperfect; she starts with what is whole and perfect, and falls away later to these feeble and inferior productions.'"
-related: []
+related: [lex-a6hvx, lex-pxr36]
 evokes: [consolation-of-philosophy, book-iii-prose-x, privation-of-some-perfection, nature-does-not-make-a-beginning-with-things-mutilated, privatio-boni]
 lineage:
   - source: primary
     text: boethius-c524-consolation-of-philosophy-book-iii-prose-x
-    citation: "Boethius, The Consolation of Philosophy (c. 524 AD), trans. H. R. James (London: George Bell & Sons, 1897), Book III, Prose X. Verified verbatim against a direct plain-text extraction, clean text, no OCR."
+    citation: "Boethius, The Consolation of Philosophy (c. 524 AD), trans. H. R. James (London: George Bell & Sons, 1897), Book III, Prose X."
     quote: "For everything which is called imperfect is spoken of as imperfect by reason of the privation of some perfection; so it comes to pass that, whenever imperfection is found in any particular, there must necessarily be a perfection in respect of that particular also. For were there no such perfection, it is utterly inconceivable how that so-called imperfection should come into existence. Nature does not make a beginning with things mutilated and imperfect; she starts with what is whole and perfect, and falls away later to these feeble and inferior productions."
 canonical-instances:
   - "A code reviewer who calls a function's error handling 'incomplete' is implicitly claiming to know what complete error handling for that function would look like -- the critique only makes sense against a standard the reviewer could, if pressed, actually specify."

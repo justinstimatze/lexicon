@@ -16,8 +16,8 @@ lineage:
     text: maclane-categorical-foundations
     citation: "Mac Lane, Categories for the Working Mathematician — universal-property constructions are generalization-then-instantiation as a methodological discipline"
   - source: practitioner
-    text: polya-decomposition-pass
-    citation: "promoted from cross-attestation: Polya, scientific method (case → law → predict), category theory, design-pattern abstraction (recognize the pattern → instantiate per case)"
+    text: polya-decomposition
+    citation: "Cross-attestation: Polya, scientific method (case → law → predict), category theory, design-pattern abstraction (recognize the pattern → instantiate per case)"
 canonical-instances:
   - "stuck on integrating a specific function: generalize to a parameterized family, solve the family, take the limit/specific-value at your case. Polya's Inventor's-Paradox example (the octahedron with center of symmetry): the GENERAL problem (any body with a center of symmetry) is easier than the specific (this octahedron) because the general problem makes the decisive structure visible"
   - "mathematical induction is implicit generalization-then-instantiation: prove for arbitrary n (the general claim), then instantiate at any specific n. Often easier to prove ∀n than n=27 specifically because the inductive hypothesis is itself a tool"

@@ -4,7 +4,7 @@ type-in: state
 type-out: state
 _tier: atomic
 agent-instruction: "When a process's effect depends on what came before, sequence-position is part of the cause. Don't compare interventions abstractly; compare them at the same sequence-position relative to enabling and constraining processes."
-related: [lex-eg9zm, lex-spm8x, lex-da3g3, lex-dqa9j, lex-8mpe8, lex-dzr6g, lex-mwgep, lex-9kuqg, lex-sxwn7, lex-v32sr, lex-8f8jk, lex-9exaw, lex-rax8z, lex-yyfx5, lex-qb3zf, lex-gu8st, lex-cat29, lex-n5jed, lex-9an5g, lex-jxaht, lex-ybjru, lex-f2rjs, lex-tqdhs, lex-x4cw4, lex-u3e5m, lex-8pv2b, lex-6xw55]
+related: [lex-6xw55, lex-8f8jk, lex-8mpe8, lex-8pv2b, lex-9an5g, lex-9exaw, lex-9kuqg, lex-cat29, lex-da3g3, lex-dqa9j, lex-dzr6g, lex-eg9zm, lex-f2rjs, lex-f3eup, lex-gu8st, lex-jxaht, lex-mwgep, lex-n5jed, lex-qb3zf, lex-rax8z, lex-spm8x, lex-sxwn7, lex-tqdhs, lex-u3e5m, lex-v32sr, lex-x4cw4, lex-ybjru, lex-yyfx5]
 scaffolds-from: [lex-9exaw]
 evokes: [sequencing, event-sequencing, timing, first-mover, temporal-ordering, A-then-B-vs-B-then-A, downstream-dynamics, the-anvil-of-prior-processes, conjuncture-of-distinct-causal-sequences, sequence-position-as-leverage]
 lineage:

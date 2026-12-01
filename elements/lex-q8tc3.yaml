@@ -1,0 +1,24 @@
+id: lex-q8tc3
+name: a-boundary-that-invites-use-separates-and-joins-at-once
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when two adjacent areas need to stay distinct and also need to relate, and the choice seems to be between a tall barrier and none. A high wall or hedge cuts off contact, so people on either side lose each other. With no boundary the distinction cannot be kept: in the book's garden example stray dogs wander through and sitting in the garden feels like sitting in the street. The remedy is a boundary of such a kind that people use it. The authors propose a wall about sixteen inches high and at least twelve wide, which people sit on, first with their legs on one side, then astride, then facing the other way, so that the line that divides the two places also becomes the place where they meet. John Ruskin describes such a wall in front of a cottage window, from which he could talk to a passer-by, study the plants growing on it or jump over it. To use the idea, find the boundary in your design, ask what activity could take place on the boundary itself, and give it the height, width or equipment that invites that activity from both sides. It works where the two sides can safely share contact, and not where the point of the boundary is to keep them out of sight of each other."
+related: [lex-dwt6g, lex-hd8y7]
+evokes: [alexander-pattern-language-sitting-wall, barrier-and-seam, the-fence-you-can-lean-on, a-garden-wall-you-can-sit-on, service-hatch, membrane-that-is-also-a-meeting-place]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 243 'Sitting Wall.'"
+    quote: "'But if there is no barrier at all—then the division between the two is hard to maintain.' ... 'it also functions as a seam, which makes a positive connection between the two places.' (Alexander et al., A Pattern Language, 1977, pattern 243)"
+canonical-instances:
+  - "The book's own cases: a low wall with a children's sandbox on one side and a circulation path on the other, a low wall at the front of a garden that connects the house to the public path, and a retaining wall with plants on one side where people sit close to the flowers to eat lunch. It also quotes Ruskin on his cottage wall, three feet high and covered in stone-cress."
+  - "Hypothetical: a restaurant puts a pass-through counter between its kitchen and dining room, with a shelf wide enough to lean on. The kitchen stays separate for hygiene and noise, and cooks and servers talk across the counter, which the solid door it replaced prevented."
+  - "Hypothetical: two teams working in adjoining rooms share a glass-fronted corridor with a bench and a whiteboard in it. Neither team has to enter the other's room, and questions are asked and answered at the whiteboard more often than they were when a closed door separated them."
+  - "operationally distinct from lex-dwt6g ecotones-concentrate-more-species-than-either-bordering-community: that atom is an ecological observation about the richness of a boundary zone; this atom is a design rule about giving a boundary a use that draws people to it from both sides."
+critical-questions:
+  - "Is contact across the boundary wanted? Where the aim is privacy or safety, the useful boundary is one that blocks view and access."
+  - "Does the use invite the right people? A sitting wall draws loiterers as well as neighbours, so check who the invited use attracts."
+  - "Is the book's height and width sound for your site? The sixteen-inch figure is the authors' guess. It suits sitting and gives no protection against falls."
+severity-tier: info
+status: active

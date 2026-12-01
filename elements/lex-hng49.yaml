@@ -4,8 +4,7 @@ type-in: state
 type-out: process
 _tier: atomic
 agent-instruction: "When someone is stuck at the edge of their competence, surface that scaffolded transmission by a mentor (modeling + diminishing support) is the vital path — not raw practice or pure study."
-related: [lex-3qnt2, lex-e2yxr, lex-gng22, lex-h7vet, lex-k2gnb, lex-ke8xx, lex-maq83, lex-t78sc, lex-utuy6, lex-uz7g4]
-scaffolds-from: [lex-3qnt2, lex-e2yxr, lex-gng22, lex-h7vet, lex-k2gnb, lex-ke8xx, lex-maq83, lex-t78sc, lex-utuy6, lex-uz7g4]
+related: [lex-3qnt2, lex-3qtmb, lex-e2yxr, lex-gng22, lex-h7vet, lex-k2gnb, lex-ke8xx, lex-maq83, lex-t78sc, lex-utuy6, lex-uz7g4]
 evokes: [the-experienced-figure-shows-the-way, scaffolded-knowledge-transfer, the-guru-relationship, zone-of-proximal-development, transmission-via-relationship]
 lineage:
   - source: practitioner
@@ -16,8 +15,8 @@ lineage:
     text: campbell-1949-hero-with-thousand-faces
     citation: "Joseph Campbell, The Hero with a Thousand Faces (1949) — the Mentor / Supernatural Aid stage of the monomyth: the hero meets a wisdom-figure (often older, often with magical or specialized knowledge) who provides what the hero needs to cross the threshold. Recurring cross-culturally"
   - source: practitioner
-    text: mythology-decomposition-pass
-    citation: "promoted from cross-attestation: narrative tradition (Obi-Wan→Luke, Athena→Telemachus, Mr. Miyagi, Yoda, Mr. Holland, etc.); Tarot's Hierophant (transmitter of tradition) and Hermit (mentor through example); Vygotsky's zone of proximal development (developmental psychology); medieval guild apprenticeship → modern engineering pair-programming and code-review (apprenticeship traditions); Buddhist guru-disciple transmission and Zen lineage (religious transmission); Carl Rogers' therapeutic relationship (Client-Centered Therapy 1951 — therapist as scaffolder of client's own movement); Propp's 'Donor' function (Morphology of the Folktale 1928 — narratorial role identified cross-culturally in Russian folktale corpus). Cross-domain across developmental psychology, education, religious transmission, therapy, and software-engineering practice"
+    text: mythology-decomposition
+    citation: "Cross-attestation: narrative tradition (Obi-Wan→Luke, Athena→Telemachus, Mr. Miyagi, Yoda, Mr. Holland, etc.); Tarot's Hierophant (transmitter of tradition) and Hermit (mentor through example); Vygotsky's zone of proximal development (developmental psychology); medieval guild apprenticeship → modern engineering pair-programming and code-review (apprenticeship traditions); Buddhist guru-disciple transmission and Zen lineage (religious transmission); Carl Rogers' therapeutic relationship (Client-Centered Therapy 1951 — therapist as scaffolder of client's own movement); Propp's 'Donor' function (Morphology of the Folktale 1928 — narratorial role identified cross-culturally in Russian folktale corpus). Cross-domain across developmental psychology, education, religious transmission, therapy, and software-engineering practice"
 canonical-instances:
   - "Vygotsky's zone of proximal development: a child can solve simpler problems alone but more complex problems with adult guidance; the GAP is where development happens. The mentor doesn't solve for the learner — they hold the scaffold for the learner's own work, then progressively remove it"
   - "engineering pair-programming: senior + junior engineer at one keyboard; the senior doesn't write the code for the junior, but holds context and asks questions that scaffold the junior's own discovery. The transmission requires the relationship — written documentation alone doesn't substitute"

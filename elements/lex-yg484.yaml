@@ -4,7 +4,7 @@ type-in: question
 type-out: claim
 _tier: atomic
 agent-instruction: "When decomposing a process, check whether the parts multiply rather than add. Multiplicative decomposition: if any factor is zero, the whole is zero. Pipelines with this shape have a CHAIN structure; one weak link dominates the total."
-related: [lex-ds73b, lex-axa6h, lex-3ydmv, lex-spk4s, lex-mnxhs, lex-jue9r, lex-kxbm2, lex-g9zrz]
+related: [lex-3ydmv, lex-axa6h, lex-ds73b, lex-g9zrz, lex-jue9r, lex-kxbm2, lex-mnxhs, lex-spk4s, lex-xhp3w]
 scaffolds-from: [lex-ds73b]
 evokes: [factor-the-unknown, express-Q-as-product, log-additive-decomposition, multiplicative-structure, fermi-step-one]
 lineage:
@@ -15,8 +15,8 @@ lineage:
     text: fermi-1940s-pedagogical-tradition
     citation: "Enrico Fermi's pedagogical method (transmitted through generations of physics graduate students) explicitly separates the factor-finding step from the estimation step. Students who skip the factor-finding step and jump straight to estimation typically produce worse answers because the implicit factorization is poor. The discipline of WRITING OUT the multiplicative-decomposition before estimating is the essential technique; verbalizing the structure forces honesty about the chosen factors. No verbatim quote is claimed here — this is a transmitted pedagogical tradition rather than a single citable text; Weinstein & Adam 2008 Guesstimation (Princeton UP) attests the discipline in collected form."
   - source: practitioner
-    text: physics-decomposition-pass
-    citation: "promoted from forcing-function in lex-3ydmv fermi-estimation assembly (ass-3): the lead step of fermi was a bare-name 'decompose-into-multiplicative-factors' for 12+ sessions before being minted as a first-class atom. Cross-domain attestation present beyond physics: queueing theory (Little's Law: L = λ·W decomposes queue length into arrival rate times wait time), finance (NPV = Σ CF/(1+r)^t — multiplicative-then-additive decomposition of value), epidemiology (R₀ = β·c·D — basic reproduction number as transmissibility-times-contact-rate-times-duration), business (TAM = market-size × penetration × ARPU)"
+    text: physics-decomposition
+    citation: "Cross-domain attestation beyond physics: queueing theory (Little's Law: L = λ·W decomposes queue length into arrival rate times wait time), finance (NPV = Σ CF/(1+r)^t — multiplicative-then-additive decomposition of value), epidemiology (R₀ = β·c·D — basic reproduction number as transmissibility-times-contact-rate-times-duration), business (TAM = market-size × penetration × ARPU)"
 canonical-instances:
   - "the canonical Fermi step-one: piano-tuners-in-Chicago — express Q (tuners) as (Chicago population) × (households per person) × (fraction with piano) × (tunings per piano per year) ÷ (tunings per tuner per year). The factorization itself is the distinctive cognitive move; magnitude estimates come next (lex-axa6h)"
   - "Little's Law in queueing theory: L = λ · W. The factorization expresses an apparently-monolithic quantity (mean number in system) as the product of two independently-measurable quantities (mean arrival rate × mean residence time). The decomposition is what makes the variables tractable; you measure each factor separately"

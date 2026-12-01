@@ -4,12 +4,12 @@ type-in: situation
 type-out: claim
 _tier: atomic
 agent-instruction: "When a known threat reappears wearing a professional or credentialed guise, check whether the target's prior experience with that same actor should override the new costume rather than being reset by it. In Aesop's 'The Cat and the Birds,' a cat disguises itself as a doctor to gain access to a sick henhouse; the disguise itself is perfectly convincing, and the hens see through it anyway, because they already know the actor underneath it: 'A villain may disguise himself, but he will not deceive the wise.' The mechanism is specifically about continuity of a target's own experience with a specific actor — the credential resets nothing for someone who has already learned who is behind it."
-related: []
-evokes: [aesop, the-cat-and-the-birds, credentialed-disguise, threat-model-continuity]
+related: [lex-gw5sc, lex-hqa3k]
+evokes: [aesop, the-cat-and-the-birds, a-villain-may-disguise-himself-but-he-will-not-deceive-the-wise, threat-model-continuity]
 lineage:
   - source: primary
     text: aesop-vernonjones1912-the-cat-and-the-birds
-    citation: "Aesop's Fables, translated by V. S. Vernon Jones (1912, Project Gutenberg #11339), 'The Cat and the Birds.' Verified verbatim against a direct extraction of the held copy."
+    citation: "Aesop's Fables, translated by V. S. Vernon Jones (1912, Project Gutenberg #11339), 'The Cat and the Birds.'"
     quote: "A villain may disguise himself, but he will not deceive the wise."
 canonical-instances:
   - "a scam actor impersonating IT support or a 'security researcher' under a new name, attempting to regain access from a target who has already been burned by the same actor under a different identity."

@@ -15,7 +15,7 @@ lineage:
     text: taylor-series-1715
     citation: "Brook Taylor's expansion (Methodus Incrementorum Directa et Inversa, 1715): f(x+h) = f(x) + hf'(x) + (h²/2)f''(x) + ... The general mathematical form of perturbation-around-a-known-point"
   - source: practitioner
-    text: physics-decomposition-pass
+    text: physics-decomposition
     citation: "promoted from cross-attestation: physics (perturbation theory in QM/GR/celestial mechanics), math (Taylor series; implicit function theorem; bifurcation theory near known solutions), CS (refactor working code by small steps; hot-patches preserve working baseline; rolling deployments are temporal perturbations), engineering (incremental design from validated reference design), policy (marginal-change heuristics; Lindblom's incrementalism)"
 canonical-instances:
   - "celestial mechanics: Mercury's orbit is a Newtonian ellipse plus a small relativistic perturbation accounting for the perihelion precession (43 arcseconds/century, the historic GR test)"

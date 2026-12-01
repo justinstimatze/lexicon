@@ -27,7 +27,7 @@ lineage:
     text: physics-pedagogical-tradition
     citation: "the implicit methodology underlying physics curriculum sequencing: students learn Newtonian first, then relativistic and quantum corrections introduced when their applicable regimes are reached. The professional methodology is the same: identify regime, pick framework, solve. Cf. Landau-Lifshitz's volume sequence as exhibit A"
   - source: practitioner
-    text: physics-decomposition-pass
+    text: physics-decomposition
     citation: "worked example using lex-hm8yx + lex-fsazx; uses choice() composition operation (2nd attestation; one more attestation triggers choice's promotion to first-class entry). The key molecule for the noted 'physicists have physical intuition and model regimes' framing"
 canonical-instances:
   - "designing a satellite GPS clock: the relativistic time-dilation correction is large enough (~38 microseconds/day total) that Newtonian mechanics gives wrong predictions. Choice: relativistic framework. Newtonian-only would have made GPS unworkable"

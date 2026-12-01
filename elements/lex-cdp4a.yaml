@@ -1,0 +1,23 @@
+id: lex-cdp4a
+name: lay-routes-by-placing-goals-first-then-connecting-them
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when laying out the routes that people will travel, whether footpaths, a user flow, a learning path or a project plan. People do not walk by following a line; they scan ahead for the furthest visible point, walk toward it in roughly a straight line, and switch to a new intermediate goal as soon as a better one comes into view. A route feels right only if it has enough intermediate goals to make this process workable, and when there are too few the walking becomes harder and uses up needless emotional energy. So place the goals first, at natural points of interest, then connect the goals to one another to form the routes, gently curving or straight, with the paving swelling around each goal. In the book the goals are never more than a few hundred feet apart and can be anything that is visible and engaging: trees, fountains, entrances, gateways, seats. The failure is a route drawn first as a straight line or a tidy grid, with the goals left to fall wherever they happen to be, so people cut corners and wear their own tracks. Check by watching where people actually walk."
+related: [lex-27qw7, lex-89rjr]
+evokes: [alexander-pattern-language-paths-and-goals, desire-paths-worn-across-the-lawn, landmark-to-landmark-navigation, milestones-before-the-roadmap, intermediate-destinations-in-a-user-journey]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 120 'Paths And Goals.'"
+    quote: "'first place goals at natural points of interest. Then connect the goals to one another' ... 'the process of walking becomes more difficult, and consumes unnecessary emotional energy' (Alexander et al., A Pattern Language, 1977, pattern 120)"
+canonical-instances:
+  - "The book's own account of walking: the walker begins at one point and heads for a distant one, choosing intermediate goals along the way and switching from each to the next as soon as the next is visible, so that the path bends in a slow curve rather than a straight line; goals include trees, fountains, entrances, gateways, seats, statues and swings."
+  - "Hypothetical: a campus lawn has a paved diagonal that nobody uses because it runs from nowhere to nowhere, and a worn dirt track across the grass that links the library door to the cafe terrace. Moving a bench and a bike rack to the two ends of the dirt track and paving it makes the route work."
+  - "Hypothetical: a project plan lists a year of tasks in order but names no intermediate results anyone can see. Teams wander, then restart; adding three visible milestones that each can be reached in a few weeks gives each person something to head for."
+critical-questions:
+  - "Are the goals really visible from the previous goal? A goal that cannot be seen from the one before it does not steer anyone."
+  - "Do the goals draw people where you want them to go, or somewhere else? Placing goals is a way of steering routes."
+  - "Does the pattern assume walkers who can see? People who navigate without sight need different cues at similar intervals."
+severity-tier: info
+status: active

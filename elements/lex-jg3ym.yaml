@@ -4,12 +4,12 @@ type-in: situation
 type-out: process
 _tier: atomic
 agent-instruction: "When you need to deliver a message to someone who has broadcast an open, unanswered call — a standing offer, a running question nobody has resolved — completing that call through a proxy timed to their own re-performance of it lets your message ride in on an action they choose to take themselves, rather than arriving as an intrusion they have to be persuaded to accept. In the Jataka's tale of Sonaka, the paccekabuddha finds a boy singing king Arindama's fifty-year-old reward-song for news of his vanished friend, and notices the song has a gap: \"Has any one been found to sing a refrain to this song?\" \"No, Sir.\" \"I will teach you one and then you can go and sing the refrain before the king.\" At the performance, the boy has the king sing the familiar opening first — \"Sire,\" he said, \"you sing first and then I will sing a refrain to it\" — before delivering the completion the king has spent decades waiting to hear."
-related: []
+related: [lex-2y2b6, lex-8a2t3]
 evokes: [jataka, satthinipata, sonaka-jataka, completing-an-unresolved-public-call, proxy-delivered-message]
 lineage:
   - source: primary
     text: jataka-francis1905-sonaka-jataka
-    citation: "The Jataka, or Stories of the Buddha's Former Births, Vol. V, trans. H. T. Francis, ed. E. B. Cowell (Cambridge University Press, 1905), Book XIX (Satthinipata), No. 529, Sonaka-jataka. Verified verbatim against a direct extraction of the held copy."
+    citation: "The Jataka, or Stories of the Buddha's Former Births, Vol. V, trans. H. T. Francis, ed. E. B. Cowell (Cambridge University Press, 1905), Book XIX (Satthinipata), No. 529, Sonaka-jataka."
     quote: "\"Has any one been found to sing a refrain to this song?\" \"No, Sir.\" \"I will teach you one and then you can go and sing the refrain before the king.\" ... \"Sire,\" he said, \"you sing first and then I will sing a refrain to it.\""
 canonical-instances:
   - "A support team's public status page has run an unresolved outage banner for months with no follow-up post. Rather than file a new ticket that might get triaged away, an engineer who has the fix drafts it as the missing resolution update to that exact banner, routed through the on-call channel everyone already watches for it."

@@ -4,12 +4,12 @@ type-in: situation
 type-out: claim
 _tier: atomic
 agent-instruction: "When someone needs you to hand over something valuable quickly, check whether they've manufactured an artificial deadline specifically to prevent you from reasoning it through. Aesop's 'The Thief and the Innkeeper' has a thief convince a fellow traveller that he suffers fits of transformation on a countdown: 'when I have yawned three times I become a ravening wolf and fly at men's throats.' The victim, panicked by the ticking clock, hands over his coat for safekeeping and flees before he can question any part of the story — the fabrication does the thief's actual work for him, since the victim's own urgency, not any direct theft, produces the loss."
-related: []
-evokes: [aesop, the-thief-and-the-innkeeper, fabricated-countdown, panic-induced-non-deliberative-decision]
+related: [lex-anby5, lex-cktua, lex-nvqkv, lex-xf7ab]
+evokes: [aesop, the-thief-and-the-innkeeper, yawn-three-times-and-become-a-wolf, panic-induced-non-deliberative-decision]
 lineage:
   - source: primary
     text: aesop-vernonjones1912-the-thief-and-the-innkeeper
-    citation: "Aesop's Fables, translated by V. S. Vernon Jones (1912, Project Gutenberg #11339), 'The Thief and the Innkeeper.' Verified verbatim against a direct extraction of the held copy."
+    citation: "Aesop's Fables, translated by V. S. Vernon Jones (1912, Project Gutenberg #11339), 'The Thief and the Innkeeper.'"
     quote: "why I have these fits of yawning I cannot tell: maybe they are sent as a punishment for my misdeeds; but, whatever the reason, the facts are that when I have yawned three times I become a ravening wolf and fly at men's throats."
 canonical-instances:
   - "a tech-support scam manufactures a fake countdown — 'your account locks in three minutes' — to extract credentials before the victim has time to verify any part of the claim."

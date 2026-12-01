@@ -11,7 +11,7 @@ formal-if-any: "parallel(A, B, ..., aggregator=φ) where each arm A, B, ... oper
 lineage:
   - source: practitioner
     text: composition-operations-design-note
-    citation: "v0 composition-operations vocabulary (lexicon, 2026-05-02); defined as the bond between atoms whose outputs are aggregated rather than chained"
+    citation: "Composition-operations vocabulary (lexicon); defined as the bond between atoms whose outputs are aggregated rather than chained"
   - source: practitioner
     text: hoare-csp-1978
     citation: "Communicating Sequential Processes — parallel composition (P || Q) as primitive, alongside sequential composition; the canonical CS formalization of independent-then-aggregated processes"

@@ -1,0 +1,22 @@
+id: lex-b8unw
+name: a-published-directory-of-learning-situations-replaces-compulsory-schooling
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when learning is being delivered through a single fixed institution (a school, a training programme, an onboarding course) and the result is passive learners who wait to be taught. The claim follows Illich's argument: schools assume there is a secret to everything that can be revealed only in orderly steps by a teacher, so the learner sees the world as a pyramid of classified packages open to those with the right tags. The alternative is a network of existing situations that already teach, such as workshops, professionals willing to take on the young as helpers, older learners teaching younger ones, old people, museums and seminars. Survey these situations, describe them, publish them as the curriculum, and let each learner and their family weave their own path through it; a guide's role is to help find the route, not to deliver the content. Learners get access without credentials, and living and learning become the same activity. The mechanism needs the directory: without a published map the network exists but is rarely used for learning."
+related: [lex-h94k5, lex-k8qw2, lex-pg9kj]
+evokes: [alexander-pattern-language-network-of-learning, illich-deschooling-society, learning-webs, the-city-is-the-curriculum, self-directed-apprenticeship, unschooling]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 18 'Network of Learning,' with pattern 43 'University as a Marketplace.'"
+    quote: "'Creative, active individuals can only grow up in a society which emphasizes learning instead of teaching.' ... 'Instead of the lock-step of compulsory schooling in a fixed place, work in piecemeal ways to decentralize the process of learning'"
+canonical-instances:
+  - "The book's own case: a city whose workshops, home teachers, museums, youth groups, scholarly seminars and professionals taking on the young as helpers are surveyed and published as the city's curriculum, so that students and families weave their own paths. The authors expect that eventually every third or fourth household has someone offering a class or training. The companion pattern asks that the university be treated as scattered adult learning for the region's adults, a marketplace in which anyone can offer or take a course."
+  - "Hypothetical: a firm replaces a six-week onboarding course with a published list of who in the company will teach what, from reading a build pipeline to negotiating a vendor contract. New hires choose their own order and ask for the teachers they want, and the people on the list get a recognised place in their own review."
+critical-questions:
+  - "Who ensures quality and honesty in the listed situations? The book suggests guides who help learners find a route, not a certifying authority."
+  - "Does learning without credentials leave learners shut out of jobs that demand them?"
+  - "Does the directory stay current, or does it freeze into a new school catalogue?"
+severity-tier: info
+status: active

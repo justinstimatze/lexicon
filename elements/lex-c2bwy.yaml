@@ -4,7 +4,7 @@ type-in: state
 type-out: posture
 _tier: atomic
 agent-instruction: "When attributing bad outcomes to malice, surface Hanlon's razor — incompetence, inattention, system-effects, and rushed decisions explain most apparent malice; reach for malice only after the simpler causes are ruled out."
-related: [lex-jv983, lex-k6d7u, lex-rfxtb, lex-tjwfn, lex-vf5ff]
+related: [lex-hsnmp, lex-jv983, lex-k6d7u, lex-rfxtb, lex-tjwfn, lex-vf5ff]
 scaffolds-from: [lex-tjwfn, lex-rfxtb, lex-jv983]
 evokes: [charity-default, malice-is-the-fluent-attribution, stupidity-prior-on-bad-behavior, before-conspiracy-try-incompetence, the-overestimated-protagonist-of-the-malicious-other]
 lineage:
@@ -16,7 +16,7 @@ lineage:
     text: heinlein-1941-logic-of-empire
     citation: "Robert A. Heinlein, 'Logic of Empire' (Astounding Science Fiction, March 1941; collected in The Green Hills of Earth 1951). Contains the precursor formulation: a character explicitly rejects malice-attribution in favor of stupidity-attribution, in language structurally identical to the later Hanlon formulation. Predates Hanlon's submission by ~39 years. The Heinlein attribution is the historically responsible primary; Hanlon is the name-on-the-maxim by submission convention, not by origin. The widely cited canonical formulation is 'You have attributed conditions to villainy that simply result from stupidity,' but page number and exact wording remain unverified against a printed primary, so no verbatim quote is claimed here."
   - source: practitioner
-    text: hanlons-razor-mining-pass-1
+    text: hanlons-razor
     citation: "promoted from cross-attestation: software engineering (canonical debugging heuristic — 'the compiler is right, you are wrong'; most production incidents are misconfiguration / off-by-one / forgotten-edge-case, not sabotage; the post-mortem discipline of blameless-postmortems IS Hanlon's Razor institutionalized into engineering culture), product management ('assume good intent' as a standing team-norm — applies Hanlon's Razor to colleague behavior; the cost of malice-default is poisoned trust + slowed coordination), customer service ('the customer isn't lying, they have a different model' — the malice-default would treat a confused customer as adversarial; the Hanlon-default treats them as needing better information), diplomacy and arms-control (Cuban Missile Crisis: ExComm pushed toward malice-attribution of Soviet intent; Kennedy explicitly entertained the Soviet-uncertainty hypothesis and avoided escalation — a Hanlon-Razor instance at geopolitical scale), Bayesian-rationalist analysis (Hanlon's Razor is a prior-update heuristic: malice-attributing explanations have higher specificity but also higher Bayesian cost-of-being-wrong than incompetence-attributing explanations; the cost-asymmetry justifies the charity-default). Cross-domain attestation across SWE, PM, customer-success, diplomacy, rationalist-cognitive-science"
 canonical-instances:
   - "post-incident review of a production outage: the on-call engineer's first instinct is 'someone changed X without telling us; was it on purpose to hurt the team?' — Hanlon's Razor says: more likely they pushed a fix Friday afternoon under deadline pressure, didn't realize the dependency, and the lack-of-notification was inattention not adversarial concealment. The blameless-postmortem norm operationalizes this: name the structural-pressure first, the person last"

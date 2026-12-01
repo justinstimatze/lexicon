@@ -4,7 +4,7 @@ type-in: state
 type-out: posture
 _tier: molecule
 agent-instruction: "When conformity is performed (visible, identity-displaying, identity-affirming), the conformity is signaling group-membership, not preference-alignment. The act isn't 'agreement'; it's 'I belong'. Predict behavior by reading what membership is being claimed."
-related: [lex-uz7g4, lex-hbgcb, lex-u8u7y, lex-vacbr, lex-n8smn, lex-exczm, lex-3qnq3, lex-cjuza, lex-am8cj, lex-5qkj9, lex-kykwm, lex-tqd9x]
+related: [lex-3qnq3, lex-5qkj9, lex-am8cj, lex-b3gue, lex-cjuza, lex-exczm, lex-hbgcb, lex-kykwm, lex-n8smn, lex-tqd9x, lex-u8u7y, lex-uz7g4, lex-vacbr]
 scaffolds-from: [lex-hbgcb, lex-vacbr, lex-u8u7y]
 evokes: [adopting-the-belief-because-the-tribe-does, conformity-as-membership-display, the-belief-as-tribal-flag, in-group-signal-via-shared-stance]
 decomposes-into:
@@ -34,8 +34,8 @@ lineage:
     text: kahan-2013-ideology-motivated-reasoning-cognitive-reflection
     citation: "Kahan 2013 establishes that identity-protection operates not just defensively (rejecting threatening claims) but also acquisitively (accepting identity-affirming claims at lower evidentiary bar). The numeracy-paradox subjects didn't just reject contrary evidence — they over-accepted confirmatory evidence. Already in lex-vacbr lineage; here named as the acquisition step. No verbatim quote is claimed in this entry — a verbatim quote is carried in lex-vacbr's lineage."
   - source: practitioner
-    text: score-drivermap-mining-pass-1
-    citation: "The co-occurrence pass identified social_proof × trust_formation (17 plays, 27.9% strength) and obedience_authority × social_proof (12 plays, 27.3% strength) as co-occurrence pairs. Trust_formation and obedience_authority are not yet in substrate; this molecule is a substrate-anchored adjacent pattern using the OUTGOING-IPC mechanism that ties social-proof to identity rather than to trust or authority"
+    text: score-drivermap
+    citation: "Trust_formation and obedience_authority are not yet in substrate; this molecule is a substrate-anchored adjacent pattern using the OUTGOING-IPC mechanism that ties social-proof to identity rather than to trust or authority"
 canonical-instances:
   - "political-policy belief in U.S. partisan environment: a voter discovers (via media, social network) that 'people like me' support policy P; over time they come to genuinely believe P, often unable to recall a moment of independent evaluation. The belief-content is downstream of the membership-signal"
   - "fashion / aesthetic conformity: 'this is what people in our scene wear/listen to/read' becomes 'I prefer this'; the preference is real (felt as preference) but its origin is membership-signaling, not independent aesthetic evaluation"

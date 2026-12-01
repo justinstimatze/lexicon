@@ -4,7 +4,7 @@ type-in: situation
 type-out: posture
 _tier: atomic
 agent-instruction: "When facing uncertainty, value the OPTION to act later. Optionality is the asymmetric payoff: upside if right, capped downside if wrong. Don't exercise options early when the underlying uncertainty hasn't resolved."
-related: [lex-wdeje, lex-975pa, lex-kxbm2, lex-dxx5k, lex-v6kmc, lex-75vrt, lex-2unt7, lex-juc5s, lex-9t2ux, lex-q9znq, lex-pbdbb, lex-7wxxd, lex-hfqw7, lex-38ygs, lex-xqamc, lex-3u5vn, lex-k2r45]
+related: [lex-2unt7, lex-38ygs, lex-3u5vn, lex-4pxrc, lex-75vrt, lex-7wxxd, lex-975pa, lex-9t2ux, lex-dxx5k, lex-hfqw7, lex-juc5s, lex-k2r45, lex-kxbm2, lex-pbdbb, lex-q9znq, lex-v6kmc, lex-wdeje, lex-xqamc]
 scaffolds-from: [lex-wdeje, lex-kxbm2, lex-q9znq]
 evokes: [right-but-not-obligation, bounded-downside-unbounded-upside, option-as-substitute-for-knowledge, asymmetric-payoff, thales-olive-presses]
 lineage:
@@ -16,7 +16,7 @@ lineage:
     text: black-scholes-financial-options
     citation: "Black, Fischer, and Myron Scholes (1973) The Pricing of Options and Corporate Liabilities, Journal of Political Economy 81(3):637-654; Merton, Robert C. (1973) Theory of Rational Option Pricing, Bell Journal 4(1):141-183. The modern mathematical framework — Black-Scholes-Merton — formalizes financial-option pricing under the bounded-downside + unbounded-upside structure that Thales used 2,500 years earlier; the option Greeks (delta, gamma, vega, theta) decompose the value-sensitivities. Taleb's contribution is to GENERALIZE the structure beyond financial instruments to ALL decision-asymmetries. No verbatim quote is claimed here — this entry is a historical-formalization anchor, and substantive grounding is carried by the Taleb 2012 entry above."
   - source: practitioner
-    text: antifragile-mining-pass-1
+    text: antifragile
     citation: "promoted from cross-attestation: finance (the canonical financial-option payoff structure), nature / evolution (Taleb's argument that mutation-and-selection IS optionality: each mutation is a low-cost option; most fail with bounded loss; rare successes produce unbounded gain — Ch.13), scientific tinkering (Edison-style trial-and-error: each experiment is a cheap option), startup investing (VC portfolios are option-baskets: most go to zero with bounded loss, a few return 100×+), research portfolios (small grants to high-variance ideas as options on big discovery), career strategy (side-projects with low downside + high optionality vs all-in on a single bet), software architecture (feature flags as options on user behavior: enable for 1% with bounded risk, scale up if the option pays)"
 canonical-instances:
   - "Thales (~600 BCE): paid small deposits on olive-press time-slots before harvest. Bad harvest → small loss (the deposit). Good harvest → controls all the presses, charges what he wants. The 'right but not obligation' is the essential asymmetry; Thales did not need to predict the harvest, only to make the option cheap enough"

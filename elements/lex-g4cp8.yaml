@@ -4,7 +4,7 @@ type-in: state
 type-out: process
 _tier: atomic
 agent-instruction: "When something is moving (heat, water, attention, money), surface that the gradient (the difference, not the level) is the engine — equalize the gradient and the flow stops; design intervention against the gradient, not the level."
-related: [lex-spm8x, lex-33w6z, lex-pbpbj, lex-7gm7f, lex-3qnq3, lex-6f5xs, lex-448qd]
+related: [lex-33w6z, lex-3qnq3, lex-448qd, lex-6f5xs, lex-7gm7f, lex-dwt6g, lex-pbpbj, lex-spm8x]
 evokes: [the-disequilibrium-IS-the-engine, free-energy-as-work-capacity, no-gradient-no-life, the-spread-is-the-source, proton-motive-force, arbitrage-needs-asymmetry]
 lineage:
   - source: practitioner
@@ -15,7 +15,7 @@ lineage:
     citation: "Peter Mitchell, 'Coupling of Phosphorylation to Electron and Hydrogen Transfer by a Chemi-Osmotic Type of Mechanism,' Nature 191(4784):144-148 (8 July 1961). The canonical biochemistry paper establishing the chemi-osmotic mechanism: proton gradients across membranes are the universal energy-currency mechanism in cells; ATP synthesis is driven by proton-motive force. Mitchell received the 1978 Nobel Prize in Chemistry for this work. The quote below is Mitchell's own definition of chemi-osmotic coupling on p.145"
     quote: "Such supramolecularly organized systems can exhibit what I have called chemi-osmotic coupling, because the driving force on a given chemical reaction can be due to the spatially directed channelling of the diffusion of a chemical component or group along a pathway specified in space by the physical organization of the system."
   - source: practitioner
-    text: web-mining-pass
+    text: web-sources
     citation: "promoted from cross-attestation: thermodynamics (Second Law and free-energy formalism canonical in physical chemistry; Atkins textbook treatment), bioenergetics (Mitchell 1961 chemiosmotic theory; subsequent confirmation that ALL cellular energy in all life depends on ion gradients across membranes — universal mechanism), ecology (Lindeman 1942 trophic-dynamic concept — energy gradients drive food webs; without sun-Earth temperature gradient, no biosphere; entropy-export to space is the planetary-scale gradient), oceanography (thermohaline circulation driven by temperature/salinity gradients; without gradient, oceans are static layered and dead — anoxic), economics (arbitrage as canonical microeconomic mechanism — price gradients drive trade; the no-arbitrage condition in finance defines equilibrium), machine learning (Vaswani et al. 2017 'Attention Is All You Need' — softmax attention is structurally a gradient over keys; without contrast in dot-product scores, no selective attention; gradient-of-loss-function drives backpropagation training itself). Cross-domain attestation across physical chemistry, biology, ecology, economics, and ML"
 canonical-instances:
   - "Mitchell's chemiosmosis: cellular respiration pumps protons across the inner mitochondrial membrane; the resulting electrochemical gradient drives ATP synthase. The proton-motive force IS the universal cellular engine; uncouplers (e.g., 2,4-dinitrophenol) that dissipate the gradient cause cellular ATP-collapse and death. Same mechanism in bacterial respiration, in photosynthesis (light pumps protons across thylakoid membrane), in archaeal metabolism — universal across all known life"

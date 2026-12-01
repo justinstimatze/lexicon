@@ -1,0 +1,25 @@
+id: lex-42szp
+name: the-frame-should-follow-the-groups-it-houses-not-reshape-them
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when a supporting layer (a building's structure, a software platform, a tooling choice, a reporting line) is being laid out under human arrangements that have already been worked out, and the layer's own logic starts to dictate how people group, sit or work. The book names two ways the fit fails. In the first, the support is so demanding that the activity has to bend to it, as in domes and tension structures. In the second, the support is a neutral frame and the real units are drawn inside it as flimsy partitions, and each follows its own laws without ever meeting the other. The authors say the second failure is felt as incoherence, and give four reasons. A unit built from flimsy partitions is not taken seriously. Hidden structure leaves people unable to read how the thing is held together. A unit whose own walls and columns carry the weight feels resolved. Four posts define a space to the eye, so supports that miss the corners of a unit create phantom units at odds with it. The remedy is to decide the human units first, then place the supports at their edges and corners, one support unit per social unit. Do not accept engineering convenience as a reason to redraw the units until you have shown that no support design fits them, because the book's claim is that one always exists. This sets the direction of fit. Conway's law only describes the usual outcome, in which structure mirrors communication, and this atom says which side should give way on purpose."
+related: [lex-3c2tz, lex-7xbt6, lex-b9us2]
+evokes: [alexander-pattern-language-structure-follows-social-spaces, tail-wags-the-dog-platform, form-versus-frame, supports-at-the-corners-of-the-room, the-tool-that-reorganizes-your-team]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 205 'Structure Follows Social Spaces' and pattern 213 'Roof Layout.'"
+    quote: "'on no account allow the engineering to dictate the building's form.' ... 'never modify the social spaces to conform to the engineering structure of the building.' (Alexander et al., A Pattern Language, 1977, pattern 205)"
+canonical-instances:
+  - "The book's own cases: geodesic domes and tension structures force the rooms into the shape of the shell, while the free plans of Mies van der Rohe and Skidmore, Owings and Merrill float light partitions inside a neutral frame. Its remedy places a column at the corner of every social space and builds a separate vault over each room."
+  - "The roof case in the same book: give each distinct roof to one identifiable social entity, with the largest and highest roofs over the most communal spaces and the lesser roofs built off them."
+  - "Hypothetical: a company adopts a ticketing tool whose permission model has only two tiers, then merges two teams with different duties because the tool cannot give them separate queues. The frame has redrawn the groups, and the fix is a tool or a configuration that matches the teams."
+  - "Hypothetical: a clinic is built on a standard structural grid with a column every eight metres, and the consultation rooms are fitted between columns that cut across the waiting area. Moving the grid to the room edges costs more in design time and less in daily friction."
+  - "operationally distinct from lex-7xbt6 a-systems-structure-mirrors-its-builders-communication-structure: that atom reports the tendency of structure to copy communication; this atom is the design rule for which side should adapt, and the book's four reasons why a mismatch is felt as incoherence."
+critical-questions:
+  - "Does a support design that fits the units exist? The book asserts that it does, citing its own later patterns on columns and vaults. Check that claim for your own case before refusing every engineering constraint."
+  - "Are the units themselves stable? If the groups reorganize every year, a frame cut to today's groups will soon be wrong, and a neutral one may be the better trade."
+  - "Which of the four reasons actually applies? Legibility of structure and the felt seriousness of a space are claims about experience, and the book supports them with observation, so check them against what people in the place report."
+severity-tier: info
+status: active

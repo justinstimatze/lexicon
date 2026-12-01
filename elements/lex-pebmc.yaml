@@ -1,0 +1,23 @@
+id: lex-pebmc
+name: large-institutions-should-appear-as-a-visible-complex-of-their-subgroups
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when a large institution, product, codebase or document is being given a single undifferentiated face: one giant office, one monolithic service, one all-purpose page. People identify with, and trust, parts they can see as the places where particular people do particular things, so build the whole as a visible complex of smaller parts that each manifest one of the institution's real internal social facts: a team, a department, a family, a craft. The book's conjecture is that the more monolithic and undifferentiated a building is, the more people stop dealing with the staff as individuals and think of an impersonal institution staffed by interchangeable personnel, and visitors report a vague bad atmosphere that no specific fault explains. Check the subdivision against the real organisation: each visible part should correspond to a group that actually exists, with its own entrance, name and responsible people, so that the visible structure tells the truth about the social one. The failure is a subdivision drawn for appearance, with parts that have no real group behind them, or the opposite, a real group buried inside an anonymous whole."
+related: [lex-7xbt6, lex-r65g4]
+evokes: [alexander-pattern-language-building-complex, the-cathedral-as-a-complex-of-parts, faceless-bureaucracy-versus-named-desks, service-with-a-named-owner-per-component, hut-village-versus-office-tower]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 95 'Building Complex.'"
+    quote: "'Never build large monolithic buildings.' ... 'translate your building program into a building complex, whose parts manifest the actual social facts of the situation' (Alexander et al., A Pattern Language, 1977, pattern 95)"
+canonical-instances:
+  - "The book's own cases: a gothic cathedral, whose spire, aisle, nave, chancel and west gate reflect the social parts of the church, and a group of huts in a village; and a survey of visitors to public service buildings in Vancouver, where visitors to the large monolithic buildings complained of a free-floating bad atmosphere and treated staff as interchangeable personnel, while visitors to the smaller buildings did not."
+  - "Hypothetical: a municipal permit office is one counter and one queue behind a single sign. After it is split into three visibly separate desks (building, business, signage), each with a named team and its own door onto the hall, applicants say who helped them, not what the office did."
+  - "Hypothetical: a software platform is run as one repository and one on-call rota, so nobody can say who owns a failure. Splitting it into services that each map to a real team, with the owner named on the service page, lets users and colleagues know whom to ask."
+critical-questions:
+  - "Does each visible part correspond to a group that really exists? Parts drawn for looks, with no group behind them, give the impression of a human institution without the substance."
+  - "Is the number of parts right? Too many fragments make the institution hard to find one's way through, so check this against a nested orientation structure."
+  - "Does subdividing push cost onto users who now have to learn which part to go to?"
+severity-tier: info
+status: active

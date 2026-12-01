@@ -1,0 +1,24 @@
+id: lex-5dj5b
+name: hubs-pull-in-the-resources-that-enlarge-them-unless-diverted
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when one node in a system (a city, a team, a platform, a product line) is already the biggest and the system rewards size with more of whatever it needs to grow. The loop has two halves. Jobs, money or talent move toward the largest node because of its economic gravity; the arrival of people then creates new demand and new jobs there, which pull still more people in. Meanwhile the cost per head of running the node rises once it passes a certain size, so the system as a whole gets poorer even as the hub looks richer. Nothing inside the loop stops it, and the smaller nodes drain. The remedy is a deliberate counterweight: guarantee the smaller nodes a fair share of resources and development, steer subsidies to the places that are furthest behind, and let nodes of every size keep being born and dying so that size stays spread across the range. Use it to diagnose why a rich unit keeps getting richer and to design the counterweight. It does not say big nodes are bad; it says that left alone the loop concentrates, and that concentration past a point costs more than it returns."
+related: [lex-2t5qw, lex-2ucjj, lex-eakec]
+evokes: [alexander-pattern-language-distribution-of-towns, economic-gravity, brain-drain-to-the-capital, the-big-city-sucks-everyone-in, zipf-rank-size-rule, the-flagship-eats-the-portfolio]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 2 'The Distribution of Towns.'"
+    quote: "'the jobs, and then the people, move toward the largest cities, under the influence of their economic gravity.' ... 'Encourage a birth and death process for towns within the region'"
+canonical-instances:
+  - "The book's own cases: Sweden, Scotland, Israel and Mexico, where population moves toward Stockholm, Glasgow, Tel Aviv and Mexico City, new jobs appear in the city, and more people must come to find them. The authors point to Israel's attempt to put limited subsidies into the most backward areas, and note that per-person cost of high-rise flats and of transport routes climbs with town size."
+  - "The book's statistical case: many small towns and few large ones, a roughly logarithmic spread (one town of a million, ten of a hundred thousand, a hundred of ten thousand), which the authors expect natural processes to produce while the spatial spread has to be chosen."
+  - "Hypothetical: one flagship team in a company gets the best hires because it is the most visible, and the extra hires let it take on the next three big projects, which makes it still more visible. The other teams lose their strongest people and start failing, and the company's total output falls even though the flagship's numbers look excellent. Capping flagship headcount and giving other teams guaranteed hiring slots breaks the loop."
+  - "operationally distinct from lex-2t5qw piketty return-on-capital-exceeding-growth: that atom gives a specific arithmetic reason wealth concentrates; this atom is the general loop in which the biggest node's pull creates the demand that enlarges it, together with the counterweight."
+critical-questions:
+  - "Is the node's growth actually feeding on the others, or is it growing on its own demand? Check where the new arrivals came from before diverting anything."
+  - "Past what size does cost per head really rise? The authors assert it for towns; in another system the curve may keep falling for much longer."
+  - "Does the counterweight just move the loop to a new hub? Subsidy that is not tied to the smaller nodes' own capacity can shift the concentration rather than spread it."
+severity-tier: info
+status: active

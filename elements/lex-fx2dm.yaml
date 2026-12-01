@@ -1,0 +1,23 @@
+id: lex-fx2dm
+name: the-visible-center-of-a-complex-should-house-the-groups-real-function
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when a collection of buildings, teams, products or pages needs a point of reference, and to check what already plays that role. People orient by a mental map that needs one obvious reference point to which everything else can be related, and a complex with no centre is, in the book's phrase, like a person without a head. The most likely candidate is the part that is also the functional soul of the group, such as a meeting hall among government offices, a guild hall in a work community, the kitchen and family room of a shared household or the workshop in an office; form that part as the centre, in a central position and more prominent than the rest, so the eye goes to it first. The danger is picking the wrong function, because whatever is made most prominent comes to dominate the group's character. The book cites the United Nations complex in New York, where the General Assembly is dwarfed by the administrative Secretariat. Check by asking what the group would say it is for, and whether the most prominent, central or best-funded part is that thing."
+related: [lex-6dfy4, lex-m6tjz, lex-tmzjb]
+evokes: [alexander-pattern-language-main-building, a-body-without-a-head, the-heart-of-the-institution, assembly-hall-versus-secretariat-tower, flagship-feature-versus-the-product-core]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 99 'Main Building.'"
+    quote: "'A complex of buildings with no center is like a man without a head.' ... 'decide which building in the group houses the most essential function' (Alexander et al., A Pattern Language, 1977, pattern 99)"
+canonical-instances:
+  - "The book's own cases: the meeting hall among government buildings, a guild hall in a work community, the merry-go-round in a park, a temple on sacred ground, the swimming pavilion in a health centre and the workshop in an office; and the United Nations buildings in New York, where the General Assembly is dwarfed by the Secretariat and the institution has taken on a red-tape character."
+  - "Hypothetical: a design studio puts its glass-walled reception and finance team in the best, most central space and keeps the making bench in a back room. Visitors and new hires read it as a firm about administration; after the bench moves to the middle of the floor, the place starts to behave like a workshop."
+  - "Hypothetical: a language-learning app gives its most prominent screen to streak badges and leaderboards, while lessons sit three taps deep. Users come to treat the app as a game about badges."
+critical-questions:
+  - "Which function is the soul of the group, in the members' own account rather than the founders' or funders'? The answer may differ between those groups."
+  - "Is prominence the same as centrality? A tall or central part that is hard to enter can leave the real centre of activity somewhere else."
+  - "Does the group have one soul or several? A complex with two equal functions may need two reference points that are clearly related."
+severity-tier: info
+status: active

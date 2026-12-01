@@ -4,12 +4,12 @@ type-in: situation
 type-out: claim
 _tier: atomic
 agent-instruction: "A disguised suspect, listening to a report of events, can unmask himself by asking a question that could only be asked by someone who already possesses specific privileged information not yet disclosed to him. The interrogative itself becomes the evidence — a classic how-did-you-know-that detection pattern. In the Jataka's tale of Sussondi, a hidden king betrays himself by naming a remote island no one had mentioned to him: 'How didst thou cross the stormy main, and Seruma in safety gain? How didst thou Sagga, tell me, pray, to fair Sussondi win thy way?'"
-related: []
-evokes: [jataka, pancanipata, sussondi-jataka, follow-up-question-reveals-privileged-knowledge, how-did-you-know-that-detection]
+related: [lex-962d4, lex-n5jqv, lex-rj23t]
+evokes: [jataka, pancanipata, sussondi-jataka, how-didst-thou-cross-the-stormy-main, how-did-you-know-that-detection]
 lineage:
   - source: primary
     text: jataka-chalmers1895-sussondi-jataka
-    citation: "The Jataka, or Stories of the Buddha's Former Births, Vol. III, trans. H. T. Francis and R. A. Neil, ed. E. B. Cowell (Cambridge University Press, 1897), Book V (Pancanipata), No. 360, Sussondi-Jataka. Verified verbatim against a direct extraction of the held copy."
+    citation: "The Jataka, or Stories of the Buddha's Former Births, Vol. III, trans. H. T. Francis and R. A. Neil, ed. E. B. Cowell (Cambridge University Press, 1897), Book V (Pancanipata), No. 360, Sussondi-Jataka."
     quote: "How didst thou cross the stormy main, And Seruma in safety gain? How didst thou Sagga, tell me, pray, To fair Sussondi win thy way?"
 canonical-instances:
   - "A manager investigating a leak asks the team to explain how a rumor started, and one employee, trying to look helpful, asks whether the leaked document was the one with the Q3 revision or the earlier draft — a distinction nobody in the room had mentioned, which is how the manager identifies who actually saw the file."

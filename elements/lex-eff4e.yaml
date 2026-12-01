@@ -1,0 +1,27 @@
+id: lex-eff4e
+name: daily-movement-through-shared-public-space-produces-the-social-glue
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when deciding where the routine movement of people between their rooms, desks, teams or services will happen: in a shared, visible, well-trafficked place, or in private channels that bypass it. The book's claim is that the simple social contact created when people rub shoulders in public is one of the essential kinds of social glue in society, and that it is lost when movement is moved into indoor corridors and lobbies, which are low in traffic and feel less public, so the street empties and the corridor stays dead. The remedy is to route even the movement between rooms, departments and buildings through shared, public paths with many entrances, so that the number of entrances onto the shared space grows and life returns to it. A related warning from the same book is that engineered replacements for passing contact can break a group: an industrial company that installed video-phone intercoms between all offices lost the small unplanned conversations, jokes and clearings-up of misunderstanding that the group depended on, and it declined until a consultant traced the cause. Check where people actually cross paths, and whether any change you plan removes those crossings."
+related: [lex-7tj4d, lex-exxgv, lex-xdc7z]
+evokes: [alexander-pattern-language-pedestrian-street, rubbing-shoulders-in-public, the-lausanne-intercom-firm, water-cooler-and-hallway-conversation, eyes-on-the-street-and-shared-paths]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 100 'Pedestrian Street.'"
+    quote: "'Arrange buildings so that they form pedestrian streets with many entrances' ... 'even movement between rooms is outdoors, not just movement between buildings' (Alexander et al., A Pattern Language, 1977, pattern 100)"
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 131 'The Flow Through Rooms.'"
+    quote: "'The possibility of small momentary conversations, gestures, kindnesses, explanations which clear up misunderstandings, jokes and stories is the lifeblood of a human group.' (Alexander et al., A Pattern Language, 1977, pattern 131)"
+canonical-instances:
+  - "The book's own cases: the indoor corridors and lobbies of multi-storey buildings, where each corridor carries less traffic than an outdoor street, versus pedestrian streets with sheltered walks and many entrances; and an industrial company in Lausanne that installed video-phone intercoms between all offices, found its group life and business failing, and had a consultant trace the problems back to the intercoms, which had replaced casual passing contact with specific calls."
+  - "Hypothetical: a company moves to a campus where every team reaches its desks from its own car-park door and badge-controlled lift. The shared cafe, which used to be on everyone's route, empties out, and cross-team questions start going through formal tickets."
+  - "Hypothetical: a remote team replaces its open voice room with scheduled calls only. Nobody drops in for a quick word, and misunderstandings that used to clear up in a sentence now wait for the next meeting."
+critical-questions:
+  - "Is the shared path really public in feel, with enough traffic that people are comfortable using it and seen on it, or is it only nominally shared?"
+  - "Does everyone want these encounters? Some people need ways to pass through without being drawn into conversation."
+  - "Can the contact be had without the movement? The book doubts it, but a hybrid team may need to test substitutes against the loss of passing contact."
+severity-tier: info
+status: active

@@ -6,7 +6,7 @@ _Transferable candidates surfaced during source surveys that were deferred from 
 
 # Mining pass — Dhammapada (Müller 1881 trans.) — no mint this cycle
 
-**Source:** Pali Dhammapada (verses 1-423), Friedrich Max Müller trans. 1881 (*Sacred Books of the East* Vol.10, Part 1). (local copy) (Standard Ebooks edition; US PD). Acquired 13 via github.com/justinstimatze/cupel.
+**Source:** Pali Dhammapada (verses 1-423), Friedrich Max Müller trans. 1881 (*Sacred Books of the East* Vol.10, Part 1). (Standard Ebooks edition; US PD).
 
 **Verdict: no mint this cycle.** Survey identified three candidate primitives but each maps to either an existing elements atom or requires deeper distinctness work than this fast-cycle has time for.
 
@@ -50,7 +50,7 @@ pass documented for audit-trail.
 
 # Gandhi 1909 Hind Swaraj — survey (mint deferred)
 
-**Source:** M.K. Gandhi, *Hind Swaraj or Indian Home Rule* (1909, public domain). ACQUIRED 2026-05-29 from mkgandhi.org/ebks/hind_swaraj.pdf → (local copy). Full PDF; text-searchable. 20 chapters in dialog form (Reader / Editor); Ch. 17 "Passive Resistance" is the canonical satyagraha statement.
+**Source:** M.K. Gandhi, *Hind Swaraj or Indian Home Rule* (1909, public domain). Full text at mkgandhi.org. 20 chapters in dialog form (Reader / Editor); Ch. 17 "Passive Resistance" is the canonical satyagraha statement.
 
 ## Transferable candidate atoms (deferred)
 
@@ -58,7 +58,7 @@ pass documented for audit-trail.
 
 **Elements-claim:** The willingness to bear unjust suffering publicly (rather than inflict it) places moral pressure on the oppressor by making their use of force visibly disproportionate. The mechanism is not the suffering itself; it is the asymmetry of action — one side acts justly even under unjust treatment, exposing the moral position of the other side. This is satyagraha as Gandhi articulates it.
 
-**Verbatim grounding (Hind Swaraj Ch. 17, p. ~37, (local copy)):** "Passive resistance is a method of securing rights by personal suffering; it is the reverse of resistance by arms."
+**Verbatim grounding (Hind Swaraj Ch. 17, p. ~37):** "Passive resistance is a method of securing rights by personal suffering; it is the reverse of resistance by arms."
 
 **Cross-domain attestations:**
 - Civil rights movement sit-ins (1960 Greensboro) — same operational mechanism
@@ -70,7 +70,7 @@ pass documented for audit-trail.
 
 **Elements-claim:** Force-of-arms and force-of-truth/love-of-soul are two distinct classes of social-coercion mechanism. The latter is not the absence of force; it is a positive instrument with its own causal structure (moral pressure on opposing party + public legibility of asymmetry + capacity for indefinite continuation). Hind Swaraj names this distinction explicitly.
 
-**Verbatim grounding (Ch. 17, (local copy)):** "The force implied in this may be described as love-force, soul-force or, more popularly but less accurately, passive resistance. This force is indestructible... The force of arms is powerless when matched against the force of love or the soul."
+**Verbatim grounding (Ch. 17):** "The force implied in this may be described as love-force, soul-force or, more popularly but less accurately, passive resistance. This force is indestructible... The force of arms is powerless when matched against the force of love or the soul."
 
 **Cross-domain attestations:** ~same as Candidate A, plus theoretical works by King 1958 *Stride Toward Freedom* + Nhat Hanh 1967 *Lotus in a Sea of Fire*.
 
@@ -97,7 +97,7 @@ Per hard-constraint and lex-mnxhs transferable-separation-from-bearer: the trans
 
 The original survey-stub contained TWO factual errors caught by a later audit:
 
-1. **The Science paper PDF is NOT paywalled-only.** It was acquired from the Innovative Genomics Institute author-archive (Doudna's institute hosts the manuscript open-access at /wp-content/uploads/2024/08/Jinek-2012.pdf). The PDF has been in (local copy) since. The PubMed-only stub at (local copy) is supplementary, not the primary grounding.
+1. **The Science paper PDF is NOT paywalled-only.** It was acquired from the Innovative Genomics Institute author-archive (Doudna's institute hosts the manuscript open-access at /wp-content/uploads/2024/08/Jinek-2012.pdf). The paper is the primary grounding.
 
 2. **A CRISPR atom HAS already been minted from Jinek 2012.** lex-4dsbe `recognizer-actuator-decomposition-enables-programmable-targeting` was minted from this exact source, and captures the transferable shape — programmability comes from decomposing the recognizer (crRNA = what-to-target) from the actuator (Cas9 = what-to-do-with-it). A companion mining-pass note documents the work.
 
@@ -119,7 +119,7 @@ No new atom minted from this source. lex-4dsbe stands as the CRISPR mint. The cr
 
 # Mining-pass survey — Kimmerer 2013 *Braiding Sweetgrass* (no-mint this cycle)
 
-**Source:** Robin Wall Kimmerer, *Braiding Sweetgrass: Indigenous Wisdom, Scientific Knowledge, and the Teachings of Plants* (Milkweed Editions, 2013). (local copy) (in-copyright).
+**Source:** Robin Wall Kimmerer, *Braiding Sweetgrass: Indigenous Wisdom, Scientific Knowledge, and the Teachings of Plants* (Milkweed Editions, 2013).
 
 **Scope:** survey-only this cycle, following a two-stage survey-then-mint pattern. Identifying candidate primitives with lineage-deep distinctness pre-checks. **No atoms minted; no elements touched.** Next-cycle work picks from the queue below.
 
@@ -322,13 +322,13 @@ The candidate elements-novel atoms surveyed for Ch.III-IV:
 
 3. **Arts-of-leisure as visible-difficulty-mastered-for-no-productive-purpose** — Ch.III discusses leisure-class knowledge-systems (dead languages, etiquette, useless skills) that signal time spent on non-productive cultivation. This is again a sub-channel of costly-signaling (mastering useless-but-difficult-skills demonstrates time-affordability). **Not elements-novel; sub-mechanism within lex-5kjya.**
 
-4. **Trickle-down emulation as norm-diffusion** — Veblen describes how lower classes attempt to copy leisure-class norms, driving the diffusion of fashion/taste. This is a DIFFUSION-MECHANISM that COMPOSES with lex-5kjya (signaling) + lex-suent (invidious-comparison). It might be elements-novel as a separate primitive if generalized appropriately — but it would require a careful distinctness-audit against lex-94b62 (repertoire-of-contention diffusion, minted separately), Tarde 1903 (imitation diffusion theory, not yet procured), Rogers 1962 (innovation-diffusion). The current elements doesn't have a clean innovation-diffusion atom; minting it requires a dedicated source-pass (Rogers 1962 + Tarde 1903), not a Veblen-side-mint. **Deferred; flagged as a future-pass candidate.**
+4. **Trickle-down emulation as norm-diffusion** — Veblen describes how lower classes attempt to copy leisure-class norms, driving the diffusion of fashion/taste. This is a DIFFUSION-MECHANISM that COMPOSES with lex-5kjya (signaling) + lex-suent (invidious-comparison). It might be elements-novel as a separate primitive if generalized appropriately — but it would require a careful distinctness-audit against lex-94b62 (repertoire-of-contention diffusion, minted separately), Tarde 1903 (imitation diffusion theory), Rogers 1962 (innovation-diffusion). The current elements doesn't have a clean innovation-diffusion atom; minting it requires a dedicated source-pass (Rogers 1962 + Tarde 1903), not a Veblen-side-mint. **Deferred; flagged as a future-pass candidate.**
 
 5. **Pecuniary employments vs industrial employments** — Veblen's broader distinction between predatory-acquisition (pecuniary employments: finance, sales, advertising, law) vs productive-creation (industrial employments: manufacturing, engineering, agriculture). Elements-novel question: is the predatory-vs-productive distinction an elements-primitive, or a Veblen-specific moralized framing? On reflection: the elements-pattern (work-that-produces-versus-work-that-redistributes) is already implicit in lex-8mpe8 (wealth-pump from non-elite to elite is precisely the predatory-redistribution mechanism). lex-5kjya + lex-8mpe8 + lex-suent jointly cover the territory. **Not independently elements-novel.**
 
 ## Instance-elevation: Ch.III canonical-passage to attach to lex-5kjya
 
-The most-quotable load-bearing passage from Ch.III ((local copy) line 1098-1100):
+The most-quotable load-bearing passage from Ch.III:
 
 > [Veblen 1899 Ch.III]: "the term 'leisure', as here used, does not connote indolence or quiescence. What it connotes is non-productive consumption of time. Time is consumed non-productively (1) from a sense of the unworthiness of productive work, and (2) as an evidence of pecuniary ability to afford a life of idleness."
 
@@ -453,7 +453,7 @@ The transferable shape is real but requires careful distinctness work + cross-at
 
 # Mining-pass survey — Yunkaporta 2019 *Sand Talk* (no-mint this cycle)
 
-**Source:** Tyson Yunkaporta, *Sand Talk: How Indigenous Thinking Can Save the World* (Text Publishing, Melbourne 2019; HarperOne US 2020). (local copy). In-copyright; fair-use mineable under this project's own fair-use mining discipline.
+**Source:** Tyson Yunkaporta, *Sand Talk: How Indigenous Thinking Can Save the World* (Text Publishing, Melbourne 2019; HarperOne US 2020). In-copyright; fair-use mineable under this project's own fair-use mining discipline.
 
 **Scope:** survey-only this cycle. Identifying candidate primitives, running lineage-deep distinctness pre-checks, flagging which are mint-ready vs covered/borderline. **No atoms minted; no elements touched.** Next-cycle work picks from the queue below.
 

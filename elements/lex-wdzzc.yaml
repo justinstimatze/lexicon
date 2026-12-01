@@ -1,0 +1,27 @@
+id: lex-wdzzc
+name: a-group-space-must-let-members-withdraw-without-leaving-it
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when designing a shared space or arrangement for a family, team, class or community in which members need both togetherness and some privacy at once. The book's claim is that no uniform room can serve a group well, because to give people the chance to be together as a group a room must also give them the chance to be alone, singly or in twos, within the same space. When there is no such place, members who want to pursue their own interest, keep clutter, or have a quiet word go away to private rooms and the group drains off. The remedy is a number of small places opening off the edge of the common room, each partly bounded and lower or more enclosed than the main space, large enough for two people or for a desk, so that people stay in sight and sound of the group while doing something different. The same balance appears in other patterns by the same authors: a room of one's own, bed alcoves clustered round a play space, a half-open office, a porch raised above a street. Check where people go when they want to do something separate, and whether that place is inside the group or away from it."
+related: [lex-6dfy4, lex-97x34, lex-fuhyb, lex-t56se]
+evokes: [alexander-pattern-language-alcoves, alone-together-in-one-room, window-seat-in-the-family-room, reading-nook-off-the-living-room, breakout-corner-in-an-open-plan-office]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 179 'Alcoves.'"
+    quote: "'Make small places at the edge of any common room' (Alexander et al., A Pattern Language, 1977, pattern 179)"
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 152 'Half-Private Office.'"
+    quote: "'Avoid closed off, separate, or private offices.' ... 'half-open to the other workgroups and the world immediately beyond it' (Alexander et al., A Pattern Language, 1977, pattern 152)"
+canonical-instances:
+  - "The book's own cases: the family common room with alcoves where members can sew, read, do homework or build models without being cleared away at mealtimes; and the authors' own architecture office, whose social coherence began to break down after a move into a house of closed private rooms and recovered in rooms that were half-private, with a sitting space at the front and workspaces behind."
+  - "Hypothetical: a school library has long tables in the middle and nothing else, so students who need to concentrate go to empty corridors. After low-walled carrels and a few two-seat booths are added round the edge, the same students work inside the room."
+  - "Hypothetical: a video meeting offers only the main room, so side conversations happen in a private chat that participants miss the main discussion for. Adding small breakout rooms that people can step into and out of, with the main room still audible, keeps the side talk inside the meeting."
+critical-questions:
+  - "How private is private enough? A nook open to the room supports a quiet word between two people but not a confidential one."
+  - "Do the nooks stay inside the group, or do they become a back door by which people leave it? The test is whether people come back to the main space."
+  - "Who gets the nooks? If the best ones are claimed by the most senior, the pattern entrenches rank."
+severity-tier: info
+status: active

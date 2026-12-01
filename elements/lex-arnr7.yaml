@@ -1,0 +1,23 @@
+id: lex-arnr7
+name: distinct-but-open-subcultures-let-each-person-find-their-fit
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when a large organisation, city, platform or curriculum has to serve people with very different values and wants each of them to develop a strong character rather than a blurred average one. Two assumptions carry the claim. A person finds and develops a self only where the surrounding people and values support their idiosyncrasies, and only where many value systems are openly recognised, so that they can see the range of kinds of people and find the ones whose beliefs match their own. Both conditions fail in a single mixed pool, because the more unpredictable the strangers around you, the more insecure you feel and the less you venture. So build many small, sharply distinct subcultures, each with its own territory and the power to set its own way of life, and keep them open to each other: anyone can move between them at any point in life, and each is small enough that a person has the full range of alternatives nearby. Distinct without being open produces tribes; open without being distinct produces a bland middle. Both properties must hold together."
+related: [lex-ka9qn, lex-qjkvn, lex-ux9fh]
+evokes: [alexander-pattern-language-mosaic-of-subcultures, find-your-people, a-hundred-flowers, the-big-tent-of-small-tents, many-small-clubs-not-one-big-hall]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 8 'Mosaic of Subcultures.'"
+    quote: "'Do everything possible to enrich the cultures and subcultures of the city' ... 'they must be readily accessible to one another'"
+canonical-instances:
+  - "The book's own case: a metropolis cut into a mosaic of small subcultures, each with its own territory and way of life, with the law guaranteeing each person freedom of access to every subculture. The authors argue that people of different ages, interests and national backgrounds need different housing, outdoor space and community services, and that those services can only specialise where a subculture is concentrated enough to support them."
+  - "Hypothetical: a large company with one engineering culture forces a single process on a research group, an operations group and a design group. Each does worse because the process fits none of them. Letting each group keep its own norms and tools, while any employee can transfer between groups after a year, lets people find the one whose way of working suits them."
+  - "operationally distinct from lex-ka9qn distinct-groups-keep-their-character-only-when-buffered-from-neighbors: that atom is about the spatial condition that keeps adjacent groups distinct; this atom is about why a population needs a range of distinct, open groups in the first place."
+critical-questions:
+  - "Is the openness real? If moving between subcultures costs status, money or a credential, the mosaic is a set of castes."
+  - "Does a subculture's strong character come from support or from isolation? Check whether members are developing or only conforming."
+  - "Is the unit small enough that each person has the full variety nearby, or has the mosaic grown into a few large blocs?"
+severity-tier: info
+status: active

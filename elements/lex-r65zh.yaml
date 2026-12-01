@@ -1,0 +1,27 @@
+id: lex-r65zh
+name: a-change-of-setting-lets-people-shed-the-mode-they-arrived-in
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when someone has to move from one behavioural mode into a very different one, such as street to home, work to rest, public to private, attack to negotiation, and the second state is failing because the first has not been dropped. People carry the posture of the previous setting (the tension and distance of street behaviour) into the new one unless something in between breaks that momentum. The remedy is an actual intermediate place or step, not just a door: a space where light, sound, direction, surface, level and above all view change in sequence, so that the shift in surroundings produces the shift in mind. The book notes that the transition can take many physical forms, and that what matters is that it exists as a place with changing sensory input. It also notes a second reason: a set-back entry makes the threshold a private domain. The pattern applies where the destination thrives on seclusion (a clinic, a library, a church, a home), and not where it depends on being continuous with the public world. Look for a missing transition when people arrive and stay stiff, or when a context change (a meeting, a handover, a shift) starts with no buffer."
+related: [lex-27qw7, lex-p26va, lex-t56se, lex-tcpbn]
+evokes: [alexander-pattern-language-entrance-transition, airlock, decompression-chamber, the-hallway-between-office-and-home, shedding-street-behavior, change-of-view-makes-the-change-of-mind]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 112 'Entrance Transition'; see also pattern 224 'Low Doorway' and pattern 233 'Floor Surface.'"
+    quote: "'It is the physical changes—and above all the change of view—which creates the psychological transition in your mind.' ... 'Make a transition space between the street and the front door.' (Alexander et al., A Pattern Language, 1977, pattern 112)"
+canonical-instances:
+  - "The book's own account: an entry court, a path with a bend past a gate, or a change of path texture from sidewalk to gravel up a step and under a trellis can each make the transition, and the authors report an experiment in which people judged photographs and drawings of entrances: the more changes and transitions an entrance had, the more houselike it was rated. The mechanism they offer is that on the street people adopt a closed, tense style of street behavior that the transition has to destroy before they can relax."
+  - "The book's second reading: a set-back front door gives the household a private domain at the threshold."
+  - "Hypothetical: a hospice builds a short covered walk with a garden bend between its car park and its front hall. Relatives who arrive tense and hurried are visibly calmer by the time they reach the desk, and staff report fewer tense first conversations."
+  - "Hypothetical: a team that moves directly from a conflict-heavy incident review into a planning meeting carries the blame into planning. Inserting a ten-minute walk or a change of room with no agenda between them gives the first mode time to drop."
+  - "Low Doorway (pattern 224) in the same book makes the passage itself deliberate: the Japanese tea house obliges a guest to kneel and crawl through a low opening, after which, shoes off, the guest is entirely a guest. The authors advise trying it first with cardboard pinned over a frame so that people adapt before anyone commits to the build."
+  - "Floor Surface (pattern 233) marks the edge between a public zone and an intimate zone with a change of floor material and a step up or down, which prompts people to take off their shoes and keeps each zone pure."
+  - "operationally distinct from lex-p26va rite-of-passage-publicly-marks-status-transition: that atom marks a change of social status for others to see; this atom is the sensory buffer that lets one person change their own behavioural mode on moving between settings."
+critical-questions:
+  - "Is the old mode actually carried over, or do people shed it unaided? Check whether stiffness or tension at arrival is observed before adding a transition."
+  - "Where is continuity wanted? A shop or public building that depends on being continuous with the street is damaged by a deliberate transition."
+  - "Is the change large enough to register? A decorative mat is not a change of view, light or sound, so compare the transition with the contrast between the two settings."
+severity-tier: info
+status: active

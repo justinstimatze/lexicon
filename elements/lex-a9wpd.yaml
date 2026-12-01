@@ -29,7 +29,7 @@ lineage:
     citation: "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, Design Patterns: Elements of Reusable Object-Oriented Software (Addison-Wesley, 1994), ch.4 'Composite,' p.163, Intent section."
     quote: "'Compose objects into tree structures to represent part-whole hierarchies. Composite lets clients treat individual objects and compositions of objects uniformly.'"
   - source: practitioner
-    text: gof-decomposition-pass
+    text: gof-decomposition
     citation: "worked example: Composite decomposes into recursive-composition + polymorphism-as-extension-mechanism — the 2 atoms in parallel arrangement"
 canonical-instances:
   - "GUI widget trees: a Window is a Composite of Panels which are Composites of Widgets; all implement Drawable so 'render this Window' recursively renders everything inside"

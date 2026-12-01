@@ -4,12 +4,12 @@ type-in: situation
 type-out: claim
 _tier: atomic
 agent-instruction: "A remedy can be proportioned to how far each affected party had already committed to a mistake, rather than applied uniformly to everyone regardless of exposure — full commitment treated as calling for one response, partial commitment treated as recoverable through an active countermeasure. The general principle: triage by degree of exposure, not by a single blanket rule. In the Jataka's tale of Gumbiya, the caravan leader treats the half-poisoned differently from the fully poisoned: 'to those who had eaten only half of it, he administered an emetic, and after they had vomited, [201] he gave them the four sweet things, and so by his supernatural power they recovered.'"
-related: []
-evokes: [jataka, pancanipata, gumbiya-jataka, response-graduated-to-degree-of-exposure, triage-by-commitment-not-blanket-rule]
+related: [lex-5fka2, lex-hnh4j]
+evokes: [jataka, pancanipata, gumbiya-jataka, those-who-had-eaten-only-half-of-it, triage-by-commitment-not-blanket-rule]
 lineage:
   - source: primary
     text: jataka-chalmers1895-gumbiya-jataka
-    citation: "The Jataka, or Stories of the Buddha's Former Births, Vol. III, trans. H. T. Francis and R. A. Neil, ed. E. B. Cowell (Cambridge University Press, 1897), Book V (Pancanipata), No. 366, Gumbiya-Jataka. Verified verbatim against a direct extraction of the held copy."
+    citation: "The Jataka, or Stories of the Buddha's Former Births, Vol. III, trans. H. T. Francis and R. A. Neil, ed. E. B. Cowell (Cambridge University Press, 1897), Book V (Pancanipata), No. 366, Gumbiya-Jataka."
     quote: "But to those who had eaten only half of it, he administered an emetic, and after they had vomited, [201] he gave them the four sweet things, and so by his supernatural power they recovered."
 canonical-instances:
   - "When a bad database migration corrupts records, the recovery team doesn't apply the same fix to every affected row — records fully overwritten are restored from backup, while records only partially touched get a targeted repair script, matching the remedy to how far each record's damage had actually progressed."

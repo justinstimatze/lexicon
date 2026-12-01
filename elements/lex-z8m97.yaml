@@ -31,10 +31,10 @@ lineage:
     text: gamma-helm-johnson-vlissides-1994
     citation: "Design Patterns, ch.4 (Decorator)"
   - source: practitioner
-    text: gof-decomposition-pass
-    citation: "worked example: Decorator decomposes cleanly into the 3 atoms newly promoted in this pass (composition-over-inheritance + recursive-composition + polymorphism-as-extension-mechanism)"
+    text: gof-decomposition
+    citation: "worked example: Decorator decomposes cleanly into the 3 atoms newly promoted (composition-over-inheritance + recursive-composition + polymorphism-as-extension-mechanism)"
   - source: practitioner
-    text: assembly-typecheck-pass-1
+    text: assembly-typecheck
     citation: "Substrate-meta decision (decomposes-into vs assembly distinction, applied to gof-decorator). Original assembly was sequential(lex-9nj6a, parallel(lex-hnfrw, lex-gfxw3)) but lex-9nj6a composition-over-inheritance is a posture (stance toward composition), not a constructive step. Reduced assembly to parallel(lex-hnfrw, lex-gfxw3); lex-9nj6a retained in decomposes-into and related as the motivating stance (mirrors lex-2rsad). Host type-out also changed from composition to frame to match the parallel's actual output. Two unresolved questions logged for next pass: (1) Pierce-vocabulary: composition vs frame — what's their formal relationship? Both are first-class types (22 + 15 uses) but the substrate doesn't document parent/projection/sibling structure; resolving this may invert the host-type decision. (2) Alexander-missing-atom: the forward-with-augmentation move (forward call to wrapped + add before/after behavior) is the foundational piece of Decorator and isn't directly captured by the three constituent atoms. The canonical-instances (Java I/O, GUI windows, HTTP middleware) all share this move; promoting it to an atom would let lex-z8m97 re-decompose more accurately."
 canonical-instances:
   - "Java I/O streams: BufferedInputStream wraps FileInputStream wraps... — stackable streams adding buffering, decompression, decryption etc."

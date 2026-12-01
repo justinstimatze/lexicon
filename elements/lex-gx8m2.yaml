@@ -16,8 +16,8 @@ lineage:
     text: case-based-reasoning-literature
     citation: "Schank 1982 (dynamic memory), Kolodner 1993 — CBR as the AI subfield built around find-related-problem"
   - source: practitioner
-    text: polya-decomposition-pass
-    citation: "promoted from cross-attestation: Polya, case-similarity-mapping (the structural-mapping concept this find-step feeds into — reserved during early planning but never minted), CBR, programmer 'have I done this before' tradecraft"
+    text: polya-decomposition
+    citation: "Cross-attestation: Polya, case-similarity-mapping (the structural-mapping concept this find-step feeds into), CBR, programmer 'have I done this before' tradecraft"
 canonical-instances:
   - "RECOGNIZE the structurally-analogous solved problem ('this looks like the inscribed-angle theorem applies') BEFORE re-deriving from scratch — recall a known case, not blind search"
   - "encountering a new bug: search the issue tracker for similar symptoms before reading the offending code from scratch"

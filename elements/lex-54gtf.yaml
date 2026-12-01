@@ -1,0 +1,24 @@
+id: lex-54gtf
+name: citizens-must-be-within-two-links-of-the-top-of-their-unit
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when sizing a governing, decision-making or feedback unit (a city district, a division, a user community, a review board) and when diagnosing why members feel unheard. Citizens lose their voice for two separate reasons, and both have to be fixed. First, size: past a certain headcount the distance between an ordinary member and the people who decide is set by sheer number. Goodman's rule of thumb, which the authors use, is that no member should be more than two acquaintances away from the highest member of the local unit. If each person knows about twelve others, that caps the unit near twelve cubed, roughly 1,700 households or 5,500 people. Second, visibility: even a decentralised function is alienating if it sits in a distant, intimidating building, so the forum must be placed where daily life already passes and a member can reach the person in charge within a day or two. The unit needs real power to initiate, decide and execute on the matters that concern it closely, drawn along natural boundaries. The test is a path count: how many acquaintance-hops separate a typical member from a decision-maker, and is the place of decision somewhere members already go?"
+related: [lex-3c2tz, lex-r65g4]
+evokes: [alexander-pattern-language-community-of-7000, two-friends-away-from-the-top, paul-goodman-rule-of-thumb, twelve-cubed, citizen-government-disjunction, the-town-hall-in-the-marketplace]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 12 'Community of 7000.'"
+    quote: "'no citizen be more than two friends away from the highest member of the local unit.' ... 'government is invisible, physically located out of the realm of most citizens' daily lives.' ... 'Decentralize city governments in a way that gives local control to communities of 5,000 to 10,000 persons.' (Alexander et al., A Pattern Language, 1977, pattern 12)"
+canonical-instances:
+  - "The book's own derivation: Paul Goodman took ancient Athens as the model and proposed that no citizen be more than two friends from the top of the local unit. With about twelve acquaintances each, that gives twelve cubed, 1,728 households or about 5,500 people, close to an earlier Chicago school estimate of 5,000 and to the size of a neighbourhood corporation the authors cite."
+  - "The book's second condition: local branches of government are often decentralised in function but hidden in vast municipal buildings, so the authors place the local forum in the most active marketplace of each community."
+  - "Hypothetical: a company of nine thousand runs a single suggestion box and an annual all-hands. Staff stop submitting ideas because nobody they know is near a decision. Splitting it into units of about a hundred, each with a standing weekly open meeting held in the shared kitchen area and the authority to spend its own budget, brings the proposals back."
+  - "operationally distinct from lex-r65g4 near-decomposable-hierarchy: that atom is about chunking a system so each chunk can be understood; this atom sets the size ceiling for a unit in which members can still reach and influence its decision-makers."
+critical-questions:
+  - "Is twelve acquaintances a fair constant? Network studies of ties vary widely by person and setting, so the derived figure is an order of magnitude, not a threshold."
+  - "Do the unit boundaries match natural ones? A unit drawn by administrative convenience can meet the size rule and still divide a real community."
+  - "Does the unit hold real power? A small forum with no authority to decide reproduces the alienation it was meant to cure."
+severity-tier: info
+status: active

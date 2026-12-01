@@ -4,7 +4,7 @@ type-in: state
 type-out: process
 _tier: atomic
 agent-instruction: "When facing a complex goal, work backwards from the desired end-state to the necessary precursors. Reverse-engineering surfaces dependencies that forward planning misses because we instinctively start from what we can do."
-related: [lex-2jn8d, lex-4ww6k, lex-6bycb, lex-78u8g, lex-89rjr, lex-8f8jk, lex-8j5ms, lex-9exaw, lex-bpr6b, lex-eb3wf, lex-eehjz, lex-emmw2, lex-p6p82, lex-ppq72, lex-qhrpv, lex-th6tr, lex-w9yzj, lex-xgyv7, lex-ypecd]
+related: [lex-2jn8d, lex-4ww6k, lex-6bycb, lex-78u8g, lex-89rjr, lex-8f8jk, lex-8j5ms, lex-9exaw, lex-bpr6b, lex-eb3wf, lex-eehjz, lex-emmw2, lex-p6p82, lex-ppq72, lex-qhrpv, lex-th6tr, lex-w9yzj, lex-xbrdy, lex-xgyv7, lex-ypecd]
 scaffolds-from: [lex-89rjr]
 evokes: [retrocausal-traversal, backward-induction, what-must-have-been-true, reverse-engineering-the-path]
 lineage:
@@ -19,8 +19,8 @@ lineage:
     text: bellman-dynamic-programming
     citation: "Bellman 1957 — backward induction as the canonical solution method for sequential-decision problems"
   - source: practitioner
-    text: polya-decomposition-pass
-    citation: "promoted from cross-domain attestation: math (Polya), chemistry (retrosynthesis), CS (dynamic programming), planning (chess endgame), game AI (GOAP)"
+    text: polya-decomposition
+    citation: "Cross-domain attestation: math (Polya), chemistry (retrosynthesis), CS (dynamic programming), planning (chess endgame), game AI (GOAP)"
 canonical-instances:
   - "chess endgame study: start from checkmate position, work backwards through forced moves to find the winning sequence"
   - "retrosynthesis: target molecule → identify last bond formed → identify precursor → recurse until commercially-available starting materials"

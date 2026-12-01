@@ -1,0 +1,24 @@
+id: lex-sa3j7
+name: adjacent-scales-of-detail-should-differ-by-no-more-than-tenfold
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when something is built, drawn or organized across a wide range of sizes and the middle of the range is missing, so that people cannot connect the coarse view to the fine one. The book's claim is that natural surroundings and our own bodies hold an unbroken ladder of detail, from molecular texture up to limbs and trunks, and that people read a ladder as natural only when each rung is within about five to ten times the next. A jump of twenty times or more reads as two unrelated things. Its example is trim: most materials have a fibre or grain at about a twentieth of an inch, and if the smallest visible detail of a building is two or three inches the jump is forty or sixty times, so the construction and the material do not seem to belong together. A strip about half an inch wide at every joint restores a rung. To use it, list the sizes at which the thing has structure, find the largest ratio between neighbouring sizes, and add an element at the missing scale wherever that ratio is much beyond ten. The same check suits zoom levels in a map, headings and subheadings in a long document, and the span between an executive and the people doing the work. The five-to-ten figure is the authors' heuristic, which they attribute to cognitive psychology without a reference, so treat the exact number as approximate."
+related: [lex-4yhqs, lex-6w927, lex-axa6h]
+evokes: [alexander-pattern-language-half-inch-trim, levels-of-scale, powers-of-ten-ladder, the-missing-rung, a-continuum-of-detail, no-gap-between-the-macro-and-the-grain]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 240 'Half-Inch Trim.'"
+    quote: "'We cannot understand a hierarchy in which there is a jump in scale of 1:20 or more.' ... 'it is essential that the smallest building details be of the order of a half inch or so' (Alexander et al., A Pattern Language, 1977, pattern 240)"
+canonical-instances:
+  - "The book's own case: put a strip of trim, about half an inch wide at its smallest, over the edge wherever two materials meet, so that the step from the grain of the wood or brick to the smallest visible building detail is no more than about ten to one. Chunky trim two or three inches thick leaves a jump of forty or sixty to one."
+  - "Hypothetical: a long handbook has chapters of fifty pages and paragraphs of three lines, with nothing between. Readers cannot find their place until section headings and a page-sized summary are added at the missing scales."
+  - "Hypothetical: a web map jumps from a country view to a single street, and users lose track of where they are. Adding two intermediate zoom levels so that each step shows about a fifth to a tenth of the previous area restores orientation."
+  - "operationally distinct from lex-4yhqs coarse-graining: that atom is the move of grouping fine elements into a coarser grain to reach tractability; this atom is a check on how far apart the grains can be before the viewer loses the connection between them."
+critical-questions:
+  - "Where does the tenfold limit come from? The authors cite cognitive psychology and give no source, so check whether the limit holds for your medium before treating it as a rule."
+  - "Is a missing rung a defect for this audience? An expert may bridge a large jump unaided, while a newcomer cannot."
+  - "Does adding a scale add clutter? Each new rung is more detail to maintain, so add it only where the gap is wide."
+severity-tier: info
+status: active

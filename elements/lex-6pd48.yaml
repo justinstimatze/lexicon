@@ -4,7 +4,7 @@ type-in: situation
 type-out: claim
 _tier: atomic
 agent-instruction: "When reasoning about a system, distinguish FORCING a variable (intervention, do(X=x)) from SEEING it take a value (observation, X=x). The two yield different distributions on the variable's effects whenever X has non-trivial causes — observation lets you infer from X what caused X to take that value (lifting the prior of confounders), but intervention SEVERS X from its natural causes by definition. Pearl's do-operator formalizes the distinction; the do-calculus tells you when a causal effect P(Y|do(X)) is identifiable from observational data P(Y|X,Z) using a graph of the causal structure. Diagnostic: if your prediction would change depending on whether the X you condition on was CHOSEN vs OBSERVED, the distinction is operative and you cannot use observational statistics naively. The transferable point is wider than statistics — it covers A/B test vs observational analytics, RL action-distribution vs state-distribution, policy intervention vs natural-experiment, and any place a system's response to a forced input differs from its response to the same input arriving naturally."
-related: [lex-wtkuz, lex-v6nqz, lex-qkrey, lex-8j5ms, lex-w5qfe, lex-z3qjg, lex-j2tgc, lex-tmy67, lex-yejp2, lex-875gz]
+related: [lex-6dtyc, lex-875gz, lex-8j5ms, lex-j2tgc, lex-qkrey, lex-tmy67, lex-v6nqz, lex-w5qfe, lex-wtkuz, lex-yejp2, lex-z3qjg]
 scaffolds-from: [lex-v6nqz, lex-qkrey]
 evokes: [do-operator, do-calculus, back-door-criterion, front-door-criterion, identifiability, causal-graph, structural-equation-model, simpson-paradox, intervention-vs-observation, p-of-y-given-do-x-vs-p-of-y-given-x]
 lineage:

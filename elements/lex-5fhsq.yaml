@@ -1,0 +1,24 @@
+id: lex-5fhsq
+name: furnish-for-the-spread-of-people-and-moods-not-the-average
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when one standard item is being chosen in bulk for many users on the grounds that it fits the average person, and the savings from volume are the main argument. The book's case is the chair. Designers have spent years producing a perfect chair for the average sitter, and institutions that buy in bulk are persuaded that it meets everyone's needs. It fits some people well and others badly: short and tall people are uncomfortable, and so is anyone who wants to sit for a long time, or back and musing, or forward in a hot argument. The authors add a second claim, that people project their moods and personalities into what they sit in, and that each person has a favourite. The authors say identical chairs put a subtle straitjacket on experience. Chairs that differ in size, softness, age and material support a wider range of it. The rule is to choose a deliberate variety, matched to the spread of bodies and uses in the place and not to the middle of the distribution. The check is to ask what fraction of users the standard item fits well, since an average is a point in a spread and often fits almost no one in several dimensions at once. Where fit is not at stake, as with a bolt or a plug, standardizing is sensible."
+related: [lex-ak2nb, lex-b9us2, lex-dj93g]
+evokes: [alexander-pattern-language-different-chairs, the-average-chair, no-one-is-average, one-size-fits-none, a-room-of-mismatched-chairs, everyones-favourite-chair]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 251 'Different Chairs.'"
+    quote: "'Never furnish any place with chairs that are identically the same.' ... 'a setting which contains chairs that are all alike puts a subtle straight jacket on experience' (Alexander et al., A Pattern Language, 1977, pattern 251)"
+canonical-instances:
+  - "The book's own case: furnish a place with chairs that differ, some big, some small, some softer, some rockers, some old and some new, with arms and without, in wicker, wood and cloth, each fitting the place it occupies. It sets this against institutional bulk purchases of one chair justified by the economy of mass production."
+  - "In 1950 the US Air Force measured 4,063 pilots on ten body dimensions used in cockpit design. Gilbert Daniels, reporting in 1952, found that not one pilot fell within the middle thirty per cent on all ten. The Air Force then required cockpits to fit the range of pilots, which brought in adjustable seats, pedals and controls."
+  - "Hypothetical: a company buys one laptop model for all two hundred staff to save on support. Designers who need large colour-accurate screens and field staff who need light, rugged machines each get a poor fit. Two or three standard models cost a little more in support and fit most people."
+  - "operationally distinct from lex-b9us2 legibility-via-standardization-erases-what-doesnt-fit-and-reshapes-reality-to-match: that atom concerns a state or institution standardizing so it can read a population; this atom is the narrower design rule that a standard item sized for the average fits no one well, and says to supply a varied set."
+critical-questions:
+  - "Is fit the issue? For items where a mismatch costs nothing, such as a plug or a bolt, standardization is cheaper and harmless."
+  - "How wide is the spread? If the users are nearly identical in the dimensions that matter, the average does fit most of them."
+  - "Can adjustment replace variety? An adjustable seat or desk covers the spread with one item, and may be cheaper than buying several kinds."
+severity-tier: info
+status: active

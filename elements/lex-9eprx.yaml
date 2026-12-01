@@ -4,7 +4,7 @@ type-in: claim
 type-out: posture
 _tier: atomic
 agent-instruction: "When framing tradeoffs symmetrically (50% gain vs 50% loss), surface loss aversion — losses are weighted ~2x gains in human evaluation; symmetric framing predicts wrong, design the choice with asymmetric weighting in mind."
-related: [lex-hrnuj, lex-k6d7u, lex-m54nv, lex-n93j7, lex-nx7u7]
+related: [lex-5jbrs, lex-hrnuj, lex-k6d7u, lex-m54nv, lex-n93j7, lex-nx7u7]
 scaffolds-from: [lex-hrnuj, lex-k6d7u, lex-n93j7]
 evokes: [prospect-theory, the-pain-of-loss-exceeds-the-joy-of-equivalent-gain, kahneman-tversky-asymmetry, endowment-effect, status-quo-bias-mechanism, the-2x-loss-coefficient]
 lineage:
@@ -20,9 +20,9 @@ lineage:
     text: kahneman-2011-thinking-fast-and-slow
     citation: "Daniel Kahneman, Thinking, Fast and Slow (Farrar Straus Giroux 2011), Chapters 26-29 on loss aversion, the endowment effect, and prospect theory — the popular synthesis of 30+ years of work. Substantive grounding is carried by Tversky-Kahneman 1992 above and the Wikipedia entry below."
   - source: primary
-    tradition: 8b-zim
-    text: wikipedia-loss-aversion-en-2025-12
-    citation: "Wikipedia, 'Loss aversion', en.wikipedia.org via ZIM archive wikipedia-en-all-nopic-2025-12 (path Loss_aversion). The article opens with the operational definition, attributes the term + concept to Tversky-Kahneman 1979 as a component of prospect theory, and reports the empirical magnitude ('losses tend to be treated as if they were twice as large as an equivalent gain') matching the 2.25× coefficient from Tversky-Kahneman 1992 already cited in this lineage"
+    tradition: wikipedia
+    text: wikipedia-loss-aversion
+    citation: "Wikipedia, 'Loss aversion'. The article opens with the operational definition, attributes the term + concept to Tversky-Kahneman 1979 as a component of prospect theory, and reports the empirical magnitude ('losses tend to be treated as if they were twice as large as an equivalent gain') matching the 2.25× coefficient from Tversky-Kahneman 1992 already cited in this lineage"
     quote: "In cognitive science and behavioral economics, loss aversion refers to a cognitive bias in which the same situation is perceived as worse if it is framed as a loss, rather than a gain."
 canonical-instances:
   - "Kahneman & Tversky 1979 binary-choice: subjects choose between (A) sure $500 and (B) 50% chance of $1000 / 50% chance of $0. Most pick A (risk-averse for gains). Symmetric inverse: subjects offered (A) sure -$500 vs (B) 50% chance of -$1000 / 50% chance of $0. Most pick B (risk-seeking for losses). The reflection of risk attitude across the gain/loss boundary is the empirical foundation"

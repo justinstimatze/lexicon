@@ -1,0 +1,23 @@
+id: lex-t4tqs
+name: control-not-title-makes-people-feel-a-place-is-theirs
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when people live in, work in or maintain something they do not control (a rented flat, a codebase they cannot change, a shared workspace set by someone else) and care and fit are poor. The claim is that people only feel at home in a place when they can change it to suit themselves, adding what they need and rearranging it as they like, and that this requires a well-defined piece of the place within which they are free to make changes. Rental, landlords and speculation work against this: tenants cannot adapt the place, owners do not live in it, and rented areas are the first to turn to slum. The definition of ownership that matters here is control over the thing, not financial title, so forms of tenure that give a household full control of a defined volume, such as shared ownership or cooperative leases, count and are worth building. Use it to explain why imposed fit never feels like one's own, and to decide what authority to hand to the people who live with a thing every day."
+related: [lex-96bwm, lex-bgjaj, lex-xbg6j]
+evokes: [alexander-pattern-language-your-own-home, habraken-supports, sweat-equity, a-tenant-never-paints-the-walls, psychological-ownership, commit-rights]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 79 'Your Own Home.'"
+    quote: "'Keep the emphasis in the definition of ownership on control, not on financial ownership.' ... 'if they can change their houses to suit themselves'"
+canonical-instances:
+  - "The book's own cases: Habraken's high-density support system, where families buy pads on a publicly owned structure and gradually build their own homes, and rural communes where people create their own homes in the countryside. The authors say each household needs a clearly defined site for a house and an outdoor space and must own it in the sense that they are in full control of what is built there."
+  - "The book's own contrast case: rental areas that deteriorate into slums because neither the tenant nor the landlord has the means and the interest to adapt the dwelling to those who live in it."
+  - "Hypothetical: a team that rents its tooling from a central platform group cannot change a default and files tickets that sit for months. Giving each team a forked, fully writable copy of its own pipeline, with the platform group keeping an upstream they can merge from, makes the team start fixing its own friction."
+critical-questions:
+  - "What does the owner's control not cover? Shared walls, services and neighbours need rules, and the book assumes a defined volume within which the household is free."
+  - "Does ownership produce care or only entitlement? The claim needs people to live in the place, which absentee ownership does not provide."
+  - "Is the book's call to make rental illegal justified, or does control without title (a long secure lease with full rights to alter) do the same work?"
+severity-tier: info
+status: active

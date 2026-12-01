@@ -18,7 +18,7 @@ Elements format + assembly is already validated by use; these principles formali
 
 ### 1. Pattern as representation as something simpler
 
-**Source:** Goertzel 2006 *The Hidden Pattern* App. A p.356 (verified verbatim from PDF). Lineage: Goertzel attributes the basic concept to algorithmic information theory (Chaitin 1987) + his own previous work *From Complexity to Creativity*.
+**Source:** Goertzel 2006 *The Hidden Pattern* App. A p.356. Lineage: Goertzel attributes the basic concept to algorithmic information theory (Chaitin 1987) + his own previous work *From Complexity to Creativity*.
 
 **Formulation:** A process p is a pattern in entity e iff (a) the result rp of p is a good approximation of e, AND (b) p is simpler than e.
 
@@ -116,7 +116,7 @@ The three compound: conservatism + irrelevance produces low predictive power as 
 
 Secondary lineage entries may remain `[MISSING]` or be re-marked as Tier-3 deepening / Tier-4 adjacent — they do NOT block graduation when the primary anchor is solid. **Cross-checking secondary entries against refs/ or stable-external sources when possible IS the default discipline; "un-cross-checked yet" is not the same as "cannot be cross-checked."**
 
-**Excluded as load-bearing primary:** bootstrap-originating-conversation, sibling-project attestation (score / drivermap / effigy — github.com/justinstimatze/score, /drivermap, /effigy), discovery-loop chat-snippets from other model outputs, mining-pass-self-attestation. These can appear in lineage as supplementary context but cannot bear graduation weight alone — they pin the atom to lexicon's own internal history rather than to externally-verifiable articulation.
+**Excluded as load-bearing primary:** bootstrap-originating-conversation, attestation from related projects (score / drivermap / effigy — github.com/justinstimatze/score, /drivermap, /effigy), discovery-loop chat-snippets from other model outputs, mining-pass-self-attestation. These can appear in lineage as supplementary context but cannot bear graduation weight alone — they pin the atom to lexicon's own internal history rather than to externally-verifiable articulation.
 
 **Why this rule and not "refs/-grounded only":** Provenance integrity is the load-bearing concern; refs/-grounding is the strongest path to it but not the only path. Ancient fragments (Archilochus), foundational engineering documents (RFCs), canonical math (Newton's laws, Cauchy-Weierstrass limits), and well-cross-attested historical claims are stably re-verifiable from multiple independent sources without requiring a specific PDF . Restricting to refs/-only would block graduation of well-grounded atoms without provenance gain. The convention is about VERIFIABILITY-PROMISE, not about a specific storage location.
 
@@ -220,13 +220,13 @@ Ugly intermediate artifacts with inline findings are preferred over polished out
 
 ## Lineage / attestation summary
 
-| principle | primary source | verified verbatim |
+| principle | primary source | quoted from source |
 |-----------|----------------|-------------------|
-| 1. Pattern as simpler representation | Goertzel 2006 App. A p.356 | Y ((local copy) 2026-05-04) |
+| 1. Pattern as simpler representation | Goertzel 2006 App. A p.356 | Y |
 | 2. Pattern intensity = accuracy × compression | Goertzel 2006 App. A p.361 | Y (same source) |
 | 3. Relative pattern given K | Goertzel 2006 App. A p.361-362 | Y (same source) |
-| 4. Lakatos progressive/regressive | Lakatos 1970 (canonical primary, not yet procured); Goertzel 2006 Ch.13 p.170-171 (restatement, verified) | Y for Goertzel restatement; primary Lakatos still wanted |
-| 5. Diagnostic trio | Goertzel 2006 Ch.18 p.281 + *Chaotic Logic* (referenced, not yet procured) | Y for Hidden Pattern; Chaotic Logic still wanted |
+| 4. Lakatos progressive/regressive | Lakatos 1970 (canonical primary); Goertzel 2006 Ch.13 p.170-171 (restatement, verified) | Y for Goertzel restatement |
+| 5. Diagnostic trio | Goertzel 2006 Ch.18 p.281 + *Chaotic Logic* (referenced) | Y for Hidden Pattern |
 | 6. Combinatorial-explosion-avoidance | Goertzel 2006 Ch.2 p.19 | Y |
 | 7. Mind-scope-defining claim | Goertzel 2006 Ch.3 p.40 | Y |
 | 8. Graduation criterion | distilled from observed graduation-batch convention | n/a (procedural rule, not a substantive claim with a primary source) |

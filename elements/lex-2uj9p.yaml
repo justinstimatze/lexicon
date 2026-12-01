@@ -4,12 +4,12 @@ type-in: situation
 type-out: process
 _tier: atomic
 agent-instruction: "Rather than defending against every possible form an adversary's attack could take, directly asking the adversary to state their specific plan and then engineering a countermeasure aimed exactly at that plan can neutralize a threat generic defenses would have missed. In the Jataka's tale of the jackal king's siege, the Bodhisatta doesn't fortify the city against every conceivable danger — he goes to the wall and asks the besieger directly what he intends. Told, 'I will cause the lions to roar, and with the roaring I will frighten the multitude: thus will I take it!' he responds with a countermeasure aimed at exactly that: 'He made proclamation by beat of drum that all the dwellers in the great city of Benares... must stop up their ears with flour.' The defense was built to cover one threat: the one the adversary had just confirmed. Against every threat that was never coming, it costs nothing at all."
-related: []
+related: [lex-k2c2v, lex-t3mu6]
 evokes: [jataka, dukanipata, sabbadatha-jataka, ask-the-adversary-their-plan-then-build-only-that-countermeasure, a-tailored-defense-beats-a-generic-one-against-a-known-threat]
 lineage:
   - source: primary
     text: jataka-chalmers1895-sabbadatha-jataka
-    citation: "The Jataka, or Stories of the Buddha's Former Births, Vol. II, trans. W. H. D. Rouse, ed. E. B. Cowell (Cambridge University Press, 1895), Book II (Dukanipata), No. 241, Sabbadatha-jataka. Verified verbatim against a direct extraction of the held copy."
+    citation: "The Jataka, or Stories of the Buddha's Former Births, Vol. II, trans. W. H. D. Rouse, ed. E. B. Cowell (Cambridge University Press, 1895), Book II (Dukanipata), No. 241, Sabbadatha-jataka."
     quote: "I will cause the lions to roar, and with the roaring I will frighten the multitude: thus will I take it!"
 canonical-instances:
   - "A security team facing an attacker who has already breached the perimeter once doesn't rebuild every possible defense from scratch — they trace the attacker's specific stated or observed method from the last breach and patch that exact path, rather than spending limited time and budget hardening surfaces the attacker never actually used."

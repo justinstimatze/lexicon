@@ -4,12 +4,12 @@ type-in: situation
 type-out: claim
 _tier: atomic
 agent-instruction: "When someone without the relevant capability pressures an expert into attempting something the expert has correctly judged impossible, check who bears the cost when the expert's judgment turns out to have been right all along. In Aesop's 'The Tortoise and the Eagle,' an eagle protests that flight is impossible for a creature born without wings, and gives in anyway once the tortoise piles on 'entreaties and promises of treasure.' The eagle's capitulation to persistent pressure and incentive overrides its own correct diagnosis. When the fall comes, it lands entirely on the tortoise who demanded the impossible."
-related: []
+related: [lex-aq6dp, lex-kebfa]
 evokes: [aesop, the-tortoise-and-the-eagle, pressuring-an-expert-past-a-correct-no, entreaty-overrides-expertise]
 lineage:
   - source: primary
     text: aesop-vernonjones1912-the-tortoise-and-the-eagle
-    citation: "Aesop's Fables, translated by V. S. Vernon Jones (1912, Project Gutenberg #11339), 'The Tortoise and the Eagle.' Verified verbatim against a direct extraction of the held copy."
+    citation: "Aesop's Fables, translated by V. S. Vernon Jones (1912, Project Gutenberg #11339), 'The Tortoise and the Eagle.'"
     quote: "The Eagle protested that it was idle for him to try, as nature had not provided him with wings; but the Tortoise pressed him with entreaties and promises of treasure, insisting that it could only be a question of learning the craft of the air."
 canonical-instances:
   - "a financial advisor or doctor who knows a client's plan is unworkable but, worn down by insistence and a large fee, executes it anyway — and the client bears the resulting loss, not the professional who was pressured into overriding their own correct judgment."

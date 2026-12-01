@@ -1,0 +1,23 @@
+id: lex-tmmd7
+name: keep-every-life-stage-present-and-visible-in-each-community
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when a community, team, product audience or neighbourhood is being shaped and it has drifted toward a single age or career stage (a district of young professionals, a retirement town, a team of seniors only). The claim is that a community is complete only when it holds people at every stage of the life cycle, from the very young to the very old, together with a setting for each stage and settings that mark the crossing from one stage to the next. People learn what a stage is by seeing others in it, and the stages need each other: the young need elders to show where life leads, and the old need to stay in contact with a living flow of others. Treat the balanced life cycle as a standing guide when deciding what to build, whom to admit and what to keep, and check each stage's setting and each transition's marker separately, since a stage with no place becomes invisible and a transition with no marker becomes a silent cliff. The test is whether a person at any stage can see someone ten years ahead and ten years behind in ordinary daily life."
+related: [lex-eehxk, lex-k8qw2, lex-p26va]
+evokes: [alexander-pattern-language-life-cycle, the-seven-ages-of-man, old-people-everywhere, mixed-age-neighborhood, all-the-worlds-a-stage, multigenerational-household]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 26 'Life Cycle,' with patterns 35 'Household Mix' and 40 'Old People Everywhere.'"
+    quote: "'Make certain that the full cycle of life is represented and balanced in each community.'"
+canonical-instances:
+  - "The book's own case: a community that includes a balance of people from infants to the very old, with the full set of settings for each stage and for the rituals marking passage between stages, including birth places, children's homes, a teenage society, old age cottages and grave sites. The authors open the pattern with the speech on the seven ages of man in which one person in a lifetime plays many parts."
+  - "The companion patterns carry the same reasoning into households and streets: household types are mixed side by side in every neighbourhood, and old people are kept visible and active everywhere rather than gathered into homes of their own."
+  - "Hypothetical: a software team staffed only with people in their first three years has no one who has seen a system survive a decade and no one to ask what a failed migration looked like. Hiring a few long-tenured engineers and giving them a visible mentoring role, and marking the promotion from junior to owner with a named step, fills both gaps."
+critical-questions:
+  - "Does balance mean equal numbers or presence? The book asks for each stage to be represented, not for a fixed ratio."
+  - "Can the settings for each stage coexist without crowding out one another, as when noisy play sits beside a quiet old age home?"
+  - "Is the community one that people can stay in through their whole lives, or does cost push each stage out in turn?"
+severity-tier: info
+status: active

@@ -27,8 +27,8 @@ lineage:
     text: physics-methodological-tradition
     citation: "the canonical physics workflow throughout 20th-century theoretical physics: solve the harmonic oscillator (toy), perturb to anharmonic; solve the hydrogen atom (toy), perturb to multi-electron atoms; solve restricted 2-body (toy), perturb to 3-body. Feynman's lectures and Landau-Lifshitz both treat this as the methodological default"
   - source: practitioner
-    text: physics-decomposition-pass
-    citation: "worked example composing lex-kkr43 (already in substrate from Polya pass) with lex-x9pxs (newly promoted in this pass); makes the canonical pairing explicit as a named molecule. Uses sequential() composition operation (lex-2sx7q); now at 8 attestations across the substrate"
+    text: physics-decomposition
+    citation: "Worked example composing lex-kkr43 with lex-x9pxs; makes the canonical pairing explicit as a named molecule. Uses sequential() composition operation (lex-2sx7q)"
 canonical-instances:
   - "celestial mechanics 3-body problem: drop one body (toy = restricted 3-body, solvable), solve, perturb back to full 3-body via small mass-ratio expansion. Same methodology recurs throughout planetary dynamics"
   - "quantum chemistry: solve the H atom exactly (toy), then treat multi-electron atoms via perturbation (Hartree-Fock baseline + correlation corrections). Modern computational chemistry is essentially industrial-scale toy-model-then-perturb"

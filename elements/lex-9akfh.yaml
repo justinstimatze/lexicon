@@ -15,7 +15,7 @@ lineage:
     text: wheeler-fundamental-theorem-of-software
     citation: "'Any problem in computer science can be solved by another level of indirection' (attributed to Butler Lampson via David Wheeler)"
   - source: practitioner
-    text: gof-decomposition-pass
+    text: gof-decomposition
     citation: "promoted from frequency analysis: appears in 8 of 23 GoF patterns"
 canonical-instances:
   - "introducing a mediating layer between two components so they can vary independently — Adapter inserts itself between a client and an incompatible class; Mediator inserts itself between many-to-many interacting peers"

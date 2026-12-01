@@ -1,0 +1,23 @@
+id: lex-3c2tz
+name: small-self-governing-work-groups-federate-instead-of-growing-a-hierarchy
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when organising work that has outgrown one group, and when a managed hierarchy is producing low engagement or poor quality. The proposal is a unit and a rule for growth: build the organisation from groups small enough for every member to take part in decisions (the authors say 5 to 20 workers), give each group real autonomy over its own organisation, style, relations to other groups, hiring and firing, and schedule, and when the work is too complicated for one group, let several federate and cooperate to produce the larger product or service rather than merging into one managed hierarchy. The authors base the claim on field reports of gang and group working, including a Coventry gang system in which final authority rested with the group workers, and Durham mining groups that took responsibility for the whole cycle of work and deployed themselves as the task required, and they believe such groups are the only source of intrinsically satisfying work. The claim is the authors' belief backed by cited case studies, not a controlled finding. Check three things: the group is small enough that members are present for its decisions, the autonomy is real rather than ceremonial, and the federation is a peer arrangement and not a disguised chain of command."
+related: [lex-42szp, lex-54gtf, lex-k8qw2, lex-wagdv, lex-zksnd]
+evokes: [alexander-pattern-language-self-governing-workshops, coventry-gang-system, durham-composite-work-organization, autonomous-work-groups, socio-technical-systems-tavistock, two-pizza-team-with-its-own-budget]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 80 'Self-Governing Workshops and Offices.'"
+    quote: "'Make each group autonomous—with respect to organization, style, relation to other groups, hiring and firing, work schedule.' ... 'the only possible source of job satisfaction.' (Alexander et al., A Pattern Language, 1977, pattern 80)"
+canonical-instances:
+  - "The book's own cases: a Coventry gang system in which, in the quoted account, final authority in decision-making rested in the hands of the group workers themselves and which produced high-quality products and the highest wages in British industry; and Durham coal-mining groups, described by Trist and Herbst, that took over the whole cycle of operations at the coal face, had no fixed work roles, and ran as self-regulating groups of 40 to 50."
+  - "Hypothetical: a software company reorganises a 200-person engineering department into twelve groups of about fifteen, each owning a service end to end including its hiring and on-call rota. Cross-service features are delivered by two or three groups agreeing a plan together, not by a new management layer."
+  - "operationally distinct from lex-54gtf citizens-must-be-within-two-links-of-the-top-of-their-unit: that atom sets the size at which members can reach decision-makers; this atom is about giving a small unit the authority over its own work and growing by federation."
+critical-questions:
+  - "Does the evidence generalise? The cited cases are from coal mining and engineering in the mid twentieth century, and the authors state the benefit as a belief, so test it in the setting at hand."
+  - "Is the group size consistent? The pattern says 5 to 20 while the Durham case cited was 40 to 50, so size is a range and depends on how much the work needs one conversation."
+  - "What happens to the work no group owns? Shared infrastructure, safety and cross-group conflicts need a federation process before autonomy is safe."
+severity-tier: info
+status: active

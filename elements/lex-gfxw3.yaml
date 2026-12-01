@@ -4,7 +4,7 @@ type-in: composition
 type-out: frame
 _tier: atomic
 agent-instruction: "When a structure has the same shape at multiple scales, surface recursive composition — the part is built from copies of the whole; describing the rule once captures all the levels at once."
-related: [lex-bwubx, lex-hnfrw, lex-9nj6a, lex-z8m97, lex-a9wpd, lex-c9xba]
+related: [lex-9nj6a, lex-a9wpd, lex-bwubx, lex-c9xba, lex-hnfrw, lex-kqcfa, lex-r65g4, lex-z8m97]
 evokes: [self-similar-structure, leaves-and-composites, tree-of-units, fractal-aggregation]
 lineage:
   - source: primary
@@ -15,7 +15,7 @@ lineage:
     text: alexander-1977
     citation: "A Pattern Language — patterns nest; a 'town' contains 'neighborhoods' which contain 'house clusters' etc.; the same compositional logic"
   - source: practitioner
-    text: gof-decomposition-pass
+    text: gof-decomposition
     citation: "promoted from cross-family attestation: appears in Structural (Composite, Decorator) and Behavioral (Interpreter)"
 canonical-instances:
   - "building a structure where a 'unit' can be either a leaf OR an aggregate of units — and the aggregate behaves like a unit for purposes of further composition (Composite pattern's defining move)"

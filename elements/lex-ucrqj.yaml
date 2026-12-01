@@ -10,7 +10,7 @@ formal-if-any: "choice(A, B, ...; selector=S) where S(input) picks one arm to fi
 lineage:
   - source: practitioner
     text: composition-operations-design-note
-    citation: "v0 composition-operations vocabulary (lexicon, 2026-05-02); defined as the bond that picks one of multiple arms based on a selector function"
+    citation: "Composition-operations vocabulary; defined as the bond that picks one of multiple arms based on a selector function"
   - source: primary
     text: hoare-1978-communicating-sequential-processes
     citation: "C.A.R. Hoare, 'Communicating Sequential Processes,' Communications of the ACM 21(8):666-677 (August 1978), p.669 — the alternative-command construct, built on Dijkstra's guarded commands. (Earlier lineage cited the □/⊓ operator notation from Hoare's 1985 CSP monograph; the 1978 CACM paper actually on disk uses the guarded-command formulation instead, so the citation is corrected to match the source that was actually read.)"

@@ -4,7 +4,7 @@ type-in: claim
 type-out: claim
 _tier: atomic
 agent-instruction: "When a calculation is dominated by uncertainty, an order-of-magnitude approximation is more honest than a precise number. Fermi-style: round to the nearest power of 10, propagate, see if the answer is plausible. Precision-theater hides ignorance."
-related: [lex-4yhqs, lex-chp44, lex-ds73b, lex-3ydmv, lex-yg484, lex-n6t4u, lex-cpgyd, lex-g9zrz, lex-7wxxd, lex-tgqrf, lex-agefm, lex-w7fxz, lex-sgd2s, lex-7aqqb, lex-4697f, lex-875gz, lex-qfwuf]
+related: [lex-3ydmv, lex-4697f, lex-4yhqs, lex-7aqqb, lex-7wxxd, lex-875gz, lex-agefm, lex-chp44, lex-cpgyd, lex-ds73b, lex-g9zrz, lex-n6t4u, lex-qfwuf, lex-sa3j7, lex-sgd2s, lex-tgqrf, lex-w7fxz, lex-yg484]
 scaffolds-from: [lex-ds73b, lex-yg484, lex-n6t4u]
 evokes: [back-of-envelope, fermi-flavor, log-space-thinking, ignore-the-prefactor, powers-of-ten]
 lineage:
@@ -15,7 +15,7 @@ lineage:
     text: bignum-asymptotic-analysis
     citation: "CS asymptotic analysis (Knuth's TAOCP, throughout) discards constant factors precisely because they're below the order-of-magnitude resolution that asymptotic comparison cares about; big-O is order-of-magnitude approximation as a methodological commitment"
   - source: practitioner
-    text: physics-decomposition-pass
+    text: physics-decomposition
     citation: "promoted from cross-attestation: physics (Fermi estimates), CS (big-O analysis, performance budgeting), engineering (rough sizing of beams, currents, tolerances before precision design), finance (TAM estimation, valuation napkin math, scenario sizing), product management (rough effort estimation when precise estimation is impossible or wasteful)"
 canonical-instances:
   - "estimating the number of cells in a human body: ~10^14 (37 trillion is the often-cited refined estimate, but the order is the vital piece — knowing it's ~10^14 vs ~10^9 vs ~10^20 changes which biology problems are tractable)"

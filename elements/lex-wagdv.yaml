@@ -1,0 +1,23 @@
+id: lex-wagdv
+name: forbid-districts-that-hold-only-work-or-only-family-life
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when a design, zoning rule or org structure is separating two functions that people need to live next to each other, such as work and home, building and running, or making and using. Pure districts of one function, and pure groups that hold only one half of a life, split people's inner lives: a household whose work is far away cannot arrange its day around both, and a workplace cut off from family and neighbours loses the surrounding life that keeps it humane. The usual defence is economies of scale, but those can be gained from the surrounding network rather than from consolidation: many small, semi-autonomous units within range of each other can be combined through contracts into very complex products, and small agglomerations respond faster to changing demand. So rule out large concentrations of either function without the other around it, and use incentives to scatter the small units through the area. The test is that a person in any district is within a few minutes of many examples of each function. Noisy or noxious uses go on the boundaries; the rest are built into the fabric."
+related: [lex-3c2tz, lex-8gx3v, lex-eehxk, lex-g9b38]
+evokes: [alexander-pattern-language-scattered-work, mixed-use-zoning, you-build-it-you-run-it, the-bedroom-community-and-the-ghost-downtown, jura-watchmakers, whole-life-not-half-a-life]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 9 'Scattered Work.'"
+    quote: "'Prohibit large concentrations of work, without family life around them. Prohibit large concentrations of family life, without workplaces around them.'"
+canonical-instances:
+  - "The book's own cases: the Jura Federation of watchmakers, who built watches in home workshops in mountain villages from the early 1870s while coordinating their efforts, and the Apollo project, which drew together more than 30,000 independent firms. The authors also cite Raymond Vernon's finding that small scattered workplaces in the New York economy respond faster to changing demand."
+  - "The same loop for housing: a district that holds only homes is empty by day, and one that holds only offices is empty at night, so the authors' companion pattern asks that housing be built into non-residential districts so that they stay alive after hours."
+  - "Hypothetical: a software company splits developers, who only write code, from an operations group, which only runs it. Developers never feel the pager and operations never shape the design, and both complain. Putting a rotation of operational duty on each development team gives every group both halves of the job and the complaints drop."
+critical-questions:
+  - "Is the scale economy real or assumed? The claim only holds if the network can supply what a large plant would, as with the many small contractors on a big project."
+  - "Does mixing lose something specific that pure districts give, such as quiet for heavy sleepers or safety near a hazardous process? The book puts noxious uses on the boundaries."
+  - "Which two functions are being split here, and does each need the other nearby or only occasionally?"
+severity-tier: info
+status: active

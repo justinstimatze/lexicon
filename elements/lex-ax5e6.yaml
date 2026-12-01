@@ -4,12 +4,12 @@ type-in: situation
 type-out: claim
 _tier: atomic
 agent-instruction: "When comparing two relationships that both draw on the same resource, check whether the one offering nothing in return is the one that specifically depends on staying hidden. Aesop's 'The Flea and the Ox' has an ox tolerate being patted and worked in exchange for care, while a flea admits it survives only by avoiding exactly that same attention: 'They'd pat me, too, if I let them: but I take good care they don't, or there would be nothing left of me.' Reciprocal exchange is stable under observation because both sides get something from it; extraction with nothing offered in return can only continue as long as it stays unnoticed, which the flea itself names as the actual condition of its survival."
-related: []
-evokes: [aesop, the-flea-and-the-ox, visibility-as-the-load-bearing-variable, extraction-requires-concealment]
+related: [lex-ejj38, lex-tqkvb]
+evokes: [aesop, the-flea-and-the-ox, visibility-as-the-load-bearing-variable, i-take-good-care-they-dont-or-there-would-be-nothing-left-of-me]
 lineage:
   - source: primary
     text: aesop-vernonjones1912-the-flea-and-the-ox
-    citation: "Aesop's Fables, translated by V. S. Vernon Jones (1912, Project Gutenberg #11339), 'The Flea and the Ox.' Verified verbatim against a direct extraction of the held copy."
+    citation: "Aesop's Fables, translated by V. S. Vernon Jones (1912, Project Gutenberg #11339), 'The Flea and the Ox.'"
     quote: "They'd pat me, too, if I let them: but I take good care they don't, or there would be nothing left of me."
 canonical-instances:
   - "a hidden fee or skimmed margin survives only as long as it's unitemized — made legible on a statement or audit, it gets eliminated, unlike a transparent fee that survives disclosure precisely because it offers something visible in return."

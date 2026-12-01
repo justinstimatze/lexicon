@@ -6,16 +6,16 @@ _tier: atomic
 agent-instruction: "When evaluating a source's credibility, check domain-fit: is THIS claim in THEIR domain of expertise? Credibility doesn't transfer across domains. A renowned physicist is no more credible than the average person on policy unless policy is their domain too."
 related: [lex-af9ax, lex-kebfa, lex-q9asc, lex-xrg6e, lex-yexax, lex-cpjma, lex-nn3u9, lex-2rpxq, lex-yv8ag, lex-7q3ph, lex-utn22, lex-fn2gx]
 scaffolds-from: [lex-q9asc]
-evokes: [expertise-judgment, source-reliability, in-domain, qualification, gate-check]
+evokes: [expertise-judgment, source-reliability, is-e-an-expert-in-the-field-that-a-is-in, qualification, gate-check]
 lineage:
   - source: primary
     tradition: walton
     text: walton-reed-macagno-2008
-    citation: "Douglas Walton, Chris Reed, and Fabrizio Macagno, Argumentation Schemes (Cambridge University Press 2008), Ch.1 §2 'Argument from Position to Know and Expert Opinion,' p.15 (CQ2 Field Question, citing Walton 1997 p.223). Ch.7 §4 'Argumentation Schemes and Critical Questions,' p.246, supplies the operational treatment: the Field Question is what an undercutter attacks when 'D really attacks the assumption in the argument that E is an expert in the field into which the argument falls.' PDF on shelf (isbn13 9780521723749), verbatim 2026-05-21. Prior citation 'ch.3 §1 (critical questions on expert qualification)' was mis-pointed — Ch.3 §1 in this edition is 'Arguments from Knowledge,' not expert-qualification CQs; corrected at graduation."
+    citation: "Douglas Walton, Chris Reed, and Fabrizio Macagno, Argumentation Schemes (Cambridge University Press 2008), Ch.1 §2 'Argument from Position to Know and Expert Opinion,' p.15 (CQ2 Field Question, citing Walton 1997 p.223). Ch.7 §4 'Argumentation Schemes and Critical Questions,' p.246, supplies the operational treatment: the Field Question is what an undercutter attacks when 'D really attacks the assumption in the argument that E is an expert in the field into which the argument falls.' ISBN 9780521723749."
     quote: "Field Question: Is E an expert in the field that A is in? [...] The predicate 'being an expert' means having knowledge in a particular field. [Ch.7 §4 expansion:] What D really attacks is the assumption in the argument that E is an expert in the field into which the argument falls, namely, nutrition."
   - source: practitioner
     text: goldman-1999
-    citation: "Alvin Goldman, Knowledge in a Social World (Oxford University Press 1999), Ch.8 — expertise as social-epistemic role. Tier-3 deepening source The verified Walton Ch.1 §2 + Ch.7 §4 verbatim above supplies the operational in-domain gate-check that this atom names; Goldman would deepen the social-epistemology frame around domain-credibility but is not pivotal for the operational claim."
+    citation: "Alvin Goldman, Knowledge in a Social World (Oxford University Press 1999), Ch.8 — expertise as social-epistemic role. The Walton Ch.1 §2 and Ch.7 §4 passages above supply the operational in-domain gate-check that this atom names; Goldman would deepen the social-epistemology frame around domain-credibility but is not pivotal for the operational claim."
     quote: "[Tier-3 deepening source; the Walton CQ2 verbatim above carries the operational claim. Goldman's social-epistemology of expertise would deepen the framing but not change the gate-check structure.]"
 canonical-instances:
   - "the source claims expertise in D; gate-check whether the claim is in-domain — output is the same claim, with the in-domain status attached as side-channel metadata"

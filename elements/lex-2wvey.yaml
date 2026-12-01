@@ -9,7 +9,7 @@ evokes: [game-balancing, perceived-difficulty-formula, power-provided, in-game-e
 lineage:
   - source: primary
     text: adams-2014-fundamentals-of-game-design-ch15-perceived-difficulty
-    citation: "Ernest Adams, Fundamentals of Game Design, 3rd edition (New Riders/Pearson Education, 2014), Chapter 15 'Game Balancing,' section 'Perceived Difficulty and In-Game Experience.' Verified verbatim against ebook-convert extraction, curly apostrophe and en-dash preserved as in source."
+    citation: "Ernest Adams, Fundamentals of Game Design, 3rd edition (New Riders/Pearson Education, 2014), Chapter 15 'Game Balancing,' section 'Perceived Difficulty and In-Game Experience.'"
     quote: "The perceived difficulty of a challenge—the difficulty that the player actually senses, and the type we are most concerned with—consists of the relative difficulty minus the player's experience at meeting such challenges. Remembering that relative difficulty is absolute difficulty minus power provided, we can put all these factors together into a single equation such that perceived difficulty = absolute difficulty – (power provided + in-game experience)"
 canonical-instances:
   - "A game level built at one fixed absolute difficulty feels punishing to a first-time player. The same level, nothing about it changed, feels trivial to a veteran of the game, because accumulated in-game experience has quietly lowered the perceived-difficulty term across repeated play. Adams's own recommendation follows directly: raise absolute difficulty for players who already carry more experience with that challenge type, instead of treating the level's design as a fixed quantity."

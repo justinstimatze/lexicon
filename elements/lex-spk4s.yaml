@@ -16,8 +16,8 @@ lineage:
     text: software-refactoring-tradition
     citation: "Fowler 1999 Refactoring — extract-method, extract-class, extract-interface are the canonical software analogues; separating one concern out of a tangled larger structure to act on it directly"
   - source: practitioner
-    text: triz-decomposition-pass
-    citation: "promoted from cross-attestation: TRIZ (engineering invention), software refactoring (extract-X family), biology (organ-specialization in evolution: a function isolated to a dedicated structure), management (single-team-owns-this-thing organizational moves)"
+    text: triz-decomposition
+    citation: "Cross-attestation: TRIZ (engineering invention), software refactoring (extract-X family), biology (organ-specialization in evolution: a function isolated to a dedicated structure), management (single-team-owns-this-thing organizational moves)"
 canonical-instances:
   - "extract-method refactor: a long function has a 5-line block doing one logical thing — extracting it to its own function lets you name it, test it, and replace it independently"
   - "TRIZ classic: a noisy element in a system (e.g., a vibrating motor causing problems) — isolate it (mount on dampers) so the rest of the system isn't subject to its effect"

@@ -1,0 +1,23 @@
+id: lex-tmzjb
+name: orientation-needs-a-nested-system-of-nameable-realms-with-gateways
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this to anything people must find their way around: a building complex, a website, a codebase, a document set, an organisation chart, a city. Orientation works by a map in the head that guides you to the entrance of the largest realm, then the entrance of the next largest inside it, and so on, making one decision at a time so that each decision narrows what remains to be explored. A complex is clear only if three things hold: a nested system of realms can be identified, with the whole complex as the largest; each realm has a main circulation space that opens directly from its entrances; and the entrances of any realm open off the circulation space of the next realm up. The realms must also be nameable, which means well enough defined that you can say where each begins and ends, so that you can tell someone where to go just by naming the realms to pass through. The failure is a structure in which no such map can be drawn, where every address needs its own special directions. Check by trying to give directions to three different destinations using only realm names."
+related: [lex-4dest, lex-fx2dm, lex-r65g4]
+evokes: [alexander-pattern-language-circulation-realms, college-court-staircase-room, manhattan-districts-avenues-cross-streets, information-architecture-with-breadcrumbs, address-as-country-city-street-number]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 98 'Circulation Realms.'"
+    quote: "'so that one reaches a given point inside by passing through a sequence of realms, each marked by a gateway' ... 'Choose the realms so that each one can be easily named' (Alexander et al., A Pattern Language, 1977, pattern 98)"
+canonical-instances:
+  - "The book's own cases: an Oxford college, whose realms are College, Courts, Staircases and Rooms, and Manhattan, whose realms are the city, its districts, the realms of the avenues and the realms of the cross streets and individual buildings; each lets a visitor make a one-decision-at-a-time map."
+  - "Hypothetical: a hospital campus has two wings, each with numbered floors and lettered corridors, and every door sign repeats the same three-part code. A visitor told 'East wing, floor three, corridor B' finds the room without asking, while the old campus, with one long run of room numbers, needed a guide."
+  - "Hypothetical: a documentation site is arranged as product, then guide, then topic, then section, with the title of each level shown on every page. Readers can tell a colleague where something lives by giving the path of names."
+critical-questions:
+  - "Is each realm physically or visibly marked, or is the nesting only in the plan? A realm that cannot be seen to start and stop does not exist in anyone's mind."
+  - "How many realms deep can people hold in mind? Check the depth and the number of children at each level against how the users actually move."
+  - "Does the structure serve the first-time visitor and the regular alike, or only one of them?"
+severity-tier: info
+status: active

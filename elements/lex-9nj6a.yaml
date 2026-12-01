@@ -11,14 +11,14 @@ lineage:
   - source: primary
     tradition: gof
     text: gamma-helm-johnson-vlissides-1994
-    citation: "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, Design Patterns: Elements of Reusable Object-Oriented Software (Addison-Wesley 1994; the Gang of Four / GoF) — chapter 1 §1.6 has the explicit principle; recurring across Adapter (object form), Bridge, Decorator, Strategy. Verified verbatim from Wikipedia 'Design Patterns' article (en-wp; retrieved via local ZIM dump 2025-12 → local Wikipedia archive, 2026-05-04) which lists the principle as one of two canonical chapter-1 design heuristics"
+    citation: "Erich Gamma, Richard Helm, Ralph Johnson, John Vlissides, Design Patterns: Elements of Reusable Object-Oriented Software (Addison-Wesley 1994; the Gang of Four / GoF) — chapter 1 §1.6 has the explicit principle; recurring across Adapter (object form), Bridge, Decorator, Strategy. Wikipedia, 'Design Patterns' lists the principle as one of two canonical chapter-1 design heuristics"
     quote: "Composition over inheritance: 'Favor object composition over class inheritance.' [Wikipedia 'Design Patterns' article quoting GoF chapter 1 — alongside 'Program to an interface, not an implementation,' this is one of the two canonical heuristics the book opens with.]"
   - source: practitioner
     text: bloch-effective-java
-    citation: "Joshua Bloch, Effective Java (Addison-Wesley) — Item 18, 'Favor composition over inheritance.' In-copyright. The item title is the canonical-attestation that Bloch endorses the GoF principle in his own widely-circulated practitioner text; substantive grounding for the composition-over-inheritance primitive is carried by GoF 1994 above (ZIM-grounded via Wikipedia's 'Design Patterns' article). This entry is a within-software-engineering cross-attestation pointer, not a verbatim quote."
+    citation: "Joshua Bloch, Effective Java (Addison-Wesley) — Item 18, 'Favor composition over inheritance.' In-copyright. The item title is the canonical-attestation that Bloch endorses the GoF principle in his own widely-circulated practitioner text; substantive grounding for the composition-over-inheritance primitive is carried by GoF 1994 above (via Wikipedia's 'Design Patterns' article). This entry is a within-software-engineering cross-attestation pointer, not a verbatim quote."
   - source: practitioner
-    text: gof-decomposition-pass
-    citation: "promoted from cross-family attestation: appears in Structural (Adapter, Bridge, Decorator) and Behavioral (Strategy) patterns"
+    text: gof-decomposition
+    citation: "Cross-family attestation: appears in Structural (Adapter, Bridge, Decorator) and Behavioral (Strategy) patterns"
 canonical-instances:
   - "modeling shared behavior across types: prefer 'X has-a Logger' (composition; runtime swappable) over 'X extends LoggingClass' (inheritance; compile-time fixed)"
   - "the design move at the heart of Strategy: instead of subclassing to vary algorithm, hold the algorithm as a field and swap it"

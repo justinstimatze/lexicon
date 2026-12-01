@@ -4,12 +4,12 @@ type-in: situation
 type-out: claim
 _tier: atomic
 agent-instruction: "Rejecting someone's counsel and acting anyway doesn't erase the fact that they were right if the outcome turns out badly, and when the consequence catches up with you emotionally, the very person you overruled can become the only one you trust to fix it, precisely because they're the one person who already told you the truth once. In the Jataka's tale of Samkicca, the king who murdered his father to seize the throne early is wracked with guilt and terror; his thoughts go straight to the friend he ignored: \"My friend tried to stop me, saying the murder of one's father was a grievous thing, but failing to persuade me he ran away to keep himself free from guilt. If he had been here, he would not have let me slay my father and he would free me from this terror. Where in the world can he be living? If I knew where he was dwelling, I would send for him.\""
-related: []
+related: [lex-e3hn5, lex-pzu4k, lex-yp4u2]
 evokes: [jataka, satthinipata, samkicca-jataka, retroactive-vindication-of-rejected-counsel, seeking-out-the-one-who-warned-you]
 lineage:
   - source: primary
     text: jataka-francis1905-samkicca-jataka
-    citation: "The Jataka, or Stories of the Buddha's Former Births, Vol. V, trans. H. T. Francis, ed. E. B. Cowell (Cambridge University Press, 1905), Book XIX (Satthinipata), No. 530, Samkicca-jataka. Verified verbatim against a direct extraction of the held copy."
+    citation: "The Jataka, or Stories of the Buddha's Former Births, Vol. V, trans. H. T. Francis, ed. E. B. Cowell (Cambridge University Press, 1905), Book XIX (Satthinipata), No. 530, Samkicca-jataka."
     quote: "My friend tried to stop me, saying the murder of one's father was a grievous thing, but failing to persuade me he ran away to keep himself free from guilt. If he had been here, he would not have let me slay my father and he would free me from this terror. Where in the world can he be living? If I knew where he was dwelling, I would send for him."
 canonical-instances:
   - "A company ignores a security engineer's repeated warnings about a vulnerable dependency and gets breached six months later. The first call the CEO makes afterward is to that same engineer, now treated as the only person in the building whose judgment can be trusted on what to do next."

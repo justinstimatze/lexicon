@@ -14,7 +14,7 @@ lineage:
     text: fluid-mechanics-tradition
     citation: "Reynolds, Froude, Mach numbers as dimensionless similarity parameters; the methodological discipline of always checking units before trusting a derivation (cf. Landau-Lifshitz throughout)"
   - source: practitioner
-    text: physics-decomposition-pass
+    text: physics-decomposition
     citation: "promoted from cross-attestation: physics (Buckingham π, scaling laws), engineering (similarity analysis in fluids, structural design), CS (type-checking is dimensional-analysis applied to data — a 'String + Int' error is a units-mismatch error), finance (dimensional consistency in ratios — must compare apples-to-apples)"
 canonical-instances:
   - "deriving the period of a pendulum without solving the ODE: T must depend on L (length), g (acceleration), m (mass); only [L/g]^(1/2) has units of time, so T ∝ √(L/g) up to a dimensionless constant"

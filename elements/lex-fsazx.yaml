@@ -14,7 +14,7 @@ lineage:
     text: cauchy-weierstrass-limit-definitions
     citation: "the ε-δ definition of limit (Cauchy 1821, Weierstrass formalization) is the math-foundational form; CS asymptotic analysis (big-O, big-Θ) is essentially limit-taking on resource-usage functions as input-size→∞"
   - source: practitioner
-    text: physics-decomposition-pass
+    text: physics-decomposition
     citation: "promoted from cross-attestation: physics (regime limits), math (calculus, asymptotics), CS (algorithmic complexity), philosophy (reductio ad absurdum is limit-taking pushed to contradiction), engineering (worst-case design)"
 canonical-instances:
   - "special relativity reduces to Newtonian mechanics in the v/c → 0 limit; quantum mechanics reduces to classical mechanics in the ℏ → 0 limit (both are sanity-checks AND ways of seeing why the more-general formulation is the right generalization)"

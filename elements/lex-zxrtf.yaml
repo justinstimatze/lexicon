@@ -4,13 +4,13 @@ type-in: claim
 type-out: posture
 _tier: atomic
 agent-instruction: "When you can name a thing, you can act on it; when you can't, you handle it via the people who can. Naming is power because vocabulary determines what's tractable. Notice who controls the naming in your context — that's where the upstream power sits."
-related: [lex-68abd, lex-kebfa, lex-uz7g4, lex-5yufs, lex-nadsx, lex-avv9k, lex-zeznb, lex-2s3ze, lex-382xa, lex-cqvnu, lex-7yzvy]
+related: [lex-2s3ze, lex-382xa, lex-5yufs, lex-68abd, lex-7yzvy, lex-avv9k, lex-awe3f, lex-cqvnu, lex-kebfa, lex-nadsx, lex-uz7g4, lex-zeznb]
 scaffolds-from: [lex-zeznb]
 evokes: [the-true-name, rumpelstiltskin, the-secret-name, knowing-the-handle-gives-control, the-summons-by-name, the-spellbinding-formula, identity-as-handle]
 lineage:
   - source: primary
     text: grimm-1812-kinder-und-hausmaerchen
-    citation: "Jacob & Wilhelm Grimm, Kinder- und Hausmärchen — KHM 55 'Rumpelstiltskin' (English: Lucy Crane / Margaret Hunt translation tradition). The narrative names a discrete mechanism: the imp's power over the queen evaporates the moment she speaks his true name. The narrative-primitive is cross-cultural (Aarne-Thompson-Uther index entry ATU 500 covers 100+ regional variants). Verbatim verified from Grimm, *Kinder- und Hausmärchen*"
+    citation: "Jacob & Wilhelm Grimm, Kinder- und Hausmärchen — KHM 55 'Rumpelstiltskin' (English: Lucy Crane / Margaret Hunt translation tradition). The narrative names a discrete mechanism: the imp's power over the queen evaporates the moment she speaks his true name. The narrative-primitive is cross-cultural (Aarne-Thompson-Uther index entry ATU 500 covers 100+ regional variants)."
     quote: "Merrily the feast I'll make. Today I'll brew, tomorrow bake; Merrily I'll dance and sing, For next day will a stranger bring. Little does my lady dream Rumpelstiltskin is my name! [The messenger's overheard discovery — the dwarf's soliloquy supplies the queen with his secret name. The mechanism is the structural pivot of the tale: the queen has tried TIMOTHY, ICHABOD, BENJAMIN, JEREMIAH, then BANDY-LEGS, HUNCHBACK, CROOK-SHANKS — every name fails until the correct one is spoken.] 'Can your name be RUMPELSTILTSKIN?' said the lady slyly. 'Some witch told you that!— some witch told you that!' cried the little man, and dashed his right foot in a rage so deep into the floor, that he was forced to lay hold of it with both hands to pull it out. [The naming-as-power moment: speaking the correct name does not merely identify the imp — it dissolves the contract he held over the queen's child. The mechanism the atom names is precisely this: under conditions where a being's identity is concealed, naming it transfers power; the named loses leverage, the namer gains it. The narrative-primitive applies broadly — debugging (naming the bug clarifies the fix), therapy (naming the pattern reduces its grip), security (passwords/keys as machine-scale true-names).]"
   - source: practitioner
     text: programming-tradition

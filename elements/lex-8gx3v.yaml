@@ -1,0 +1,27 @@
+id: lex-8gx3v
+name: give-people-a-workplace-that-grows-slowly-into-late-life-work
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when designing work, retirement, career arcs or the use of a person's home and neighbourhood, and where there is a sharp rift between working life and retirement or between workplace and home. The book argues that the experience of settled work, which unites the threads of a person's life into one activity that is a complete extension of the person, is a prerequisite for peace of mind in old age, and that most people never get it because they have neither the time nor the space to develop it: their work is fitted to the rules of an office, factory or institution and is all-consuming, so they have no energy to start something demanding at the weekend. Such work can only develop gradually, so the working environment must allow it to begin in middle age, for example by one day a week of part-time pay, with a workshop in the home or neighbourhood that begins as a weekend hobby and grows into a full, productive and comfortable workplace. Check whether any path exists by which a person can grow a chosen line of work before the main job ends."
+related: [lex-5apyz, lex-k8qw2, lex-wagdv]
+evokes: [alexander-pattern-language-settled-work, ikiru-the-bureaucrat-finds-the-work, encore-career-grown-from-a-hobby, phased-retirement, the-workshop-in-the-garage-that-becomes-a-business]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 156 'Settled Work.'"
+    quote: "'Yet our society undermines this experience by making a rift between working life and retirement, and between workplace and home.' ... 'Make it a place that can grow slowly' (Alexander et al., A Pattern Language, 1977, pattern 156)"
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 157 'Home Workshop.'"
+    quote: "'Make a place in the home, where substantial work can be done; not just a hobby, but a job.' (Alexander et al., A Pattern Language, 1977, pattern 157)"
+canonical-instances:
+  - "The book's own cases: the bureaucrat who breaks through the paperwork and finds the organic function in the work, in the film Ikiru; and the proposal that people should be able to take one day a week off at half pay from the age of 40, gradually setting up a workshop in their home or neighbourhood."
+  - "Hypothetical: a company offers a phased move from full-time to part-time over five years and a small bench and storage space on site, so a senior engineer grows a model-making practice alongside the job, and by retirement it is a going concern."
+  - "Hypothetical: a city adjusts its home-occupation rules so that a quiet workshop with a shop window may operate in a residential street. A retired carpenter's weekend bench becomes a repair shop that neighbours use."
+critical-questions:
+  - "Who can afford the part-time years? A pattern that depends on half pay and a spare room is available to some and not others."
+  - "Is the chosen work to be productive or only absorbing? The book wants work with a real function, not a pastime."
+  - "Does a home workshop isolate? The book asks for a connection to the street so the worker stays in contact."
+severity-tier: info
+status: active

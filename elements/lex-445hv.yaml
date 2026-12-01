@@ -1,0 +1,24 @@
+id: lex-445hv
+name: waiting-becomes-usable-when-fused-with-an-activity-within-earshot
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when people must wait for something outside their control (an appointment, a vehicle, a review, an approval, a build) and the wait is being lived as dead, anxious time. The difficulty is a double bind: people want to spend the waiting time fully, and they must still be on hand the moment the event or person is ready. The fix is to fuse the waiting with another activity that draws in people who are not there only to wait, such as a cafe, pool tables or a reading room, placed where the signal that the wait is over can still be heard or seen. Waiting is also sometimes best used as free time for stillness, so offer the opposite as well: quiet, protected places that do not draw out the anxiety of the wait, away from the passages where arrivals and departures keep drawing the eye. Underlying both is one rule: people who are waiting must be free to do what they want, including sitting by the door, strolling, playing, watching others or daydreaming, without fear of losing their place in line. A good check is whether someone could leave the queue spot and come back with their position intact and still hear the call. In software, the equivalent is a queue position shown with a live estimate, which lets the person do something else."
+related: [lex-7tj4d, lex-eehxk, lex-z55gz]
+evokes: [alexander-pattern-language-a-place-to-wait, waiting-room-with-a-horseshoe-pit, playground-beside-the-clinic-entrance, dead-time-versus-live-time, restaurant-pager-lets-you-leave-the-line, queue-position-without-queue-standing]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 150 'A Place to Wait.'"
+    quote: "'people who are waiting must be free to do what they want.' ... 'Fuse the waiting with some other activity' (Alexander et al., A Pattern Language, 1977, pattern 150)"
+canonical-instances:
+  - "The book's own cases: the Pediatrics Clinic at San Francisco General Hospital built a small playground beside the entrance to serve as a waiting area for children and a play area for the neighbourhood; and a horseshoe pit built beside a terrace where people came to wait for appointments, where those waiting began pitching horseshoes, others joined in, and people left as their appointments came up."
+  - "The book's quiet counterpart: a seat near a bus stop under a tree, a window seat looking down on a street scene, a swing or hammock, or a private seat by a fish tank, for people who want to draw into themselves."
+  - "Hypothetical: an airport gate area is a row of fixed seats facing a desk. After adding a cafe counter and a reading area within sight of the departure board, with a display showing boarding status, passengers no longer crowd the desk and the gate staff report fewer questions."
+  - "operationally distinct from lex-7tj4d a-gathering-place-stays-lively-if-its-whole-edge-invites-lingering: that atom is about getting passers-by to stay in a public space; this atom is about people who must stay anyway, and making their enforced time usable."
+critical-questions:
+  - "Is the call audible? A fused activity that is out of earshot of the signal makes the person miss their turn, which is worse than dead time."
+  - "Do people waiting want activity or quiet? The book says both, so offer both, and watch which one people choose."
+  - "Does the fused activity hide a delay that should be fixed? Making waiting pleasant can excuse a queue that a process change would remove."
+severity-tier: info
+status: active

@@ -10,12 +10,12 @@ lineage:
   - source: primary
     tradition: walton
     text: walton-reed-macagno-2008
-    citation: "Douglas Walton, Chris Reed, and Fabrizio Macagno, Argumentation Schemes (Cambridge University Press 2008), Ch.1 §2 'Argument from Position to Know and Expert Opinion,' p.13 (citing Walton 1996 p.61). Walton's classification (Ch.10 §1 p.350 'Source-Based Arguments') groups Position to Know, Witness Testimony, Expert Opinion, and Argument from Ignorance as source-based argument family — source-attribution is the structural prerequisite shared by all four schemes. PDF on shelf (isbn13 9780521723749), verbatim 2026-05-21."
+    citation: "Douglas Walton, Chris Reed, and Fabrizio Macagno, Argumentation Schemes (Cambridge University Press 2008), Ch.1 §2 'Argument from Position to Know and Expert Opinion,' p.13 (citing Walton 1996 p.61). Walton's classification (Ch.10 §1 p.350 'Source-Based Arguments') groups Position to Know, Witness Testimony, Expert Opinion, and Argument from Ignorance as source-based argument family — source-attribution is the structural prerequisite shared by all four schemes."
     quote: "Argument from Position to Know. Major Premise: Source a is in a position to know about things in a certain subject domain S containing proposition A. Minor Premise: a asserts that A (in domain S) is true (false). Conclusion: A is true (false). [...] CQ3: Did a assert that A is true (false)?"
   - source: practitioner
     text: coady-1992
-    citation: "C.A.J. Coady, Testimony: A Philosophical Study (Oxford University Press 1992), Ch.2 — testimony as basic source-type. Tier-3 deepening source The verified Walton Ch.1 §2 verbatim above supplies the canonical source-attribution scheme; Coady would deepen the philosophical-foundations side (testimony-as-knowledge-source) but is not central for the operational source-attribution claim this atom names."
-    quote: "[Tier-3 deepening source; the verified Walton Ch.1 §2 verbatim above (Argument from Position to Know scheme + CQ3 'Did a assert that A?') carries the operational claim. Coady's testimony-epistemology would deepen but not change the source-attribution premise structure.]"
+    citation: "C.A.J. Coady, Testimony: A Philosophical Study (Oxford University Press 1992), Ch.2 — testimony as basic source-type. The Walton Ch.1 §2 passage above supplies the canonical source-attribution scheme; Coady would deepen the philosophical-foundations side (testimony-as-knowledge-source) but is not central for the operational source-attribution claim this atom names."
+    quote: "[The Walton Ch.1 §2 passage above (Argument from Position to Know scheme + CQ3 'Did a assert that A?') carries the operational claim. Coady's testimony-epistemology would deepen but not change the source-attribution premise structure.]"
 canonical-instances:
   - "the RFC author asserts that protocol P does X — the claim 'P does X' continues as the principal output, with attribution 'said-by-RFC-author' attached as side-channel"
   - "Dr. Y (oncology) said treatment T helps cancer C — input claim 'T helps C' remains the principal claim; 'attributed-to-Y' rides as metadata on the same claim"

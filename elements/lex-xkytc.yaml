@@ -1,0 +1,24 @@
+id: lex-xkytc
+name: interaction-frequency-sets-the-maximum-distance-between-units
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when placing departments, teams, services or components that must work with each other, and when a split organisation is losing informal contact. Count how often each pair of units must interact, and use that count to set a maximum distance between them: the more frequent the traffic, the shorter the distance that is tolerable, and beyond a nuisance distance the cost of each trip starts to cause friction and avoidance. Distance is felt, not measured in metres. A barrier that costs effort counts for much more than its length, and the book's example is stairs: in the study it cites, people knew 12.2 per cent of the people in other departments on their own floor, 8.9 per cent one floor away and only 2.2 per cent two floors away, so by two floors apart there is virtually no informal contact. The authors conjecture one flight is worth about 100 feet and two flights about 300. The method is: tabulate trips per day between each pair, read off the tolerable distance, and arrange the plan so each pair is closer than that. The same move works for a codebase (modules that change together should be close), an org chart and a remote team, where the equivalent of a flight of stairs is a time-zone gap or a separate tool."
+related: [lex-27qw7, lex-7xbt6, lex-drkcc, lex-r65g4, lex-zksnd]
+evokes: [alexander-pattern-language-office-connections, nuisance-distance, estabrook-and-sommer-stairs-study, the-allen-curve, one-flight-of-stairs-is-a-hundred-feet, things-that-change-together-live-together]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 82 'Office Connections.'"
+    quote: "'by the time departments are separated by two floors or more, there is virtually no informal contact between the departments.' ... 'make sure that the physical distance between the two departments is less than the nuisance distance.' (Alexander et al., A Pattern Language, 1977, pattern 82)"
+canonical-instances:
+  - "The book's own evidence is an unpublished study by Marina Estabrook and Robert Sommer of acquaintance formation in a three-story university building, which found that people knew 12.2 per cent of the people in other departments on the same floor, 8.9 per cent one floor apart and 2.2 per cent two floors apart. The authors say their own proximity study predated it, so the stair-to-feet conversion is a conjecture."
+  - "Hypothetical: a company puts its design team on the third floor and its engineers on the first because the lease required it. Questions that used to be answered in the corridor now wait for the next scheduled meeting, and the two groups drift toward separate vocabularies until the teams are moved to the same floor."
+  - "Hypothetical: two services call each other hundreds of times per request but sit in separate repositories with separate release trains. Every change to one needs a paired change in the other, which is the software equivalent of departments two floors apart."
+  - "operationally distinct from lex-7xbt6 a-systems-structure-mirrors-its-builders-communication-structure: Conway's claim says a system mirrors the communication structure of its builders; this atom says how to set the physical or logical distance between units so that the communication structure supports the work."
+critical-questions:
+  - "Does proximity cause contact or only enable it? The stairs study is correlational and small, so test whether moving units closer raises useful contact in the setting at hand."
+  - "Is remote work a counter-case? Tools can cut the felt distance between floors, though the pattern still applies to the barriers that remain, such as time zones and separate channels."
+  - "Where do the trip counts come from? Interaction frequency is easy to under-count for informal exchanges, so record real traffic."
+severity-tier: info
+status: active

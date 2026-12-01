@@ -4,7 +4,7 @@ type-in: situation
 type-out: posture
 _tier: molecule
 agent-instruction: "When someone's stated reason for an action is being evaluated, check whether it's a pretextual justification -- a composite defense built from three parts working together, not any single lie. Part one: the real motive gets a plausible alternate narrative constructed for it, ideally staged before anyone asks (lex-xj64p). Part two: that narrative gets handed a source or authority to lean on, so it reads as reported rather than invented (lex-q9asc). Part three: the person deploying it is often motivated-reasoned into believing their own cover story, which is what makes the defense durable under real scrutiny rather than collapsing at the first hard question (lex-rcj6y). None of the three parts alone is decisive. A constructed narrative with no attributed source to lean on reads as a bare assertion. An attributed source pointed at no pre-built narrative has nothing to attribute. And sincere belief in a story that nobody actually built in advance amounts to ordinary error rather than a pretext. Diagnostic move: when a stated reason survives challenge suspiciously well, check for all three parts before concluding the justification is honest -- a narrative staged in advance, credibility borrowed from an attributed source, and a defender who has come to believe their own story."
-related: [lex-d7h2y, lex-k2kdc, lex-xj64p, lex-xrg6e]
+related: [lex-4fe32, lex-d7h2y, lex-k2kdc, lex-kvsdw, lex-mfpmr, lex-xj64p, lex-xrg6e]
 scaffolds-from: [lex-xrg6e, lex-q9asc, lex-rcj6y, lex-xj64p]
 evokes: [pretext, cover-story, motivated-cover-narrative, walton-style-defeasible-scheme, signaling-deception-family]
 decomposes-into:
@@ -30,5 +30,5 @@ status: active
 lineage:
   - source: practitioner
     text: pretextual-justification-composite-definition
-    citation: "This corpus's own editorial synthesis: a Walton-scheme-shaped composite naming the pattern where a constructed cover narrative, a borrowed attributed source, and the defender's own motivated belief in the narrative operate together as one defense. Not attributed to a single external author; each constituent atom carries its own independently-verified primary-source lineage (lex-xj64p from the Takkala-jataka, lex-q9asc and lex-rcj6y from their own respective sources)."
+    citation: "Editorial synthesis: a Walton-scheme-shaped composite naming the pattern where a constructed cover narrative, a borrowed attributed source, and the defender's own motivated belief in the narrative operate together as one defense. Not attributed to a single external author; each constituent atom carries its own independently-verified primary-source lineage (lex-xj64p from the Takkala-jataka, lex-q9asc and lex-rcj6y from their own respective sources)."
     quote: "Decomposes into source-attribution + motivated-reasoning + a cover-story-construction component. lex-xj64p (staging-a-cover-story-in-advance-to-conceal-planned-violence), already in the library and previously unlinked, supplies the cover-story-construction role directly."

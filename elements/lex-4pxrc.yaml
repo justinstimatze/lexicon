@@ -1,0 +1,24 @@
+id: lex-4pxrc
+name: sequence-each-step-so-a-later-step-can-repair-the-earlier-one
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when work must proceed under uncertainty about details that cannot be settled in advance, and the team is tempted to fix every detail on paper first. The book's model is a basket. A few strands go in and are flimsy, more are woven in, and strength arrives only when the whole is finished, so the thing is complete as a whole at every stage and merely stiffer each time. The rule underneath is an ordering of steps. Take an action only if some later action can put right whatever is imperfect about it now, and make each later layer more adaptable than the one it sits on, so that it can absorb the variation the earlier layers left. The authors contrast a master carpenter, who keeps working because no step is uncorrectable, with a novice, who stops to compute ahead because one early error would be permanent. Exact advance drawings are the novice's insurance, and their cost is that detail starts to control the whole: rooms get a slightly wrong shape and doors drift to suit a joint. To apply it, list the steps, mark the ones that cannot be undone, and push those as late as possible, leaving the loose material and the adjustable decisions for the end. It does not suit work whose early steps are irreversible by nature, such as a pour of structural concrete, a legal filing or a public launch."
+related: [lex-2zyhy, lex-7hawk, lex-brd74]
+evokes: [alexander-pattern-language-gradual-stiffening, weaving-a-basket, fat-over-lean, master-carpenter-versus-novice, rough-it-in-then-tighten, never-take-a-step-you-cannot-correct]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 208 'Gradual Stiffening.'"
+    quote: "'The carpenter never takes a step which he cannot correct later; so he can keep working, confidently, steadily.' ... 'each new material must be more adaptable, more flexible, more capable of coping with variation, than the last.' (Alexander et al., A Pattern Language, 1977, pattern 208)"
+canonical-instances:
+  - "The book's own case: a wall built from thin sheet skins nailed to columns and then filled with lightweight concrete, so the shell holds its shape loosely while openings and positions can still be moved, and the stiffest material goes in first and the most fluid last. The authors also cite igloo construction, African basket structures, Alberobello stone buildings and Elizabethan half-timber as the same sequence."
+  - "Oil painting follows the same ordering in its rule of fat over lean: each layer holds more oil, and so stays more flexible, than the layer under it, so the upper layers move with the lower ones without cracking."
+  - "Hypothetical: a team writing a long report agrees the argument in one page, then drafts every section loosely, then edits each pass for tighter language, so the numbers and citations that cannot change are checked last. The team that starts with final prose for chapter one is stuck rewriting it whenever the argument moves."
+  - "operationally distinct from lex-brd74 piecemeal-reform-targets-concrete-evils-not-utopian-blueprints: that atom chooses small targets over a grand design; this atom orders the steps within one build so that every step is correctable by those after it."
+critical-questions:
+  - "Which steps are truly irreversible? The pattern depends on identifying them, and a team that treats a hard commitment as soft will be caught by it later."
+  - "Does the sequence leave a usable intermediate state? A structure that is flimsy at every stage may fail in the middle if the loads arrive before the stiffening does."
+  - "Is the cost of stopping to plan really higher than the cost of loose work? For a simple, repeated job the exact drawing may be cheaper."
+severity-tier: info
+status: active

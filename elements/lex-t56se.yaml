@@ -1,0 +1,25 @@
+id: lex-t56se
+name: order-spaces-from-most-public-to-most-private-in-one-sequence
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when laying out anything with zones of different intimacy or exposure: a building, a user journey, a document, a data-access model, a relationship, an onboarding. Arrange the zones as a single sequence that starts at the entrance with the most public part and steps through progressively more private ones until the most private domain, so that a newcomer is never dropped into an intimate zone and a resident never has to cross a public one to reach privacy. Each step should mark its change of degree, with a threshold, a change of surface or a new permission, and the common areas that all paths use belong at the public end and near the activity, not off to one side. Intermediate functions go at the intermediate degrees: in the book, bathing rooms sit halfway between the common and the private rooms, and sitting places come at every degree of intimacy. The failure is a flat or inverted order, such as a bedroom opening off the front door or an admin console one click from the landing page, where strangers meet the most private material first and intimacy has no room to build. Check by walking the sequence from the entrance and noting where the degree of privacy jumps or reverses."
+related: [lex-24vtm, lex-fuhyb, lex-r65zh, lex-wdzzc, lex-z55gz]
+evokes: [alexander-pattern-language-intimacy-gradient, public-to-private-in-steps, front-room-parlor-and-back-bedroom, privilege-escalation-ladder, you-do-not-meet-a-stranger-in-the-bedroom]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 127 'Intimacy Gradient.'"
+    quote: "'Lay out the spaces of a building so that they create a sequence' ... 'then leads into the slightly more private areas, and finally to the most private domains.' (Alexander et al., A Pattern Language, 1977, pattern 127)"
+canonical-instances:
+  - "The book's own sequences: in a small shop, shop entrance, customer milling space, browsing area, sales counter, behind the counter, private place for workers; in a house, gate, outdoor porch, entrance, sitting wall, common space and kitchen, private garden, bed alcoves. A more formal house begins with a parlour or sitting room for guests."
+  - "Pattern 142, 'Sequence Of Sitting Spaces', grades seating along the same gradient: from a fully enclosed room for formal sitting, through partly enclosed bays open to a larger space, down to an unscreened corner for casual sitting."
+  - "Hypothetical: a clinic is laid out with waiting room, reception, consulting rooms and staff area in a line. A newly arrived patient's records are only ever opened in the consulting rooms and never at reception, so the most private information never passes through the public zone."
+  - "Hypothetical: a software product gives a visitor a public landing page, then a free account, then a team workspace, then billing and admin settings, each behind a clear permission step. Nobody reaches the billing page without having passed through the stages in which trust is built."
+  - "operationally distinct from lex-24vtm public-private-boundary-around-care-is-itself-a-political-choice: that atom is about where a society draws the public-private line; this atom is a design claim about ordering the zones on each side of it into a graded sequence."
+critical-questions:
+  - "Is one line the right shape? Real buildings and organisations have several entrances and branching routes, and a single gradient can hide that the same room is public to one party and private to another."
+  - "Whose intimacy is graded? A guest, a family member and a delivery driver sit at different positions, so decide which users the sequence is for."
+  - "Does the gradient hide anything it should not? Privacy that is only a layout fact can fail when the sequence is shortcut by a side door or a link."
+severity-tier: info
+status: active

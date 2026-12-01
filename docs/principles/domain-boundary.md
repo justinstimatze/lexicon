@@ -48,7 +48,7 @@ A candidate entry is in-domain if it satisfies **all three** tests:
 ## Negative characterization (what's out-of-domain, and where it lives)
 
 The following are out-of-domain, with pointers to where they belong
-in Justin's sibling-project ecosystem:
+in other tools:
 
 - **Reasoning-topology detectors over runtime conversation traces.**
   E.g., load-bearing-vibes, fluency-trap-firings, never-challenged-

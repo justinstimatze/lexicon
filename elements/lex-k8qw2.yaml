@@ -1,0 +1,24 @@
+id: lex-k8qw2
+name: organize-work-around-a-master-and-a-few-apprentices
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when designing how people learn a craft or profession, and when training is separated from real work in classrooms, courses or onboarding days. The claim is that people learn best by acting as apprentices and helping to do something interesting, so work and learning should go forward together and every piece of work should be treated as an opportunity for learning. The social form is a tradition of masters and apprentices, and it needs a physical or structural form to match: a cluster for each master, with a small number of apprentices (about half a dozen at most) whose workspace is closely connected to the communal work of the master, so that they can watch, take part and ask. The book gives the shape as laboratories under a professor with small rooms for graduate students opening off the lab. Check whether newcomers are close enough to a skilled practitioner's actual working to see decisions being made, and whether the ratio leaves the master time to be seen working, not only teaching. The pattern assumes the work is interesting and the master is actually practising; if the master only supervises, the apprentices see nothing to learn from."
+related: [lex-3c2tz, lex-8gx3v, lex-b2c6b, lex-b8unw, lex-rfudy, lex-tmmd7, lex-zksnd]
+evokes: [alexander-pattern-language-master-and-apprentices, learning-by-working-beside-the-master, studio-model, legitimate-peripheral-participation, the-lab-with-student-rooms-off-it, half-a-dozen-apprentices-not-more]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 83 'Master and Apprentices.'"
+    quote: "'Treat every piece of work as an opportunity for learning.' ... 'where communal work is centered on the master's efforts and where half a dozen apprentices—not more—have workspace closely connected to the communal work of the studio.' (Alexander et al., A Pattern Language, 1977, pattern 83)"
+canonical-instances:
+  - "The book's own example: the Molecular Biology building at the University of Oregon, where each floor is made of laboratories, each under a professor of biology, each with two or three small rooms opening directly off the lab for graduate students working under the professor's direction."
+  - "The book's claim of range: law, architecture, medicine, the building trades, social services and engineering could each set up their ways of learning, and the environments in which practitioners work, along the same lines."
+  - "Hypothetical: a hospital replaces a week of classroom induction for new nurses with placement beside one experienced nurse on a ward for the first three months, with the new nurse taking part in each decision and being asked to explain it afterwards. Errors that classroom training never surfaced come up in the first week."
+  - "operationally distinct from lex-b2c6b live-adaptive-coupling-is-untransmittable-only-sediment-crosses-between-minds: that atom says live expertise cannot be transmitted and only sediment crosses; this atom is a design claim that proximity to the master's real work is the best available way to approximate that coupling."
+critical-questions:
+  - "Does the claim rest on evidence or on a belief? The book states the premise that students learn best as apprentices without a controlled test, so look for the comparison in the field at hand."
+  - "Is half a dozen a hard limit? The number is a rule of thumb about how much of the master's attention one cluster can hold."
+  - "What does the apprentice learn about the parts of the work the master avoids? An apprenticeship transmits the master's habits and blind spots as well as their skill."
+severity-tier: info
+status: active

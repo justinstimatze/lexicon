@@ -4,12 +4,12 @@ type-in: situation
 type-out: warning
 _tier: atomic
 agent-instruction: "Watching someone else successfully clear an obstacle tells you the obstacle is clearable; it tells you nothing about whether you personally have what it took them to clear it, and a group that treats the first fact as proof of the second can be destroyed in a single moment together. In Radin's Winnebago Hare Cycle, a pack of pursuing heads chases Hare to a creek. He jumps it and clears it. The pursuers don't pause to consider whether they, being bodiless heads rather than a whole leaping animal, share whatever let Hare make that jump; they treat his success as a demonstrated instruction: 'Then the pursuers yelled, 'He has jumped across!' and the last one exclaimed, 'Jump across too!' So all tried. But they failed and fell into the creek and were drowned.' Every one of them made the same inference from the same single data point, and every one of them paid the same price for it, together, in the same instant. Diagnostic move: before following someone across a gap they just cleared, whether that gap is a physical risk, a financial bet, or a career move, ask what specifically let them clear it, and check whether you actually have that thing too, rather than treating their visible success as evidence that the attempt itself is what mattered."
-related: []
+related: [lex-bkk9e, lex-cpb5p, lex-cr5yr, lex-p5aju]
 evokes: [radin-winnebago-hare-cycle, hare-and-the-bodiless-heads, he-has-jumped-across, jump-across-too]
 lineage:
   - source: primary
     text: radin-the-pursuing-heads-imitate-hares-jump-and-drown
-    citation: "Paul Radin, The Trickster: A Study in American Indian Mythology (Philosophical Library, 1956), 'The Winnebago Hare Cycle,' episode 11. Verified verbatim against a direct pdftotext -layout extraction, real text layer, no OCR."
+    citation: "Paul Radin, The Trickster: A Study in American Indian Mythology (Philosophical Library, 1956), 'The Winnebago Hare Cycle,' episode 11."
     quote: "Hare kept running until he came to a creek over which he jumped. Then the pursuers yelled, 'He has jumped across!' and the last one exclaimed, 'Jump across too!' So all tried. But they failed and fell into the creek and were drowned."
 canonical-instances:
   - "A group of retail investors sees a well-known trader publicly post huge gains from a highly leveraged options bet and each independently puts a large share of their own savings into the identical trade, without checking whether they have anything like the trader's risk tolerance, timing, or capital cushion, and most of them are wiped out when the position moves against them."

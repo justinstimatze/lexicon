@@ -1,0 +1,24 @@
+id: lex-kexm8
+name: reinforce-the-edge-of-every-opening-where-stress-concentrates
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when a uniform surface, rulebook, schedule or process has a hole cut in it for a door, an exception, a carve-out or a special case, and everything near that hole must now carry what the missing part used to carry. Load that would have crossed the removed region flows around it and piles up at its rim, so failure starts there and spreads out into the otherwise sound material. The remedy is to thicken the rim with the same material and keep it continuous with the rest, not to bolt on a separate rigid frame. The book offers its own picture: a soap film bursts when pricked, and survives if a ring of string is set into the hole. Nature repeats the move around eyes and mouths. To use it, find every place where a regular system is broken by an opening, estimate what load is displaced onto its edge, and give that edge extra capacity, detail or attention. Rounded corners spread the load better than sharp ones. Look for it in policy text, where a poorly written exception draws most of the disputes, in code, where the guard around a special case collects most of the bugs, and in a plan, where the handoff at a cut-out is where work tears. It tells you where to spend care and says nothing about whether the rest of the surface is sound."
+related: [lex-8v6ea, lex-gq997]
+evokes: [alexander-pattern-language-frames-as-thickened-edges, stress-concentration, soap-film-with-a-string-ring, double-studs-around-a-window, the-comet-windows, a-hole-weakens-its-rim, exceptions-are-where-rules-break]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 225 'Frames as Thickened Edges.'"
+    quote: "'will tend to rupture at the holes, unless the edges of the holes are reinforced by thickening.' ... 'The increasing density of lines of force around the perimeter of the hole requires that additional material be generated there to prevent tearing.' (Alexander et al., A Pattern Language, 1977, pattern 225)"
+canonical-instances:
+  - "The book's own cases include double studs in stud framing, extra stone in a Gothic church, a mud hut, a basket hut, and the steel lips around portholes in ships and locomotive cabs. It builds its door and window frames as thickenings of the wall itself, poured continuous with it."
+  - "The de Havilland Comet airliners of the early 1950s suffered fatal in-flight break-ups. Investigators traced the fatigue cracks to the corner of a window cut-out in the cabin roof, and later jets have rounded window corners and reinforced skin around them."
+  - "Hypothetical: a refund policy has one carve-out for damaged goods. Nearly every dispute the support team handles turns on whether an item counts as damaged. Rewriting the carve-out with examples and a decision rule spends detail where the load collects."
+  - "operationally distinct from lex-gq997 reinforcement-can-weaken-a-structure-if-added-in-the-wrong-proportion: that atom warns that reinforcement can hurt if mis-sized; this atom says where the stress goes when a gap appears, and so where reinforcement belongs."
+critical-questions:
+  - "Is the opening necessary? Removing the exception removes the stress concentration entirely, which is cheaper than reinforcing its edge."
+  - "Is the reinforcement continuous with the surface? A stiff frame set into a flexible wall moves the stress to the joint between them. The book makes frames from the wall's own material for this reason."
+  - "How large is the displaced load? A small hole in a lightly loaded surface needs little, so estimate before thickening."
+severity-tier: info
+status: active

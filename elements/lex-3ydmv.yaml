@@ -29,8 +29,8 @@ lineage:
     text: fermi-1940s-pedagogical-tradition
     citation: "Enrico Fermi's pedagogical method, transmitted through generations of physics graduate students; canonized in collected 'Fermi problems' (e.g., the Chicago piano tuners question). The methodological commitment is: arrive at an order-of-magnitude answer fast, then decide whether precision is needed"
   - source: practitioner
-    text: physics-decomposition-pass
-    citation: "worked example assembling 2 of the 6 atoms newly promoted in this pass; uses parallel() composition operation as 3rd attestation, triggering parallel's promotion to first-class entry (lex-eg9zm)"
+    text: physics-decomposition
+    citation: "worked example assembling 2 of the 6 atoms; uses parallel() composition operation as 3rd attestation, triggering parallel's promotion to first-class entry (lex-eg9zm)"
 canonical-instances:
   - "How many piano tuners in Chicago? Decompose: (Chicago population ~3·10^6) × (households per person ~1/3) × (fraction with piano ~1/30) × (tunings per piano per year ~1) ÷ (tunings per tuner per year ~10^3) ≈ 100. Each factor estimable from common knowledge in parallel"
   - "performance estimation: how long will this query take? (rows scanned ~10^6) × (work per row ~10^-6 sec) ≈ 1 sec. Each factor independently estimable from schema and basic CPU intuition"

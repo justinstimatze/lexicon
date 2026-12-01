@@ -4,12 +4,12 @@ type-in: situation
 type-out: claim
 _tier: atomic
 agent-instruction: "Before optimizing toward any other goal, check whether the current course of action risks the actor's continued existence — no downstream strategy executes from a position that no longer exists. The Ferengi Rules of Acquisition state this as flatly as it can be stated: 'You can't make a deal if you're dead.' The claim isn't that survival matters more than profit in some values ranking; it's structural. Every other objective depends on survival to even become pursuable in the first place, which puts it outside the scale that ordinary tradeoffs get weighed on."
-related: []
-evokes: [ferengi, rules-of-acquisition, star-trek, lexicographic-preference, survival-precondition]
+related: [lex-7mr6w, lex-ecyu3, lex-vsede]
+evokes: [ferengi, rules-of-acquisition, star-trek, lexicographic-preference, you-cant-make-a-deal-if-youre-dead]
 lineage:
   - source: primary
     text: star-trek-ds9-rules-of-acquisition-125
-    citation: "Star Trek: Deep Space Nine, Rule of Acquisition #125, spoken dialogue from 'The Siege of AR-558' (season 7, episode 8, 1998). Verified against Memory Alpha's sourced compilation of on-screen Rules of Acquisition dialogue (a wiki page functioning as a transcript aggregator with per-rule episode citations, not quoted for its own editorial framing)."
+    citation: "Star Trek: Deep Space Nine, Rule of Acquisition #125, spoken dialogue from 'The Siege of AR-558' (season 7, episode 8, 1998). Rule text as compiled on Memory Alpha's Rules of Acquisition page."
     quote: "You can't make a deal if you're dead."
 canonical-instances:
   - "A startup burning its entire runway chasing an ambitious growth target, with no cash buffer against an unexpected setback, is optimizing a downstream goal while treating a structural precondition (staying solvent long enough to keep operating) as just another line item to trade off — exactly the substitution this rule warns against."

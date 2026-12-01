@@ -1,0 +1,23 @@
+id: lex-6dfy4
+name: locate-a-groups-common-area-tangent-to-its-daily-paths
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when giving a family, team, class or community a shared space, and when a shared space exists but is unused. The book states that no social group can survive without constant informal contact among its members, and the common area is where that contact happens, so its location is critical. Three properties are needed: it must lie at the centre of gravity of the spaces the group occupies, equally accessible to all; it must be on the way between the entrance and the private spaces, so that people always go past it; and it must contain what makes people stay, usually a place to eat and comfortable seating, with an outdoor part. The key geometry is tangency: if the common area is at the end of a corridor, people must make a deliberate effort to go there and will not use it spontaneously, and if the circulation path cuts too deeply through it, it is too exposed to settle in. When a path runs to one side of the area and is open to it, people pass constantly, can keep going, can stop to see what is going on or can come in and settle. Check by tracing the daily paths and noting whether they touch the common area without being forced through it."
+related: [lex-fx2dm, lex-kjpxh, lex-wdzzc, lex-zksnd]
+evokes: [alexander-pattern-language-common-areas-at-the-heart, the-department-hearth, staff-lounge-on-the-way-in, the-family-room-people-pass-through, kitchen-as-the-center-of-the-house]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 129 'Common Areas At The Heart.'"
+    quote: "'No social group\u2014whether a family, a work group, or a school group\u2014can survive without constant informal contact among its members.' ... 'a common path, which people use every day, runs tangent to the common areas and is open to them in passing' (Alexander et al., A Pattern Language, 1977, pattern 129)"
+canonical-instances:
+  - "The book's own case: the family room of a low-income Peruvian family's house, through which everyone passes on the way in and out, where they greet each other, exchange news and linger for a moment without having to sit; and a clinic in Modesto, California, where tangent paths were provided on all four sides of the common area. The authors report that some form of the pattern has appeared in every project they have worked on."
+  - "Hypothetical: a research lab puts its kitchen and sofas at the end of a long corridor, past the last office. Few people go, and the group's conversations happen by message; after the coffee machine moves next to the door everyone uses to reach their desks, people start stopping by without being asked to."
+  - "Hypothetical: a team's chat room is the page people must go through to reach the work tracker, so everyone has to scroll the whole conversation to get to their tasks. People start leaving the room muted; making the room a side panel visible from the tracker but not in its way restores casual replies."
+critical-questions:
+  - "Is the group one group? A building with several groups needs a common area for each, at its own centre of gravity."
+  - "Are there people who need to get by without engagement? Tangency lets them keep going, but check that the area is not so visible that passing feels like a performance."
+  - "What gives people a reason to stay? Without food, seats and light the area is passed but not used."
+severity-tier: info
+status: active

@@ -1,0 +1,23 @@
+id: lex-z55gz
+name: receive-arrivals-by-moving-toward-them-not-from-behind-a-desk
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this to the first contact a person has with any institution, service, clinic, office or help channel, where the arriving person is being processed rather than welcomed. The book's observation is that in most institutions the person arriving has to go toward the receptionist, who stays passive and offers nothing, and that first impressions are what count. To make a person feel at ease, do for them what you would do to welcome someone to your home: go toward them, greet them, offer a chair, food and drink. To do this the receptionist must initiate the action, which means the reception desk must not be a barrier between the receptionist and the arriving person, so the desk is placed to one side at an angle and a series of welcoming things, such as soft chairs, a fireplace and coffee, are placed immediately inside the entrance. The failure is the desk and equipment that together create an institutional atmosphere at odds with welcome. Check what the arriving person has to do before anyone acknowledges them, and who has to move first."
+related: [lex-445hv, lex-t56se]
+evokes: [alexander-pattern-language-reception-welcomes-you, processed-like-a-package, the-hotel-clerk-who-comes-round-the-desk, greeter-at-the-door, host-not-gatekeeper]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 149 'Reception Welcomes You.'"
+    quote: "'In most institutions the person arriving has to go toward the receptionist; the receptionist remains passive and offers nothing.' ... 'To be welcoming the receptionist must initiate the action' (Alexander et al., A Pattern Language, 1977, pattern 149)"
+canonical-instances:
+  - "The book's own case: a small London hotel, entered through an unassuming house-like door and two or three rooms to a central room with two old writing desks, where the receptionist comes forward from an inner office to greet the arriving guest; the pattern was originally proposed for community mental-health clinics."
+  - "Hypothetical: a clinic's front desk has a glass screen and a clipboard, and arriving patients stand until addressed. After the screen is replaced by a low desk set to one side and a staff member who stands to greet each person and walks them to a seat, new patients report feeling expected."
+  - "Hypothetical: a support chat opens with a form that must be filled before any human appears. Replacing the form with a message from a named person who asks what the visitor is trying to do makes the first contact a greeting instead of a screening."
+critical-questions:
+  - "Does the welcome serve the person or the institution? A greeter who exists to collect data at the door repeats the barrier."
+  - "What about the many arrivals at once? A greeter who walks toward each person needs a way to cope with a rush, such as a second person or a queue marker."
+  - "Does the greeter have the authority to do anything? A warm welcome that leads nowhere is a worse first impression than a plain one."
+severity-tier: info
+status: active

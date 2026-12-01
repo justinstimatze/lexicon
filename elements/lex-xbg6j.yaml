@@ -1,0 +1,25 @@
+id: lex-xbg6j
+name: spend-each-new-intervention-on-the-worst-part-not-the-best
+type-in: situation
+type-out: claim
+_tier: atomic
+agent-instruction: "Apply this when choosing where to put the next building, feature, hire, refactor or investment inside something that has healthy parts and neglected parts, and when a system is polarising into a thriving core and a decaying remainder. The default is to place the new thing in the best spot, which is the opposite of what keeps the whole healthy. Two effects follow from the default. The best part accumulates every new act, while the neglected remainder, which nobody chooses, drifts further down; and each act placed on healthy ground destroys slow-growing details (the authors list crocuses, a sunny pile of stones and a favourite path) that take years to regrow. The rule is to treat every new act as a chance to mend one of the worst places, and to discipline yourself to leave the already healthy places alone so that the energy goes where it is needed. It takes will power, because the best site always looks like the obvious choice. Check by listing the parts of the system in order of health and noting where the last several interventions went. The pattern is limited to cases where the spent effort can raise a weak part and where the healthy part's value is built slowly and is not easily rebuilt."
+related: [lex-agxhu, lex-k5fav, lex-t4tqs]
+evokes: [alexander-pattern-language-site-repair, mend-a-rent-in-the-existing-cloth, build-on-the-worst-corner, rich-get-richer-concentration-of-effort, the-sunny-pile-of-stones-where-lizards-sun-themselves, do-not-waste-the-best-spot]
+lineage:
+  - source: primary
+    text: alexander-ishikawa-silverstein-1977-a-pattern-language
+    citation: "Christopher Alexander, Sara Ishikawa & Murray Silverstein, *A Pattern Language* (Oxford University Press, 1977), pattern 104 'Site Repair.'"
+    quote: "'Buildings must always be built on those parts of the land which are in the worst condition, not the best.' ... 'treat every new act of building as an opportunity to mend some rent in the existing cloth' (Alexander et al., A Pattern Language, 1977, pattern 104)"
+canonical-instances:
+  - "The book's own argument: a builder on a small town lot puts the house in the sunniest corner and on a hundred acres puts the buildings on the most pleasant hillside, so the three-quarters of the land that is not quite so nice is neglected and gradually gets less healthy, while the details that made the best part good are wiped out by construction."
+  - "The book's own anecdote, a news item it reproduces: two thirteen-year-old boys, angry that suburban homes were going up on their favourite rabbit-hunting preserve, were arrested after running a bulldozer through one nearly finished house."
+  - "Hypothetical: a software team always adds new features to its well-tested core module because it is pleasant to work in. The legacy billing code that nobody likes gets worse each quarter. A rule that each new feature must also remove or repair one piece of the worst module keeps the quality of the whole from splitting."
+  - "Hypothetical: a city council plants new trees only in the leafiest, wealthiest district, where residents lobby for them. A rule to plant first in the hottest, barest streets spends the same budget where the shade is missing."
+  - "operationally distinct from lex-k5fav an-efficiently-repaired-breach-forfeits-the-change-it-briefly-made-possible: that atom concerns when quick repair of a breach costs the opportunity it opened; this atom is a placement rule saying which part of a system new effort should go to."
+critical-questions:
+  - "Is the worst part worth repairing? Spending on a hopeless part can waste effort that a stronger part would use well, so judge whether the weak part can be raised at all."
+  - "Does the site have the same value everywhere? A region may be poor because it is unsuited to the new use, so the worst spot can be the wrong spot."
+  - "How is health measured? Without a fair listing of the parts, the rule favours whichever part is most visibly bad."
+severity-tier: info
+status: active
