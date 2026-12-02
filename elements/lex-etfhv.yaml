@@ -4,6 +4,7 @@ type-in: situation
 type-out: structure
 _tier: atomic
 part-count: none
+detached: "Operations can be kept outside a class hierarchy and dispatch on two types. The hierarchy's classes remain unchanged, and a new operation is a new unit that does not alter them."
 agent-instruction: "When operation extension feels blocked by class hierarchy, surface double-dispatch / visitor pattern — operations live outside the class hierarchy and dispatch on two types; class structure stays stable, new operations don't require its modification."
 related: [lex-9akfh, lex-9nj6a, lex-z8m97, lex-dwycr, lex-p25q4]
 scaffolds-from: [lex-9akfh, lex-9nj6a, lex-dwycr]

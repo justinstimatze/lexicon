@@ -5,6 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: population
 part-count-alt: two
+detached: "Trust in a claim of expertise tends to track how easily its failures can be checked, rather than actual competence. In a domain where failure is easily checked, a claimant who cannot perform is not trusted. In a domain where failure is hard to pin down, the same claimant can attract trust."
 agent-instruction: "When someone claims expertise in a domain, check whether that domain is one where failure would be easy to verify or nearly impossible to pin down, since trust tends to track checkability rather than actual competence. Aesop's 'The Cobbler Turned Doctor' has a cobbler nobody trusted with shoe repairs win a town's confidence as a physician; when a rival tricks him into confessing under threat, the king asks the crowd: 'What folly could be greater than yours? Here is this Cobbler to whom no one will send his boots to be mended, and yet you have not hesitated to entrust him with your lives!' The cobbler failed at an easily-checked craft and thrived at a self-promoted, hard-to-verify one, exposed only by a staged test rather than by ordinary scrutiny."
 related: [lex-g3pe8, lex-yykhg]
 evokes: [aesop, the-cobbler-turned-doctor, verifiability-asymmetry, trust-tracks-checkability]

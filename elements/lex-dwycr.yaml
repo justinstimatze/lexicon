@@ -4,6 +4,7 @@ type-in: situation
 type-out: process
 _tier: atomic
 part-count: none
+detached: "A stable interface can hide a family of algorithms, with one selected at runtime. The selection can move with input shape. This runtime selection is distinct from branching or generics."
 agent-instruction: "When picking between algorithm variants at design time, surface that runtime algorithm-selection behind a stable interface (Strategy pattern) lets the choice move with input shape — name it as a candidate distinct from branching or generics."
 related: [lex-27qw7, lex-9akfh, lex-9nj6a, lex-etfhv, lex-ew7zx, lex-gbmev, lex-mjzmz, lex-p25q4, lex-z8m97]
 scaffolds-from: [lex-9akfh, lex-9nj6a]

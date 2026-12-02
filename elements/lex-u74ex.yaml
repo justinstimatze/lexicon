@@ -4,6 +4,7 @@ type-in: claim
 type-out: frame
 _tier: atomic
 part-count: none
+detached: "Attention falling on one feature leaves the rest excluded from the spotlight. The choice of where attention points comes before the analysis, and analyses follow from that choice."
 agent-instruction: "When attention falls on one feature, ask what's being excluded from the spotlight. The choice of WHERE to point attention is upstream of the analysis; analyses are downstream of spotlight choice. Surface the spotlight before debating its outputs."
 related: [lex-wtkuz, lex-e2tnt, lex-bd324, lex-xhvgy, lex-j929z, lex-n6t4u, lex-5mv6r, lex-3mgdz, lex-ucw53, lex-d7h2y, lex-8vcfb, lex-k6wka]
 scaffolds-from: [lex-e2tnt, lex-n6t4u]

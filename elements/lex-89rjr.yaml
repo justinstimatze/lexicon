@@ -4,6 +4,7 @@ type-in: question
 type-out: state
 _tier: atomic
 part-count: one
+detached: "Before work with unclear success conditions begins, the finished state is fixed in a concrete form: a typed signature and one expected example. Later choices are tested against this fixed point. Without it, the scope shifts without anyone noticing."
 agent-instruction: "When starting work with fuzzy success criteria, pre-commit to the exact done-state: typed signature plus one expected example. Anchoring the goal early lets all subsequent decisions be tested against the anchor; without it, scope slides invisibly."
 related: [lex-2m6jq, lex-5qv7q, lex-6tvr6, lex-73wdz, lex-betym, lex-bpr6b, lex-bra5e, lex-c9xba, lex-cdp4a, lex-druv9, lex-dvydj, lex-ewafs, lex-ftke9, lex-gx8m2, lex-jy4aq, lex-kdj8h, lex-kh8gf, lex-m43kg, lex-nadsx, lex-p77e7, lex-th6tr, lex-ts4qp, lex-v7ceq, lex-w5qfe, lex-y5jm9, lex-y9q22, lex-ykb5a, lex-zpfv9]
 scaffolds-from: [lex-bra5e]

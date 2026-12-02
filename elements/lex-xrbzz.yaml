@@ -4,6 +4,7 @@ type-in: state
 type-out: state
 _tier: atomic
 part-count: none
+detached: "When a domain has stalled, the fit between architecture and the problem's symmetry matters. An architecture matched to that symmetry, such as convolutional networks on images or transformers on sequences, collapses the search. A mismatched architecture spends compute hunting where the answer is absent."
 agent-instruction: "When a domain has stalled, check whether the architecture matches the problem's symmetry. AlexNet on images, transformer on sequences: the right architectural prior collapses the search. The wrong one wastes compute hunting where the answer isn't."
 related: [lex-vtytt, lex-n7dqw, lex-p34bd, lex-4dsbe, lex-kny9v, lex-ymckb, lex-et8q2, lex-svcmp, lex-v6nqz, lex-jkpj6, lex-38ygs, lex-xqamc, lex-zpfv9, lex-kh8gf, lex-b97zn, lex-peqcm, lex-f6g8c, lex-58ynk, lex-94nsz, lex-9zjpf, lex-raydk, lex-d234k, lex-b6gyc, lex-2apyb, lex-697ka, lex-kj6tj, lex-egkjk, lex-5tpy8, lex-cgbrt, lex-afzzp, lex-ktpxs, lex-m8j35, lex-tqd9x, lex-7xz6k, lex-f2ktw, lex-2kbpp, lex-x3hgq, lex-ezcv6, lex-kjb2b, lex-5bufp, lex-tsc9a]
 evokes: [the-right-shape-of-network-finally-fits, fifty-years-then-one-paper, evoformer-respects-the-protein, the-MSA-is-the-prior, equivariance-as-architectural-gift, inductive-bias-as-domain-knowledge, the-problem-was-the-architecture-not-the-data]

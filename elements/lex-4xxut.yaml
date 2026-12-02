@@ -4,6 +4,7 @@ type-in: situation
 type-out: claim
 _tier: atomic
 part-count: one
+detached: "An expert examining only present physical evidence can reconstruct a specific, unobserved causal history behind a defect. The inference picks out the exact originating event from the traces it left, not a generic cause."
 agent-instruction: 'An expert examining only present physical evidence can reconstruct a specific, unobserved causal history that explains a defect — not guessing at the defect generically, but inferring the exact originating event from the traces it left behind. In the Jataka''s tale of Supparaka, the blind valuer feels a disqualified elephant and reconstructs precisely how it came to be deformed: "This elephant is not fit to be the elephant of state. This has the qualities of an elephant that is deformed behind. When his dam brought him forth, she could not take him on her shoulder; so she let him fall on the ground, and thus he became deformed in his hind feet."'
 related: [lex-5hss9, lex-h5jyn]
 evokes: [jataka, ekadasanipata, supparaka-jataka, abductive-reasoning, reading-the-past-from-what-it-left-behind]

@@ -4,6 +4,7 @@ type-in: structure
 type-out: claim
 _tier: atomic
 part-count: none
+detached: "A production batch changes a product's state. A transport batch changes its location, moving it to the next person or process step. A large production batch can coexist with a small transport batch. Shrinking transport batches usually speeds overlap and feedback more than shrinking production batches."
 agent-instruction: "When deciding where to cut batch size, separate the batch that changes the product's state (a production run, a test suite) from the batch that changes its location — moves it to the next person or process step. A large production batch can coexist with a small transport batch; since transport batches drive overlap and feedback speed, shrinking them usually pays off faster than touching the production batch at all."
 related: [lex-tt6y5, lex-v3vk3]
 evokes: ["the-packet-switching-analogy", "run-1000-tests-report-each-as-it-finishes", "two-separate-optimum-batch-sizes"]

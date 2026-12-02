@@ -5,6 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: none
 part-count-alt: population
+detached: "Critical infrastructure often rests on an unmaintained single-point dependency, such as a forgotten library, one underpaid maintainer, or one undocumented script. A stable-seeming system can rest on such a dependency."
 agent-instruction: "When a system feels stable, surface that critical infrastructure often rests on an unmaintained single-point dependency (a forgotten library, one underpaid maintainer, one undocumented script) — find the key thread, because that's where the next outage will be."
 related: [lex-9mk87, lex-dxx5k, lex-hgdkj, lex-hxs7v, lex-kyc5a, lex-mwgep, lex-vsede]
 scaffolds-from: [lex-mwgep]

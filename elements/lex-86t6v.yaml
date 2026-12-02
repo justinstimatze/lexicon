@@ -5,6 +5,7 @@ type-out: process
 _tier: atomic
 part-count: population
 part-count-alt: none
+detached: "A drifted queue or schedule brought back only to the edge of its bounds is one bad step from drifting out again. Restored to the center, it has margin against the next random excursion."
 agent-instruction: "When you intervene to fix a queue or schedule that's drifted, don't just nudge it back inside its acceptable range — restore it all the way to the center of the range. A random process that's merely brought back to the edge of bounds is one bad step away from drifting out again; resetting to center buys real margin against the next random excursion, not a token correction."
 related: [lex-6bfrf, lex-hsbem]
 evokes: ["the-bus-bunching-problem", "replenish-by-five-not-by-one", "a-fast-bus-desynchronizes-the-system"]

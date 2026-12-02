@@ -4,6 +4,7 @@ type-in: state
 type-out: state
 _tier: atomic
 part-count: none
+detached: "Closed-loop active alignment corrects imprecise parts through feedback, so the loop supplies the precision that manufacturing did not. Feedback-corrected imprecise parts can outperform precise ones. Intelligence moves from the part to the loop, and material precision is traded for control-loop sophistication."
 agent-instruction: "When manufacturing precision is unaffordable, closed-loop active alignment substitutes — feedback-corrected imprecise parts can outperform precise ones (JWST mirror segments, adaptive optics). The intelligence moves from the part to the loop. Trade material precision for control loop sophistication."
 related: [lex-spk4s, lex-spm8x, lex-vtytt, lex-n7dqw, lex-26v8g, lex-xr5f5, lex-9we2s, lex-g9b38, lex-3hw32, lex-jxaht, lex-f2rjs, lex-8pv2b]
 scaffolds-from: [lex-spm8x, lex-spk4s]

@@ -5,6 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: population
 part-count-alt: two
+detached: "Every observable behavior becomes a de facto contract once people depend on it. A change that leaves the stated spec untouched often breaks dependents who took the observable behavior as the spec."
 agent-instruction: "When a behavior is observable and people start depending on it, surface Hyrum's law — every observable behavior becomes a de-facto contract; planned-changes that 'don't affect the spec' often break dependents who took the observable as the spec."
 related: [lex-u5869, lex-22etp, lex-xr5f5, lex-krmj3, lex-qjsgk, lex-xwbjd]
 scaffolds-from: [lex-u5869, lex-22etp]

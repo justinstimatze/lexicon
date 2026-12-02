@@ -4,6 +4,7 @@ type-in: claim
 type-out: claim
 _tier: atomic
 part-count: none
+detached: "A method does not transfer alone. It transfers together with its set of assumptions about the source domain. Whether those assumptions hold in the new domain decides the import."
 agent-instruction: "When importing a method from another domain, check the transferability conditions: which assumptions of the source domain hold here? Methods don't transfer; methods-plus-their-assumption-set transfer. The assumption-set is what makes or breaks the import."
 related: [lex-5k6dy, lex-8n237, lex-cpjma, lex-dm5te, lex-e6mj8, lex-j5kxw, lex-jy4aq, lex-kh9cr, lex-sjsxx, lex-xgt9j]
 evokes: [moon-ghetto-failure, what-worked-for-X-may-not-work-for-Y, domain-transfer-failure, success-conditions-must-transfer-too, method-as-conditional-on-context, naive-method-borrowing]

@@ -5,6 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: two
 part-count-alt: group
+detached: "A guarantor whose risk moves together with the principal debtor's adds no real security. Adding a second party with the same unreliability leaves the first party's risk uncured."
 agent-instruction: "When evaluating a proposed guarantor or co-signer, check whether their own risk profile is genuinely independent of the principal debtor's, since a guarantor whose risk moves together with the debtor's adds nothing to the arrangement's real security. Aesop's 'The Sheep, the Wolf, and the Stag' has a stag ask a sheep to lend a wolf some corn, offering to stand as guarantor; the sheep declines, naming exactly why the guarantee is worthless: 'The Wolf is in the habit of seizing what he wants and running off with it without paying, and you, too, can run much faster than I. So how shall I be able to come up with either of you when the debt falls due?' Both the wolf and the stag share the same underlying unreliability — speed and unaccountability — so stacking a second unreliable party does nothing to cure the first one's risk."
 related: [lex-9qrb9, lex-mns2n]
 evokes: [aesop, the-sheep-the-wolf-and-the-stag, correlated-guarantor-risk, worthless-co-signer]

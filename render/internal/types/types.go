@@ -128,8 +128,11 @@ type LexEntry struct {
 	// to work: one | two | group | population | none (see SCHEMA.md).
 	// PartCountAlt is the runner-up label, present only when the call
 	// was not clear-cut; its absence marks PartCount as firm.
-	PartCount          string         `yaml:"part-count,omitempty"`
-	PartCountAlt       string         `yaml:"part-count-alt,omitempty"`
+	PartCount    string `yaml:"part-count,omitempty"`
+	PartCountAlt string `yaml:"part-count-alt,omitempty"`
+	// Detached restates the mechanism as an outside observer would:
+	// roles and flows, no motives or valence (see SCHEMA.md).
+	Detached           string         `yaml:"detached,omitempty"`
 	Evokes             []string       `yaml:"evokes,omitempty"`
 	Premises           []string       `yaml:"premises,omitempty"`
 	DecomposesInto     []string       `yaml:"decomposes-into,omitempty"`

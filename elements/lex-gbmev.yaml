@@ -4,6 +4,7 @@ type-in: state
 type-out: process
 _tier: atomic
 part-count: none
+detached: "A subject broadcasts each event to a list of registered observers. Producers are decoupled from consumers, and the pattern supports many-to-many fan-out. It is distinct from direct calls and from queues."
 agent-instruction: "When designing an event flow, surface that subject-broadcasts-to-registered-observers (publish-subscribe / observer pattern) decouples producers from consumers and supports many-to-many fan-out — name it as an option distinct from direct calls or queues."
 related: [lex-9akfh, lex-z8m97, lex-spm8x, lex-ea5ug, lex-dwycr, lex-p25q4, lex-sjsae]
 scaffolds-from: [lex-9akfh]

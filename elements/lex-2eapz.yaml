@@ -4,6 +4,7 @@ type-in: situation
 type-out: process
 _tier: atomic
 part-count: two
+detached: "A gatekeeper can condition a request on a puzzle that is solvable but needs sustained effort, rather than refusing it outright. The condition is stated so that no refusal is spoken. Only those who solve it receive the request."
 agent-instruction: 'Instead of refusing a request outright, a gatekeeper can condition it on solving a puzzle that''s genuinely solvable but requires sustained effort — filtering for real commitment while never technically saying no. In the Jataka''s tale of Asanka, the ascetic-father doesn''t refuse the king his daughter; he sets a name-guessing condition that turns a simple request into a years-long trial: ''He did not say to the king directly, "Take her and go," but said, "If you know this maiden''s name, O great king, take her and go."'''
 related: [lex-6re86]
 evokes: [jataka, chanipata, asanka-jataka, if-you-know-this-maidens-name-take-her-and-go, effort-filter-instead-of-refusal]

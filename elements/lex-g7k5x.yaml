@@ -5,6 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: none
 part-count-alt: population
+detached: "A work-in-process constraint set near twice the natural average WIP level typically yields most of the cycle-time benefit at a tiny underutilization cost. A hard cap of this kind occasionally blocks or delays incoming demand."
 agent-instruction: "When capping work-in-process, start light — a constraint around twice the natural average WIP level typically buys most of the cycle-time benefit for a tiny underutilization cost. Don't assume a WIP cap has to be tight to be worthwhile, and don't skip capping WIP at all just because a hard cap means occasionally blocking or delaying incoming demand."
 related: [lex-hb8rs, lex-xw7sk]
 evokes: ["M-M-1-k-queueing-system", "the-28-percent-for-1-percent-trade", "kanban's-own-quiet-asymmetry"]

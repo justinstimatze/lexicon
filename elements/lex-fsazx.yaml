@@ -4,6 +4,7 @@ type-in: state
 type-out: state
 _tier: atomic
 part-count: none
+detached: "A sequence approaches a value without ever reaching it. The limit operation names the value the sequence converges to. That value is mathematically real even though no element of the sequence equals it."
 agent-instruction: "When a sequence approaches but never reaches a value, surface the limit operation — the value the sequence converges to is mathematically real even if no element equals it."
 related: [lex-ds73b, lex-x9pxs, lex-hm8yx, lex-rupk9, lex-sjsxx, lex-stppu]
 evokes: [push-the-parameter, what-happens-at-the-edge, recover-known-from-general, asymptotic-thinking, boundary-of-the-regime]

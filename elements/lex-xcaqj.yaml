@@ -5,6 +5,7 @@ type-out: process
 _tier: atomic
 part-count: one
 part-count-alt: none
+detached: "A specific problem can be solved by first solving its general case, which may be easier because specifics do not fix variables early. The solution is then specialized to the case at hand. The general view shows which features are incidental and which are essential."
 agent-instruction: "When solving a specific problem, generalize first then instantiate. Solve the general case (which may be easier without specifics fixing variables incorrectly), then specialize to the case at hand. The general view reveals what's incidental versus essential."
 related: [lex-4yhqs, lex-chp44, lex-gx8m2, lex-kkr43, lex-xfda8, lex-eehjz, lex-4ww6k, lex-ndwng, lex-u7tb6, lex-t9xgv]
 scaffolds-from: [lex-u7tb6]

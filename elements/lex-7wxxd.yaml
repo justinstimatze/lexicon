@@ -5,6 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: none
 part-count-alt: population
+detached: "For a quantity with multiplicative dynamics, the arithmetic mean is not the operation that gives an exact result. An exponentially weighted, geometric mean is the operation that does. When growth compounds, weighting by exponent is the operation that matches the dynamics, not a smoothing device."
 agent-instruction: "When averaging a quantity with multiplicative dynamics, surface that exponentially-weighted (geometric) mean yields the exactness simple arithmetic mean loses — when growth rates compound, weighting by exponent is not a smoothing trick, it's the right operation."
 related: [lex-rupk9, lex-axa6h, lex-sjsxx, lex-spm8x, lex-kxbm2, lex-2zyhy, lex-3u5vn]
 scaffolds-from: [lex-2zyhy, lex-kxbm2]

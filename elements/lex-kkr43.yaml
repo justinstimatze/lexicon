@@ -4,6 +4,7 @@ type-in: question
 type-out: question
 _tier: atomic
 part-count: none
+detached: "Dropping a constraint from a hard problem can yield a solvable easier problem. The simplified solution illuminates the harder one. It constrains the form the full solution can take, and adding constraints back iteratively refines it."
 agent-instruction: "When stuck, remove constraints. Solving an easier problem (one where some constraint is dropped) often illuminates the harder one. The simplified solution constrains what the full solution must look like; iterate by adding constraints back."
 related: [lex-4yhqs, lex-b4vxq, lex-h959m, lex-hfqw7, lex-juc5s, lex-m43kg, lex-t9xgv, lex-x9pxs, lex-xcaqj, lex-y6pqz]
 evokes: [drop-the-hard-part, toy-version-first, mvp-then-scale, relax-then-strengthen]

@@ -4,6 +4,7 @@ type-in: situation
 type-out: process
 _tier: atomic
 part-count: two
+detached: "A shared resource can be narrowed step by step to a single exclusive recipient. Each narrowing is framed as generosity relative to the step before it. No step argues for exclusivity directly, and the final result is reached one locally reasonable step at a time."
 agent-instruction: "A shared-by-default resource can be narrowed all the way down to a single exclusive recipient without anyone ever having to argue for exclusivity directly, if each successive narrowing is framed as generosity relative to the step just before it. In the Jataka's tale of Illisa's wife, once the miser admits his craving for a cake, she proposes cooking for the whole town, then just their street, then just the household, then just the children, then just the two of them, then just him alone — and at every step, an objection reframes the smaller offer as still magnanimous compared to what came right before it. The final outcome, one man's private cake, is never argued for on its own merits; it's reached one small, locally-reasonable step at a time."
 related: [lex-62r68]
 evokes: [jataka, ekanipata, illisa-jataka, incremental-reframing-narrows-a-shared-good-to-one, each-step-justified-only-against-the-last]

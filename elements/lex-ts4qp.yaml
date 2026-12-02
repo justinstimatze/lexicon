@@ -4,6 +4,7 @@ type-in: question
 type-out: process
 _tier: atomic
 part-count: none
+detached: "A concept can be defined by recursive bisection. Each step splits a part into two, and splitting continues until the target is uniquely identified by its place in the tree. The same procedure can organize taxonomies."
 agent-instruction: "When defining a complex concept, surface diairesis (Platonic recursive bisection) — split into parts, then split a part, until the target is uniquely identified by its place in the tree; useful for taxonomy, not only definition."
 related: [lex-89rjr, lex-a5dmb, lex-cwye8, lex-da3g3, lex-qfwuf, lex-rfxtb, lex-spk4s, lex-zu836]
 evokes: [walk-down-the-binary-tree-to-the-definition, recursive-class-bisection, every-step-is-a-this-or-not-this, the-angler-method, define-by-narrowing]

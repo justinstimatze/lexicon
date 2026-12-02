@@ -4,6 +4,7 @@ type-in: situation
 type-out: claim
 _tier: atomic
 part-count: none
+detached: "An ordered sequence of states can be ordered by each state exhausting itself into its successor, not by arbitrary convention. A state's own limit generates the next state. Each transition is supported by a stated reason rather than a bare assertion."
 agent-instruction: "When a sequence of states runs in a fixed, specific order, check whether that order comes from an arbitrary convention or from each state logically exhausting itself into its successor. The I Ching's 'Orderly Sequence of the Hexagrams' argues the second kind of order for its entire 64-hexagram sequence, stating the same underlying pattern dozens of times with different specific cases: 'Things cannot for ever be shut up, and hence Phî is followed by Thung Zăn'; 'Things cannot for ever be in a state of extraordinary (progress); and hence Tâ Kwo is followed by Khân.' Each transition comes with a stated reason, working through an actual argument rather than a bare assertion — the text's claim is that a state's own limits are what generate its specific successor, a much stronger structural commitment than saying only that things change."
 related: [lex-f3eup, lex-p3tj3]
 evokes: [i-ching, ten-wings, xu-gua, orderly-sequence, self-exhausting-states]

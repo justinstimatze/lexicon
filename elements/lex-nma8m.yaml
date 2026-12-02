@@ -5,6 +5,7 @@ type-out: process
 _tier: atomic
 part-count: none
 part-count-alt: group
+detached: "Slack can be held as capacity margin at every organizational level instead of one reserve at the top. Small problems are absorbed immediately by the people closest to them. Larger problems escalate to bigger reserves at higher levels. The arrangement trades some pure efficiency for response speed matched to each level."
 agent-instruction: "Don't consolidate all your slack into one big reserve controlled from the top. Split it — hold some capacity margin at every level of the organization, so small problems get absorbed instantly by the people closest to them, while genuinely larger problems still escalate to bigger reserves at higher levels. You give up some pure efficiency for a system that responds at the speed each level's own problems actually demand."
 related: [lex-3c3tg]
 evokes: ["the-memory-hierarchy-analogy", "cache-DRAM-and-disk", "one-third-to-one-half-held-back"]

@@ -4,6 +4,7 @@ type-in: claim
 type-out: claim
 _tier: atomic
 part-count: none
+detached: "A prediction from cause to effect rests on a causal generalization. The generalization may fail to hold, or this case may fall outside it. Both points can defeat the prediction."
 agent-instruction: "When predicting an effect from a cause, name the causal generalization you're invoking and check whether it actually applies to this case. Forward causal inference is defeasible at both joints: the generalization may not hold, or this case may not be a generalization-fit."
 related: [lex-af9ax, lex-kebfa, lex-th68b, lex-hesjt, lex-8j5ms, lex-9exaw, lex-xhwqt, lex-utn22, lex-aut4h, lex-zd7vh, lex-kh9cr, lex-hhx7u, lex-rnwph, lex-38ygs, lex-7t3wr, lex-tpv83, lex-chtk9, lex-9uac6, lex-xqamc, lex-33p2a, lex-zfgj2, lex-ht9ud]
 scaffolds-from: [lex-af9ax, lex-th68b, lex-hesjt, lex-ht9ud]

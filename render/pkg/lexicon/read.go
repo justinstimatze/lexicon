@@ -79,6 +79,7 @@ type Pattern struct {
 	FrameHandle       string
 	Gloss             string
 	AgentInstruction  string
+	Detached          string
 	TypeIn            string
 	TypeOut           string
 	CriticalQuestions []string
@@ -193,6 +194,7 @@ func (corp *Corpus) Score(ctx context.Context, contextStr string, opts ReadOptio
 			LexicalMatch:     lexMatch[e.ID],
 			Gloss:            gloss(e),
 			AgentInstruction: e.AgentInstruction,
+			Detached:         e.Detached,
 			TypeIn:           e.TypeIn,
 			TypeOut:          e.TypeOut,
 		}

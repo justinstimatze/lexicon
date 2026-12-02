@@ -5,6 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: one
 part-count-alt: two
+detached: "A diagnostic check can destroy the thing it measures when the method of measurement damages the object. A procedure that consumes the object it examines destroys that object. The flaw lies in the procedure, not in the effort or the intent to avoid waste."
 agent-instruction: "A well-intentioned check meant to guide careful resource use can itself be the destructive act, when the method of measurement damages the thing being measured. In the Jataka's tale of the gardener's monkeys, a troop left to water young trees is told by their king to first pull up each sapling and inspect its root size, so as not to waste water on trees that don't need it. Every tree dies from the inspection itself — killed by exactly the diligence meant to conserve resources for them. The flaw is never in the monkeys' effort or their intent to avoid waste; it's in a diagnostic procedure that consumes the object it was supposed to protect."
 related: []
 evokes: [jataka, ekanipata, aramadusaka-jataka, destructive-diagnostic-step, measurement-consumes-what-it-measures]

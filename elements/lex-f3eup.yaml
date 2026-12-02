@@ -4,6 +4,7 @@ type-in: situation
 type-out: claim
 _tier: atomic
 part-count: none
+detached: "In a staged sequence, the opening step is harder to judge than the closing step. The opening move anticipates a sequence that has not yet unfolded, while the closing move is read against a completed sequence. The asymmetry comes from position, independent of the mover's competence."
 agent-instruction: "In any staged sequence, expect the opening move to be genuinely harder to evaluate than the closing one, as a structural fact about position rather than a matter of skill. The I Ching's Great Appendix states the asymmetry directly, using the first and last lines of a hexagram as the model case: 'There is difficulty in knowing (the significance of) the first line, while to know that of the topmost line is easy;--they form the beginning and the end (of the diagram).' The reason follows from position alone: an opening move has to anticipate a whole sequence that hasn't unfolded yet, while a closing move only has to be read against a sequence that's already complete and available for reference. Expect judgment of first moves to carry a residual uncertainty that final moves don't, independent of the mover's competence."
 related: [lex-3fzvf, lex-6tf9m]
 evokes: [i-ching, yi-jing, legge, ten-wings, xi-ci, great-appendix, first-move-uncertainty]

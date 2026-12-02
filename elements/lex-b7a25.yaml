@@ -5,6 +5,7 @@ type-out: process
 _tier: atomic
 part-count: one
 part-count-alt: two
+detached: "A concealed adversary can be detected from a deviation in an established environmental baseline, without seeing it. A deviation is informative only to an observer who has watched the baseline long enough to know what normal looks like."
 agent-instruction: "A concealed adversary can be detected by noticing a deviation from an established environmental baseline, without ever needing to see the adversary itself. In the Jataka's tale of the antelope, the animal has watched a particular tree drop fruit the same way for a long time; when the pattern of falling changes, it infers a hunter is hiding overhead disturbing the branches, and withdraws — all before spotting any person at all. It also conceals its own detection, addressing its exit line to the tree rather than to the hunter, so the adversary doesn't learn that the anomaly was noticed. The technique requires having watched the baseline long enough to know what normal looks like; a deviation is only informative to someone who could recognize it as one."
 related: [lex-bfduy, lex-dcg5r, lex-md386, lex-pxvff, lex-vpf6h]
 evokes: [jataka, ekanipata, kuruga-jataka, baseline-deviation-detects-concealed-threat, concealing-your-own-detection]

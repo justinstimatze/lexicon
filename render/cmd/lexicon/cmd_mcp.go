@@ -258,7 +258,10 @@ func readToolDefinition() map[string]any {
 		"description": "Surface the top-K lexicon atoms firing on a passage of text. JSON: " +
 			"{context, top_k, lens_used, patterns:[{id, name, tier, score, frame_status, " +
 			"gloss, agent_instruction, type_in, type_out, adjacencies:[{id, name}]}]}. " +
-			"agent_instruction is the 'when-you-see-this-do-this' rule. type_in/type_out " +
+			"agent_instruction is the 'when-you-see-this-do-this' rule. detached, when " +
+			"present, restates the mechanism as an observer with no stake would see it " +
+			"(roles and flows, no motives or blame): offer it when the user is too close " +
+			"to their own situation to see the move. type_in/type_out " +
 			"are always included (cheap, required on every atom) regardless of detail. " +
 			"Compact by default (3 adjacencies, no critical_questions); pass detail=true " +
 			"for the full 6-neighbor shape with critical_questions. no_lens=true skips " +

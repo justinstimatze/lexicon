@@ -5,6 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: none
 part-count-alt: one
+detached: "An outcome that follows a sequence of decisions does not spread credit or blame evenly or chronologically across them. Some decisions may be pivotal; others may be irrelevant or counterproductive despite a good outcome. A bad outcome need not trace to the last move. After-the-fact assignment can credit or blame decisions that were not decisive."
 agent-instruction: "When an outcome follows from a SEQUENCE or SET of prior decisions, do not assume credit (for a good outcome) or blame (for a bad one) distributes evenly, obviously, or chronologically across those decisions. Some decisions may have been causally pivotal; others may have been irrelevant, coincidental, or actively counterproductive despite the good final outcome — and the reverse holds for bad outcomes with a single late error. Explicitly trace which specific decision(s) were crucial for the result before crediting or penalizing any of them. A naive after-the-fact assignment ('we won, so everything we did was good' / 'we lost, so the last move was the mistake') gives credit or blame to actions that were never actually decisive."
 related: [lex-96qnn, lex-eb3wf, lex-k2r45, lex-p4nd5, lex-rr7vz]
 evokes: [credit-assignment-problem, temporal-credit-assignment, structural-credit-assignment, outcome-bias, misattributed-causation, pivotal-decision-tracing, results-oriented-thinking]

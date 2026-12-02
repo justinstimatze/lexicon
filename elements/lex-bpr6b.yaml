@@ -4,6 +4,7 @@ type-in: question
 type-out: process
 _tier: molecule
 part-count: one
+detached: "When forward search stalls, a solver can start from the desired conclusion and ask what would suffice for it. Chaining backwards continues until the chain meets the givens."
 agent-instruction: "When forward search stalls, surface Pólya's work-backwards-via-related-problem — start from the desired conclusion and ask what would suffice for it; chain backwards until the chain meets the givens."
 related: [lex-89rjr, lex-ftke9, lex-gx8m2, lex-th6tr, lex-g9zrz, lex-s7qxv, lex-dk7dq]
 scaffolds-from: [lex-89rjr, lex-ftke9, lex-gx8m2]

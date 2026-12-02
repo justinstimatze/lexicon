@@ -4,6 +4,7 @@ type-in: claim
 type-out: posture
 _tier: atomic
 part-count: none
+detached: "Recommending an action by its anticipated outcomes can fail if the outcome is not expected, if costs are not counted alongside benefits, or if alternative actions with better outcome profiles exist."
 agent-instruction: "When defending an action by its anticipated outcomes, check (a) is the outcome actually expected? (b) are the costs being counted alongside the benefits? (c) are there alternative actions with better outcome-profiles? Consequence-based recommendation is defeasible at all three joints."
 related: [lex-af9ax, lex-kebfa, lex-th68b, lex-hesjt, lex-x6sbv, lex-8f8jk, lex-z3qjg, lex-xhwqt, lex-utn22, lex-aut4h, lex-zd7vh, lex-kh9cr, lex-hhx7u, lex-rnwph, lex-38ygs, lex-y7p3z, lex-tpv83, lex-chtk9, lex-9uac6, lex-xqamc, lex-7xz6k, lex-czseb]
 scaffolds-from: [lex-af9ax, lex-th68b, lex-hesjt, lex-kebfa, lex-y7p3z, lex-utn22]

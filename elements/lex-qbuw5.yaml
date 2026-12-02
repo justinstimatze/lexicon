@@ -4,6 +4,7 @@ type-in: claim
 type-out: process
 _tier: atomic
 part-count: none
+detached: "When proving that no counterexample exists, the well-ordering principle, that every nonempty set of naturals has a least element, licenses assuming a counterexample and taking the least one. Deriving a smaller counterexample from it yields a contradiction."
 agent-instruction: "When proving 'no counterexample exists,' surface that the well-ordering principle (every nonempty set of naturals has a least element) licenses smallest-counterexample arguments — assume one exists, derive a smaller one, contradiction."
 related: [lex-da3g3, lex-w7fxz, lex-tt5tv, lex-eehjz, lex-4ww6k]
 scaffolds-from: [lex-eehjz]

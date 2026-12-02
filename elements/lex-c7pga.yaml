@@ -4,6 +4,7 @@ type-in: claim
 type-out: posture
 _tier: atomic
 part-count: two
+detached: "A claim costs its asserter nothing if it turns out false. Such cheap talk carries weak signal value. Its presence in a message does not show that the asserter will bear any cost. At best it reveals preference, not a credible commitment, so receivers draw little information from it."
 agent-instruction: "When someone makes a claim that costs them nothing to assert, surface that cheap talk has weak signal value — what would the claim cost if false? If nothing, treat as preference revelation at best, not credible commitment."
 related: [lex-q9asc, lex-xrg6e, lex-hfjhy, lex-nqxt9, lex-bdbb5]
 scaffolds-from: [lex-q9asc]

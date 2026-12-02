@@ -4,6 +4,7 @@ type-in: situation
 type-out: claim
 _tier: atomic
 part-count: one
+detached: "Correct use of an analogy in one case does not show that its reason was understood. Applying the same comparison to structurally unrelated cases reveals whether the underlying resemblance was grasped or whether the first success was pattern-matching. Each further application exposes the gap."
 agent-instruction: "Correctly grasping one analogy doesn't mean grasping why it worked, and a learner who force-fits the same comparison onto structurally unrelated cases reveals that the original success was pattern-matching rather than understanding. In the Jataka's tale of the dull pupil, a student correctly likens a snake to a plough-shaft — a genuinely apt comparison for the specific case he was taught — then applies the identical comparison to an elephant, to sugar-cane, and finally to curds and milk, which merely take the shape of whatever vessel holds them. Each subsequent application exposes that he never understood the underlying structural resemblance that made the first comparison work; he only learned that saying 'like a plough-shaft' pleased his teacher once."
 related: [lex-kh9cr, lex-ntvv6, lex-uetgd]
 evokes: [jataka, ekanipata, nangalisa-jataka, force-fitting-an-analogy-past-its-domain, pattern-matching-mistaken-for-understanding]

@@ -4,6 +4,7 @@ type-in: question
 type-out: state
 _tier: molecule
 part-count: none
+detached: "A simple toy model that exhibits a phenomenon can be wrong yet tractable. Perturbing the toy reveals which simplifications were critical. Understanding of a real system can be built from the toy plus corrections."
 agent-instruction: "When tackling a hard problem, build the simplest TOY MODEL that exhibits the phenomenon, then PERTURB. The toy is wrong but tractable; perturbations reveal which simplifications were critical. Real-system understanding builds from toy-plus-corrections."
 related: [lex-4yhqs, lex-a5dmb, lex-da3g3, lex-h959m, lex-kkr43, lex-rupk9, lex-v6kay, lex-w9yzj, lex-x9pxs, lex-xz9br]
 scaffolds-from: [lex-kkr43, lex-x9pxs, lex-da3g3, lex-rupk9]

@@ -5,6 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: one
 part-count-alt: none
+detached: "Judging whether X covaries with Y by the count of X-and-Y cases alone misses the base rates in the other three cells. Filling all four cells of the two-by-two table is the cheapest defense against illusory correlation."
 agent-instruction: "When judging whether X causes Y, force yourself to fill in all four cells of the 2x2: X+Y+, X+Y-, X-Y+, X-Y-. People judge by the X+Y+ count alone and miss the base rates. Filling the table is the cheapest defense against illusory correlation."
 related: [lex-t9fs7, lex-e8wv6, lex-n6t4u, lex-eb3wf, lex-v6nqz, lex-tfpzb, lex-zag9z, lex-zfbef, lex-2czcp, lex-dgwbn, lex-vkhp7, lex-rwvkh, lex-rsnn7, lex-9n7bg]
 scaffolds-from: [lex-v6nqz]

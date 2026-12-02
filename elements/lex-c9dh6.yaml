@@ -4,6 +4,7 @@ type-in: situation
 type-out: claim
 _tier: atomic
 part-count: two
+detached: "A disguise can pass visual inspection completely and still fail when it behaves in a way the imitated object never does. The failure comes from violating an invariant property of that object, not from any flaw in appearance. No refinement of appearance removes such a violation."
 agent-instruction: "A disguise can pass visual inspection completely and still be exposed the moment it behaves in a way the thing it imitates never could — not through any flaw in appearance, but through a violation of a fixed, invariant property of the disguised object itself. In the Jataka's tale of the fowler disguised as foliage, he repeatedly covers himself with branches to snare a wary bird, matching the visual texture of the forest perfectly. The bird isn't fooled, because trees don't reposition themselves to track prey: 'Trees a many have I seen Growing in the woodland green: But, O Tree, they could not do Any such strange things as you!' No amount of visual refinement to the disguise could have fixed this. The fowler needed to move to hunt. A moving tree is a contradiction the disguise can never resolve, however well-disguised it looks standing still."
 related: [lex-cktua, lex-rj23t]
 evokes: [jataka, dukanipata, kakkara-jataka, an-invariant-property-of-the-disguised-object-cannot-be-faked, behavioral-violation-exposes-what-visual-fidelity-cannot-hide]

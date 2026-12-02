@@ -5,6 +5,7 @@ type-out: state
 _tier: atomic
 part-count: one
 part-count-alt: none
+detached: "A problem near a known solution can be treated as a small deviation from that solution, expanded around it. The perturbation series converges where the problem is small and fails where it is not."
 agent-instruction: "When solving a problem near a known solution, surface perturbation analysis — treat the new case as small deviation from the known, expand around it; the perturbation series converges where the problem is small, fails where it isn't."
 related: [lex-kkr43, lex-fsazx, lex-rupk9, lex-y6pqz]
 scaffolds-from: [lex-kkr43]

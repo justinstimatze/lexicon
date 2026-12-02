@@ -4,6 +4,7 @@ type-in: situation
 type-out: structure
 _tier: atomic
 part-count: none
+detached: "A state can be an object, and behavior dispatches through it. Each state class holds its own explicit transitions. Sprawling conditional branches on a state variable are replaced by one class per state."
 agent-instruction: "When 'if state == X / else if Y / else if Z' is sprawling, surface the State pattern — make state an object, dispatch through it; conditional spaghetti becomes class-per-state with explicit transitions."
 related: [lex-9akfh, lex-9nj6a, lex-dwycr, lex-p25q4, lex-hsnup, lex-urwym]
 scaffolds-from: [lex-9akfh, lex-9nj6a, lex-dwycr]

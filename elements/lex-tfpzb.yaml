@@ -5,6 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: population
 part-count-alt: none
+detached: "Evaluating a strategy from successful examples omits the eliminated cases, which never reach the sample. Survivorship bias inflates apparent success rates and hides the causes of failure. The absent cases tried this approach and did not survive to be sampled."
 agent-instruction: "When evaluating a strategy from successful examples, you're missing the eliminated cases. Survivorship bias inflates apparent success rates and hides what kills you. Identify the absent cases — those who tried this approach and didn't make it to be sampled."
 related: [lex-8v6ea, lex-8vcfb, lex-ccaxt, lex-d2fsx, lex-jafkg, lex-jgum9, lex-mbx6p, lex-nx7u7, lex-rqbsr, lex-s7jjg, lex-t9fs7, lex-tmy67, lex-v95t7, lex-vkhp7, lex-vut6v, lex-w97xs, lex-wvb83, lex-xqamc, lex-yejp2, lex-yh672]
 scaffolds-from: [lex-tmy67]

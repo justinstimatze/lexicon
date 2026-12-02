@@ -4,6 +4,7 @@ type-in: situation
 type-out: claim
 _tier: atomic
 part-count: two
+detached: "An expert who correctly judges an attempt impossible can be pressured by insistence and reward into attempting it anyway. The expert's correct judgment is overridden. When the attempt fails, the cost falls on the party who demanded it, not on the expert."
 agent-instruction: "When someone without the relevant capability pressures an expert into attempting something the expert has correctly judged impossible, check who bears the cost when the expert's judgment turns out to have been right all along. In Aesop's 'The Tortoise and the Eagle,' an eagle protests that flight is impossible for a creature born without wings, and gives in anyway once the tortoise piles on 'entreaties and promises of treasure.' The eagle's capitulation to persistent pressure and incentive overrides its own correct diagnosis. When the fall comes, it lands entirely on the tortoise who demanded the impossible."
 related: [lex-aq6dp, lex-kebfa]
 evokes: [aesop, the-tortoise-and-the-eagle, pressuring-an-expert-past-a-correct-no, entreaty-overrides-expertise]

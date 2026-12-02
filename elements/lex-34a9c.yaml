@@ -4,6 +4,7 @@ type-in: situation
 type-out: claim
 _tier: atomic
 part-count: one
+detached: "A course of action chosen on the evidence available at the time remains justified when a bad result follows, provided that evidence has not changed. The outcome alone says nothing about whether the evidence was sound. Switching strategy in reaction to the outcome responds to information the decision-maker could not see in advance."
 agent-instruction: "When a well-reasoned course of action produces a disappointing result, check whether the evidence that originally justified it has actually changed before abandoning it for something else. Hippocrates' Aphorisms addresses the case where a treatment was correctly chosen for the evidence in front of you and still disappoints. A bad result by itself is no reason to abandon it, so long as the evidence that justified it hasn't moved. 'Indication' names the evidence available at the time a decision was made. A bad outcome, standing alone, says nothing about whether that evidence was sound. Switching strategy purely in reaction to the outcome means being steered by something the decision-maker had no way to see in advance."
 related: [lex-2bufe, lex-3e9rv, lex-tw5en, lex-vkhp7]
 evokes: [hippocrates, aphorisms, good-decision-bad-outcome, resulting-fallacy-anticipated]

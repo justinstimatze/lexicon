@@ -5,6 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: two
 part-count-alt: one
+detached: "Each reward received at no cost can raise the next demand in a doubling sequence. The sequence has no internal stopping point and runs until a catastrophic terminal step."
 agent-instruction: "Each successive reward obtained without cost can generate a demand for a proportionally larger reward, in a numeric doubling sequence with no natural stopping point until a catastrophic terminal step is reached. This models escalating expectation as a structural process rather than a moral failing — the sequence has its own arithmetic, and nothing internal to it signals when to stop. In the Jataka's tale of Mittavinda, the escalation is rendered as an explicit progression: 'from four to eight, to sixteen thence, and so to thirty-two insatiate greed doth grow.'"
 related: [lex-93wmu]
 evokes: [jataka, pancanipata, mittavinda-jataka, structural-doubling-escalation-of-demand, insatiability-as-arithmetic-not-morality]

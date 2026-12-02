@@ -4,6 +4,7 @@ type-in: process
 type-out: claim
 _tier: atomic
 part-count: none
+detached: "A result can be inferred from constraints rather than computed forward. When the constraints are tight, this inference reaches answers that search would not reach. The working space is the space of constraints."
 agent-instruction: "When a result must be inferred from constraints rather than computed forward, work in the space of constraints. Inference-by-constraint is more powerful than search when the constraints are tight; it finds answers computation would never reach."
 related: [lex-jv983, lex-wtkuz, lex-u74ex, lex-axa6h, lex-k6d7u, lex-gfb9k, lex-e2tnt, lex-xhvgy, lex-j929z, lex-5mv6r, lex-d7h2y, lex-8vcfb, lex-2czcp, lex-mbx6p, lex-rwvkh]
 evokes: [constraints-on-formation-and-exploitation, comparative-not-quantitative-strength, confirmation-not-proof, accessibility-bounded-search, functional-not-logical-view, bounded-rationality-stance, ecological-rationality-stance, dont-model-cognition-as-bayesian-optimum]

@@ -5,6 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: two
 part-count-alt: population
+detached: "When an actor's threat information is bounded by a jurisdiction and the actor crosses that boundary faster than the information travels, the actor arrives with no record. Closing the gap requires faster cross-boundary sharing or slower movement; changing one side alone rarely works, because the actor adapts to whichever side stays slow."
 agent-instruction: "When an actor's threat information is bounded by a jurisdiction (a city, a department's records system, a platform's ban list) and the actor being tracked can physically or digitally cross that boundary faster than the information does, the actor gets a fresh start on the other side. The exploit is velocity: stay ahead of the reputational or criminal record long enough that it never catches up before the actor has already moved on. Detecting or defending against this requires either speeding up cross-boundary information-sharing (a shared registry, a cross-platform ban database) or slowing the actor down (residency requirements, licensing checks at each new location) — patching only one side of the race rarely works, since the actor adapts to whichever side stays slow."
 related: [lex-522hr, lex-xdc7z]
 scaffolds-from: [lex-xdc7z]

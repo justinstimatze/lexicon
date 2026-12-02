@@ -141,6 +141,13 @@ in.)
   - error: a value outside the five bins; `part-count-alt` without
     `part-count`, or equal to it
   - warning: an active atom with no `part-count`
+- **detached** *(optional)*: the mechanism restated as an observer with
+  no stake would describe it, as you might watch an ant hill. Parts are
+  named by role ("one party", "the holder", "units"); no motives or
+  inner states as causes, no praise or blame. At most about 60 words.
+  It restates the atom's own mechanism and carries no outside claims:
+  a real case from another system goes in `canonical-instances` with
+  its lineage, not here.
 - **lineage**: required. At least one source entry. `source:` is the
   quality enum documented above (`primary | practitioner |
   discovery-loop | cross-attestation | secondary`). `tradition:`

@@ -5,6 +5,7 @@ type-out: state
 _tier: atomic
 part-count: none
 part-count-alt: population
+detached: "When estimating whether a case belongs to a class, a description that resembles the class's typical member is given more weight than the class's frequency in the population. Writing the frequency down first, then adjusting for the description, gives a different and more accurate result."
 agent-instruction: "When estimating the probability that a case belongs to category X given diagnostic evidence, FIRST state the base-rate (how common is X in the population before this evidence?) as a number, THEN update from the description. Diagnostic descriptions feel more determinative than they are — when the description fits the stereotype, intuition swamps the prior. The corrective is procedural, not introspective: write down the base rate before reading the description."
 related: [lex-37nsd, lex-3ep98, lex-4697f, lex-643m7, lex-7tvr6, lex-9eprx, lex-asu3y, lex-bun8e, lex-hrnuj, lex-jafkg, lex-k6d7u, lex-kgphf, lex-nn3u9, lex-pp5wq, lex-q77ce, lex-rktsy, lex-ry4x3, lex-s7jjg, lex-t9fs7, lex-tfpzb, lex-tmy67, lex-xu94g, lex-yejp2, lex-yf8ar, lex-yh672, lex-ythes, lex-zpfv9]
 evokes: [ignore-the-prior, the-stereotype-overrides-the-base-rate, when-the-description-fits-the-prior-disappears, the-Bayesian-correction-no-one-makes, representativeness-eats-prior-probability, engineers-or-lawyers, .7-over-.3-squared-equals-5.44]

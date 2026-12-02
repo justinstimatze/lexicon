@@ -5,6 +5,7 @@ type-out: process
 _tier: atomic
 part-count: group
 part-count-alt: two
+detached: "A mandatory attestation can generate proof that no problems were reported while providing no channel for reporting problems. The signer is protected from a charge of not having told, while the subordinate has no way to report. Assurances up the chain are defined to exclude written alerts about actual or potential problems."
 agent-instruction: "A mandatory attestation process can be structured to generate proof of 'no problems reported' while deliberately not providing any channel for reporting problems — the paperwork protects the signer from the charge 'you never told us' while simultaneously blocking the subordinate's ability to say 'we had no way to tell you.' The letters up the chain 'assure' each executive that appropriate steps were taken, but that assurance is explicitly defined to exclude alerting higher management in writing to any actual or potential problem. This produces a compliance record that looks like open communication but is engineered to prevent exactly the communication it appears to certify — check whether a reporting system has an actual channel for negative findings, not just a channel for confirming their absence."
 related: [lex-yqe6n]
 evokes: [jackall-moral-mazes, "does not include alerting higher management in writing", assurance-paperwork-engineered-to-exclude-bad-news]

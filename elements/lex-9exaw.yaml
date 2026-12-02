@@ -4,6 +4,7 @@ type-in: state
 type-out: state
 _tier: atomic
 part-count: none
+detached: "The time frame chosen for an analysis determines which causal structures it can detect. A short window misses slow causes, and a long window misses fast ones. A frame that does not match the causal scale can produce phantom causes or hide real ones."
 agent-instruction: "When analyzing causation, the chosen time frame determines which causal structures can be detected. A short window misses slow causes; a long window misses fast ones. Match the analytic time frame to the suspected causal scale; mismatched frames produce phantom causes or hide real ones."
 related: [lex-26v8g, lex-2jaf6, lex-3fzvf, lex-4c9dk, lex-6c5un, lex-7aqqb, lex-8j5ms, lex-9kuqg, lex-dqa9j, lex-dzr6g, lex-eb3wf, lex-fn2gx, lex-ftke9, lex-ky7un, lex-mwgep, lex-rax8z, lex-v32sr, lex-y7p3z]
 scaffolds-from: [lex-7aqqb]

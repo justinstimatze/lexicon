@@ -4,6 +4,7 @@ type-in: process
 type-out: process
 _tier: atomic
 part-count: none
+detached: "Expensive initialization that may not be needed can be deferred until first use. Construction cost is paid only if and when the resource is accessed. Saving is real when use is rare, at the cost of slight first-call latency."
 agent-instruction: "When initialization is expensive and may not be needed, surface lazy initialization — defer the cost until first actual use; the saving is real when the use is rare, the cost is a slight first-call latency."
 related: [lex-9akfh]
 evokes: [defer-until-needed, on-demand-construction, pay-cost-when-incurred-not-when-declared]

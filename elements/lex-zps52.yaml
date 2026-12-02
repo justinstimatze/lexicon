@@ -5,6 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: none
 part-count-alt: one
+detached: "Variability creates economic value only when the payoff is asymmetric, with a win paying far more than a loss costs. Under that condition, more variability can raise expected value with no change in the underlying probabilities."
 agent-instruction: "Before reflexively minimizing variability to look safe, check the shape of the payoff-function first. Variability only creates economic value when the payoff is asymmetric — when a win pays far more than a loss costs. Under that condition, more variability can raise expected value even though nothing about the underlying probabilities changed; under a symmetric payoff, the old advice to minimize variability still holds."
 related: [lex-994yb]
 evokes: ["the-newsboy-problem-again", "Black-Scholes-and-option-volatility", "the-Amazon-mud-molecule"]

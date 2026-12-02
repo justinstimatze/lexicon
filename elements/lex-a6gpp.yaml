@@ -4,6 +4,7 @@ type-in: situation
 type-out: claim
 _tier: atomic
 part-count: two
+detached: "A party makes an absurd, self-serving claim. Another party accepts the claim and extends it one step further. The extension can make the claim look absurd to observers. The original claim is discredited without the extender directly accusing the first party."
 agent-instruction: "When someone tells an absurd, self-serving lie, check whether agreeing with it and extending it one step further discredits it more effectively than contradicting it directly. Aesop's 'The Debtor and His Sow' has a man falsely claim he cannot repay a debt because he has no assets, only a pregnant sow he swears never bears young; his creditor doesn't argue, he escalates: 'Don't be surprised, sir; why, still better, at the Dionysia this Sow has kids!' The lie collapses under the weight of its own extension rather than through any direct accusation, discrediting the liar publicly without the creditor ever needing to call him one."
 related: [lex-5adxh, lex-dtxw4]
 evokes: [aesop, the-debtor-and-his-sow, agree-and-extend-to-absurdity, reductio-without-direct-accusation]

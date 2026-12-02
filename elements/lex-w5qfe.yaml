@@ -5,6 +5,7 @@ type-out: process
 _tier: molecule
 part-count: none
 part-count-alt: one
+detached: "A target can be held as provisional and tested against feedback. Results that do not fit refine the target. Locking the target before feedback arrives prevents that refinement."
 agent-instruction: "When iterating on something, treat the current target as provisional and refine it against feedback — don't lock the spec before the loops have run."
 related: [lex-89rjr, lex-da3g3, lex-p34bd, lex-exrwy, lex-druv9, lex-fxtuq, lex-ubyz3, lex-n42kg, lex-6pd48, lex-j2tgc, lex-k6p4z, lex-h94k5, lex-5qv7q, lex-urwym]
 scaffolds-from: [lex-druv9, lex-exrwy, lex-da3g3, lex-j2tgc, lex-h94k5]

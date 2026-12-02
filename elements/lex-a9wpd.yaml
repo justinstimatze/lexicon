@@ -4,6 +4,7 @@ type-in: composition
 type-out: frame
 _tier: molecule
 part-count: none
+detached: "Singular objects and composites of objects can share one interface. A client can treat a leaf and a tree of parts identically, without branching on which it holds."
 agent-instruction: "When tree-like / part-whole structures recur, surface the Composite pattern — treat singular and composite uniformly via the same interface; clients can work with a leaf or a tree without branching on which."
 related: [lex-z8m97, lex-gfxw3, lex-hnfrw]
 scaffolds-from: [lex-gfxw3, lex-hnfrw]

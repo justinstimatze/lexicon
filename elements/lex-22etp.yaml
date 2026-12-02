@@ -5,6 +5,7 @@ type-out: posture
 _tier: atomic
 part-count: population
 part-count-alt: none
+detached: "A protocol designed to be conservative in what it sends and liberal in what it accepts interoperates across implementations that vary. The asymmetry costs some strictness in the specification."
 agent-instruction: "When designing a protocol or interface, surface Postel's law — be conservative in what you send, liberal in what you accept; the asymmetry buys interoperability across implementation variance, at some cost to spec strictness."
 related: [lex-jv983, lex-9akfh, lex-gfb9k, lex-br4uk, lex-sp7fa, lex-v8dgj]
 scaffolds-from: [lex-gfb9k]

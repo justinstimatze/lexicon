@@ -4,6 +4,7 @@ type-in: state
 type-out: claim
 _tier: atomic
 part-count: none
+detached: "When more items than containers are placed, at least one container holds two or more items. This is a structural argument, not a probability claim."
 agent-instruction: "When N items must go into M containers and N > M, surface that at least one container must hold ≥2 items (pigeonhole) — name it as a structural argument, not a probability claim."
 related: [lex-axa6h, lex-3d2he, lex-t5drx, lex-yx7ym, lex-tt5tv, lex-eehjz, lex-qbuw5, lex-dwey5]
 evokes: [pigeonhole-principle, dirichlets-box-principle, counting-argument, n-greater-than-m-forces-collision, schubfachprinzip, leurechon-1622]

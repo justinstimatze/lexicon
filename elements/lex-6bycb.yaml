@@ -4,6 +4,7 @@ type-in: claim
 type-out: posture
 _tier: atomic
 part-count: none
+detached: "A test of evidence is necessary, sufficient, or both. Passing a necessary test is required but does not confirm a hypothesis; failing it rules the hypothesis out. Passing a sufficient test rules the hypothesis in; failing it does not rule the hypothesis out. A doubly decisive test is both."
 agent-instruction: "When designing a process-tracing test, ask: is passing NECESSARY (failing rules out) or SUFFICIENT (passing rules in)? Hoop tests are necessary-not-sufficient; smoking-gun tests are sufficient-not-necessary. Doubly-decisive tests are both. Pick the test to the diagnostic shape."
 related: [lex-ftke9, lex-2cjtz, lex-vk65z, lex-v6nqz, lex-qkrey, lex-8j5ms, lex-8f8jk, lex-rax8z, lex-gg87u, lex-bj7ak, lex-nx898]
 scaffolds-from: [lex-8j5ms]

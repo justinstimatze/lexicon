@@ -4,6 +4,7 @@ type-in: state
 type-out: process
 _tier: atomic
 part-count: one
+detached: "A complex goal can be reasoned from its desired end-state backward to the precursors it requires. Forward planning starts from current capabilities and tends to miss some dependencies that backward reasoning surfaces."
 agent-instruction: "When facing a complex goal, work backwards from the desired end-state to the necessary precursors. Reverse-engineering surfaces dependencies that forward planning misses because we instinctively start from what we can do."
 related: [lex-2jn8d, lex-4ww6k, lex-6bycb, lex-78u8g, lex-89rjr, lex-8f8jk, lex-8j5ms, lex-9exaw, lex-bpr6b, lex-eb3wf, lex-eehjz, lex-emmw2, lex-p6p82, lex-ppq72, lex-qhrpv, lex-th6tr, lex-w9yzj, lex-xbrdy, lex-xgyv7, lex-ypecd]
 scaffolds-from: [lex-89rjr]

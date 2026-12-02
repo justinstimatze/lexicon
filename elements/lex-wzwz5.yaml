@@ -4,6 +4,7 @@ type-in: situation
 type-out: claim
 _tier: atomic
 part-count: two
+detached: "An action taken for reasons unrelated to strategy can be read by an adversary as a deliberate, costly signal. When the adversary cannot explain the action otherwise, the misreading can produce a better outcome than any actual strategy would. The signal works because it was not designed as one."
 agent-instruction: "An action taken for reasons that have nothing to do with strategy can still be read by an adversary as a deliberate, costly signal, and that misreading can produce a better outcome than any actual strategy would have. In the Jataka's tale of Sakka's retreat, the god turns his chariot around mid-flight from battle purely to avoid destroying a tree full of nestlings — an ethical reflex, not a tactic. The pursuing Asuras, unable to explain a fleeing chariot suddenly reversing course except as evidence that reinforcements must be arriving, panic and retreat themselves. The signal worked precisely because it was never designed as one; a deliberately staged reversal might have been probed or called, but a genuinely inexplicable one left the pursuers no way to distinguish real backup from a maneuver."
 related: [lex-65t2j, lex-eaxf2, lex-ym2gs]
 evokes: [jataka, ekanipata, kulavaka-jataka, it-must-be-his-reinforcements, non-strategic-behavior-produces-strategic-effect]

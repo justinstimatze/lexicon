@@ -4,6 +4,7 @@ type-in: process
 type-out: claim
 _tier: atomic
 part-count: none
+detached: "A conservation law is a quantity that stays invariant across a process's transformations. The invariant constrains outcomes without requiring the dynamics to be tracked."
 agent-instruction: "When analyzing a process, look for the conservation laws — what stays invariant across transformations. Conservation laws are the physics-level cheat: they constrain outcomes without requiring you to track the dynamics. Find the invariant; reasoning collapses."
 related: [lex-fsazx, lex-x9pxs, lex-y6pqz, lex-wdeje, lex-spm8x, lex-ypecd, lex-2n84d, lex-7wxxd]
 evokes: [what-doesnt-change, find-the-invariant, noether-shape, loop-invariant, double-entry-discipline]

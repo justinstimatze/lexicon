@@ -5,6 +5,7 @@ type-out: process
 _tier: atomic
 part-count: none
 part-count-alt: population
+detached: "A definition joining two conditions with logical AND requires both to hold. Cases where the relationship runs in only one direction fail that requirement and are excluded. Substituting OR for AND admits those asymmetric cases."
 agent-instruction: "A definition built on a logical AND between two conditions looks more rigorous than one built on OR -- it demands mutual, reciprocal satisfaction rather than settling for either. But the added conjunction has a real cost: it silently excludes every case where the relationship runs in only one direction. Freeman notes that Rhenman's stakeholder definition -- a group the firm depends on AND that depends on the firm -- rules out government and adversarial groups, who can plainly affect a firm without the firm affecting them back in any comparable way. Freeman's own footnote states the fix directly: swap the AND for an OR and the definition recovers the asymmetric cases. Before adopting a definition that requires both conditions to hold, check what real cases satisfy only one condition -- if those cases matter, the AND is quietly deciding they don't count, dressed up as rigor rather than declared as a choice."
 related: [lex-e3gkt]
 evokes: [freeman-1984-strategic-management, chapter-2, rhenman-stakeholder-definition, and-versus-or, mutual-dependency-definition]

@@ -268,6 +268,7 @@ func formatPatternIDJSON(contextStr string, picked []*types.LexEntry, scores map
 		FrameHandle       string      `json:"frame_handle,omitempty"`
 		Gloss             string      `json:"gloss,omitempty"`
 		AgentInstruction  string      `json:"agent_instruction,omitempty"`
+		Detached          string      `json:"detached,omitempty"`
 		TypeIn            string      `json:"type_in,omitempty"`
 		TypeOut           string      `json:"type_out,omitempty"`
 		CriticalQuestions []string    `json:"critical_questions,omitempty"`
@@ -294,6 +295,7 @@ func formatPatternIDJSON(contextStr string, picked []*types.LexEntry, scores map
 			LexicalMatch:     lexMatch[e.ID],
 			Gloss:            patternGloss(e),
 			AgentInstruction: e.AgentInstruction,
+			Detached:         e.Detached,
 			TypeIn:           e.TypeIn,
 			TypeOut:          e.TypeOut,
 		}

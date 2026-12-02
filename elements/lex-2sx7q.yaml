@@ -4,6 +4,7 @@ type-in: composition
 type-out: composition
 _tier: atomic
 part-count: none
+detached: "Some orderings are sequential-only, where one step requires another to be finished first. Naming those dependencies makes the parallelizable steps visible and identifies the critical path."
 agent-instruction: "When ordering steps, surface that some orderings are sequential-only (B requires A finished) — name the dependencies explicitly so parallelization opportunities are visible, and so the critical path is identified rather than guessed."
 related: [lex-hesjt, lex-eg9zm, lex-ucrqj, lex-da3g3, lex-qhrpv]
 evokes: [composition-operation, then, A-then-B, type-flow, pipeline, function-composition]

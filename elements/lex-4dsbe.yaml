@@ -4,6 +4,7 @@ type-in: state
 type-out: state
 _tier: atomic
 part-count: none
+detached: "Automation can separate a part that classifies state from a part that acts on it. Because the two are separate, the classifier can be swapped to change targeting without rebuilding the actuator."
 agent-instruction: "When designing automation, surface the recognizer/actuator decomposition — separate the part that classifies state from the part that acts on it; the decomposition makes the target programmable, since substituting recognizers changes targeting without rebuilding actuators."
 related: [lex-z8m97, lex-spk4s, lex-pbpbj, lex-xrbzz, lex-kxk99]
 scaffolds-from: [lex-spk4s]

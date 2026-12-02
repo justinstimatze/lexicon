@@ -5,6 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: none
 part-count-alt: one
+detached: "A stricter constraint leaves less slack to absorb a deviation. A looser regime has slack built in, so a deviation is absorbed with little consequence. A tighter regime has spent that slack on the constraint, so the same deviation lands with full force. Where deviation is near-certain, the tightest version can raise total risk."
 agent-instruction: "When designing a strict regime — a diet, a budget, a schedule — weigh the cost of an eventual lapse against the regime's tightness, since a stricter constraint does not just reduce lapses, it makes each remaining lapse more damaging. Hippocrates' Aphorisms: 'In a restricted diet, patients who transgress are thereby more hurt... a very slender, regulated, and restricted diet is dangerous to persons in health, because they bear transgressions of it more difficultly. For this reason, a slender and restricted diet is generally more dangerous than one a little more liberal.' A looser regime has slack built in, so a deviation gets absorbed without much consequence; a tighter regime has already spent that slack on the constraint itself, so the identical deviation lands with full force. Choosing the tightest possible version of a constraint can therefore raise total risk rather than lower it, once the near-certainty of eventual deviation is priced in."
 related: [lex-fwegg, lex-kyc5a]
 evokes: [hippocrates, aphorisms, transgression-followed-by-greater-consequences, brittleness-from-over-constraint]

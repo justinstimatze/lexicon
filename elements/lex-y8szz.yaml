@@ -5,6 +5,7 @@ type-out: warning
 _tier: atomic
 part-count: one
 part-count-alt: none
+detached: "Measurement does not by itself guarantee management. A metric is the measurement half of a control system; a dynamic response and a stability check complete it. Without an actual response wired to it, a metric is a number that can change without anything changing. A bathroom scale measures weight without doing anything about it."
 agent-instruction: "Don't assume that measuring something guarantees it gets managed. A metric is only the measurement half of a control system — it also needs a dynamic response and a stability check, or it's just a number people can watch go wrong without anything changing. Before trusting a metric to drive behavior, check whether an actual response is wired to it, the way a bathroom scale measures weight without doing anything about it."
 related: [lex-hb8rs]
 evokes: ["what-gets-measured-gets-done-questioned", "the-bathroom-scale", "a-metric-is-not-a-control-system"]

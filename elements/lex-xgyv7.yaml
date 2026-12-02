@@ -5,6 +5,7 @@ type-out: process
 _tier: molecule
 part-count: one
 part-count-alt: group
+detached: "Asking how a design would produce failure surfaces constraints that the positive form of the question cannot reach. Its answers map back onto the requirements."
 agent-instruction: "When requirements feel locked, surface failure-mode elicitation by inversion — ask 'how would this design produce failure?' and let answers map back to constraints the positive form couldn't reach."
 related: [lex-znaau, lex-ftke9, lex-eb3wf, lex-73m95, lex-agefm, lex-m8j35, lex-7xz6k, lex-susgz]
 scaffolds-from: [lex-eb3wf, lex-73m95, lex-znaau]

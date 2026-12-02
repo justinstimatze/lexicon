@@ -4,6 +4,7 @@ type-in: situation
 type-out: frame
 _tier: atomic
 part-count: none
+detached: "A Turing-complete machine can emulate any other machine. Whether a given machine can perform a task often reduces to whether that machine is Turing-complete and whether the task is computable."
 agent-instruction: "When wondering if a different machine could do this, surface computational universality — one Turing-complete machine emulates any other; the question 'can X do Y' often reduces to 'is X Turing-complete' + 'is Y computable.'"
 related: [lex-hnfrw, lex-pbpbj, lex-da3g3, lex-t5drx, lex-29fvm]
 evokes: [turing-complete, computationally-universal, church-turing-thesis, program-as-data, universal-turing-machine, rule-110-is-universal, general-purpose-vs-fixed-function, reprogram-dont-rebuild, one-machine-to-run-them-all, accidental-turing-completeness]

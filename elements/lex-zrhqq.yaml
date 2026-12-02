@@ -4,6 +4,7 @@ type-in: claim
 type-out: posture
 _tier: atomic
 part-count: two
+detached: "A request that needs the target's effort lands when it is framed in the target's self-interest currency. A mismatched framing is filtered out as noise."
 agent-instruction: "When making a request that requires the target's effort, frame it in the target's self-interest currency, not yours. The request lands when it matches what the target is already optimizing for; mismatched framings get filtered as noise."
 related: [lex-33p2a, lex-5yufs, lex-9pubz, lex-c34na, lex-cwcj9, lex-kgntk, lex-ppm3j, lex-qhydj, lex-u5869]
 scaffolds-from: [lex-ppm3j]

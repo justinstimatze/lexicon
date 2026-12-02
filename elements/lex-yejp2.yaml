@@ -6,6 +6,7 @@ type-out: state
 _tier: atomic
 part-count: population
 part-count-alt: none
+detached: "When every case shares a common consequence, independent causes of that consequence can appear correlated within the sample, although they are uncorrelated in the population. The selecting variable can produce the correlation entirely."
 agent-instruction: "When you only see cases that share a common consequence — only patients who reached the hospital, only candidates who got the interview, only papers that got published, only ideas that survived the editing pass — independent causes of that consequence will appear correlated WITHIN your sample even when they are uncorrelated in the population. The filter itself manufactures the association. Before reading any correlation as evidence of mechanism, ask: 'is the variable that defines my sample a common consequence of the two things I'm comparing?' If yes, the correlation may be entirely produced by the filter."
 related: [lex-tfpzb, lex-6pd48, lex-nx7u7, lex-smney, lex-vgfgh, lex-tmy67, lex-875gz]
 scaffolds-from: [lex-tmy67, lex-vgfgh, lex-6pd48, lex-tfpzb]

@@ -4,6 +4,7 @@ type-in: situation
 type-out: process
 _tier: atomic
 part-count: two
+detached: "A captive infers that a more powerful party's control has a geographic or operational limit. A direct question would reveal the intent to escape, so the captive asks about the limit under cover of an unrelated, harmless question. Once the boundary is disclosed, the captive acts on it."
 agent-instruction: 'A captive reasons that a more powerful party''s control must be geographically or operationally limited, and rather than asking directly, which would reveal the intent to escape, frames the question as an innocuous curiosity. Once the boundary is disclosed, the answer is converted into an exploit. This models extracting operationally critical information from a more powerful party by disguising the request as harmless. In the Jataka''s tale of Padakusalamanava, the captive son asks his Yakkha mother the limits of her territory under cover of an inheritance question: The Bodhisatta thought, "My mother must have a limited sphere of action. Suppose I were to ask her the limits of space over which her authority extends. Then I will escape by going beyond this." So one day sitting respectfully near his mother he said, "My dear, that which belongs to a mother comes to the children; tell me now what is the boundary of our ground."'
 related: [lex-9pubz, lex-mwhh7]
 evokes: [jataka, navanipata, padakusalamanava-jataka, eliciting-a-captors-limit, innocent-pretext-extraction]

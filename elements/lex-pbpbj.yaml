@@ -4,6 +4,7 @@ type-in: frame
 type-out: state
 _tier: atomic
 part-count: none
+detached: "Downstream code's difficulty depends on the substrate it operates on. A wrong substrate makes all downstream code fight it; a right one makes the code obvious."
 agent-instruction: "When building, design the substrate (data model, type system, vocabulary) before writing the code that operates on it. Substrate precedes code: the wrong substrate makes all downstream code fight; the right substrate makes the code obvious."
 related: [lex-hm8yx, lex-t28ya, lex-g4cp8, lex-5yufs, lex-2x8qw, lex-4dsbe, lex-w6v3m, lex-2jn8d, lex-gv3us, lex-kfdep, lex-d2tsa, lex-btfca, lex-zpfv9, lex-kh8gf, lex-jud2d, lex-zwnfz, lex-sp7fa, lex-a55ep, lex-73wdz, lex-rqbsr, lex-k4ent, lex-qjsgk]
 scaffolds-from: [lex-g4cp8]

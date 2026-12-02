@@ -5,6 +5,7 @@ type-out: process
 _tier: atomic
 part-count: two
 part-count-alt: one
+detached: "A rule that names a condition as a proxy for an outcome it enforces can be avoided by producing that outcome without meeting the named condition. The gap between proxy and target is where such a workaround sits."
 agent-instruction: "A threat that names a specific triggering condition, rather than the outcome it's actually trying to prevent, can be defeated by finding a way to get the outcome without ever meeting the named condition. In the Jataka's tale of the monkey troop and the water-ogre, the ogre's jurisdiction is anyone who enters the water — so the monkeys drink through hollow canes reaching from dry land, technically never entering it at all. The ogre's rule names a proxy — entering the water — for the outcome it's actually enforcing, catching the monkeys. That gap between the named proxy and the real target is the exact space the workaround lives in."
 related: [lex-8dze5, lex-8xdwr, lex-m4ghs]
 evokes: [jataka, ekanipata, nalapana-jataka, exploiting-the-gap-between-a-rules-letter-and-its-target, defeating-a-threat-via-its-own-narrow-condition]

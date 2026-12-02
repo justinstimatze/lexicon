@@ -5,6 +5,7 @@ type-out: process
 _tier: atomic
 part-count: none
 part-count-alt: population
+detached: "Reducing batch size is cheaper and more reversible than adding capacity, and it was the lever behind a hundredfold cycle-time improvement. In product development, bottlenecks are stochastic and mobile rather than fixed. Capacity added at one bottleneck may sit idle once the constraint moves elsewhere."
 agent-instruction: "Before chasing down and adding capacity to a suspected bottleneck, try reducing batch size first — it's cheaper, reversible, and it was the actual lever behind Toyota's 100-fold cycle-time improvement, not bottleneck-hunting. In product development especially, bottlenecks are stochastic and physically mobile rather than fixed, so capacity added at today's bottleneck may sit idle once the bottleneck moves somewhere else tomorrow."
 related: [lex-tje7j, lex-vjuhn, lex-xy4uh]
 evokes: ["Toyota's-100-fold-improvement-wasnt-bottleneck-hunting", "Herbie-the-slowest-Boy-Scout-reconsidered", "the-stochastic-mobile-bottleneck"]

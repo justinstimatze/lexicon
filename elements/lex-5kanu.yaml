@@ -4,6 +4,7 @@ type-in: situation
 type-out: claim
 _tier: atomic
 part-count: two
+detached: "Two parties can share a grammar or protocol and still fail to communicate. A protocol can parse cleanly and still mean nothing to the parser when the parties do not share the referents it names. The two failures look identical from outside."
 agent-instruction: "When two parties share a grammar or protocol but communication still fails completely, check whether the missing piece is syntax or referents. Star Trek TNG's 'Darmok' builds an entire first-contact puzzle around this: the Tamarians speak only in allegory, naming individuals and places from their own myths (their word for 'cooperation' is 'Darmok and Jalad at Tanagra'). The crew's universal translator renders every word and sentence structure correctly and the result is still total incomprehension, because knowing who Darmok and Jalad were, or what happened at Tanagra, was never something a translator could supply. Data names the diagnosis directly: 'the situation is analogous to understanding the grammar of a language but none of the vocabulary.' A protocol that parses cleanly is not the same thing as a protocol that means anything to the parser — the two failures look identical from outside until you ask whether the gap is structural or referential."
 related: [lex-hsntu]
 evokes: [star-trek-tng, darmok, tamarian-language, shared-narrative, referential-opacity, universal-translator]

@@ -5,6 +5,7 @@ type-out: frame
 _tier: reaction
 part-count: group
 part-count-alt: population
+detached: "A feedback loop restored with the same topology, rules, and cadence can lack the tuned gain, learned thresholds, and built trust that the original loop accumulated. Such a loop starts from zero. It misbehaves, through oscillation, over-correction, or distrust, until that calibration is rebuilt, and restoring the structure faster does not shorten that recovery."
 agent-instruction: "When a feedback loop is interrupted — paused, overridden, or its participants scattered — and later 'restarted' by restoring the same topology (same sensors, same rules, same meeting cadence), do not assume the loop resumes where it left off. Check whether the loop's real regulatory power lived in its wiring or in accumulated, process-bound state: tuned gain, learned thresholds, built trust. If the latter, the restored topology is a NEW loop starting from zero, and it will misbehave (oscillate, over-correct, distrust) for exactly as long as it takes to re-accumulate what was lost — a recovery time that restoring the structure faster does nothing to shorten."
 related: [lex-spm8x, lex-9pgpf, lex-t28ya, lex-fmgeg, lex-mwgep, lex-tqa55]
 scaffolds-from: [lex-spm8x, lex-t28ya, lex-mwgep]

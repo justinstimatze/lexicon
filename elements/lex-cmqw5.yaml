@@ -4,6 +4,7 @@ type-in: situation
 type-out: claim
 _tier: atomic
 part-count: population
+detached: "A capability whose cost or access barrier falls exponentially keeps diffusing despite restriction. Restriction's effect is to push the activity into an unmonitored black market, harder to detect and police. In this regime, deliberate openness, an expansive participatory community around the capability, keeps activity visible and lets members detect misuse early."
 agent-instruction: "When a capability's cost or access barrier is falling exponentially, don't default to restriction (regulation, censorship of methods, licensing gates) as the security strategy. Falling cost means the capability will keep diffusing regardless of the restriction; the restriction's actual effect is to push the activity into an unmonitored black market where it's harder to detect and police, not to prevent it from happening. A more effective strategy in this regime is deliberate openness — an expansive, participatory community around the capability keeps activity visible and gives the community the tools to detect misuse early, trading the comfort of formal control for the substance of actual awareness."
 evokes: [carlson-curve, biosecurity, dna-synthesis-cost, dual-use-technology, open-community-as-security]
 lineage:

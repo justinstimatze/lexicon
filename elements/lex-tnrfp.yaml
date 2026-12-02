@@ -4,6 +4,7 @@ type-in: situation
 type-out: claim
 _tier: atomic
 part-count: two
+detached: "A heavily fortified perimeter with a single point of access is only as secure as the one trusted intermediary allowed through it. An attacker who cannot breach the fortification can target that intermediary's unguarded relationship instead. Layers of defense count for nothing once the weakest authorized contact point is compromised."
 agent-instruction: "A heavily fortified perimeter built around a single point of access is only as secure as the one trusted intermediary allowed to cross it, since an attacker who can't breach the fortification directly can instead target that person. In the Jataka's tale of the guarded girl, a chaplain isolates his ward behind a sevenfold guard specifically to win a bet with the king that she can be kept perfectly chaste, permitting only himself and a single waiting-woman any contact with her at all. The king's agent doesn't attempt to breach the seven guards — he bypasses the entire fortification by targeting the one unguarded relationship, the waiting-woman, through a staged personal connection. The multiplied layers of defense counted for nothing once the weakest authorized contact point was compromised."
 related: [lex-5npyr, lex-k6uwd, lex-zz8z7]
 evokes: [jataka, ekanipata, andabhuta-jataka, perimeter-security-fails-through-its-weakest-contact, fortification-bypassed-via-trusted-intermediary]

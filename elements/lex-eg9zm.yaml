@@ -4,6 +4,7 @@ type-in: composition
 type-out: composition
 _tier: atomic
 part-count: none
+detached: "Independent subtasks can run in parallel. Serial execution takes the sum of their times, while parallel execution takes the maximum."
 agent-instruction: "When subtasks don't depend on each other, run them in parallel. Sequential execution costs the sum of times; parallel execution costs the max. Identify the actual dependency structure before defaulting to serial."
 related: [lex-2sx7q, lex-hesjt, lex-3ydmv, lex-ucrqj, lex-da3g3, lex-brcgz, lex-3fzvf, lex-mmety, lex-4e6ur, lex-c646m, lex-g9b38, lex-gu8st, lex-cat29, lex-uxqdz, lex-s7qxv, lex-wgd7u, lex-2kjmb, lex-46n25, lex-m9hc3, lex-ggpqt, lex-2vpet, lex-urwym, lex-dwey5, lex-p77e7, lex-y5jm9]
 scaffolds-from: [lex-2kjmb]

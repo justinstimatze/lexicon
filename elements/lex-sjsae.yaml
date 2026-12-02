@@ -4,6 +4,7 @@ type-in: situation
 type-out: process
 _tier: atomic
 part-count: none
+detached: "A request is passed along a chain of handlers until one accepts it. The sender does not know which handler will accept. The set of handlers can change without changing the sender."
 agent-instruction: "When designing for variable handlers, surface chain-of-responsibility — the request walks the chain until one handler accepts; decouples sender from receiver; lets the set of handlers vary without changing the sender."
 related: [lex-9akfh, lex-z8m97, lex-gbmev, lex-p25q4]
 scaffolds-from: [lex-9akfh]

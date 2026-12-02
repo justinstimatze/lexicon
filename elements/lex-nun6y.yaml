@@ -5,6 +5,7 @@ type-out: process
 _tier: atomic
 part-count: none
 part-count-alt: population
+detached: "A task bound to a specific resource far in advance, on a forecast, carries forward the accumulated random noise of every intervening task. Binding late, once the resource's current condition is known, trades that forecast noise for real information, and that trade is almost always the better one."
 agent-instruction: "Don't commit a task to a specific resource far in advance, on the strength of a forecast — the further ahead you bind, the more accumulated random noise from every intervening task you're forecasting through. Wait until the resource's actual, current condition is known, then assign the work. Late binding trades forecast noise for real information, and it's almost always the better trade."
 related: [lex-vjuhn]
 evokes: ["circuit-switching-versus-packet-switching", "the-square-root-of-intervening-tasks", "dispatch-on-actual-not-forecast"]

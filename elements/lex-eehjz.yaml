@@ -4,6 +4,7 @@ type-in: claim
 type-out: process
 _tier: atomic
 part-count: none
+detached: "To establish a claim, assume its negation, derive a statement that conflicts with the assumption or with an established fact, and conclude the negation cannot hold. This is a separate proof form, not a fallback when direct derivation fails."
 agent-instruction: "When direct proof stalls, surface the option to assume the opposite and derive a contradiction — reductio is a distinct proof shape, not a fallback."
 related: [lex-4ww6k, lex-9mn9y, lex-ftke9, lex-qbuw5, lex-sgd2s, lex-tt5tv, lex-w7fxz, lex-xcaqj]
 scaffolds-from: [lex-4ww6k, lex-xcaqj, lex-w7fxz]

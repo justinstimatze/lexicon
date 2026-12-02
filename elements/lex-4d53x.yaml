@@ -5,6 +5,7 @@ type-out: posture
 _tier: atomic
 part-count: none
 part-count-alt: population
+detached: "Strategies that maximize a near-horizon score, such as an immediate posttest, a weekly profit, or sprint velocity, routinely lose to other strategies on a far-horizon score, such as delayed retention, decade returns, or maintainability. The measurement horizon selects which strategy wins."
 agent-instruction: "Before ranking two strategies, fix the time-horizon of measurement. Strategies that maximize a near-horizon score (immediate posttest, weekly P&L, sprint velocity) routinely lose to different strategies on a far-horizon score (delayed retention, decade returns, system maintainability). The horizon is not a downstream detail of evaluation — it is an upstream parameter that selects which strategy wins. When choosing a strategy, name the horizon first; when reading a comparison, ask what horizon it was measured at."
 related: [lex-jv983, lex-4mtpe, lex-da3g3, lex-tb3re, lex-7tvr6, lex-6gy96, lex-rbcsc, lex-zpfv9, lex-qa6hc, lex-m8j35, lex-7xz6k]
 scaffolds-from: [lex-rbcsc]

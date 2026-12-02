@@ -5,6 +5,7 @@ type-out: process
 _tier: atomic
 part-count: two
 part-count-alt: group
+detached: "Two judges facing the same evidence and confession reach different sentences. The judge who is less personally invested leans toward mercy. The judge who lost most imposes the harsher penalty unilaterally, without deliberating the other's inclination."
 agent-instruction: 'Given identical evidence and confession, two judges reach different sentences: the one less personally invested inclines toward mercy, while the one who lost the most unilaterally enforces the harsher penalty, overriding the other''s inclination rather than deliberating it out. In the Jataka''s tale of Tittira, the lion is ready to release the confessed killer, but the tiger, who lost the partridge as a friend, kills him on the spot: The lion asked the man, "Did you kill the learned partridge?" "Yes, my lord, I did." The lion on hearing him speak the truth, was anxious to... let him go, but king tiger said, "The villain deserves to die," and then and there rent him with his teeth.'
 related: [lex-qqahn]
 evokes: [jataka, navanipata, tittira-jataka, aggrieved-party-overrides-detached-mercy, unilateral-punishment-despite-a-co-judge]
