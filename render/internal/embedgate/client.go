@@ -51,6 +51,17 @@ func OllamaURL() string {
 
 const ollamaDialTimeout = 250 * time.Millisecond
 
+// embedDialTimeout bounds the TCP connect of an embed call. Generous next
+// to ollamaDialTimeout because a host that answers the probe may still be
+// slow to accept under load; a host that is off never answers at all.
+const embedDialTimeout = time.Second
+
+var embedTransport = func() *http.Transport {
+	t := http.DefaultTransport.(*http.Transport).Clone()
+	t.DialContext = (&net.Dialer{Timeout: embedDialTimeout, KeepAlive: 30 * time.Second}).DialContext
+	return t
+}()
+
 var (
 	ollamaURLOnce sync.Once
 	ollamaURL     string
@@ -249,9 +260,10 @@ func embedBatchInner(ctx context.Context, texts []string) ([][]float64, error) {
 	// was supposed to bound them; something about how that composition
 	// reaches the request isn't airtight. A client-level Timeout doesn't
 	// share that failure mode — it fires regardless of what ctx did.
-	// Reuses http.DefaultTransport's connection pool (nil Transport
-	// falls back to it), so this costs nothing per call.
-	httpClient := &http.Client{Timeout: HTTPTimeout()}
+	// embedTransport keeps one connection pool across calls and caps the
+	// TCP connect at embedDialTimeout, so a powered-off host fails at once
+	// instead of holding the whole gate budget.
+	httpClient := &http.Client{Timeout: HTTPTimeout(), Transport: embedTransport}
 	resp, err := httpClient.Do(req)
 	if err != nil {
 		return nil, err
