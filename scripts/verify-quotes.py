@@ -617,7 +617,11 @@ def extract(path, ocr=True):
     # afterwards reported the same 169,511 words and the same missing
     # passages, so the OCR looked like it had failed when it had not been read.
     sidecar = os.path.splitext(path)[0] + ".ocr.txt"
-    if ocr and needs_ocr and not (ALLOW_OCR) and os.path.exists(sidecar):
+    # A sidecar is also read when the PDF HAS a text layer: a bad embedded
+    # layer ("pmport" for "purport", a column-edge letter dropped) is exactly
+    # when someone OCRs a book that already has one. Appending cannot lose a
+    # match the embedded text already had (see the APPEND note below).
+    if ext == ".pdf" and os.path.exists(sidecar):
         ocr_text = open(sidecar, encoding="utf-8", errors="replace").read()
         if len(ocr_text.split()) > 300:
             text = (text + "\n\f[OCR: reconstructed from page images]\n"
