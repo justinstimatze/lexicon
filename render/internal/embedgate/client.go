@@ -15,7 +15,9 @@ import (
 	"encoding/json"
 	"fmt"
 	"math"
+	"net"
 	"net/http"
+	"net/url"
 	"os"
 	"strconv"
 	"strings"
@@ -36,12 +38,60 @@ func EmbedModel() string {
 	return "nomic-embed-text"
 }
 
-// OllamaURL returns the ollama base URL. Defaults to localhost:11434.
+// OllamaURL returns the ollama base URL. LEXICON_OLLAMA_URL may list
+// several hosts, comma-separated, in order of preference, e.g. a GPU box
+// first and localhost last: the first one that accepts a TCP connection
+// within ollamaDialTimeout wins. Unset, it is localhost:11434. The choice
+// is made once per process, so a long-lived MCP server keeps one host and
+// a per-prompt hook pays at most one short dial when the first host is off.
 func OllamaURL() string {
-	if u := os.Getenv("LEXICON_OLLAMA_URL"); u != "" {
-		return strings.TrimRight(u, "/")
+	ollamaURLOnce.Do(func() { ollamaURL = pickOllamaURL(os.Getenv("LEXICON_OLLAMA_URL"), dialOK) })
+	return ollamaURL
+}
+
+const ollamaDialTimeout = 250 * time.Millisecond
+
+var (
+	ollamaURLOnce sync.Once
+	ollamaURL     string
+)
+
+func pickOllamaURL(env string, reachable func(string) bool) string {
+	var hosts []string
+	for _, h := range strings.Split(env, ",") {
+		if h = strings.TrimRight(strings.TrimSpace(h), "/"); h != "" {
+			hosts = append(hosts, h)
+		}
 	}
-	return "http://localhost:11434"
+	if len(hosts) == 0 {
+		return "http://localhost:11434"
+	}
+	if len(hosts) == 1 {
+		return hosts[0]
+	}
+	for _, h := range hosts[:len(hosts)-1] {
+		if reachable(h) {
+			return h
+		}
+	}
+	return hosts[len(hosts)-1]
+}
+
+func dialOK(base string) bool {
+	u, err := url.Parse(base)
+	if err != nil || u.Host == "" {
+		return false
+	}
+	host := u.Host
+	if u.Port() == "" {
+		host = net.JoinHostPort(u.Hostname(), "11434")
+	}
+	c, err := net.DialTimeout("tcp", host, ollamaDialTimeout)
+	if err != nil {
+		return false
+	}
+	_ = c.Close()
+	return true
 }
 
 // embedKeepAlive returns the ollama keep_alive value sent with every embed
