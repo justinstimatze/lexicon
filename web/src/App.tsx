@@ -26,14 +26,16 @@ const DocumentTrace = lazy(() => afterGraph(() => import("@/components/DocumentT
 const AboutPreview = lazy(() => afterGraph(() => import("@/components/AboutPreview")).then((m) => ({ default: m.AboutPreview })))
 
 const ScaleView = lazy(() => afterGraph(() => import("@/components/ScaleView")).then((m) => ({ default: m.ScaleView })))
+const MapView = lazy(() => afterGraph(() => import("@/components/MapView")).then((m) => ({ default: m.MapView })))
 
-type Tab = "about" | "list" | "pivot" | "graph" | "scale" | "reading-order" | "trace"
+type Tab = "about" | "list" | "map" | "pivot" | "graph" | "scale" | "reading-order" | "trace"
 
 const TAB_CLASS =
   "h-auto shrink-0 rounded-none px-3 py-2.5 font-mono text-[11px] tracking-[0.08em] text-ink-dim uppercase after:bg-primary data-active:bg-transparent data-active:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
 
 const ABOUT_NAV: { tab: Tab; label: string; desc: string }[] = [
   { tab: "list", label: "List", desc: "The plain index — sortable, searchable, read straight through." },
+  { tab: "map", label: "Map", desc: "Five families, twenty groups: the catalog chunked so it can be held like a vocabulary." },
   { tab: "pivot", label: "Pivot", desc: "Grouped by the shape of claim each entry makes." },
   { tab: "graph", label: "Graph", desc: "Placed by strength of connection to everything else." },
   { tab: "scale", label: "Scale", desc: "Sorted by how many parts a pattern needs: one mind, two parties, a group, a population." },
@@ -49,7 +51,7 @@ const ABOUT_NAV: { tab: Tab; label: string; desc: string }[] = [
 // refreshes both just work with zero extra GH Pages config.
 function tabFromPath(pathname: string): Tab {
   const seg = pathname.split("/")[1] ?? ""
-  return seg === "list" || seg === "pivot" || seg === "graph" || seg === "scale" || seg === "reading-order" || seg === "trace"
+  return seg === "list" || seg === "map" || seg === "pivot" || seg === "graph" || seg === "scale" || seg === "reading-order" || seg === "trace"
     ? seg
     : "about"
 }
@@ -173,6 +175,9 @@ function AppShell() {
               <TabsTrigger value="list" className={TAB_CLASS}>
                 List
               </TabsTrigger>
+              <TabsTrigger value="map" className={TAB_CLASS}>
+                Map
+              </TabsTrigger>
               <TabsTrigger value="pivot" className={TAB_CLASS}>
                 Pivot
               </TabsTrigger>
@@ -198,6 +203,10 @@ function AppShell() {
             <Route
               path="/list/:id?"
               element={<Suspense fallback={LOADING_FALLBACK("list")}>{<ListView />}</Suspense>}
+            />
+            <Route
+              path="/map"
+              element={<Suspense fallback={LOADING_FALLBACK("map")}>{<MapView />}</Suspense>}
             />
             <Route
               path="/pivot"

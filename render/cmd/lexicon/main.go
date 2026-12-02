@@ -378,6 +378,8 @@ func main() {
 		cmdExportGraph(renderDir, os.Args[2:])
 	case "reading-order":
 		cmdReadingOrder(renderDir, os.Args[2:])
+	case "superchunks":
+		cmdSuperchunks(renderDir, os.Args[2:])
 	case "doctor":
 		cmdDoctor(renderDir, os.Args[2:])
 	case "tarot":

@@ -73,6 +73,7 @@ render/lexicon pivot  -out public/pivot.html
 render/lexicon anki   -out public/lexicon-anki.tsv
 render/lexicon export-graph -out web/src/data/graph.json -details-dir web/public/atoms
 render/lexicon reading-order -out web/src/data/reading-order.json
+render/lexicon superchunks -out web/src/data/superchunks.json
 # document-trace is a precomputed artifact, not a pure export: it needs a
 # local Ollama for the embed gate and ANTHROPIC_API_KEY for the passage
 # lens. Without the key it refuses to run; without Ollama it writes every
