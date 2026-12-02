@@ -5,7 +5,7 @@ type-out: claim
 _tier: atomic
 part-count: one
 part-count-alt: population
-detached: "In a fast-moving, high-variance situation, confident prediction in either direction, of death or of recovery, is not quite safe. The difficulty comes from the situation's own variance rather than from a gap in the predictor's skill or information. A wrong forecast then mostly reflects that unpredictability."
+detached: "In a fast-moving, high-variance situation, confident prediction in either direction is not safe. The difficulty comes from the situation's own variance rather than from a gap in the predictor's skill or information. A wrong forecast then mostly reflects that unpredictability."
 agent-instruction: "In a fast-moving, high-variance situation, treat the difficulty of confident prediction as a property of the situation itself rather than as a gap in the predictor's skill or information. Hippocrates' Aphorisms: 'In acute diseases it is not quite safe to prognosticate either death or recovery.' The claim names both directions of confident forecasting as equally unsafe, not just the pessimistic one — acute, fast-changing conditions carry enough intrinsic variance that neither outcome can be called with real confidence, no matter how experienced the observer is. Demanding a confident prognosis in a genuinely volatile situation asks for a certainty the situation's own variance does not support. A wrong answer under those conditions is mostly a fact about the situation's unpredictability, not a verdict on the forecaster."
 related: [lex-34a9c, lex-kyc5a]
 evokes: [hippocrates, aphorisms, not-quite-safe-to-prognosticate, forecasting-limits-independent-of-skill]

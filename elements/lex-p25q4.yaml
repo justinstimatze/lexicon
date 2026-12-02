@@ -4,7 +4,7 @@ type-in: process
 type-out: structure
 _tier: atomic
 part-count: none
-detached: "Reifying an action as an object, distinct from a direct function call, decouples the invoker from the receiver. That decoupling enables deferred execution, queueing, undo, and logging."
+detached: "Reifying an action as an object, distinct from a direct function call, decouples the invoker from the receiver. That decoupling enables queueing, undo, scheduling, and logging."
 agent-instruction: "When designing actions that need queueing, undo, scheduling, or logging, surface that reifying the action as an object (Command pattern) decouples invoker from receiver and enables all four — distinct from straight function calls."
 related: [lex-9akfh, lex-z8m97, lex-gbmev, lex-dwycr, lex-sjsae, lex-ew7zx, lex-etfhv, lex-cqvnu, lex-p77e7]
 scaffolds-from: [lex-9akfh]
