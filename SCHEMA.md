@@ -141,13 +141,17 @@ in.)
   - error: a value outside the five bins; `part-count-alt` without
     `part-count`, or equal to it
   - warning: an active atom with no `part-count`
-- **detached** *(optional)*: the mechanism restated as an observer with
-  no stake would describe it, as you might watch an ant hill. Parts are
-  named by role ("one party", "the holder", "units"); no motives or
-  inner states as causes, no praise or blame. At most about 60 words.
-  It restates the atom's own mechanism and carries no outside claims:
-  a real case from another system goes in `canonical-instances` with
-  its lineage, not here.
+- **detached** *(expected on every active atom with `part-count`)*: the
+  mechanism restated as an observer with no stake would describe it, as
+  you might watch an ant hill. Parts are named by role ("one party",
+  "the holder", "units"); no motives or inner states as causes, no
+  praise or blame. At most 55 words. It restates the atom's own
+  mechanism and carries no outside claims: a real case from another
+  system goes in `canonical-instances` with its lineage, not here.
+
+  Lint rules:
+  - warning: an active atom with `part-count` and no `detached`
+  - warning: `detached` over 55 words
 - **lineage**: required. At least one source entry. `source:` is the
   quality enum documented above (`primary | practitioner |
   discovery-loop | cross-attestation | secondary`). `tradition:`
@@ -305,6 +309,13 @@ primitive matches without naming them.
 The render function is the only user-facing component. It does not
 expose entry IDs, type signatures, or formalisms unless the reader
 explicitly drills in.
+
+This function is not built yet. Every surface that ships today names
+atoms and their ids on purpose: `lexicon read` and the MCP server return JSON for
+agents, the prompt hook injects named matches, `lexicon render <id>
+--mode` explains one atom with its signature and edges, and the web
+catalog is a browsing tool. A prose renderer that hides the vocabulary
+is the open half of this contract.
 
 ## Encounter-tier (derived, 1-5)
 

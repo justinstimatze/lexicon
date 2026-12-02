@@ -41,7 +41,8 @@ CREATE TABLE IF NOT EXISTS atoms (
     agent_instruction TEXT,
     encounter_tier_override INTEGER,
     part_count      TEXT,
-    part_count_alt  TEXT
+    part_count_alt  TEXT,
+    detached        TEXT
 ) STRICT;
 CREATE INDEX IF NOT EXISTS atoms_tier ON atoms(tier);
 CREATE INDEX IF NOT EXISTS atoms_status ON atoms(status);

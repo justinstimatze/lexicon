@@ -44,8 +44,8 @@ func Build(path string, sub map[string]*types.LexEntry) error {
 
 func insertAtoms(tx *sql.Tx, sub map[string]*types.LexEntry) error {
 	insAtom, err := tx.Prepare(`INSERT INTO atoms
-        (id, name, common_name, type_in, type_out, tier, status, assembly, mechanism, formal_if_any, severity_tier, reversibility, agent_instruction, encounter_tier_override, part_count, part_count_alt)
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
+        (id, name, common_name, type_in, type_out, tier, status, assembly, mechanism, formal_if_any, severity_tier, reversibility, agent_instruction, encounter_tier_override, part_count, part_count_alt, detached)
+        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`)
 	if err != nil {
 		return fmt.Errorf("prepare atoms: %w", err)
 	}
@@ -107,7 +107,7 @@ func insertAtoms(tx *sql.Tx, sub map[string]*types.LexEntry) error {
 			nullStr(e.Assembly), nullStr(e.Mechanism), nullStr(e.FormalIfAny),
 			nullStr(e.SeverityTier), nullStr(e.Reversibility),
 			nullStr(e.AgentInstruction), nullInt(e.EncounterTierOverride),
-			nullStr(e.PartCount), nullStr(e.PartCountAlt),
+			nullStr(e.PartCount), nullStr(e.PartCountAlt), nullStr(e.Detached),
 		); err != nil {
 			return fmt.Errorf("insert atom %s: %w", e.ID, err)
 		}

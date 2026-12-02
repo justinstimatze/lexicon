@@ -30,7 +30,10 @@ type Node struct {
 	// AgentInstruction, CriticalQuestions, and Lineage are text-heavy,
 	// atom-detail-only fields — same trimmed-by-default treatment as
 	// CanonicalInstances (see cmd_export_graph.go's -full flag).
-	AgentInstruction  string    `json:"agent_instruction,omitempty"`
+	AgentInstruction string `json:"agent_instruction,omitempty"`
+	// Detached is the outside-observer restatement (SCHEMA.md); a
+	// detail field, trimmed with AgentInstruction.
+	Detached          string    `json:"detached,omitempty"`
 	CriticalQuestions []string  `json:"critical_questions,omitempty"`
 	Lineage           []Lineage `json:"lineage,omitempty"`
 	InDegree          int       `json:"in_degree"`
@@ -111,6 +114,7 @@ func ToGraph(pool map[string]*types.LexEntry, clusterContinuityPath string) Grap
 			Evokes:             entry.Evokes,
 			CanonicalInstances: entry.CanonicalInstances,
 			AgentInstruction:   entry.AgentInstruction,
+			Detached:           entry.Detached,
 			CriticalQuestions:  entry.CriticalQuestions,
 			Lineage:            toLineage(entry.Lineage),
 			InDegree:           inDegree[entry.ID],

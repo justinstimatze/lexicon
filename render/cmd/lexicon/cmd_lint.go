@@ -123,6 +123,7 @@ func cmdLint(renderDir string, args []string) {
 	// don't silently drop out of the scale view.
 	for _, id := range ids {
 		allDiags = append(allDiags, partCountCheck(sub[id])...)
+		allDiags = append(allDiags, detachedCheck(sub[id])...)
 	}
 
 	// Name-length check: warn when a name's word count suggests it may
@@ -543,6 +544,31 @@ func partCountCheck(e *types.LexEntry) []assembly.Diagnostic {
 		}
 	}
 	return out
+}
+
+// detachedMaxWords is the cap on a `detached` restatement (SCHEMA.md).
+const detachedMaxWords = 55
+
+// detachedCheck validates `detached`:
+//   - warning: an active atom with part-count but no detached
+//   - warning: a detached restatement over detachedMaxWords words
+func detachedCheck(e *types.LexEntry) []assembly.Diagnostic {
+	if e == nil {
+		return nil
+	}
+	diag := func(code, msg string) assembly.Diagnostic {
+		return assembly.Diagnostic{Severity: "warning", Code: code, Message: msg, EntryID: e.ID, Pos: -1}
+	}
+	if strings.TrimSpace(e.Detached) == "" {
+		if e.Status == "active" && e.PartCount != "" {
+			return []assembly.Diagnostic{diag("detached-missing", "active atom with part-count has no detached restatement")}
+		}
+		return nil
+	}
+	if n := len(strings.Fields(e.Detached)); n > detachedMaxWords {
+		return []assembly.Diagnostic{diag("detached-too-long", fmt.Sprintf("detached is %d words; cap is %d", n, detachedMaxWords))}
+	}
+	return nil
 }
 
 // scaffoldsFromCycleCheck does a global cycle scan over the

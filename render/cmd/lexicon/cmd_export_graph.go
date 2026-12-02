@@ -45,6 +45,7 @@ func cmdExportGraph(renderDir string, args []string) {
 		for i := range graph.Nodes {
 			graph.Nodes[i].CanonicalInstances = nil
 			graph.Nodes[i].AgentInstruction = ""
+			graph.Nodes[i].Detached = ""
 			graph.Nodes[i].CriticalQuestions = nil
 			graph.Nodes[i].Lineage = nil
 		}
@@ -75,9 +76,10 @@ func cmdExportGraph(renderDir string, args []string) {
 // text-heavy fields -full gates in the main graph, just split one file
 // per atom instead of every atom in one payload.
 type atomDetail struct {
-	CanonicalInstances []string     `json:"canonical_instances,omitempty"`
-	AgentInstruction   string       `json:"agent_instruction,omitempty"`
-	CriticalQuestions  []string     `json:"critical_questions,omitempty"`
+	CanonicalInstances []string      `json:"canonical_instances,omitempty"`
+	AgentInstruction   string        `json:"agent_instruction,omitempty"`
+	Detached           string        `json:"detached,omitempty"`
+	CriticalQuestions  []string      `json:"critical_questions,omitempty"`
 	Lineage            []viz.Lineage `json:"lineage,omitempty"`
 }
 
@@ -89,6 +91,7 @@ func writeAtomDetails(dir string, nodes []viz.Node) error {
 		d := atomDetail{
 			CanonicalInstances: n.CanonicalInstances,
 			AgentInstruction:   n.AgentInstruction,
+			Detached:           n.Detached,
 			CriticalQuestions:  n.CriticalQuestions,
 			Lineage:            n.Lineage,
 		}

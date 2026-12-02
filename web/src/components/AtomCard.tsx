@@ -173,6 +173,12 @@ export function AtomCard({
           {detail.agent_instruction}
         </div>
       )}
+      {detail?.detached && (
+        <div className="mt-2.5">
+          <div className="mb-0.5 text-ink-faint uppercase tracking-wide">seen from outside</div>
+          <p className="text-ink-dim">{detail.detached}</p>
+        </div>
+      )}
       {examples.length > 0 && (
         <div className="mt-3 border-t border-rule pt-2">
           <div className="mb-1 text-ink-faint uppercase tracking-wide">instances</div>

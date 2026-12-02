@@ -7,6 +7,7 @@ import type { LexLineage } from "@/lib/graph"
 export interface AtomDetail {
   canonical_instances?: string[]
   agent_instruction?: string
+  detached?: string
   critical_questions?: string[]
   lineage?: LexLineage[]
 }
