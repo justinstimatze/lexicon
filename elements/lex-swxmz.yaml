@@ -3,6 +3,7 @@ name: signal-cost-collapse-triggers-lemons-market-unraveling
 type-in: situation
 type-out: frame
 _tier: molecule
+part-count: population
 agent-instruction: "When the cost of producing a type-T signal collapses toward zero (fluent LLM text, deepfake video, mass-produced credentials), stop trusting the signal's content and check whether the underlying market for the claim it once certified is now unraveling Akerlof-style. Move verification to provenance and out-of-band channels before the content itself."
 related: [lex-hfjhy, lex-aryva]
 scaffolds-from: [lex-aryva, lex-hfjhy]

@@ -3,6 +3,8 @@ name: correcting-an-imbalance-too-fast-can-kill-even-when-directionally-right
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: population
+part-count-alt: one
 agent-instruction: "Before rapidly correcting a long-accumulated imbalance, separate the question of whether the correction is directionally right from the question of whether its speed is survivable. Hippocrates' Aphorisms: 'Those cases of empyema or dropsy which are treated by incision or the cautery, if the water or pus flow rapidly all at once, certainly prove fatal.' Draining the fluid is the correct treatment — the aphorism does not dispute that — and the same correct treatment still kills when it happens all at once, because a system that has adapted around a long-standing imbalance cannot necessarily tolerate its sudden removal. Rate of change is a variable independent of direction of change, and getting the direction right supplies no guarantee about what speed the system carrying the imbalance can actually absorb."
 related: [lex-pps5s, lex-q77ce]
 evokes: [hippocrates, aphorisms, correction-speed-independent-of-correction-direction, rapid-correction-of-long-imbalance-kills]

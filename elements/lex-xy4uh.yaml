@@ -3,6 +3,7 @@ name: a-batch-inherits-its-most-constrained-members-limits
 type-in: structure
 type-out: state
 _tier: atomic
+part-count: none
 agent-instruction: "Before bundling several items into one batch, check whether any single item in it carries a stricter constraint (a safety requirement, a compliance rule, a hard dependency) than the rest — because once bundled, the whole batch inherits that one item's constraint, even though the other items never needed it. Pull the constrained item out and let the rest move at their own, less restrictive, pace."
 related: [lex-x4ngh, lex-94bwk]
 evokes: ["the-least-common-denominator-principle", "the-30-test-safety-related-package", "strict-precedence-in-PERT-scheduling"]

@@ -3,6 +3,7 @@ name: delegation-inherently-generates-agency-costs
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: two
 agent-instruction: "When one party (a principal) delegates decision-making authority to another (an agent) — hiring a manager, retaining a contractor, electing a representative, or even entering an informal cooperative arrangement — do not assume the agent's decisions will automatically track the principal's interests just because both are behaving rationally. If both parties are self-interested, the agent's decisions will diverge from what the principal would have chosen, UNLESS the principal spends resources on monitoring (watching what the agent does) or the agent spends resources on bonding (credibly guaranteeing good behavior) — and even with optimal monitoring and bonding, some residual divergence remains because eliminating it entirely would cost more than the divergence itself is worth. Name these three costs explicitly (monitoring expenditure, bonding expenditure, residual loss) rather than treating misalignment as a moral failing to be corrected by better character — it is a structural, near-unavoidable byproduct of delegation itself, present in any cooperative arrangement between two or more people, not only formal principal-agent contracts."
 related: [lex-tb3re, lex-yyfx5, lex-jmnap]
 evokes: [agency-costs, agency-theory, principal-agent-problem, jensen-meckling-1976, monitoring-costs, bonding-costs, residual-loss, separation-of-ownership-and-control, theory-of-the-firm]

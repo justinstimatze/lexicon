@@ -3,6 +3,8 @@ name: assessment-embedded-in-the-task-replaces-the-separate-test-event
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: two
+part-count-alt: one
 agent-instruction: "To measure a competency, consider instrumenting the ongoing activity itself rather than interrupting it for a separate test. Design the activity so that performing it naturally produces the evidence a valid measurement needs — the sequence of actions taken, the choices made under complex conditions — and derive the assessment from that evidence stream. Done well, the person being measured experiences no distinct testing moment at all; the measurement runs continuously underneath normal performance of the task. This works only when the underlying evidentiary model has been built with the same rigor a formal test would require — evidence-centered design, not just watching someone play and guessing at what it shows."
 evokes: [stealth-assessment, evidence-centered-design, ecd, shute-ventura, embedded-measurement]
 lineage:

@@ -3,6 +3,7 @@ name: stress-tested-through-use
 type-in: claim
 type-out: posture
 _tier: atomic
+part-count: none
 agent-instruction: "When evaluating a design or model in the abstract, surface that stress-testing through actual use is the missing step — analytical review misses failure modes that emerge only under load; deploy the probe, don't just inspect."
 related: [lex-jv983, lex-bwubx, lex-cwcj9, lex-dxx5k, lex-b2c6b, lex-4d53x]
 scaffolds-from: [lex-jv983]

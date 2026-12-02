@@ -3,6 +3,8 @@ name: under-determined-rule-produces-domain-boundary-not-a-single-correct-method
 type-in: situation
 type-out: claim
 _tier: molecule
+part-count: none
+part-count-alt: one
 agent-instruction: "When a rule or model admits multiple legitimate methods of application and they disagree on some cases, don't reach for 'one method must be wrong' — check whether the disagreement marks a genuine domain boundary (the methods were never meant to cover that region) rather than a rule failure. Diagnosing which regime is operative at a given case is often more productive than litigating which method is universally correct."
 related: [lex-8n237, lex-stppu]
 scaffolds-from: [lex-8n237, lex-stppu]

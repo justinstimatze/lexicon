@@ -3,6 +3,7 @@ name: multiplicative-decomposition
 type-in: question
 type-out: claim
 _tier: atomic
+part-count: none
 agent-instruction: "When decomposing a process, check whether the parts multiply rather than add. Multiplicative decomposition: if any factor is zero, the whole is zero. Pipelines with this shape have a CHAIN structure; one weak link dominates the total."
 related: [lex-3ydmv, lex-axa6h, lex-ds73b, lex-g9zrz, lex-jue9r, lex-kxbm2, lex-mnxhs, lex-spk4s, lex-xhp3w]
 scaffolds-from: [lex-ds73b]

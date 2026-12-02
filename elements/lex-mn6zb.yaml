@@ -3,6 +3,8 @@ name: test-an-accusatory-mechanism-not-just-the-accusations-plausibility
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: two
+part-count-alt: one
 agent-instruction: "When someone shields a damaging claim behind unfalsifiable cover ('I was half-asleep, I don't recall what I said'), don't evaluate the claim's plausibility directly — instead test whether the same cover-story mechanism, applied to a neutral case, produces equally absurd output. In the Panchatantra, a jealous sweeper named Bull fabricates a rumor against a merchant using exactly this shield. The king, suspicious, replicates the same conditions on himself and produces an equally false confession: 'from the day of my birth I never ate a cucumber while engaged in that occupation... this blockhead has talked unimaginable nonsense about me.' The king does not investigate whether the original accusation was true — he investigates whether the channel that produced it was capable of producing truth at all, and finds it isn't."
 related: [lex-dpsp8, lex-j89ya, lex-sp7n3]
 evokes: [panchatantra, loss-of-friends, run-the-excuse-on-a-neutral-case, deniability-shielded-rumor-exposed-by-replication]

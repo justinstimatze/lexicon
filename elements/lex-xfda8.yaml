@@ -3,6 +3,8 @@ name: optimize-only-when-amortized-savings-exceed-the-optimization-cost
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: none
+part-count-alt: one
 agent-instruction: "When proposing to optimize a hot path, surface Knuth's rule — premature optimization is the root of evil; optimize only when amortized savings (over expected lifetime) exceed the optimization cost; otherwise leave the simple version."
 related: [lex-xcaqj, lex-j929z, lex-mnjrw, lex-jey4w]
 evokes: [xkcd-1205-is-it-worth-the-time, time-saved-vs-time-spent, frequency-times-savings, dont-optimize-the-one-off, the-automation-break-even-table]

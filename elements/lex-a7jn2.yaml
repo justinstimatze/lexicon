@@ -3,6 +3,8 @@ name: discovering-full-determinism-recategorizes-a-contest-as-an-instrument
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: two
+part-count-alt: one
 agent-instruction: "When you learn that a system you'd been treating as an adversary — a game, a negotiation counterpart modeled as a black box, a 'competing' algorithm — actually has no random or adaptive component and follows strictly determined paths from any given input, recognize that this isn't just new information about the opponent. It changes what KIND of thing you're dealing with. Sudnow spent weeks fighting Breakout as an opponent with 'moods' and 'tricks' until Atari's own programmers told him the ball's path was fully calculated with no randomness at all — a perfect path from start to finish existed in principle. His own conclusion: 'Breakout was a grid, an object with known fixed properties, no more an opponent than my piano.' The practical shift that follows: stop budgeting for contingency, stop reading intent into its behavior, and start treating it as a fixed instrument to be learned once and operated repeatably — the same shift a chess player makes on realizing an endgame is a fully solved tablebase position rather than a live fight."
 related: [lex-t5drx]
 evokes: [breakout-is-a-grid-not-an-opponent, solved-game, no-randomness-in-the-program, instrument-not-adversary, perfect-information]

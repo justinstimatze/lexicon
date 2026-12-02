@@ -3,6 +3,8 @@ name: same-group-different-pay-refutes-a-pure-discrimination-explanation
 type-in: claim
 type-out: claim
 _tier: atomic
+part-count: population
+part-count-alt: group
 agent-instruction: "When a group's low pay for a specific type of labor is attributed entirely to discrimination against that group (their identity is why the work is undervalued), check whether the SAME group commands high pay for a DIFFERENT task under different market conditions. If it does, the discrimination-only account is refuted, or at least incomplete: the group's identity cannot be the sole driver of low value if the same group's labor is priced highly elsewhere. Redirect the explanation toward what actually varies between the two cases -- typically the value of what an hour of that specific labor produces, given the volume of output needed and the price the output commands -- rather than treating the identity of the worker as the whole causal story. This does not deny that discrimination against the group can ALSO be real and additive; it denies that a single case of low pay, on its own, proves discrimination is the operative cause without checking the same group's pay elsewhere first."
 related: [lex-bhp6c, lex-zhjdd]
 evokes: [wage-gap-confound, spinsters-wages, silk-throwing-maestre, value-per-hour-of-labor, marginal-value-not-identity, deborah-valenze-rebutted]

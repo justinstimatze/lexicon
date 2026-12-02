@@ -25,7 +25,9 @@ const DocumentTrace = lazy(() => afterGraph(() => import("@/components/DocumentT
 // app shell — inlining the dataset there would defeat the split.
 const AboutPreview = lazy(() => afterGraph(() => import("@/components/AboutPreview")).then((m) => ({ default: m.AboutPreview })))
 
-type Tab = "about" | "list" | "pivot" | "graph" | "reading-order" | "trace"
+const ScaleView = lazy(() => afterGraph(() => import("@/components/ScaleView")).then((m) => ({ default: m.ScaleView })))
+
+type Tab = "about" | "list" | "pivot" | "graph" | "scale" | "reading-order" | "trace"
 
 const TAB_CLASS =
   "h-auto shrink-0 rounded-none px-3 py-2.5 font-mono text-[11px] tracking-[0.08em] text-ink-dim uppercase after:bg-primary data-active:bg-transparent data-active:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
@@ -34,6 +36,7 @@ const ABOUT_NAV: { tab: Tab; label: string; desc: string }[] = [
   { tab: "list", label: "List", desc: "The plain index — sortable, searchable, read straight through." },
   { tab: "pivot", label: "Pivot", desc: "Grouped by the shape of claim each entry makes." },
   { tab: "graph", label: "Graph", desc: "Placed by strength of connection to everything else." },
+  { tab: "scale", label: "Scale", desc: "Sorted by how many parts a pattern needs: one mind, two parties, a group, a population." },
   { tab: "reading-order", label: "Reading Order", desc: "A computed tour through the primary sources themselves." },
   { tab: "trace", label: "Trace", desc: "A document walked paragraph by paragraph, patterns in reading order." },
 ]
@@ -46,7 +49,7 @@ const ABOUT_NAV: { tab: Tab; label: string; desc: string }[] = [
 // refreshes both just work with zero extra GH Pages config.
 function tabFromPath(pathname: string): Tab {
   const seg = pathname.split("/")[1] ?? ""
-  return seg === "list" || seg === "pivot" || seg === "graph" || seg === "reading-order" || seg === "trace"
+  return seg === "list" || seg === "pivot" || seg === "graph" || seg === "scale" || seg === "reading-order" || seg === "trace"
     ? seg
     : "about"
 }
@@ -176,6 +179,9 @@ function AppShell() {
               <TabsTrigger value="graph" className={TAB_CLASS}>
                 Graph
               </TabsTrigger>
+              <TabsTrigger value="scale" className={TAB_CLASS}>
+                Scale
+              </TabsTrigger>
               <TabsTrigger value="reading-order" className={TAB_CLASS}>
                 Reading Order
               </TabsTrigger>
@@ -200,6 +206,10 @@ function AppShell() {
             <Route
               path="/graph/:lens?"
               element={<Suspense fallback={LOADING_FALLBACK("graph")}>{<Graph3D />}</Suspense>}
+            />
+            <Route
+              path="/scale"
+              element={<Suspense fallback={LOADING_FALLBACK("scale")}>{<ScaleView />}</Suspense>}
             />
             <Route
               path="/reading-order"

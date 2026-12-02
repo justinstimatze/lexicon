@@ -3,6 +3,7 @@ name: projecting-self-as-prediction-when-other-cant-be-modeled
 type-in: state
 type-out: claim
 _tier: atomic
+part-count: one
 agent-instruction: "When you can't actually model what someone else wants, you'll default to projecting your own goals and call it a prediction. Catch yourself: if your 'prediction' is what YOU would do in their place, you're projecting, not modeling."
 related: [lex-jv983, lex-t9fs7, lex-r3w25, lex-exczm, lex-eb3wf, lex-zag9z, lex-zfbef, lex-2czcp, lex-dgwbn, lex-rsnn7, lex-8y3ch, lex-7qp5w, lex-36cbh, lex-yzuec, lex-hta65, lex-4ydm6, lex-fdvmu, lex-7ra5h]
 scaffolds-from: [lex-yzuec, lex-hta65]

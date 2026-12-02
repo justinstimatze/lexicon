@@ -3,6 +3,7 @@ name: problem-of-induction
 type-in: claim
 type-out: question
 _tier: atomic
+part-count: none
 agent-instruction: "When inferring a future generalization from past observations, remember that no finite sample logically forces a generalization. Inductive inference is defeasible; the strength is in the regularity, the coverage, and the absence of counterexamples — not in the number of confirming cases alone."
 related: [lex-4ww6k, lex-b9hnt, lex-b9sqg, lex-dyd9u, lex-gzgn3, lex-hjnej, lex-jcmm3, lex-jv983, lex-k6d7u, lex-mthv9, lex-n3ayj, lex-ngc66, lex-nn3u9, lex-qdxa7, lex-qp25e, lex-rktsy, lex-s22hf, lex-th6tr, lex-v6nqz, lex-vmas8, lex-wjwuc]
 scaffolds-from: [lex-rktsy, lex-4ww6k]

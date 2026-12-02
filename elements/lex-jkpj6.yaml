@@ -3,6 +3,7 @@ name: polynomial-vs-exponential-marks-qualitative-tractability-boundary
 type-in: claim
 type-out: frame
 _tier: atomic
+part-count: none
 agent-instruction: "When an algorithm scales, surface the polynomial-vs-exponential boundary — polynomial growth stays tractable as N grows, exponential blows up; the qualitative jump is what makes complexity theory pivotal, not the constants."
 related: [lex-da3g3, lex-xrbzz, lex-3d2he, lex-t5drx, lex-dwey5, lex-c5j7f]
 evokes: [tractable-vs-intractable, polynomial-time, exponential-time, NP-completeness, in-principle-vs-in-practice, big-O, ten-seconds-vs-ten-to-the-tenth, factoring-vs-multiplying, hardness-as-substrate]

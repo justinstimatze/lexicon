@@ -3,6 +3,7 @@ name: a-system-built-on-perpetual-change-should-end-on-incompletion
 type-in: claim
 type-out: claim
 _tier: atomic
+part-count: none
 agent-instruction: "When designing the terminal state of a sequence meant to represent an ongoing process, check whether ending on resolution quietly contradicts the process's own premise. The I Ching's 64-hexagram sequence closes not on hexagram 63, Kî Zî ('Already Completed'), but on hexagram 64, Wei Zî ('Not Yet Completed') — and the commentary states the reason explicitly: 'the succession of events cannot come to an end, and therefore Kî Zî is succeeded by Wei Zî, with which (the hexagrams) come to a close.' A system whose entire premise is perpetual change would falsify itself by terminating on a state of finished stasis, so the sequence's own designed endpoint is deliberately left open rather than resolved."
 related: [lex-6tf9m, lex-druv9]
 evokes: [i-ching, ten-wings, xu-gua, succession-of-events-cannot-come-to-an-end, open-ended-closure]

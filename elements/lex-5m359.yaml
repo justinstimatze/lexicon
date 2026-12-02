@@ -3,6 +3,7 @@ name: a-coincidental-reward-gets-misattributed-to-the-immediately-preceding-act
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: one
 agent-instruction: "When a reward arrives right after a specific action, check whether the timing is coincidental before crediting that action as the cause. In Aesop's 'The Man and the Image,' a man who has long honored a statue smashes it in frustration and finds gold hidden inside; he credits the violence, not the years of devotion: 'O you old fraud, you! When I honoured you, you did me no good whatever: but no sooner do I treat you to insults and violence than you make a rich man of me!' The gold was there the entire time, unrelated to either the devotion or the smashing — the man performs a double misattribution, first believing devotion should have caused a payout, then believing violence actually did, when neither action had any causal connection to the coincidental discovery."
 related: [lex-3djhh, lex-f844p]
 evokes: [aesop, the-man-and-the-image, o-you-old-fraud, superstition-formation]

@@ -3,6 +3,7 @@ name: gof-decorator
 type-in: composition
 type-out: frame
 _tier: molecule
+part-count: none
 agent-instruction: "When a class needs behavior augmented without modifying its definition, wrap it in a decorator that delegates while adding pre/post hooks. The decorator pattern preserves the original interface and stacks composably."
 related: [lex-a9wpd, lex-9nj6a, lex-gfxw3, lex-hnfrw, lex-4dsbe, lex-2habe, lex-ccbdh, lex-gbmev, lex-dwycr, lex-p25q4, lex-sjsae, lex-etfhv]
 scaffolds-from: [lex-9nj6a, lex-gfxw3, lex-hnfrw]

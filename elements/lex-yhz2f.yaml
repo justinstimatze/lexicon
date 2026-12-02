@@ -3,6 +3,8 @@ name: skilled-extraction-removes-only-the-harmful-part-and-leaves-the-value-inta
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: two
+part-count-alt: population
 agent-instruction: 'A model for exploitative-but-sustainable extraction: remove only the excess or harmful portion of a resource while leaving the valuable substance intact, rather than stripping the whole thing down to nothing. In the Jataka''s tale of Kukku, this is offered as the difference between righteous and oppressive taxation, using a citron as the image: "O king, people who know not how to eat this make it bitter or acid: but wise men who know take away the bitter, and without removing the acid or spoiling the citron-flavour they eat it."'
 related: [lex-fbmd6]
 evokes: [jataka, sattanipata, kukku-jataka, extraction-that-preserves-value, righteous-versus-oppressive-taxation]

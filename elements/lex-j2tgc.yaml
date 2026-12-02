@@ -3,6 +3,7 @@ name: bounded-rationality-replaces-optimizing-with-satisficing
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: one
 agent-instruction: "When facing a real decision (not a textbook one), assume the decision-maker is BOUNDEDLY RATIONAL: cognitive capacity is small relative to problem complexity, so the actual procedure is not OPTIMIZATION (search the full alternative-space, evaluate against a complete utility function, pick the maximum) but SATISFICING (search SEQUENTIALLY until an alternative meets an aspiration threshold on each criterion, then stop). Aspirations adjust over time — they rise when rewards are easy, fall when they are not. The transferable consequence: when modeling or predicting an actor's behavior under cognitive load, don't assume optima; ask what their aspiration thresholds are and what alternatives their search procedure could plausibly reach. Diagnostic: did the decision-maker stop searching when they hit 'good enough,' or did they keep going until the marginal improvement was zero? If the first, satisficing is operating. Pair this with lex-w5qfe iterative-refinement (the loop that revises target against feedback) — satisficing is the per-cycle stopping rule that lets bounded-rational actors USE the loop without collapsing it into infinite optimization."
 related: [lex-wtkuz, lex-rgr3t, lex-w5qfe, lex-2jn8d, lex-6pd48, lex-k6p4z, lex-vsede, lex-k2r45, lex-kuqt8]
 scaffolds-from: [lex-kuqt8]

@@ -3,6 +3,7 @@ name: perceived-exhaustion-signals-far-earlier-than-actual-capacity-runs-out
 type-in: state
 type-out: claim
 _tier: atomic
+part-count: one
 agent-instruction: "Treat the feeling of having reached your absolute limit as an early warning signal, not a measurement of remaining capacity. Goggins's claim from his own ultra-endurance experience is that the quitting impulse fires at roughly 40% of true capacity, leaving most of what's actually available untapped. This is a single athlete's self-report and personal framework, not a measured physiological finding — no controlled study backs the specific 40% figure, and 'governor' is Goggins's own metaphor for whatever mechanism produces the early warning, not an established biological process. Use it as a prompt to test the feeling against reality in a specific instance (can you actually do ten more, one more mile, one more round) rather than as a citable statistic to apply automatically."
 evokes: [goggins, the-40-percent-rule, central-governor-model, perceived-exertion, callusing-the-mind]
 lineage:

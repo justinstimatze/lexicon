@@ -3,6 +3,8 @@ name: analyzing-each-accusers-self-interest-exposes-a-coerced-confession-chain
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: group
+part-count-alt: two
 agent-instruction: "When a chain of threatened people each falsely name the next person in line to deflect blame, the chain can be exposed not by evaluating the content of each accusation but by recognizing that everyone in it has the identical incentive to lie in exactly that direction. In the Jataka's tale of the stolen necklace, five innocent people, each threatened with punishment, falsely claim to have passed the necklace along to the next — a rustic implicates the treasurer, who implicates the chaplain, and so on. The investigating minister realizes each has a distinct, predictable reason to shift blame onto someone more prominent than themselves, and concludes from that shared incentive alone that all five are innocent, without needing to verify any individual claim."
 related: [lex-4x7vs, lex-amvs6, lex-t3bhw]
 evokes: [jataka, ekanipata, mahasara-jataka, said-it-merely-to-save-his-own-skin, shared-incentive-to-lie-discredits-every-link]

@@ -3,6 +3,7 @@ name: unmet-precondition-defeats-goal-regardless-of-other-optimization
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: none
 agent-instruction: "Before optimizing any lever (speed, cost, convenience, quality, route), first name the plan's BINDING precondition — the single requirement that, if unmet, defeats the goal no matter how well every other lever is optimized. Check whether a plausible substitute (a nearby object, a similar-seeming credential, a comparable option) actually satisfies the specific requirement stated, or only resembles it. Optimizing a lever that is orthogonal to the precondition does not substitute for satisfying it — verify the precondition directly."
 related: [lex-7mr6w, lex-977gg, lex-evgxm, lex-j2tgc, lex-nx898, lex-r4kxy]
 evokes: [walk-to-the-car-wash-forgetting-the-car, necessary-condition, binding-constraint, gate-not-lever, co-location-requirement, credential-substitution-failure, weakest-link, STRIPS-precondition, satisficing-the-wrong-variable, distractor-levers]

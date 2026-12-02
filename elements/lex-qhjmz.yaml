@@ -3,6 +3,7 @@ name: an-experts-fraud-fails-only-against-a-mark-who-knows-the-trick
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: two
 agent-instruction: "A specialist deceiver calibrates their method against marks who don't know the trick. That calibration leaves them with no defense the one time someone executes their own signature method right back at them. In the Jataka's tale of the rag-robe swap, a monk is famous for reworking old rags into a fine-looking robe and trading it for a brother's brand-new cloth. A country robe-maker known for the identical con hears about him, deliberately dresses up a rag-robe of his own, travels to the city specifically to offer it, and lets the famous swindler covet and trade for it — conning the con man with the con man's own technique. The city monk's surface-quality heuristics, tuned to exploit an unsuspecting victim, are exactly what the visiting forger exploits in return."
 related: [lex-heuug, lex-rrnft]
 evokes: [jataka, ekanipata, baka-jataka, expert-fraud-defeated-by-its-own-method, threat-model-blind-to-a-mark-who-knows-the-trick]

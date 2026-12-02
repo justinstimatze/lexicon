@@ -3,6 +3,8 @@ name: threat-ranks-by-niche-competition-not-by-raw-power
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: two
+part-count-alt: population
 agent-instruction: "When assessing who poses the greatest threat, check whether the ranking should track raw power or proximity of competition for the same resource or niche. The 36 Stratagems' 'Befriend a distant state while attacking a neighbour' names your closest domestic rival as the real danger, ahead of whoever is biggest across the whole board. The strongest actor overall may never compete for any of your resources. Your closest rival in your own specific space is fighting you for the exact same territory right now. Threat calibration should follow what is actually contested, letting the abstract power ranking fall away entirely."
 related: [lex-4xqm6, lex-drkcc, lex-w2nkq]
 evokes: [36-stratagems, befriend-a-distant-state-while-attacking-a-neighbour, second-strongest-in-your-field, threat-calibration]

@@ -3,6 +3,7 @@ name: topological-invariants-resist-local-perturbation
 type-in: state
 type-out: state
 _tier: atomic
+part-count: none
 agent-instruction: "When perturbing a structure to deform it, surface that topological invariants (genus, winding number, knot type) resist local perturbation — small deformations cannot change them; designing-with or designing-against invariants is a distinct move from designing-with-metric."
 related: [lex-bqxvx, lex-dxx5k, lex-n9ugb, lex-rupk9, lex-spk4s, lex-stppu]
 scaffolds-from: [lex-rupk9]

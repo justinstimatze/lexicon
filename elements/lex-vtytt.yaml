@@ -3,6 +3,7 @@ name: crisis-recognition-and-orientation
 type-in: state
 type-out: posture
 _tier: molecule
+part-count: one
 agent-instruction: "When a situation flips from familiar to unfamiliar, your first task is RECOGNITION (what just changed?) then ORIENTATION (what are the new constraints?). Acting before recognizing or orienting is just executing yesterday's plan in today's situation."
 related: [lex-uz7g4, lex-tf6br, lex-zgmyw, lex-k6d7u, lex-5yufs, lex-2x8qw, lex-2rsad, lex-ewafs, lex-uyk6e, lex-75vrt, lex-5b9gv, lex-xrbzz, lex-cpgyd, lex-aufzn, lex-vk65z, lex-nfdyv, lex-w97xs, lex-3d2he, lex-rjf7d, lex-fr9gf, lex-rref3, lex-nr3kg, lex-qfwuf]
 scaffolds-from: [lex-tf6br, lex-zgmyw, lex-2x8qw, lex-vk65z, lex-uyk6e]

@@ -3,6 +3,7 @@ name: explicit-state-as-object-replaces-conditional-spaghetti
 type-in: situation
 type-out: structure
 _tier: atomic
+part-count: none
 agent-instruction: "When 'if state == X / else if Y / else if Z' is sprawling, surface the State pattern — make state an object, dispatch through it; conditional spaghetti becomes class-per-state with explicit transitions."
 related: [lex-9akfh, lex-9nj6a, lex-dwycr, lex-p25q4, lex-hsnup, lex-urwym]
 scaffolds-from: [lex-9akfh, lex-9nj6a, lex-dwycr]

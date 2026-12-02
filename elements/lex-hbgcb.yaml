@@ -3,6 +3,8 @@ name: social-proof-as-action-signal
 type-in: state
 type-out: claim
 _tier: atomic
+part-count: population
+part-count-alt: group
 agent-instruction: "When you're about to do what 'people do', check whether the social-proof signal is actually informative or just a salience artifact. The signal works when peers have similar information; it misleads when they're copying each other from your blind spot."
 related: [lex-uz7g4, lex-5bpee, lex-u8u7y, lex-e98pd, lex-8c35v, lex-mh7jf, lex-r3w25, lex-3hefg, lex-z9s5d, lex-n8smn, lex-5nk9h, lex-3qnq3, lex-zqf8z, lex-u2kzt, lex-hbanm, lex-z7kgm, lex-bkaum, lex-pjsjj, lex-rve8w, lex-gwu5b]
 scaffolds-from: [lex-bkaum, lex-u8u7y, lex-z7kgm]

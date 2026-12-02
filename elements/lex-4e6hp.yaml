@@ -3,6 +3,8 @@ name: surprise-minimization-explains-metaphor-attention-training-and-antilibrary
 type-in: claim
 type-out: claim
 _tier: molecule
+part-count: one
+part-count-alt: none
 agent-instruction: "When a domain-specific phenomenon looks like it needs its own bespoke explanation, check whether Friston's free-energy framing already covers it as one instance of a general mechanism: an adaptive system maintains a generative model of the world and acts (or updates beliefs) to minimize the long-run average surprise of its sensory input (lex-2kjmb). Under that framing, abstract concepts inheriting bodily orientation (happy is UP, future is FORWARD) are the priors the organism's generative model already brings to sensory input (lex-zwnfz); shamatha's staged attentional development is trainable precision-weighting within that same generative-model machinery (lex-73wdz); and maintaining an antilibrary of deliberately-unread material is maintaining a stock of priors you could update on but haven't yet, pre-positioning the system to integrate higher-information signals later (lex-k4ent). Three disparate-looking phenomena, one shared generative-model mechanism underneath."
 related: [lex-2kjmb, lex-zwnfz, lex-73wdz, lex-k4ent]
 scaffolds-from: [lex-2kjmb, lex-zwnfz, lex-73wdz, lex-k4ent]

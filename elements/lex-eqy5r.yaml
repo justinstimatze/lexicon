@@ -3,6 +3,8 @@ name: rule-system-hack-faces-patch-or-normalize-fork-resolved-by-political-power
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: group
+part-count-alt: population
 agent-instruction: "When a rule-system gets hacked, the hack faces two responses: PATCH (block the exploit) or NORMALIZE (declare the exploit legitimate). Which wins is decided by political power, not by the rule's intent. Track who benefits from each resolution to predict the outcome."
 related: [lex-jv983, lex-betym, lex-ewafs, lex-prwfm, lex-8n237, lex-85bw8, lex-tb3re, lex-qhydj, lex-eakec, lex-6wha5, lex-enpjy, lex-k6wka, lex-rnftn]
 scaffolds-from: [lex-qhydj, lex-k6wka, lex-8n237]

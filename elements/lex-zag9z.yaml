@@ -3,6 +3,7 @@ name: cross-tabulate-hypotheses-against-evidence-and-weight-by-diagnosticity-not
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: none
 agent-instruction: "When weighing evidence against multiple hypotheses, cross-tabulate evidence × hypothesis and weight by DIAGNOSTICITY (does this evidence distinguish hypotheses?) not by consistency (does it fit my favored hypothesis?). Most prized evidence is consistent-but-not-diagnostic."
 related: [lex-2czcp, lex-5f2nj, lex-8j5ms, lex-8vcfb, lex-96qnn, lex-bj7ak, lex-ckahh, lex-dgwbn, lex-eb3wf, lex-hv2dn, lex-jf56g, lex-k6d7u, lex-kyc5a, lex-mbx6p, lex-rsnn7, lex-rwvkh, lex-sgd2s, lex-ssfxv, lex-t9fs7, lex-vgfgh, lex-vkhp7, lex-vmas8, lex-xbpmu, lex-ythes, lex-zfbef]
 scaffolds-from: [lex-rsnn7, lex-8vcfb, lex-k6d7u, lex-vmas8, lex-vkhp7, lex-rwvkh]

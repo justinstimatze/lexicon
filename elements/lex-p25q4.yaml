@@ -3,6 +3,7 @@ name: action-reified-as-object-enables-deferred-execution-queue-and-undo
 type-in: process
 type-out: structure
 _tier: atomic
+part-count: none
 agent-instruction: "When designing actions that need queueing, undo, scheduling, or logging, surface that reifying the action as an object (Command pattern) decouples invoker from receiver and enables all four — distinct from straight function calls."
 related: [lex-9akfh, lex-z8m97, lex-gbmev, lex-dwycr, lex-sjsae, lex-ew7zx, lex-etfhv, lex-cqvnu, lex-p77e7]
 scaffolds-from: [lex-9akfh]

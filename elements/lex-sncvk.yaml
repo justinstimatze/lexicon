@@ -3,6 +3,8 @@ name: verify-a-claim-by-checking-its-necessary-physical-consequences
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: two
+part-count-alt: one
 agent-instruction: "A claim about the world implies a set of physical consequences that would necessarily have occurred if it were true, and those consequences can be checked independently of the claimant's confidence or appearance. In the Jataka's caravan tale, a disguised goblin tells a party of merchants it is raining ahead and urges them to dump their water. Rather than weigh the traveler's plausibility, the wise leader interrogates the physical chain rain would have to leave behind: wind-carry range, cloud-crest visibility, lightning visibility, thunder audibility, each with a known perceptible distance. None of his men experienced any of it, so the claim fails before anyone has to guess whether the traveler is lying. The diagnostic generalizes past weather: name what a claim would necessarily produce if true, then check whether that specific trace is present, rather than adjudicating the claimant's sincerity or credentials."
 related: [lex-5hss9]
 evokes: [jataka, ekanipata, apannaka-jataka, verify-necessary-corroborates, derivable-physical-consequences-of-a-claim]

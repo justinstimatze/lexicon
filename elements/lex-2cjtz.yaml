@@ -3,6 +3,8 @@ name: physically-independent-channels-confirm-single-event
 type-in: state
 type-out: claim
 _tier: atomic
+part-count: none
+part-count-alt: population
 agent-instruction: "When confirming a single event (a gravitational wave, a particle collision), require physically independent channels — different detectors, different signal paths. Independent confirmation rules out detector-local artifacts; without it, the event could be the apparatus, not the world."
 related: [lex-cpjma, lex-nn3u9, lex-8vcfb, lex-n7dqw, lex-u29fu, lex-ea5ug, lex-6bycb, lex-dcr6p]
 scaffolds-from: [lex-cpjma]

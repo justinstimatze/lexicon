@@ -3,6 +3,8 @@ name: hard-case-as-tractable-proxy
 type-in: question
 type-out: process
 _tier: atomic
+part-count: none
+part-count-alt: one
 agent-instruction: "When a general problem is intractable, surface hard-case-as-tractable-proxy — find a specific extremal case where the answer is forced; the proof in the hard case often transfers, or reveals where the general case must diverge."
 related: [lex-ftke9, lex-y6pqz, lex-gng22, lex-2unt7]
 evokes: [the-model-organism, the-staging-environment, the-war-game, the-decipherable-script-for-the-undecipherable, drosophila-as-proxy, hard-but-attackable]

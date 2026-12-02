@@ -3,6 +3,8 @@ name: differencing-against-a-shared-component-manufactures-a-trend-from-pure-noi
 type-in: process
 type-out: claim
 _tier: atomic
+part-count: population
+part-count-alt: none
 agent-instruction: "A pattern that emerges from sorting paired measurements by one value and then comparing group averages of the other deserves a specific check before you trust it: sorting pairs by performance and then comparing each group's average self-assessment against its average performance will always show the top group's self-assessment trailing its performance and the bottom group's self-assessment exceeding its performance, even when self-assessment is pure random noise with no relationship to actual ability. Run a random-number simulation with no real signal built in, apply the identical sorting-and-averaging convention, and see whether the same shape appears before crediting an observed instance of the pattern to a genuine psychological bias."
 related: [lex-4697f, lex-5f2nj]
 scaffolds-from: [lex-5f2nj]

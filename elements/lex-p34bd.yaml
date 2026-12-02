@@ -3,6 +3,8 @@ name: benchmark-task-engineered-to-maximize-substrate-asymmetry
 type-in: state
 type-out: state
 _tier: atomic
+part-count: none
+part-count-alt: two
 agent-instruction: "When proposing a benchmark, surface that the benchmark's value is the asymmetry it engineers between substrates — pick tasks where substrate A trivially fails and substrate B can succeed; benchmarks that both can do don't measure anything."
 related: [lex-n7dqw, lex-u29fu, lex-xrbzz, lex-w5qfe, lex-vmas8, lex-n365w, lex-tsc9a]
 scaffolds-from: [lex-vmas8, lex-w5qfe]

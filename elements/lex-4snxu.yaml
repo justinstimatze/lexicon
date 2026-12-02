@@ -3,6 +3,8 @@ name: conceptual-integrity-is-the-most-important-consideration-in-system-design
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: group
+part-count-alt: none
 agent-instruction: "When designing a system, conceptual integrity beats feature-count. One coherent design vision (single architect or tightly aligned pair) produces a system whose parts cohere; many independent contributors produce many independently good ideas that don't compose. Pick fewer, more aligned design hands."
 related: [lex-8n237, lex-7xbt6, lex-zjyr8, lex-4e6ur, lex-yyfx5, lex-agefm, lex-fapwm, lex-ubyz3, lex-2jn8d, lex-g6sp7, lex-npbj6]
 evokes: [one-mind-design-vs-committee-design, unity-of-conception, system-design-coherence, architect-vs-implementer-split, ease-of-use-over-feature-richness, reims-vs-many-builders-cathedral]

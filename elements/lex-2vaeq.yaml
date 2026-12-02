@@ -3,6 +3,8 @@ name: a-refusal-can-signal-wounded-status-not-incapacity
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: two
+part-count-alt: one
 agent-instruction: "A sudden, otherwise inexplicable refusal to do something routine can signal wounded status instead of physical inability. In the Jataka's tale of the king's horse, the animal balks at bathing in water an inferior horse has just used. The Bodhisatta, ruling out illness, infers that the horse's pride has been offended by the perceived contamination of status, and simply has him bathed elsewhere instead of hunting for a physical cause that isn't there. This diagnosis costs almost nothing to test: if the behavior resolves once the specific trigger is removed, the trigger was very likely the real cause all along."
 related: [lex-temdk]
 evokes: [jataka, ekanipata, tittha-jataka, status-slight-misread-as-physical-cause, remove-the-trigger-not-the-symptom]

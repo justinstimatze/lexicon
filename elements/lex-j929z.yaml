@@ -3,6 +3,8 @@ name: processing-effort-as-relevance-cost
 type-in: state
 type-out: claim
 _tier: atomic
+part-count: two
+part-count-alt: one
 agent-instruction: "When choosing among interpretations, expect the listener to pick whichever pays off fastest in inference. Processing effort is a relevance cost: the more inference required, the less likely that interpretation. Make the intended reading easy to derive."
 related: [lex-jv983, lex-u74ex, lex-k6d7u, lex-e2tnt, lex-bd324, lex-xhvgy, lex-n6t4u, lex-5mv6r, lex-xfda8]
 evokes: [effort-as-the-cost-side-of-relevance, effect-per-effort-as-comparative-relevance, same-effect-less-effort-wins, ordinal-not-cardinal-relevance, avoidable-effort-is-what-counts]

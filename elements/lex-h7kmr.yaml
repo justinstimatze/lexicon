@@ -3,6 +3,7 @@ name: a-buffer-trades-uncertain-earliness-for-certain-lateness
 type-in: situation
 type-out: warning
 _tier: atomic
+part-count: none
 agent-instruction: "Before padding a schedule with a safety margin to avoid missing a date, do the arithmetic on what that buffer actually costs. A buffer converts a chance of finishing early into a guarantee of finishing exactly as late as the buffer is long — the expected delay reduction it buys is always smaller than the delay it guarantees, so trading cycle time for reduced schedule variability is usually a bad trade. Trade a different, cheaper variable instead."
 related: [lex-7k87t, lex-hsbem, lex-m6ure]
 evokes: ["the-cumulative-distribution-function-of-a-schedule", "50-percent-to-90-percent-confidence", "delay-money-not-time"]

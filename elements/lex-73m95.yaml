@@ -3,6 +3,8 @@ name: anti-problem-elicitation-via-guaranteed-failure-inversion
 type-in: question
 type-out: process
 _tier: atomic
+part-count: group
+part-count-alt: two
 agent-instruction: "When stuck eliciting requirements, surface anti-problem elicitation — ask 'how would we guarantee failure?' and invert the answers; people often articulate constraints negatively that they can't state positively."
 related: [lex-mnxhs, lex-ypecd, lex-jw34x, lex-6f5xs, lex-eb3wf, lex-xgyv7, lex-junvn, lex-u3e5m]
 scaffolds-from: [lex-ypecd, lex-jw34x]

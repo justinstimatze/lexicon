@@ -3,6 +3,8 @@ name: perceived-difficulty-decomposes-into-objective-challenge-minus-compensatin
 type-in: situation
 type-out: composition
 _tier: atomic
+part-count: one
+part-count-alt: none
 agent-instruction: "What a performer feels as a task's difficulty is not the task's objective difficulty in isolation — it's objective difficulty reduced by every compensating capacity available to them: tools, power, or resources the designer or environment provides, and practice-derived skill the performer has already accumulated at similar tasks. Decompose 'this feels too hard' or 'this feels too easy' into these separately tunable terms rather than treating difficulty as one knob. When a challenge feels miscalibrated, check each term independently: is the objective challenge wrong, is the compensating capacity provided wrong, or has the performer's accumulated experience simply outgrown a challenge that was correctly calibrated when they started?"
 related: [lex-ykb5a, lex-xzq67]
 evokes: [game-balancing, perceived-difficulty-formula, power-provided, in-game-experience, adams-fundamentals-of-game-design]

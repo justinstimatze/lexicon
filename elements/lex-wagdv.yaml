@@ -3,6 +3,8 @@ name: forbid-districts-that-hold-only-work-or-only-family-life
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: population
+part-count-alt: none
 agent-instruction: "Apply this when a design, zoning rule or org structure is separating two functions that people need to live next to each other, such as work and home, building and running, or making and using. Pure districts of one function, and pure groups that hold only one half of a life, split people's inner lives: a household whose work is far away cannot arrange its day around both, and a workplace cut off from family and neighbours loses the surrounding life that keeps it humane. The usual defence is economies of scale, but those can be gained from the surrounding network rather than from consolidation: many small, semi-autonomous units within range of each other can be combined through contracts into very complex products, and small agglomerations respond faster to changing demand. So rule out large concentrations of either function without the other around it, and use incentives to scatter the small units through the area. The test is that a person in any district is within a few minutes of many examples of each function. Noisy or noxious uses go on the boundaries; the rest are built into the fabric."
 related: [lex-3c2tz, lex-8gx3v, lex-eehxk, lex-g9b38]
 evokes: [alexander-pattern-language-scattered-work, mixed-use-zoning, you-build-it-you-run-it, the-bedroom-community-and-the-ghost-downtown, jura-watchmakers, whole-life-not-half-a-life]

@@ -3,6 +3,7 @@ name: domain-credibility
 type-in: claim
 type-out: claim
 _tier: atomic
+part-count: none
 agent-instruction: "When evaluating a source's credibility, check domain-fit: is THIS claim in THEIR domain of expertise? Credibility doesn't transfer across domains. A renowned physicist is no more credible than the average person on policy unless policy is their domain too."
 related: [lex-af9ax, lex-kebfa, lex-q9asc, lex-xrg6e, lex-yexax, lex-cpjma, lex-nn3u9, lex-2rpxq, lex-yv8ag, lex-7q3ph, lex-utn22, lex-fn2gx]
 scaffolds-from: [lex-q9asc]

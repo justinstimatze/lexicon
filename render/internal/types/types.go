@@ -92,8 +92,8 @@ func quoteStaked(quote string) bool {
 // molecules sometimes carry MISSING flags in DecomposesInto rather
 // than full constituents.
 type LexEntry struct {
-	ID                 string         `yaml:"id"`
-	Name               string         `yaml:"name"`
+	ID   string `yaml:"id"`
+	Name string `yaml:"name"`
 	// CommonName is the optional jargon-free, lay-readable label (~2-5 words)
 	// for human-facing consumers (e.g., adversaria's reveal-card titles).
 	// Descriptive-of-the-pattern, NOT prescriptive — should not telegraph
@@ -101,11 +101,11 @@ type LexEntry struct {
 	// a hidden pattern the player is meant to surface. Optional; consumers
 	// fall back to humanizing Name when absent. Added V118 ba per
 	// adversaria feature request 2026-06-22.
-	CommonName         string         `yaml:"common-name,omitempty"`
-	TypeIn             string         `yaml:"type-in"`
-	TypeOut            string         `yaml:"type-out"`
-	Tier               string         `yaml:"_tier"`
-	Related            []string       `yaml:"related,omitempty"`
+	CommonName string   `yaml:"common-name,omitempty"`
+	TypeIn     string   `yaml:"type-in"`
+	TypeOut    string   `yaml:"type-out"`
+	Tier       string   `yaml:"_tier"`
+	Related    []string `yaml:"related,omitempty"`
 	// ScaffoldsFrom names atoms that prime your grasp of this one — soft
 	// pedagogical scaffolding (not strict prerequisite). "Exposure helps;
 	// not required to land." Directed but cycles ARE allowed (mutually-
@@ -114,7 +114,7 @@ type LexEntry struct {
 	// is symmetric/undirected/clustering. Locked in V118 at after a
 	// 5-lens panel pressure-test refined the original "prerequisite"
 	// proposal. See docs/principles/scaffolds-from-design.md.
-	ScaffoldsFrom      []string       `yaml:"scaffolds-from,omitempty"`
+	ScaffoldsFrom []string `yaml:"scaffolds-from,omitempty"`
 	// EncounterTierOverride is the rare-case escape hatch for atoms
 	// where the derived tier (computed by `lexicon tier-derive` from
 	// lineage tradition + source + in-degree) is wrong — the Hofstadter-
@@ -124,6 +124,12 @@ type LexEntry struct {
 	// from derived. No stored encounter-tier itself — tier is a derived
 	// view, not a stored property, per panel-skeptic refinement.
 	EncounterTierOverride int `yaml:"encounter-tier-override,omitempty"`
+	// PartCount is how many interacting parts the atom's mechanism needs
+	// to work: one | two | group | population | none (see SCHEMA.md).
+	// PartCountAlt is the runner-up label, present only when the call
+	// was not clear-cut; its absence marks PartCount as firm.
+	PartCount          string         `yaml:"part-count,omitempty"`
+	PartCountAlt       string         `yaml:"part-count-alt,omitempty"`
 	Evokes             []string       `yaml:"evokes,omitempty"`
 	Premises           []string       `yaml:"premises,omitempty"`
 	DecomposesInto     []string       `yaml:"decomposes-into,omitempty"`

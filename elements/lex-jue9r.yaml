@@ -3,6 +3,7 @@ name: categorical-axis-decomposition
 type-in: state
 type-out: composition
 _tier: atomic
+part-count: none
 agent-instruction: "When analysis stalls under coupled variables, surface categorical-axis decomposition — partition into orthogonal categorical axes and analyze independently; the cross-product captures the full space, the marginals are tractable."
 related: [lex-9hapj, lex-9nj6a, lex-ay4et, lex-gnve5, lex-hm8yx, lex-pm93k, lex-yg484]
 evokes: [the-N-axes, four-elements, color-pie, n-by-m-matrix, typology-as-decomposition, divide-the-space-into-regions]

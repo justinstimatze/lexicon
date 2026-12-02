@@ -26,7 +26,12 @@ export interface LexNode {
   lineage?: LexLineage[]
   in_degree: number
   is_molecule: boolean
+  part_count?: PartCount
+  // Set only when the part_count call was provisional.
+  part_count_alt?: PartCount
 }
+
+export type PartCount = "one" | "two" | "group" | "population" | "none"
 
 export type EdgeType = "related" | "decomposes-into"
 

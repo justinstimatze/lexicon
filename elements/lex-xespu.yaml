@@ -3,6 +3,8 @@ name: only-a-categorical-jump-not-a-bigger-offer-breaks-a-fixation
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: two
+part-count-alt: one
 agent-instruction: 'Trying to buy off someone''s fixation on a specific small object by offering successively larger amounts of the same currency can fail entirely, because the fixation isn''t actually about magnitude — it takes crossing into a categorically different order of offer, not merely a bigger one, to break it. In the Jataka''s tale of Gangamala, the king discovers that scaling coin offers upward fails against the water-carrier''s fixed determination to fetch his half-penny, until the offer changes category entirely: "My good man, stay here: I''ll give you a penny, two pence:" then offering more and more he went on to a crore, a hundred crores, boundless wealth, if the man would stay. But he always answered, "O king, I''ll take it, but I''ll fetch the other too."'
 related: [lex-8yqzd, lex-q64h8]
 evokes: [jataka, atthanipata, gangamala-jataka, anchoring-resistant-to-scale, ill-take-it-but-ill-fetch-the-other-too]

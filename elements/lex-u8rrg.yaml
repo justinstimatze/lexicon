@@ -3,6 +3,8 @@ name: locking-allies-out-of-an-unverified-windfall-doubles-the-eventual-loss
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: group
+part-count-alt: two
 agent-instruction: "Using deception to exclude potential allies from a share of an unconfirmed windfall creates a second point of failure on top of the original risk, since the deception itself carries its own cost regardless of whether the windfall turns out to be real. In the Jataka's tale of the phantom catch, a fisherman believing he's hooked an enormous fish has his wife stage a fake domestic quarrel specifically to keep neighbors from coming to demand a share, all before anyone has confirmed there's actually a fish on the line at all. There is no fish; the snag was never a catch, and the deception staged to protect a nonexistent windfall costs the fisherman his eyesight from fruitless effort and the wife a beating for the fabricated quarrel — a double loss layered entirely on top of a premise no one had bothered to verify."
 related: [lex-pdsf9]
 evokes: [jataka, ekanipata, ubhatobhattha-jataka, excluding-allies-from-an-unverified-windfall, deception-adds-a-second-failure-point-to-unconfirmed-risk]

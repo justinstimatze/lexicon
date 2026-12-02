@@ -3,6 +3,7 @@ name: least-element-of-naturals-licenses-smallest-counterexample-proofs
 type-in: claim
 type-out: process
 _tier: atomic
+part-count: none
 agent-instruction: "When proving 'no counterexample exists,' surface that the well-ordering principle (every nonempty set of naturals has a least element) licenses smallest-counterexample arguments — assume one exists, derive a smaller one, contradiction."
 related: [lex-da3g3, lex-w7fxz, lex-tt5tv, lex-eehjz, lex-4ww6k]
 scaffolds-from: [lex-eehjz]

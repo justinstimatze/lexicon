@@ -3,6 +3,7 @@ name: correlate-functional-categories-not-their-many-implementations
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: none
 agent-instruction: "When testing whether a general design principle or practice predicts an outcome, don't correlate the outcome against any single specific implementation of it — pool every implementation that serves the same function into one category first, then correlate. A principle with many workable implementations will show a weak or null correlation against any one of them even when the underlying principle itself is strongly predictive."
 related: [lex-ak2nb, lex-p9dfj]
 evokes: ["ultimate-vs-proximate-causation", "aggregation-before-correlation", "Ostrom's-1990-database-null-result"]

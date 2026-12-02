@@ -3,6 +3,7 @@ name: lazy-initialization
 type-in: process
 type-out: process
 _tier: atomic
+part-count: none
 agent-instruction: "When initialization is expensive and may not be needed, surface lazy initialization — defer the cost until first actual use; the saving is real when the use is rare, the cost is a slight first-call latency."
 related: [lex-9akfh]
 evokes: [defer-until-needed, on-demand-construction, pay-cost-when-incurred-not-when-declared]

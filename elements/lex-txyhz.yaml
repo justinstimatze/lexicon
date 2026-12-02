@@ -3,6 +3,8 @@ name: coordinate-nested-groups-at-each-spheres-own-optimal-scale
 type-in: structure
 type-out: frame
 _tier: atomic
+part-count: group
+part-count-alt: two
 agent-instruction: "When a cooperative activity spans more than one scale (a block within a neighborhood within a city; a team within a division within a company), don't default to managing the whole thing at the largest scale, and don't leave each small scale fully autonomous either. Find the sphere-by-sphere optimal scale for each piece of the activity, let the lowest capable jurisdiction handle what fits it, and build explicit coordination between the scales for what doesn't."
 related: [lex-ak2nb, lex-spa4p]
 evokes: ["Ostrom-design-principle-8", "subsidiarity", "polycentric-governance"]

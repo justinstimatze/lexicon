@@ -3,6 +3,8 @@ name: hold-variability-at-the-stage-where-its-cost-is-lowest
 type-in: structure
 type-out: process
 _tier: atomic
+part-count: none
+part-count-alt: population
 agent-instruction: "When variability has to land somewhere in a multi-stage process, choose deliberately which stage absorbs it — don't just let it settle wherever it happens to occur. Find the cheapest stage to hold uncertain waiting time and route the variability there, even if that means moving it upstream, away from where it's currently showing up."
 related: [lex-hb8rs]
 evokes: ["planes-circling-vs-planes-waiting-on-the-ground", "the-ready-queue-before-the-pipeline", "fresh-bugs-only"]

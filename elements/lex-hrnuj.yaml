@@ -3,6 +3,7 @@ name: anchoring-bias
 type-in: state
 type-out: state
 _tier: atomic
+part-count: one
 agent-instruction: "When estimating an unknown number, your first reference point biases all subsequent estimates toward itself. Anchoring is robust even when the anchor is obviously arbitrary. To resist: generate your estimate BEFORE seeing any candidate anchor, or generate multiple independent estimates."
 related: [lex-k6d7u, lex-9eprx, lex-t9fs7, lex-quu4s, lex-xqamc, lex-jafkg, lex-yh672, lex-nx7u7, lex-bun8e, lex-kgphf, lex-xu94g]
 scaffolds-from: [lex-jafkg]

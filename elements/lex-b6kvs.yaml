@@ -3,6 +3,8 @@ name: randomization-controls-for-unknown-confounders-that-no-other-design-can-ad
 type-in: claim
 type-out: posture
 _tier: atomic
+part-count: none
+part-count-alt: population
 agent-instruction: "When you can't enumerate confounders, randomize. RCTs are uniquely robust because random assignment controls for unknown confounders that no observational design can address. Use observational where randomization is unavailable, but know what's lost."
 related: [lex-spm8x, lex-r3w25, lex-vk65z, lex-nfdyv, lex-w97xs, lex-3u25r, lex-v6nqz, lex-qkrey, lex-k9ku5, lex-e9z2y, lex-gg87u, lex-6xw55, lex-e9zy8, lex-633k5]
 scaffolds-from: [lex-vk65z, lex-v6nqz]

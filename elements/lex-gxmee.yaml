@@ -3,6 +3,8 @@ name: congestion-collapse-is-a-sudden-not-gradual-failure
 type-in: situation
 type-out: warning
 _tier: atomic
+part-count: none
+part-count-alt: population
 agent-instruction: "In any system with regenerative feedback between load and throughput, don't assume performance will simply plateau as you push utilization higher — past a critical loading point, throughput can collapse suddenly and catastrophically rather than degrading gradually. Operate with margin below that point, because the boundary isn't visible until you're already past it."
 related: [lex-xw7sk, lex-hsbem]
 evokes: ["the-1986-Internet-collapse", "the-1000-fold-throughput-drop", "the-expediting-spiral"]

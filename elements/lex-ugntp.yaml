@@ -3,6 +3,8 @@ name: watch-the-aging-outliers-not-just-average-queue-size
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: population
+part-count-alt: none
 agent-instruction: "Average queue size can look fine while a few individual jobs quietly rot near the back of the line. Run an aging analysis — look specifically at how long the oldest items have been waiting — because a job stuck far longer than average is usually a sign of a real, hidden problem, not noise, and it deserves its own preplanned escalation path rather than waiting to surface in the average."
 related: [lex-hb8rs, lex-hsbem]
 evokes: ["accounts-receivable-past-due", "the-90-and-120-day-buckets", "a-preplanned-escalation-path"]

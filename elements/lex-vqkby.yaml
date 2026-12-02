@@ -3,6 +3,7 @@ name: tears-disambiguate-an-otherwise-illegible-emotional-signal
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: one
 agent-instruction: "When reading whether a face or report signals distress needing support, don't treat tears as mere overflow on an already-legible expression — tears are often what makes the expression legible as sadness at all. Digitally strip tears from a sad face and observers frequently misread it as awe, confusion, or puzzlement rather than sadness; add tears to a neutral face and observers reliably read it as sad and become more willing to help. Treat tears as a distinct disambiguating signal channel, not decoration on the primary facial-expression channel — and don't assume the signal reliably produces comfort: context, relationship, gender, and culture heavily modulate whether the disambiguated signal is read charitably."
 related: [lex-xxmeh, lex-bdbb5]
 evokes: [tears-as-signal-channel, disambiguation-not-amplification, digital-tear-removal-experiment, sadness-legibility]

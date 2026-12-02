@@ -3,6 +3,7 @@ name: apparent-contradiction-marks-domain-boundary-not-rule-failure
 type-in: question
 type-out: claim
 _tier: atomic
+part-count: none
 agent-instruction: "When a rule produces contradictory results in two cases, surface that the contradiction often marks a domain boundary rather than rule failure — the rule may be true in each domain separately; identify the boundary, don't junk the rule."
 related: [lex-2n84d, lex-633cb, lex-875gz, lex-fsazx, lex-h959m, lex-hkn3v, lex-krh3b, lex-mnxhs, lex-sjsxx, lex-u29fu, lex-x4cw4, lex-x8dqm]
 scaffolds-from: [lex-sjsxx, lex-fsazx]

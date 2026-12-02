@@ -3,6 +3,8 @@ name: unassigned-coordination-turns-correct-compliance-into-collective-failure
 type-in: process
 type-out: warning
 _tier: atomic
+part-count: group
+part-count-alt: population
 agent-instruction: "When you ask a group of independent contributors to each supply a piece of a shared structure, and every one of them does exactly what you asked, the result can still fail catastrophically if you never specified how their individual contributions needed to relate to each other. In Cushing's telling, an old Blackbird wants to fit a Coyote with wings and tells his children: 'Contribute each one of you a feather to our friend.' Thereupon the Blackbirds, each one of them, plucked a feather from his wing. Unfortunately they all plucked feathers from the wings on the same side. Every single Blackbird followed the instruction correctly -- nobody shirked, nobody made an individual mistake -- and the aggregate result was still lopsided and useless the moment it was tested, because 'contribute a feather' never specified which side. The fix, when it comes, is explicit about the axis that was missing the first time: 'Get feathers from your other sides also.' Diagnostic move: when a task is distributed across many independent contributors with an instruction that describes the individual contribution but not how contributions must be balanced or aligned against each other, expect a defect that shows up only in the assembled whole, and that no single contributor's compliance record will reveal."
 related: [lex-susgz]
 evokes: [correct-individual-compliance-collective-defect, cushing-coyote-and-the-blackbirds, plucked-feathers-all-from-the-same-side, contribute-each-one-of-you-a-feather]

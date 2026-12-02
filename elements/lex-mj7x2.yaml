@@ -3,6 +3,8 @@ name: noise-as-signal-amplifier-in-nonlinear-systems
 type-in: state
 type-out: state
 _tier: atomic
+part-count: population
+part-count-alt: none
 agent-instruction: "When a system is nonlinear and signal is weak, NOISE can amplify it — stochastic resonance. Counterintuitive but real: adding noise can extract sub-threshold signals because the noise pushes the signal across the detection threshold. Engineering principle in biology and signal processing."
 related: [lex-spm8x, lex-da3g3, lex-dxx5k, lex-3qnq3, lex-58gqb, lex-n7dqw, lex-y93tk, lex-hbanm, lex-g9b38, lex-3hw32, lex-tcgej, lex-pjsjj]
 scaffolds-from: [lex-spm8x, lex-da3g3, lex-dxx5k]

@@ -3,6 +3,8 @@ name: faithful-replication-requires-matching-constitutive-context-not-just-proto
 type-in: situation
 type-out: posture
 _tier: molecule
+part-count: population
+part-count-alt: none
 agent-instruction: "When assessing whether a study, experiment, or result has been 'replicated,' don't stop at checking whether the written protocol was followed. The same run under different instrumentation, ambient conditions, or population is not pure replication — the original result was constituted by that context, not just produced by the protocol. Pair the context-matching check with randomization discipline: randomization controls for the confounders you can't name in advance, but it can't retroactively fix a context mismatch you didn't randomize over."
 related: [lex-b6kvs, lex-6xw55]
 scaffolds-from: [lex-6xw55, lex-b6kvs]

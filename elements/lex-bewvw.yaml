@@ -3,6 +3,8 @@ name: task-start-time-is-a-cheaper-leading-indicator-than-completion
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: none
+part-count-alt: group
 agent-instruction: "Whenever a task's completion time correlates strongly with whether it started on time and with the right people, watch start time, not completion time. By the time a task is already finishing late, the window for a cheap intervention has closed; catching a late or under-resourced start still leaves you options — reassigning people, shifting priorities, adjusting constraints — that a late finish no longer offers."
 related: [lex-hb8rs]
 evokes: ["the-correlation-a-manager-actually-tracked", "early-intervention-options-still-open", "the-payoff-of-leading-indicators-can-reverse"]

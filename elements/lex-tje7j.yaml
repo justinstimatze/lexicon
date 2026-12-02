@@ -3,6 +3,8 @@ name: local-wip-constraints-handle-bottlenecks-that-move
 type-in: structure
 type-out: process
 _tier: atomic
+part-count: none
+part-count-alt: population
 agent-instruction: "When the bottleneck in a process isn't fixed in one place — it moves, appears, and disappears — don't constrain WIP only at the one known bottleneck (Theory of Constraints style). Constrain WIP locally between every pair of adjacent stages instead (kanban style), so any emergent bottleneck anywhere throttles its own upstream neighbor immediately, without waiting for a slow, whole-system signal to propagate."
 related: [lex-6bfrf, lex-94bwk, lex-9pgpf]
 evokes: ["kanban-versus-Goldratt", "the-400-times-faster-response", "stochastic-and-mobile-bottlenecks"]

@@ -3,6 +3,7 @@ name: template-matching-against-theoretical-prediction-as-detection-protocol
 type-in: state
 type-out: state
 _tier: atomic
+part-count: none
 agent-instruction: "When detecting a signal in noise, run template-matching: compare the data against a theoretical prediction (the template). Match-strength against the prediction quantifies detection; without the template, you're hunting for patterns in noise."
 related: [lex-betym, lex-cpjma, lex-nn3u9, lex-mj7x2, lex-2cjtz, lex-u29fu, lex-5b9gv, lex-ea5ug, lex-p34bd, lex-xrbzz, lex-3d2he, lex-sxt57, lex-8pv2b, lex-mx4q5, lex-xz9br, lex-dcr6p]
 scaffolds-from: [lex-dcr6p, lex-ea5ug]

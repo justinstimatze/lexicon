@@ -3,6 +3,8 @@ name: forced-rating-curves-decouple-reward-from-effort
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: population
+part-count-alt: group
 agent-instruction: "A forced distribution of performance ratings — where only a fixed proportion of people can receive each grade regardless of the actual spread of effort or output — systematically compresses outcomes toward the middle and severs the link between individual effort and individual reward. Underperformers end up satisfied because they land in the same middle band as genuinely hard workers who were merely unlucky in ranking, while high performers become demoralized because their above-average output gets flattened to a rating indistinguishable from average. The mechanism isn't a measurement error correctable with better scoring; it's a structural property of forcing a curve onto a distribution that may not actually be curve-shaped, and the demoralization of top performers is a predictable, not incidental, consequence."
 related: [lex-meufj]
 evokes: [jackall-moral-mazes, "the overachievers get bent out of shape", forced-curve-compression]

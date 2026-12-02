@@ -3,6 +3,7 @@ name: isolate-component-for-separate-treatment
 type-in: state
 type-out: composition
 _tier: atomic
+part-count: none
 agent-instruction: "When a system is too complex to reason about whole, isolate one component and treat it separately. The isolation creates a tractable sub-problem; rejoining is its own task. Don't optimize the component in isolation past the point where rejoining-cost dominates."
 related: [lex-2n84d, lex-2vvck, lex-3ep98, lex-4dsbe, lex-5b9gv, lex-7xbt6, lex-9akfh, lex-9nj6a, lex-avv9k, lex-b4vxq, lex-bqxvx, lex-btfca, lex-d2tsa, lex-e9z2y, lex-ea5ug, lex-eybad, lex-hm8yx, lex-jy4aq, lex-mnxhs, lex-mx4q5, lex-ts4qp, lex-v95t7, lex-yg484]
 scaffolds-from: [lex-hm8yx, lex-eybad]

@@ -3,6 +3,7 @@ name: survival-priority-reorders-by-current-failure-timescale-not-fixed-rank
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: one
 agent-instruction: "Use a generic priority ranking by time-to-death (air over water over food, roughly 3 minutes / 3 days / 3 weeks) only as a starting default, never as a fixed rule. The actual priority in a given situation has to be re-derived from which threat's timescale the current environment is compressing right now. Cold, wind, and rain can kill in minutes in icy conditions — faster than the generic water clock — which makes shelter the real first priority in that environment even though 'water' normally ranks above 'shelter' on the default list. Before acting on a memorized priority order, ask which specific threat in front of you is currently running fastest, and let that answer set the actual order, overriding whatever the textbook rank says."
 related: [lex-6r89k, lex-kwswc, lex-r4kxy]
 evokes: [rule-of-threes, sas-survival-handbook, priority-reordering, environmental-compression, shelter-over-water]

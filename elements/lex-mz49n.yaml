@@ -3,6 +3,7 @@ name: when-one-persuasion-lever-fails-switch-levers-not-force
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: two
 agent-instruction: "When your first persuasion attempt fails because the target has become wary, check whether switching to a completely different kind of lever, rather than repeating or intensifying the same one, can reopen the door. Aesop's 'The Lion, the Fox, and the Stag' has a fox fail to lure a stag with promises of reward and status; once that lever is exhausted and the stag flees in fear, the fox switches from reward to shame: 'What a coward you were; surely you didn't think the Lion meant any harm? Why, he was only going to whisper some royal secrets into your ear when you went off like a scared rabbit.' The tactic is told from the manipulator's own side, and the specific move is the lever-switch itself — from appealing to gain, to attacking identity — which a simple 'try again harder' framing does not capture."
 related: [lex-kz2sv]
 evokes: [aesop, the-lion-the-fox-and-the-stag, switching-persuasion-levers, shame-after-reward-fails]

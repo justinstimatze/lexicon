@@ -3,6 +3,7 @@ name: physics-model-regime-selection
 type-in: state
 type-out: process
 _tier: molecule
+part-count: none
 agent-instruction: "When modeling a physical system, the right model depends on the regime (length scale, energy scale, speed). Newtonian mechanics works at slow speeds, fails at relativistic; quantum at small scales, classical at large. Select the model to the regime; don't fight the regime with the wrong model."
 related: [lex-fsazx, lex-hm8yx, lex-dvydj, lex-jy4aq, lex-yexax, lex-stppu, lex-7wxxd, lex-zpfv9, lex-kh8gf, lex-2kjmb, lex-mx4q5]
 scaffolds-from: [lex-hm8yx, lex-fsazx, lex-yexax]

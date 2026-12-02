@@ -3,6 +3,8 @@ name: spatially-clustered-tasks-bundle-into-a-single-caste
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: population
+part-count-alt: group
 agent-instruction: "When designing a division of labor, resist the assumption that maximum specialization (one role per distinct task) is always the efficient endpoint. Hölldobler and Wilson's account of ant temporal-caste evolution shows the opposite pattern winning out when tasks are spatially clustered: rather than evolving one age-caste per task (which would maximize per-task role-fit), some ant species instead evolve a small number of discrete castes, each bundling together whatever tasks physically co-occur in the same part of the nest — a worker tending the queen, the eggs, and the pupae together, say, rather than three separate specialists for each. The mechanism: once tasks cluster physically, travel cost between separated tasks outweighs the fit-benefit of narrow specialization, so bundling co-located tasks into one role keeps a worker's 'mean free path' through the colony short, even at the cost of individual task-fit."
 related: [lex-c646m, lex-vuafu]
 evokes: [holldobler-wilson, the-ants, temporal-caste, division-of-labor, behavioral-discretization]

@@ -3,6 +3,8 @@ name: cross-referencing-private-signals-exposes-a-hidden-recipient
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: group
+part-count-alt: two
 agent-instruction: "When someone sends a private signal to each of several people, no single recipient can tell whether the same message went to anyone else — the concealment relies on each channel staying separate. Comparing notes across recipients breaks it: a pattern invisible in any one signal becomes obvious once the signals are laid side by side, because a genuine hidden extra recipient is the only thing that explains why one person's signal doesn't match the shape of everyone else's. In the Jataka's tale of Kunala, five brothers each receive a private, seemingly matching signal from their shared wife; only Ajjuna thinks to ask the others what they were told, and infers a sixth, hidden recipient purely from the shape of the answers: \"As in my case, so also with the others, by this sign some token must be given, and there must be some intimacy with this hump-backed fellow. [...] Do you know the meaning of the sign given to the humpback by a motion of her tongue? [...] With him too she has sinned.\""
 related: [lex-5bnyh, lex-5c45y]
 evokes: [jataka, asitinipata, kunala-jataka, signal-comparison, hidden-party-detection]

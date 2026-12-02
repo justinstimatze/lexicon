@@ -3,6 +3,8 @@ name: confirmation-filtered-tribal-perception
 type-in: state
 type-out: state
 _tier: reaction
+part-count: population
+part-count-alt: group
 agent-instruction: "When group X claims 'we all see Y' about contested evidence, ask: would group not-X see the same Y if presented with the same data? If no, the perception is filtered by tribal alignment, not by the evidence itself."
 related: [lex-hbgcb, lex-t9fs7, lex-rcj6y, lex-vacbr, lex-8c35v, lex-betym, lex-mmq8x, lex-srj3h, lex-wjwuc, lex-9wbd3, lex-ykb5a, lex-wf4nj, lex-ucw53, lex-3qnq3, lex-3yvwm, lex-ctnnx, lex-p3tbg, lex-cjuza, lex-y2nej, lex-85bw8, lex-2habe, lex-aufzn, lex-wkcck, lex-vk65z, lex-5kjya, lex-rgr3t, lex-fzd6w, lex-w97xs, lex-b6kvs, lex-3u25r, lex-ymvt4, lex-ubdyr, lex-w6zhq, lex-96xn9, lex-s27um, lex-68gd3, lex-ckahh, lex-dgwbn, lex-rwvkh, lex-rsnn7, lex-cpq3s, lex-cat29, lex-m9arm, lex-ttaq9, lex-jfy8w, lex-v64bg, lex-r5fy3, lex-bkaum, lex-bun8e, lex-kgphf, lex-xu94g, lex-bmujx, lex-3ajns, lex-4kn98, lex-qg753, lex-bx8hz, lex-5dnd9, lex-r7zuy]
 scaffolds-from: [lex-hbgcb, lex-t9fs7, lex-bmujx, lex-ucw53, lex-3ajns, lex-w6zhq, lex-4kn98]

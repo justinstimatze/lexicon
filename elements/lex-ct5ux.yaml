@@ -3,6 +3,7 @@ name: bounded-daily-energy-units-make-each-task-a-spent-allocation
 type-in: state
 type-out: posture
 _tier: atomic
+part-count: one
 agent-instruction: "When a person's daily capacity is finite (chronic illness, disability, recovery), surface that EVERY task consumes a unit from a non-refilling daily pool — the todo list is not a wishlist, it is a rationing problem with cross-day debt costs. The healthy-default assumption of effectively-infinite capacity is the cardinal error."
 related: [lex-8ennw, lex-da3g3, lex-th6tr, lex-6qevt, lex-et8q2, lex-rgr3t, lex-fv4a3, lex-mqvyk, lex-kdt2v]
 scaffolds-from: [lex-kdt2v, lex-6qevt, lex-mqvyk]

@@ -3,6 +3,8 @@ name: pacing-outpredicts-content-surprise-for-audience-response
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: population
+part-count-alt: two
 agent-instruction: "When trying to explain or engineer why a piece of communication lands - a joke, a pitch, a scene, a speech - don't assume the content's surprise value is doing most of the work. In a large naturalistic dataset of professional comedy, how long and how variably a performer paused, and how slowly they spoke, predicted audience appreciation more strongly than how semantically surprising their material was. Treat pacing as a first-class lever, not a delivery detail layered on top of already-good content - and hold the finding honestly correlational: skilled performers may simply pause more because they're skilled, not become more effective by pausing more."
 related: [lex-k5hgu, lex-95hsm]
 evokes: ["temporal-features-outweigh-semantic-incongruity", "what-versus-when-in-humor-processing", "timing-as-cognitive-gatekeeper"]

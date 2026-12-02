@@ -4,6 +4,8 @@ common-name: "Selected sample, biased answer"
 type-in: process
 type-out: claim
 _tier: atomic
+part-count: population
+part-count-alt: none
 agent-instruction: "When estimating a relationship from a sample that wasn't drawn at random from the target population — self-selection (only employed women have observable market wages; only completers stay in the panel), analyst-imposed selection (intact families, attriters dropped), filter-by-outcome (looking only at successful startups) — treat the selection rule as a missing-data problem and ask 'why are these observations the ones I have?' If the variable that drove selection is correlated with the outcome of interest, the regression is misspecified the same way as if you'd dropped a confounder. The corrective isn't more data — it's modeling the selection mechanism."
 related: [lex-4697f, lex-4yhqs, lex-6pd48, lex-7tvr6, lex-875gz, lex-j98sj, lex-nx7u7, lex-s7jjg, lex-smney, lex-tfpzb, lex-vgfgh, lex-yejp2]
 scaffolds-from: [lex-6pd48, lex-vgfgh]

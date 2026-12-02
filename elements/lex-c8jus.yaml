@@ -3,6 +3,7 @@ name: selection-regime-is-the-narrowing-mechanism-over-a-combinatorial-search-sp
 type-in: structure
 type-out: frame
 _tier: molecule
+part-count: population
 agent-instruction: "When explaining how a vast combinatorial space (genotype-space, hypothesis-space, design-space) produces coherent, non-random outcomes, don't stop at 'mutation/variation generates the raw material' — name the specific selection regime doing the narrowing. Undirected variation over a combinatorial space produces only cacophony without a narrowing mechanism; identify whether the operative regime is survival-selection, mate-selection, or some other distinct filter, because different regimes narrow toward different outcomes."
 related: [lex-ymvt4, lex-dwey5]
 scaffolds-from: [lex-dwey5, lex-ymvt4]

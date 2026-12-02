@@ -3,6 +3,8 @@ name: cognitive-environment-as-scope
 type-in: state
 type-out: frame
 _tier: atomic
+part-count: two
+part-count-alt: none
 agent-instruction: "When interpreting an utterance, the cognitive environment of the speaker and listener defines what's accessible. Misunderstanding usually traces to a cognitive-environment mismatch, not bad faith. Surface the assumed context before debating the meaning."
 related: [lex-4yhqs, lex-wtkuz, lex-u74ex, lex-bd324, lex-xhvgy, lex-j929z, lex-n6t4u, lex-5mv6r, lex-t78sc, lex-4ydm6, lex-p77e7]
 evokes: [manifest-not-known, the-visual-field-but-for-thinking, what-the-agent-can-reach-from-here, scope-of-the-available, substrate-for-relevance-choice, manifest-vs-mutual-knowledge-replacement]

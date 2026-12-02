@@ -3,6 +3,7 @@ name: gof-composite
 type-in: composition
 type-out: frame
 _tier: molecule
+part-count: none
 agent-instruction: "When tree-like / part-whole structures recur, surface the Composite pattern — treat singular and composite uniformly via the same interface; clients can work with a leaf or a tree without branching on which."
 related: [lex-z8m97, lex-gfxw3, lex-hnfrw]
 scaffolds-from: [lex-gfxw3, lex-hnfrw]

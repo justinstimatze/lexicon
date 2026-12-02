@@ -3,6 +3,8 @@ name: finding-similarity-between-cases-remakes-the-rule-it-invokes
 type-in: claim
 type-out: state
 _tier: atomic
+part-count: none
+part-count-alt: group
 agent-instruction: "When someone cites a rule that a precedent case supposedly established, check what work is actually being done: the rule's scope tracks which facts later judges treat as similar to the original case, and that similarity-finding keeps happening after the rule was first announced. The cited rule is a snapshot of the classification as of whichever case most recently redrew it. Ask which later case's similarity-judgment you are actually relying on before treating 'the rule' as settled."
 related: [lex-2vpet, lex-8n237, lex-c67g3, lex-chtk9, lex-hk2cz, lex-kh9cr]
 scaffolds-from: [lex-kh9cr]

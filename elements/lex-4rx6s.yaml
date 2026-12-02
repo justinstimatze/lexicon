@@ -3,6 +3,8 @@ name: iatrogenics
 type-in: state
 type-out: claim
 _tier: atomic
+part-count: two
+part-count-alt: population
 agent-instruction: "When a remedy causes harm by way of its application, you're seeing iatrogenics. Intervention has costs; sometimes those costs exceed the disease's costs. Before recommending intervention, calculate the iatrogenic risk against the no-action baseline."
 related: [lex-4u23a, lex-64t4k, lex-8ennw, lex-dxx5k, lex-fmgeg, lex-gfb9k, lex-jv983, lex-k2kdc, lex-u5869]
 evokes: [the-cure-is-worse-than-the-disease, do-no-harm, intervention-bias, semmelweis-reflex, harm-by-the-healer]

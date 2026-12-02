@@ -3,6 +3,8 @@ name: weight-scheduling-priority-by-delay-cost-over-duration
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: none
+part-count-alt: population
 agent-instruction: "When jobs waiting in a queue differ in both how long they take and how expensive it is to delay them, don't sequence by first-come-first-served or by simple priority ranking — sequence by delay cost divided by duration (weighted shortest job first). And remember priority is a property of a resource's own local queue, not a global rank stamped on a whole project; a low-priority project's quick task can still deserve to jump ahead of a high-priority project's long one at that specific resource."
 related: [lex-v3vk3]
 evokes: ["WSJF", "the-convoy-effect", "priorities-are-inherently-local"]

@@ -3,6 +3,8 @@ name: local-feedback-loops-are-faster-and-more-stable
 type-in: structure
 type-out: claim
 _tier: atomic
+part-count: none
+part-count-alt: one
 agent-instruction: "When choosing between a local feedback loop (a signal that only travels between adjacent stages) and a global one (a signal that has to propagate across the whole system), default to local. Shorter loops both prevent more variance from accumulating along the way and avoid the time-lag instability — the overcorrection-then-overcorrection cycle — that comes from acting on information that's already stale by the time it arrives."
 related: [lex-tje7j, lex-86t6v]
 evokes: ["kanban-versus-TOC-again", "the-new-helmsman-zigzag", "closure-time-and-stability"]

@@ -118,6 +118,13 @@ func cmdLint(renderDir string, args []string) {
 	}
 	allDiags = append(allDiags, scaffoldsFromCycleCheck(sub, ids)...)
 
+	// Part-count check: values must come from the five-bin vocabulary
+	// (error); an active atom with no label gets a warning so new mints
+	// don't silently drop out of the scale view.
+	for _, id := range ids {
+		allDiags = append(allDiags, partCountCheck(sub[id])...)
+	}
+
 	// Name-length check: warn when a name's word count suggests it may
 	// carry more than the headline claim. Forward-looking gate, not a
 	// retroactive grind — see nameLengthCheck doc comment.
@@ -496,6 +503,43 @@ func scaffoldsFromCheck(e *types.LexEntry, sub map[string]*types.LexEntry) []ass
 				EntryID:  e.ID,
 				Pos:      -1,
 			})
+		}
+	}
+	return out
+}
+
+var partCountValues = map[string]bool{"one": true, "two": true, "group": true, "population": true, "none": true}
+
+// partCountCheck validates `part-count` and `part-count-alt`:
+//   - error:   a value outside one | two | group | population | none
+//   - error:   part-count-alt without part-count, or equal to it
+//   - warning: an active atom with no part-count
+func partCountCheck(e *types.LexEntry) []assembly.Diagnostic {
+	if e == nil {
+		return nil
+	}
+	diag := func(sev, code, msg string) assembly.Diagnostic {
+		return assembly.Diagnostic{Severity: sev, Code: code, Message: msg, EntryID: e.ID, Pos: -1}
+	}
+	var out []assembly.Diagnostic
+	if e.PartCount == "" {
+		if e.PartCountAlt != "" {
+			out = append(out, diag("error", "part-count-alt-without-label", "part-count-alt is set but part-count is not"))
+		}
+		if e.Status == "active" {
+			out = append(out, diag("warning", "part-count-missing", "no part-count (one | two | group | population | none)"))
+		}
+		return out
+	}
+	if !partCountValues[e.PartCount] {
+		out = append(out, diag("error", "part-count-invalid", fmt.Sprintf("part-count %q is not one of one | two | group | population | none", e.PartCount)))
+	}
+	if e.PartCountAlt != "" {
+		if !partCountValues[e.PartCountAlt] {
+			out = append(out, diag("error", "part-count-invalid", fmt.Sprintf("part-count-alt %q is not one of one | two | group | population | none", e.PartCountAlt)))
+		}
+		if e.PartCountAlt == e.PartCount {
+			out = append(out, diag("error", "part-count-alt-same", "part-count-alt repeats part-count"))
 		}
 	}
 	return out

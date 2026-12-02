@@ -3,6 +3,8 @@ name: repeating-a-fatal-assumption-without-verifying-it-first
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: group
+part-count-alt: one
 agent-instruction: "When a threat's location or nature is inferred rather than directly observed, and a first attempt to act on that inference fails fatally, the correct response is to check the inference itself before a second party repeats the same attempt. In the Jataka's tale of the lion cubs and the jackal, a jealous jackal courting their sister is mistakenly described as lying 'up in the sky' — actually a reflection in a crystal cave the sister has never seen clearly. Six brothers in turn leap at the reflection exactly as their sister described it and are killed instantly against the crystal; only the seventh stops to ask where the jackal actually is, recognizes the description doesn't match anything real, and locates the crystal cave himself before choosing an entirely different method of attack. The sister's wrong description was only ever a guess. Six brothers in turn accepted it as verified fact instead of checking it themselves, even after watching it kill the one before them, and that repetition is the actually fatal pattern."
 related: [lex-5hss9, lex-8hdsk, lex-evgxm]
 evokes: [jataka, dukanipata, sigala-jataka, unverified-inference-repeated-until-checked, diagnose-a-failed-methods-cause-before-repeating-it]

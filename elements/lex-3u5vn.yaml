@@ -3,6 +3,7 @@ name: compounding-processes-maximize-expected-log-not-expected-value
 type-in: process
 type-out: claim
 _tier: atomic
+part-count: one
 agent-instruction: "When a decision repeats and profits reinvest — a wager, a portfolio allocation, any resource-commitment that compounds round over round — don't optimize for the expected value of capital after the next round. That criterion is maximized by staking everything, and staking too large a fraction (including everything) drives the process to ruin with probability one once it repeats indefinitely. Optimize instead for the expected value of the LOGARITHM of capital — equivalently, the long-run compounded growth rate. This isn't a risk-preference or diminishing-marginal-utility argument; it's structural: because capital compounds multiplicatively across rounds, the logarithm of capital — not capital itself — is what behaves additively and obeys the law of large numbers over repeated rounds. The correct stake is a specific fraction driven by your actual edge (how far true odds diverge from the odds offered), not by how favorable next-round expectation looks in isolation."
 related: [lex-2t5qw, lex-2zyhy, lex-7wxxd, lex-9mncs, lex-kxbm2, lex-kyc5a]
 evokes: [kelly-criterion, expected-log-of-capital, gamblers-ruin-with-probability-one, bankroll-fraction-not-flat-stake, edge-over-odds, private-wire-gambler-thought-experiment, betting-everything-maximizes-expectation-not-growth, fractional-kelly-in-practice]

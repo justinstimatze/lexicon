@@ -3,6 +3,8 @@ name: bind-demand-to-resources-as-late-as-possible
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: none
+part-count-alt: population
 agent-instruction: "Don't commit a task to a specific resource far in advance, on the strength of a forecast — the further ahead you bind, the more accumulated random noise from every intervening task you're forecasting through. Wait until the resource's actual, current condition is known, then assign the work. Late binding trades forecast noise for real information, and it's almost always the better trade."
 related: [lex-vjuhn]
 evokes: ["circuit-switching-versus-packet-switching", "the-square-root-of-intervening-tasks", "dispatch-on-actual-not-forecast"]

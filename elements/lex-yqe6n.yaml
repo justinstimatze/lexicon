@@ -3,6 +3,8 @@ name: absence-of-a-tracking-system-is-a-designed-feature
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: group
+part-count-alt: population
 agent-instruction: "The complete absence of any system to trace who actually caused a problem inside a large organization isn't administrative sloppiness — it's what allows blame to attach to whoever currently occupies a position regardless of who actually made the decisions that produced the failure, since a current occupant can inherit and absorb blame for a predecessor's mistakes with no record to contest it. The reason this absence persists rather than getting fixed is structural: an explicit accountability-tracking system would have to apply at the top as well as the bottom, and would therefore restrict the freedom of those who currently benefit most from its absence. Read a missing tracking system as a distributional choice with clear winners, not a neutral gap waiting to be filled."
 related: [lex-phq84, lex-puap2]
 evokes: [jackall-moral-mazes, "bureaucracy expands the freedom of those on top", untracked-accountability-as-a-feature]

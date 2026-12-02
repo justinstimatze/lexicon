@@ -3,6 +3,7 @@ name: clock-synchronized-distributed-receivers-synthesize-impossible-aperture
 type-in: state
 type-out: state
 _tier: atomic
+part-count: none
 agent-instruction: "When a single sensor is too small to resolve a phenomenon, surface clock-synchronized distributed receivers (VLBI, very-long-baseline interferometry) as a substrate move — synthesize an effective aperture spanning the distance between receivers."
 related: [lex-2cjtz, lex-58gqb, lex-gbmev, lex-n7dqw, lex-rp9us, lex-spk4s, lex-ss99z]
 scaffolds-from: [lex-58gqb, lex-rp9us, lex-spk4s]

@@ -3,6 +3,8 @@ name: engineered-benchmark-plus-matched-architecture-collapses-stalled-domain
 type-in: state
 type-out: state
 _tier: molecule
+part-count: none
+part-count-alt: population
 agent-instruction: "When a domain has stalled for decades despite effort, check both halves before declaring it intractable: is there a benchmark engineered to actually stress the domain's substrate-asymmetry (not just look hard), and is there an architecture whose structure matches that asymmetry (not just more capacity)? Progress needs both — a matched architecture with no stress-test can't be validated, and a hard benchmark with a mismatched architecture just fails slower."
 related: [lex-p34bd, lex-xrbzz]
 scaffolds-from: [lex-p34bd, lex-xrbzz]

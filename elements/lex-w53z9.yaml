@@ -3,6 +3,7 @@ name: advisor-self-interest-hides-behind-a-claim-of-expertise
 type-in: situation
 type-out: warning
 _tier: atomic
+part-count: two
 agent-instruction: 'An advisor can recommend an extreme, costly course of action that happens to materially benefit the advisor, presenting naked self-interest as expert counsel to someone who has no independent way to check the recommendation. The mechanism names any situation where an advisor''s own stake in the outcome contaminates the advice given. In the Jataka''s tale of Atthasadda, the brahmins push a mass sacrifice partly for the meat it will yield them: "Pupil, what do you know about it? even if nothing else happens, we shall get much fish and flesh to eat."'
 related: [lex-zb3yn]
 evokes: [jataka, atthanipata, atthasadda-jataka, principal-agent-problem, expertise-as-cover-for-self-interest]

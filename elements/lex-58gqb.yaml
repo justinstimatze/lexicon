@@ -3,6 +3,7 @@ name: coupled-oscillators-self-synchronize-above-coupling-threshold
 type-in: state
 type-out: state
 _tier: atomic
+part-count: population
 agent-instruction: "When oscillators are coupled, expect self-synchronization above a coupling threshold. Kuramoto: independent rhythms lock into phase as coupling rises. Predict timing-alignment in any rhythmic system with cross-talk; the threshold is the question."
 related: [lex-spm8x, lex-da3g3, lex-3qnq3, lex-mj7x2, lex-ea5ug, lex-y93tk, lex-k7m6e, lex-vjcwu, lex-d2tsa, lex-g9b38, lex-vuafu]
 evokes: [the-kuramoto-model, the-critical-coupling-K-c, order-parameter-r, fireflies-blinking-in-unison, pacemaker-cells-locking, emergence-without-conductor, phase-transition-of-rhythm]

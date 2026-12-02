@@ -3,6 +3,7 @@ name: expectancy-violation-as-learning-mechanism
 type-in: state
 type-out: process
 _tier: atomic
+part-count: one
 agent-instruction: "When prediction is violated, the learning signal is the violation itself. Brains optimize against the prediction error, not the outcome. Predict learning from where expectancy-violation concentrates; the system updates where it was surprised."
 related: [lex-a5dmb, lex-e2yxr, lex-jv983, lex-k6d7u, lex-spm8x, lex-v6kay, lex-vkhp7, lex-wcr3f, lex-zate6, lex-zgmyw]
 scaffolds-from: [lex-vkhp7, lex-jv983, lex-spm8x]

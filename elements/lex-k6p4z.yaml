@@ -3,6 +3,7 @@ name: expert-decisions-flow-from-pattern-match-not-option-comparison
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: one
 agent-instruction: "When an experienced practitioner makes a fast high-stakes decision (fireground commander, ER physician, chess master under blitz, navy captain, military officer at the threshold), expect they did NOT generate a slate of options and pick the best. They RECOGNIZED the situation as a member of a familiar prototype-class — and the typical course of action came with the recognition. They evaluated the single recognized action by MENTAL SIMULATION (running it forward in imagination); if a problem surfaced, they revised it or moved to the next-typical action; if not, they executed. Option-comparison is the NOVICE strategy, not the expert one. Klein's empirical finding in naturalistic decision settings: roughly 80% of fireground commanders' decisions on nonroutine fires are recognition-primed, not compared. Diagnostic: when an expert says 'I just knew what to do,' don't read this as inarticulate optimization; read it as recognition-primed decision making — they MATCHED the situation, the action came with the match, and mental simulation tested the action without comparing it to alternatives. Transferable: this is how live expert cognition actually works in domains where time-pressure forbids deliberation."
 related: [lex-wtkuz, lex-rgr3t, lex-w5qfe, lex-2jn8d, lex-b2c6b, lex-n42kg, lex-j2tgc, lex-c646m]
 scaffolds-from: [lex-j2tgc, lex-rgr3t]

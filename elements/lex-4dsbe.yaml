@@ -3,6 +3,7 @@ name: recognizer-actuator-decomposition-enables-programmable-targeting
 type-in: state
 type-out: state
 _tier: atomic
+part-count: none
 agent-instruction: "When designing automation, surface the recognizer/actuator decomposition — separate the part that classifies state from the part that acts on it; the decomposition makes the target programmable, since substituting recognizers changes targeting without rebuilding actuators."
 related: [lex-z8m97, lex-spk4s, lex-pbpbj, lex-xrbzz, lex-kxk99]
 scaffolds-from: [lex-spk4s]

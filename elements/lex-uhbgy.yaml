@@ -3,6 +3,7 @@ name: emotion-response-systems-couple-loosely-with-physiology-loosest
 type-in: state
 type-out: claim
 _tier: atomic
+part-count: one
 agent-instruction: "When an emotional state is being read off a single channel — what someone says they feel, what their face does, or what their physiology registers — don't treat that channel as a readout of the whole state. Experience and expressive behavior track each other reasonably well; physiology tracks both only loosely and can move in the opposite direction. Name which channel your claim rests on, and expect the other two to disagree by default rather than treating disagreement as measurement failure."
 related: [lex-6sxj4, lex-8grce, lex-h8945, lex-ngas3, lex-p8747]
 scaffolds-from: [lex-8grce, lex-6sxj4]

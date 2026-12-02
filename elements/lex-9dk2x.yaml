@@ -3,6 +3,8 @@ name: authority-can-be-stripped-while-responsibility-stays-fixed
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: two
+part-count-alt: one
 agent-instruction: "Organizational restructuring can remove someone's actual authority to act within a domain while leaving their formal accountability for outcomes in that domain completely unchanged — a mismatch the person affected may describe more precisely as diminished authority alongside unchanged 'blamability.' This is a distinct axis from incentive-timing problems: it's not about when consequences become visible relative to tenure, it's a mismatch between authority and responsibility at a single point in time, where someone is held answerable for outcomes they no longer have the standing to actually control. The diagnostic question is whether a person's formal accountability was adjusted to match any reduction in their actual decision-making power, or whether the two were allowed to drift apart."
 related: [lex-mauvy, lex-wywde]
 evokes: [jackall-moral-mazes, "his blamability remained unchanged", authority-responsibility-mismatch]

@@ -3,6 +3,7 @@ name: identical-input-yields-different-outcomes-by-receiving-condition
 type-in: process
 type-out: claim
 _tier: atomic
+part-count: population
 agent-instruction: "The same message, sent identically to every recipient, produces different outcomes depending entirely on the condition it lands in — a sower scatters the same seed on the path, on rocky ground, among thorns, and on good soil, and only one of the four produces anything. When a message fails to take root, the failure often says more about the receiving condition than about the message's content or delivery, and the same message that fails with nine recipients can succeed fully with a tenth without any change on the sender's part."
 related: [lex-f879q, lex-pb6a6, lex-wahvu, lex-zjmt6]
 evokes: [kjv, parable-of-the-sower, seed-on-rocky-ground, fell-among-thorns, same-message-different-soil, blaming-the-message-not-the-soil]

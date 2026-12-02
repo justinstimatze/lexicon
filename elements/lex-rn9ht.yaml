@@ -3,6 +3,7 @@ name: hypervigilance
 type-in: state
 type-out: posture
 _tier: atomic
+part-count: one
 agent-instruction: "When threat-perception persists past the threat, the cognitive system is in hypervigilance. Every ambiguous stimulus reads as threat-relevant; the false-positive rate spikes. Don't trust threat-assessments produced in this state without a recalibration."
 related: [lex-znaau, lex-k6d7u, lex-we98d, lex-t9fs7, lex-jw34x, lex-u68ue, lex-quu4s, lex-e5des, lex-etdx7, lex-tt38w, lex-gc6ek, lex-uanys, lex-mmq8x, lex-y6xy9]
 scaffolds-from: [lex-t9fs7, lex-y6xy9]

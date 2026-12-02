@@ -3,6 +3,7 @@ name: practical-use-can-precede-theoretical-understanding
 type-in: state
 type-out: process
 _tier: atomic
+part-count: one
 agent-instruction: "When you produce a striking empirical result you can't yet explain theoretically (you know THAT it works but not WHY), don't wait for the theory to catch up before deploying it -- using the result and empirically learning how to reproduce and scale it is often the entire available path to value at that stage, since the theoretical grounding of the underlying process may be decades away. This doesn't mean skipping systematic experimentation on the things you CAN control (Perkin still ran careful trials to fix cotton-dyeing and to invent new industrial equipment); it means the bar for 'ready to deploy' should be 'reliably reproducible,' not 'theoretically understood.' Flag the cases where this reverses: if correctness or safety genuinely depends on knowing the mechanism (a drug's mode of action, not just its observed effect), the calculus shifts back toward waiting for theory."
 related: [lex-7wcue, lex-gcq63]
 evokes: [perkin-mauve, hofmann-aniline, valence-theory-lag, tyrian-purple-synthetic, know-that-not-know-why, synthetic-dye-industry-origin]

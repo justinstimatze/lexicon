@@ -3,6 +3,7 @@ name: judge-an-authoritys-own-track-record-on-a-directly-comparable-case
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: two
 agent-instruction: "When deciding whether to trust an authority's claimed powers, check its performance on a case that directly affects itself before relying on it for your own situation. Aesop's 'The Man Who Lost His Spade' has a man about to pray to the temple gods for help finding his stolen tool. He overhears that the temple's own donation boxes get robbed with no thief ever caught, and abandons the plan on the spot: 'it's scarcely likely they can tell me who stole my Spade.' This is inductive evidence from a parallel, self-affecting case used to make a live decision, not a rhetorical jab at hypocrisy — the man changes his actual plan based on the authority's demonstrated track record on its own comparable problem."
 related: [lex-68nhq, lex-p7w2b]
 evokes: [aesop, the-man-who-lost-his-spade, self-affecting-track-record, calibrating-trust-from-a-comparable-case]

@@ -3,6 +3,8 @@ name: credit-flows-up-and-blame-flows-down-by-design
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: group
+part-count-alt: two
 agent-instruction: "In hierarchical organizations, credit and blame don't follow the same allocation rule — they flow in opposite directions, and authority itself is the mechanism that makes this possible. Credit for a success is appropriated by the highest-ranking person associated with it, to the point that authority functions as a license to take credit for an idea even in front of the person who originated it. Blame, by contrast, is pushed downward onto whoever is closest to the failure, regardless of who actually decided the approach. The asymmetry isn't incidental friction in an otherwise fair system — it's what authority is partly for, and naming it as two separate rules (one for credit, one for blame) rather than a single 'fairness' rule makes the mechanism visible."
 related: [lex-w5nep]
 evokes: [jackall-moral-mazes, "authority provides a license to steal ideas", asymmetric-allocation-of-credit-and-blame]

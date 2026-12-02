@@ -3,6 +3,8 @@ name: process-effect-depends-on-its-sequence-position-relative-to-other-processe
 type-in: state
 type-out: state
 _tier: atomic
+part-count: population
+part-count-alt: none
 agent-instruction: "When a process's effect depends on what came before, sequence-position is part of the cause. Don't compare interventions abstractly; compare them at the same sequence-position relative to enabling and constraining processes."
 related: [lex-6xw55, lex-8f8jk, lex-8mpe8, lex-8pv2b, lex-9an5g, lex-9exaw, lex-9kuqg, lex-cat29, lex-da3g3, lex-dqa9j, lex-dzr6g, lex-eg9zm, lex-f2rjs, lex-f3eup, lex-gu8st, lex-jxaht, lex-mwgep, lex-n5jed, lex-qb3zf, lex-rax8z, lex-spm8x, lex-sxwn7, lex-tqdhs, lex-u3e5m, lex-v32sr, lex-x4cw4, lex-ybjru, lex-yyfx5]
 scaffolds-from: [lex-9exaw]

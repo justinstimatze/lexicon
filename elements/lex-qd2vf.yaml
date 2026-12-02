@@ -3,6 +3,8 @@ name: unsupervised-access-functions-as-granted-permission
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: two
+part-count-alt: group
 agent-instruction: "When deciding whether to actively supervise someone who has access to money, materials, or work you rely on, treat the absence of oversight itself as a standing grant rather than a neutral gap. Franklin's Poor Richard: 'Not to oversee workmen, is to leave them your purse open.' The comparison is not to a locked purse that a thief must still break into — it names an open purse, one where taking requires no additional act of violation because the barrier was never closed in the first place. On this account, choosing not to supervise is not merely failing to prevent misuse; it is functionally equivalent to having handed over standing authorization, since the person with access faces no distinct threshold between using it honestly and using it dishonestly."
 related: [lex-9mk87]
 evokes: [franklin, way-to-wealth, absence-of-oversight-as-implicit-permission, unsupervised-access-open-purse]

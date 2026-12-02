@@ -3,6 +3,7 @@ name: deictic-grounding-gap
 type-in: state
 type-out: state
 _tier: atomic
+part-count: none
 agent-instruction: "When a phrase references 'here,' 'now,' 'this,' 'you,' surface that the deictic grounding is missing for any reader who lacks the speaker's context — name what 'this' is, what 'now' refers to, before the reference goes opaque."
 related: [lex-5yufs, lex-68abd, lex-chp44, lex-d2tsa, lex-jud2d, lex-jv983, lex-kfdep, lex-pj65s, lex-rzgzr, lex-y3vnf, lex-zeznb]
 scaffolds-from: [lex-68abd]

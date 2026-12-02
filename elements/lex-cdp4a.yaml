@@ -3,6 +3,8 @@ name: lay-routes-by-placing-goals-first-then-connecting-them
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: one
+part-count-alt: population
 agent-instruction: "Apply this when laying out the routes that people will travel, whether footpaths, a user flow, a learning path or a project plan. People do not walk by following a line; they scan ahead for the furthest visible point, walk toward it in roughly a straight line, and switch to a new intermediate goal as soon as a better one comes into view. A route feels right only if it has enough intermediate goals to make this process workable, and when there are too few the walking becomes harder and uses up needless emotional energy. So place the goals first, at natural points of interest, then connect the goals to one another to form the routes, gently curving or straight, with the paving swelling around each goal. In the book the goals are never more than a few hundred feet apart and can be anything that is visible and engaging: trees, fountains, entrances, gateways, seats. The failure is a route drawn first as a straight line or a tidy grid, with the goals left to fall wherever they happen to be, so people cut corners and wear their own tracks. Check by watching where people actually walk."
 related: [lex-27qw7, lex-89rjr]
 evokes: [alexander-pattern-language-paths-and-goals, desire-paths-worn-across-the-lawn, landmark-to-landmark-navigation, milestones-before-the-roadmap, intermediate-destinations-in-a-user-journey]

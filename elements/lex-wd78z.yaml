@@ -3,6 +3,7 @@ name: giving-an-answer-can-expose-more-than-asking-the-question
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: two
 agent-instruction: "Asking a question carries an obvious, well-known risk: it can reveal what you don't already know. The Ferengi Rules of Acquisition point at a less obvious, opposite risk — 'Sometimes the only thing more dangerous than a question is an answer.' Supplying an answer can expose capability, position, or vulnerability the asker never had to show at all, since answering requires demonstrating the knowledge rather than just requesting it. Before treating silence as the safer move in an information exchange, check which side of the exchange is actually doing the more exposing work — asking is not always the riskier half of the interaction."
 related: [lex-e2a2q, lex-junvn, lex-pgcuq, lex-vk87r]
 evokes: [ferengi, rules-of-acquisition, star-trek, information-asymmetry, exposure-risk]

@@ -3,6 +3,8 @@ name: convexity-bias
 type-in: state
 type-out: claim
 _tier: atomic
+part-count: one
+part-count-alt: population
 agent-instruction: "When evaluating an option with asymmetric payoffs (downside bounded, upside large) AND your assessment is uncertain, convexity bias favors taking it. Jensen's inequality applied to action: under uncertainty, convex payoffs gain value FROM the uncertainty itself."
 related: [lex-yg484, lex-2zyhy, lex-dxx5k, lex-xu8k9, lex-7wxxd, lex-jafkg, lex-yh672, lex-3u5vn]
 evokes: [jensen-inequality, mean-of-function-not-function-of-mean, nonlinearity-favors-volatility-lovers, second-order-effect, the-curve-shape-is-the-story]

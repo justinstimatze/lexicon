@@ -3,6 +3,7 @@ name: forensic-inference-from-circumstantial-evidence-plus-character-history
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: two
 agent-instruction: 'Absent an eyewitness, an investigator reasons from physical traces at the scene combined with the suspect''s known disposition and past record to reach a confident conclusion of guilt, then confronts the suspect with that inference rather than an open question. In the Jataka''s tale of Tittira, the tiger reads feathers in the wanderer''s hair and bones nearby as proof: In his matted locks were to be seen some feathers of the partridge, and close by appeared the bones of the cow and calf. King tiger seeing all this and missing the partridge from his golden cage thought, "These creatures must have been killed by this wicked fellow,"'
 related: [lex-pdt2b, lex-xhwqt, lex-zfgj2]
 evokes: [jataka, navanipata, tittira-jataka, circumstantial-inference-plus-disposition, deduction-from-physical-traces]

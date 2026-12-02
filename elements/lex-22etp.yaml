@@ -3,6 +3,8 @@ name: postels-law
 type-in: situation
 type-out: posture
 _tier: atomic
+part-count: population
+part-count-alt: none
 agent-instruction: "When designing a protocol or interface, surface Postel's law — be conservative in what you send, liberal in what you accept; the asymmetry buys interoperability across implementation variance, at some cost to spec strictness."
 related: [lex-jv983, lex-9akfh, lex-gfb9k, lex-br4uk, lex-sp7fa, lex-v8dgj]
 scaffolds-from: [lex-gfb9k]

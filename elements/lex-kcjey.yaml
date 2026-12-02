@@ -3,6 +3,7 @@ name: check-exit-cost-under-the-recurring-failure-not-just-present-appeal
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: one
 agent-instruction: "When choosing between two options that share the same failure mode, check whether one traps you under that failure while the other lets you simply walk away, rather than judging the options only by their present appeal. Aesop's 'The Frogs and the Well' has one frog propose moving from a drying marsh into a well; the other stops it by naming the hidden asymmetry: 'Not so fast, my friend: supposing this well dried up like the marsh, how should we get out again?' Both the marsh and the well can dry up identically, but the marsh is a two-way door and the well is a one-way one — the decisive variable is the reversibility of each option under the shared failure condition, not which one looks more appealing right now."
 related: [lex-aytnt, lex-b3g28, lex-cpayt]
 evokes: [aesop, the-frogs-and-the-well, reversibility-under-shared-failure, one-way-vs-two-way-door]

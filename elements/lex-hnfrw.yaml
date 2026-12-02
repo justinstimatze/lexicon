@@ -3,6 +3,7 @@ name: polymorphism-as-extension-mechanism
 type-in: composition
 type-out: frame
 _tier: atomic
+part-count: none
 agent-instruction: "When an interface needs to extend behavior without forks, surface polymorphism (override the operation per type) as the extension mechanism — distinct from conditionals or feature flags."
 related: [lex-9akfh, lex-9nj6a, lex-gfxw3, lex-z8m97, lex-a9wpd, lex-w6v3m]
 evokes: [interface-and-implementations, dispatch-by-type, open-closed-extension, substitutability]

@@ -3,6 +3,7 @@ name: delay-judgment-until-anger-has-been-confirmed-to-pass
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: one
 agent-instruction: 'A person in authority can explicitly withhold any reaction while still angry, choosing to act only once they have confirmed to themselves that the anger has genuinely passed. This names a self-imposed delay as a deliberate safeguard against decisions made in an emotionally compromised state, rather than an accident of timing. In the Jataka''s tale of Sumangala, the king states this policy directly: "Dear sir, it is wrong for a king to do anything hastily in his anger: therefore I was silent at first and the third time when I ...knew I was appeased I sent for Sumangala"'
 related: [lex-ghwgr, lex-hkc66, lex-t6gzn]
 evokes: [jataka, atthanipata, sumangala-jataka, anger-cooldown-heuristic, delayed-judgment-as-safeguard]

@@ -3,6 +3,8 @@ name: plan-to-throw-one-away-first-system-is-pilot-not-production
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: none
+part-count-alt: population
 agent-instruction: "When the first version of a system is being treated as production, surface Brooks's 'plan to throw one away' — the first build functions as pilot; users will move to the second regardless. Plan the throwaway explicitly rather than fighting the inevitable."
 related: [lex-4snxu, lex-54ex7, lex-7hawk, lex-da3g3, lex-eb3wf, lex-fapwm, lex-q77ce, lex-w5qfe, lex-wjwuc]
 scaffolds-from: [lex-da3g3, lex-w5qfe, lex-wjwuc]

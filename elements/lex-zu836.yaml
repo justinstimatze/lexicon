@@ -3,6 +3,7 @@ name: names-rigidly-designate-the-same-referent-across-possible-worlds
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: none
 agent-instruction: "When reasoning about whether a name and a description pick out the same thing under counterfactual variation ('what if X had been different'), don't treat names and descriptions as interchangeable labels. Kripke's claim: a proper name is a rigid designator — it designates the same object in every possible world in which that object exists. A definite description ('the U.S. President in 1970') is typically non-rigid — it designates whoever satisfies the description, and that can be a different individual across possible worlds. This is why 'Nixon might not have been president' is coherent (a contingent fact about Nixon) while 'Nixon might not have been Nixon' is not (Nixon rigidly designates Nixon in every world he exists in). Apply this whenever an identifier is being asked to survive a counterfactual, a version change, or a redefinition: does the identifier track the same referent no matter how its defining properties shift, or does it track whichever thing currently satisfies some description?"
 related: [lex-zeznb, lex-cqvnu, lex-ts4qp]
 scaffolds-from: [lex-zeznb]

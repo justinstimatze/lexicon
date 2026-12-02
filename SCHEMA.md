@@ -114,6 +114,33 @@ in.)
   1 from the derived value. There is NO stored `encounter-tier`
   field — tier is a derived view, not a stored property. See
   `lexicon tier-derive` and the encounter-tier table below.
+- **part-count** *(optional)*: how many interacting parts the atom's
+  mechanism needs in order to work, judged by the smallest setting in
+  which the move still happens, not by the size of its examples (a
+  pattern about two negotiators is `two` even when its example is two
+  nations). One of:
+  - `one`: a single agent or mind on its own (self-command, an
+    individual reasoning error, a habit).
+  - `two`: two parties facing each other, or a few acting as two sides
+    (deceiver and mark, principal and agent).
+  - `group`: a bounded group whose members are tracked individually,
+    from a handful to about 150 (a coalition, a committee, a village).
+  - `population`: many parts treated in aggregate, with no individual
+    tracked (markets, epidemics, evolution, base rates).
+  - `none`: no interacting actors (a formal or logical structure, a
+    property of an argument or text, a design rule about objects).
+
+  The bins follow Weaver's 1948 regimes: `one` and `two` are
+  simplicity, `group` is organized complexity, `population` is
+  disorganized complexity.
+- **part-count-alt** *(optional)*: the runner-up label when the
+  `part-count` call was not clear-cut. Its absence marks `part-count` as
+  firm. Most provisional calls fall between `group` and a neighbour.
+
+  Lint rules:
+  - error: a value outside the five bins; `part-count-alt` without
+    `part-count`, or equal to it
+  - warning: an active atom with no `part-count`
 - **lineage**: required. At least one source entry. `source:` is the
   quality enum documented above (`primary | practitioner |
   discovery-loop | cross-attestation | secondary`). `tradition:`

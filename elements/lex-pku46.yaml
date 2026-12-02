@@ -3,6 +3,8 @@ name: more-aggrieved-co-judge-overrides-the-detached-judges-leniency
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: two
+part-count-alt: group
 agent-instruction: 'Given identical evidence and confession, two judges reach different sentences: the one less personally invested inclines toward mercy, while the one who lost the most unilaterally enforces the harsher penalty, overriding the other''s inclination rather than deliberating it out. In the Jataka''s tale of Tittira, the lion is ready to release the confessed killer, but the tiger, who lost the partridge as a friend, kills him on the spot: The lion asked the man, "Did you kill the learned partridge?" "Yes, my lord, I did." The lion on hearing him speak the truth, was anxious to... let him go, but king tiger said, "The villain deserves to die," and then and there rent him with his teeth.'
 related: [lex-qqahn]
 evokes: [jataka, navanipata, tittira-jataka, aggrieved-party-overrides-detached-mercy, unilateral-punishment-despite-a-co-judge]

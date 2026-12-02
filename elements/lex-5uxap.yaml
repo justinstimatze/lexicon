@@ -3,6 +3,8 @@ name: verified-harm-avoidance-backs-new-money-instead-of-debt
 type-in: situation
 type-out: state
 _tier: atomic
+part-count: population
+part-count-alt: group
 agent-instruction: "When designing an incentive for a behavior with no existing market price — like carbon sequestration — consider having the issuing authority mint new currency directly against verified instances of that behavior, rather than funding a subsidy out of an existing budget or a taxed pool. This is a fictional proposal, narrated as a character's pitch in a novel and never enacted or empirically tested — cite it as a thought experiment in mechanism design, not a validated policy. Robinson's Ministry for the Future has central banks issue a 'carbon coin' per ton of certified sequestration, its floor value guaranteed the way a bond's is. The mechanism converts an externality into a first-class monetary asset whose supply scales with the good behavior itself, decoupled from a fixed appropriations pool that has to be re-fought every budget cycle."
 related: [lex-39ucy]
 evokes: [kim-stanley-robinson, ministry-for-the-future, carbon-coin, quantitative-easing, incentive-design, climate-finance]

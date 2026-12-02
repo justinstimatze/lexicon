@@ -3,6 +3,7 @@ name: selecting-for-a-visible-trait-drags-along-a-hidden-correlated-trait
 type-in: process
 type-out: state
 _tier: atomic
+part-count: population
 agent-instruction: "When a population (biological, organizational, or algorithmic) is under sustained selection pressure for one visible, intentionally-targeted trait, check whether that trait is genetically or structurally linked to an unrelated, unselected trait — because the linked trait will drift along for free, and it may be the linked trait, not the intended one, that turns out to unlock a new capability. Selectors don't need to know about, understand, or even suspect the hidden trait for this to happen: purely visible, purely self-interested selection on the target trait is sufficient. Diagnostic: when a system unexpectedly gains a capability nobody was selecting for, check whether it's a correlated rider on a trait that WAS being selected for, rather than a mysterious emergent leap."
 related: [lex-hbknh, lex-jhtjb]
 evokes: [genetic-hitchhiking, correlated-response-to-selection, day-length-sensitivity, cotton-domestication, kara-tepe, unintended-capability-unlock, pleiotropy-adjacent]

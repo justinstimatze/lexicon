@@ -3,6 +3,7 @@ name: social-amplification-dynamics-reward-truth-indifferent-speech
 type-in: state
 type-out: posture
 _tier: molecule
+part-count: population
 agent-instruction: "When evaluating why a piece of content spread, check whether the speaker's incentive was ever truth-tracking (is this true?) or was truth-indifferent from the start (will this spread?). The same path-dependent amplification dynamics that make cultural-market success unpredictable and unequal also reward bullshit over accuracy — spread-optimized speech and truth-optimized speech are different production processes competing on the same amplification substrate, and amplification doesn't select for the second one."
 related: [lex-63e4c, lex-cpr7h, lex-hbanm]
 scaffolds-from: [lex-hbanm, lex-63e4c]

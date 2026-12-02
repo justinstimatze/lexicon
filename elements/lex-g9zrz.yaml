@@ -3,6 +3,7 @@ name: paired-polarity-decomposition-of-style-space
 type-in: claim
 type-out: posture
 _tier: atomic
+part-count: none
 agent-instruction: "When characterizing a style space (architecture, prose, design), look for paired-polarity decompositions: classical/baroque, dry/wet, restrained/expressive. The polarities map the space more efficiently than enumeration. Most styles are positions along several polar axes."
 related: [lex-bpr6b, lex-ds73b, lex-axa6h, lex-yg484, lex-2habe, lex-ccbdh, lex-wkcck, lex-ksqk8, lex-g6sp7]
 scaffolds-from: [lex-wkcck]

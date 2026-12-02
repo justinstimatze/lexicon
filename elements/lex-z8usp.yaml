@@ -3,6 +3,7 @@ name: order-of-combining-identical-ingredients-determines-which-pathway-dominate
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: none
 agent-instruction: "When the exact same set of components can be combined into a final product via more than one sequence, don't treat the sequence as a matter of convenience or style -- the order in which components first make contact can determine which physical or chemical pathway dominates, producing categorically different results from an identical ingredient list. America's Test Kitchen's cake-mixing comparison shows this cleanly: standard creaming combines butter and sugar first, aerating the fat before the flour goes in. That builds a tall, open-crumbed cake, but flour keeps meeting liquid clear through the final mixing stage, so gluten keeps developing the whole time. Reverse creaming starts the identical ingredients in the opposite order, coating the flour directly with softened butter before any liquid touches it, which blocks gluten development from the first point of contact and traps far less air. Same butter, same flour, same sugar, same liquid, same oven -- two structurally different products, because the first contact point routes the batter down whichever of two competing pathways (aeration-then-gluten, or fat-coating-blocks-gluten) gets there first, and both pathways were available to the identical ingredients the entire time."
 related: [lex-946cq, lex-becfq]
 evokes: [americas-test-kitchen, guy-crosby, reverse-creaming, two-stage-method, high-ratio-method, rose-levy-beranbaum-cake-bible]

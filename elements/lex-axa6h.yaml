@@ -3,6 +3,7 @@ name: order-of-magnitude-approximation
 type-in: claim
 type-out: claim
 _tier: atomic
+part-count: one
 agent-instruction: "When a calculation is dominated by uncertainty, an order-of-magnitude approximation is more honest than a precise number. Fermi-style: round to the nearest power of 10, propagate, see if the answer is plausible. Precision-theater hides ignorance."
 related: [lex-3ydmv, lex-4697f, lex-4yhqs, lex-7aqqb, lex-7wxxd, lex-875gz, lex-agefm, lex-chp44, lex-cpgyd, lex-ds73b, lex-g9zrz, lex-n6t4u, lex-qfwuf, lex-sa3j7, lex-sgd2s, lex-tgqrf, lex-w7fxz, lex-yg484]
 scaffolds-from: [lex-ds73b, lex-yg484, lex-n6t4u]

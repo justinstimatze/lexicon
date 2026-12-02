@@ -3,6 +3,8 @@ name: a-second-agent-can-amplify-a-signal-by-changing-the-detector
 type-in: process
 type-out: claim
 _tier: atomic
+part-count: one
+part-count-alt: none
 agent-instruction: "When two inputs combine to produce a much larger effect than either alone, check whether they're actually reacting with each other, or whether one input is instead changing the sensitivity of whatever detects the other — altering the receiver's response curve rather than adding its own independent contribution to the signal. If it's the latter, look for the amplifying agent even in trace amounts where it produces no effect by itself, since its role is to calibrate the detector rather than to add its own contribution to the signal."
 related: [lex-mr4nb, lex-bun8e]
 evokes: [americas-test-kitchen, guy-crosby, umami-synergy, glutamate-and-nucleotides, the-handles-on-the-box, changing-the-receiver-not-the-signal]

@@ -3,6 +3,7 @@ name: find-related-problem
 type-in: question
 type-out: claim
 _tier: atomic
+part-count: one
 agent-instruction: "When stuck on a hard problem, surface Pólya's find-related-problem move — search for a simpler/analogous problem you already know how to solve; the solution path often transfers with adjustment."
 related: [lex-89rjr, lex-xcaqj, lex-bpr6b, lex-p6p82, lex-dvydj, lex-s7qxv, lex-xfsbm, lex-w2ayd, lex-bwghp]
 scaffolds-from: [lex-dvydj, lex-xfsbm]

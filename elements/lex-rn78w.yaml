@@ -1,0 +1,31 @@
+id: lex-rn78w
+name: intuition-is-tuned-to-the-middle-band-it-evolved-in
+type-in: situation
+type-out: posture
+_tier: atomic
+part-count: one
+part-count-alt: none
+agent-instruction: "Apply this when a judgement feels obvious about something very small, very large, very fast, very slow, very old, or made of very many parts. Vollmer's evolutionary-epistemology term for the band our perception and intuition were shaped to handle is the mesocosm: objects from roughly grains to mountains, speeds from a crawl to a thrown stone, durations from a blink to a lifetime. Inside that band, felt obviousness is a decent guide, because it was tested against it. Outside it, the same felt obviousness keeps firing with no warrant: deep time feels short, compound growth feels linear, a population rate gets judged by one vivid case. Leaving the band takes an instrument that brings the far range back into it: a microscope or telescope for size, a timelapse or a long exposure for duration, a thermal camera for an unseen spectral band, statistics for a population. The instrument is the method; intuition without it is answering a question it was never trained on. The band has more than one axis. This catalogue adds part-count: everyday social reasoning is tuned to one mind, two parties and a group of up to about 150 (Dunbar's range), and a market or an electorate sits outside it, reachable only by averaging, as Weaver's 1948 regimes describe. Treat that extension as this catalogue's reading, not Vollmer's own claim. When an answer outside the band feels obvious, ask which instrument would check it, and use that instead."
+related: [lex-37mxy, lex-svng5, lex-3ajns, lex-hm8yx]
+evokes: [mesocosm, vollmer-evolutionary-epistemology, the-world-of-medium-dimensions, middle-world, exits-from-the-middle-band, instruments-as-exits, deep-time-feels-short, the-galaxy-below-the-earth, powers-of-ten]
+lineage:
+  - source: primary
+    text: vollmer-1984-mesocosm-and-objective-knowledge
+    citation: "Gerhard Vollmer, 'Mesocosm and Objective Knowledge,' in Franz M. Wuketits (ed.), Concepts and Approaches in Evolutionary Epistemology: Towards an Evolutionary Theory of Knowledge (Dordrecht: Reidel, 1984), pp. 69-121."
+    quote: "[MISSING: verbatim span not yet staked]"
+  - source: cross-attestation
+    text: weaver-1948-science-and-complexity
+    citation: "Warren Weaver, 'Science and Complexity,' American Scientist 36(4): 536-544 (1948), section 'Problems of Organized Complexity,' p. 539. Attests the part-count axis only: method that works at a few parts and method that works at millions both fail in between."
+    quote: "'scientific methodology went from one extreme to the other—from two variables to an astronomical number—and left untouched a great middle region.' (Weaver, Science and Complexity, 1948)"
+canonical-instances:
+  - "The Eameses' film Powers of Ten (1977) is an instrument for the size axis: a picnic blanket in Chicago, then a camera pulling back by a factor of ten every ten seconds to the edge of the observable universe, then back in through the picnicker's hand to the nucleus of a carbon atom. Every frame is shown at body scale, so each exit is made legible by being brought back into the band."
+  - "Hypothetical: a parent reads that a vaccine side effect occurs in one in a hundred thousand doses, then hears from a neighbour whose child had it. The neighbour's story is a two-party, in-band event and feels decisive; the rate is a population fact that only the statistic can carry. Judging the rate by the story is intuition answering an out-of-band question."
+  - "Hypothetical: a saver is told that money doubling every seven years becomes sixteen times larger in twenty-eight. It feels wrong, because everyday change is closer to linear. A compound-interest table, the instrument for this exit, settles it in seconds."
+  - "operationally distinct from lex-37mxy few-parts-trace-many-parts-average-the-organized-middle-resists-both: that atom sorts problems by part-count into three method regimes. This atom is the reason a regime feels natural or alien: intuition was shaped inside one band, and the part-count axis is only one of the axes it can be exited along."
+  - "operationally distinct from lex-svng5 defamiliarization-restores-perception-that-habituation-flattened: defamiliarization makes the in-band familiar strange again. This atom is about the out-of-band, which was never familiar, and about the instruments needed to reach it."
+critical-questions:
+  - "Is the band fixed? Trained physicists, sailors and statisticians build working intuitions far outside everyday ranges. The mesocosm may be a starting default that practice widens, not a hard limit."
+  - "Does the claim explain too much? If every intuitive failure gets blamed on leaving the band, it predicts nothing. Name the axis and the instrument in advance."
+  - "Do the axes share one band? Size, speed, duration, spectrum and number of agents may each have their own middle, and an observer can be inside on one axis and outside on another."
+severity-tier: info
+status: under-review

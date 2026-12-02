@@ -3,6 +3,7 @@ name: dimensional-analysis
 type-in: claim
 type-out: posture
 _tier: atomic
+part-count: none
 agent-instruction: "When checking a derivation or proposed equation, run dimensional analysis: do the units on both sides match? Most errors leave dimensional fingerprints; dimensional consistency is necessary (not sufficient) for correctness, but it's the cheapest filter."
 related: [lex-fsazx, lex-axa6h, lex-3ydmv, lex-mnxhs, lex-yg484, lex-cpgyd, lex-wup2r, lex-g9zrz, lex-ccbdh, lex-vk65z, lex-875gz]
 evokes: [units-must-balance, type-check-for-physics, what-could-this-formula-even-mean, scaling-from-units-alone, buckingham-pi]

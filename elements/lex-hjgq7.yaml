@@ -3,6 +3,8 @@ name: a-credential-object-self-enforcingly-punishes-an-unentitled-claimant
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: two
+part-count-alt: none
 agent-instruction: "A credential object can be built so it doesn't merely fail to confer prestige when falsely claimed — it actively inflicts escalating harm on the false wearer, making the token itself the enforcement mechanism instead of requiring any external judge to test the claim. In the Jataka's tale of the divine flowers, the moment the priest falsely claims the virtues required to wear them, the object itself begins punishing him: 'As soon as they were gone, the priest was seized with a violent pain in the head, as if it were being pounded by a sharp spike, or crushed by an instrument of iron.'"
 related: [lex-5jbcx, lex-8pjqa, lex-k4zph]
 evokes: [jataka, catukkanipata, kakkaru-jataka, the-credential-itself-enforces-its-own-eligibility-check, no-external-judge-is-needed-when-the-object-punishes-directly]

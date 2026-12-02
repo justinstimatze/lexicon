@@ -3,6 +3,7 @@ name: request-travels-handler-chain-until-one-accepts
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: none
 agent-instruction: "When designing for variable handlers, surface chain-of-responsibility — the request walks the chain until one handler accepts; decouples sender from receiver; lets the set of handlers vary without changing the sender."
 related: [lex-9akfh, lex-z8m97, lex-gbmev, lex-p25q4]
 scaffolds-from: [lex-9akfh]

@@ -3,6 +3,7 @@ name: source-attribution
 type-in: claim
 type-out: claim
 _tier: atomic
+part-count: none
 agent-instruction: "When citing a source, name it AND its access path. Source-attribution must include both 'who said it' and 'how I know they said it'; otherwise the citation can't be checked. Untraceable sources are unaccountable claims dressed as evidence."
 related: [lex-af9ax, lex-kebfa, lex-dm5te, lex-xrg6e, lex-c7pga, lex-hfjhy, lex-cpjma, lex-nn3u9, lex-2rpxq, lex-yv8ag, lex-7q3ph, lex-utn22, lex-aut4h, lex-fn2gx, lex-vs2t5]
 evokes: [provenance-tagging, says-S, assertion-event, attributing, framed-claim-as-side-channel]

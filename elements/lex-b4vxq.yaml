@@ -3,6 +3,8 @@ name: auxiliary-element-introduction
 type-in: question
 type-out: question
 _tier: atomic
+part-count: one
+part-count-alt: none
 agent-instruction: "When a proof or derivation seems stuck, surface Pólya's auxiliary-element introduction — adding a new line, point, variable, or term (not given but constructed) often unlocks the chain; the auxiliary opens what direct manipulation can't."
 related: [lex-9akfh, lex-kkr43, lex-spk4s]
 evokes: [add-a-helper, scaffold-then-discard, fresh-variable, draw-an-extra-line]

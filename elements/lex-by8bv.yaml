@@ -3,6 +3,8 @@ name: fifty-percent-failure-rate-maximizes-information-generated
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: none
+part-count-alt: population
 agent-instruction: "When designing a test purely to generate information (not to validate a design), don't aim for a low failure rate — aim for a 50 percent chance of failure, since that's the point of maximum information yield. Reserve near-100-percent-success testing for validation tests, and be honest about which kind of test you're actually running before picking a target failure rate."
 related: [lex-v3vk3]
 evokes: ["LD50", "the-binary-search-connection", "information-content-as-degree-of-surprise"]

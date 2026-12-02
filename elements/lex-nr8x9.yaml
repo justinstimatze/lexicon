@@ -3,6 +3,8 @@ name: externally-identical-changes-can-differ-in-hidden-structural-quality
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: none
+part-count-alt: one
 agent-instruction: "When a modification to a system passes every test and reproduces the exact behavior asked for, that's not evidence the modification was done well. Peter Naur's Theory Building View: a given desired change to a program can almost always be implemented in several different ways that are all correct, judged purely by external behavior. But judged against the program's underlying theory -- why each part exists, how the whole thing is meant to work -- those same correct implementations can look very different from each other. Some extend the theory naturally, staying consistent with the system's existing structure. Others are wholly inconsistent with that theory: unintegrated patches bolted onto the main part of the program. External testing cannot tell these apart, because it only checks behavior, and both kinds of change produce the same behavior. Only someone who holds the theory can see the difference, and Naur ties this directly to long-term outcomes: patches of the second kind are what cause a program's structure to decay over repeated modifications, even while every individual change ships green. Diagnostic move: when reviewing a change that passes all its tests, ask a theory-holding reviewer a separate question the tests can't answer -- does this extend the existing structure, or does it just avoid breaking it?"
 related: [lex-98gdu, lex-p54n2]
 evokes: [peter-naur, programming-as-theory-building, unintegrated-patches, technical-debt, structural-decay]

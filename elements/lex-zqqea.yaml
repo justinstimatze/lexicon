@@ -3,6 +3,7 @@ name: physiological-state-can-silently-bias-a-negotiated-decision
 type-in: situation
 type-out: state
 _tier: atomic
+part-count: one
 agent-instruction: "A decision that feels purely rational to the person making it can still be shaped by a bodily state they aren't tracking. The Ferengi Rules of Acquisition state the specific case as practical advice: 'Never begin a business negotiation on an empty stomach.' The implied claim goes past etiquette: hunger changes negotiating behavior in ways the negotiator won't notice from the inside, since the felt experience registers only as 'considering the offer,' with the hunger itself never entering awareness as a factor. The general move: when a consequential decision seems purely about its content, check the decider's physiological state as a candidate hidden variable before trusting that the content is the only thing driving the outcome."
 related: []
 evokes: [ferengi, rules-of-acquisition, star-trek, never-begin-a-negotiation-on-an-empty-stomach, decision-fatigue]

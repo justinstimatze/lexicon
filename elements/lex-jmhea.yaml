@@ -3,6 +3,8 @@ name: partial-charge-neutralization-smooths-a-transition-too-much-collapses-it
 type-in: process
 type-out: claim
 _tier: atomic
+part-count: population
+part-count-alt: none
 agent-instruction: "When an agent works by neutralizing the electrical charges that hold a structure's repelling parts apart, expect a non-monotonic response as more of it is added: a moderate dose weakens the repulsion just enough to let the structure form a soft, gradual, evenly distributed network, but pushing all the way to full charge balance — the isoelectric point, where positive and negative charges cancel out — collapses the structure abruptly instead, squeezing out whatever the network was holding. Titrate the agent and test at multiple doses rather than assuming that more of a modifier already producing a desired effect keeps producing more of that same effect indefinitely."
 related: [lex-d7p2y, lex-mr4nb, lex-tcpbn]
 evokes: [americas-test-kitchen, guy-crosby, isoelectric-point, acid-and-eggs, more-of-a-good-thing-can-flip-on-you, lemon-curd-vs-scrambled-eggs]

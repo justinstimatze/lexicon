@@ -18,23 +18,27 @@ type Graph struct {
 // here so the HTML/JS layer doesn't need to recount; size of the node
 // in the rendered graph scales with InDegree.
 type Node struct {
-	ID                 string    `json:"id"`
-	Name               string    `json:"name"`
-	TypeIn             string    `json:"type_in"`
-	TypeOut            string    `json:"type_out"`
-	Tier               string    `json:"tier"`
-	Status             string    `json:"status"`
-	Cluster            string    `json:"cluster"`
-	Evokes             []string  `json:"evokes,omitempty"`
-	CanonicalInstances []string  `json:"canonical_instances,omitempty"`
+	ID                 string   `json:"id"`
+	Name               string   `json:"name"`
+	TypeIn             string   `json:"type_in"`
+	TypeOut            string   `json:"type_out"`
+	Tier               string   `json:"tier"`
+	Status             string   `json:"status"`
+	Cluster            string   `json:"cluster"`
+	Evokes             []string `json:"evokes,omitempty"`
+	CanonicalInstances []string `json:"canonical_instances,omitempty"`
 	// AgentInstruction, CriticalQuestions, and Lineage are text-heavy,
 	// atom-detail-only fields — same trimmed-by-default treatment as
 	// CanonicalInstances (see cmd_export_graph.go's -full flag).
 	AgentInstruction  string    `json:"agent_instruction,omitempty"`
 	CriticalQuestions []string  `json:"critical_questions,omitempty"`
 	Lineage           []Lineage `json:"lineage,omitempty"`
-	InDegree         int       `json:"in_degree"`
-	IsMolecule       bool      `json:"is_molecule"`
+	InDegree          int       `json:"in_degree"`
+	IsMolecule        bool      `json:"is_molecule"`
+	// PartCount is the atom's part-count bin (see SCHEMA.md);
+	// PartCountAlt is set only when the call was provisional.
+	PartCount    string `json:"part_count,omitempty"`
+	PartCountAlt string `json:"part_count_alt,omitempty"`
 }
 
 // Lineage is one provenance citation, trimmed to what a reader (human
@@ -111,6 +115,8 @@ func ToGraph(pool map[string]*types.LexEntry, clusterContinuityPath string) Grap
 			Lineage:            toLineage(entry.Lineage),
 			InDegree:           inDegree[entry.ID],
 			IsMolecule:         entry.Tier == "molecule",
+			PartCount:          entry.PartCount,
+			PartCountAlt:       entry.PartCountAlt,
 		})
 	}
 

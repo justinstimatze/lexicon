@@ -3,6 +3,7 @@ name: a-new-unit-in-the-biggest-demand-weighted-gap-keeps-coverage-even
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: population
 agent-instruction: "Apply this when units that serve a spread-out population (shops, clinics, charging points, library branches, ambulance posts, support desks) are added or removed over time and nobody coordinates them. A simple local rule gives a stable, even web: each new unit finds the others that offer the same service, maps where potential users are and how many, and sits in the biggest gap in coverage where users exist. Units that fall below viability close, the rest persist, and the pattern keeps adjusting without a central planner and stays economically stable through its changes. The rule works because it uses the users' own convenience: units of the same kind avoid each other and units of different kinds cluster, which follows from users wanting to do several errands in one trip. Use it to site a new unit, to audit whether existing sites left a gap, and to explain why unplanned entry tends to bunch up when entrants copy the incumbents' location instead of looking for the gap."
 related: [lex-g6cds, lex-qjkvn, lex-xkytc]
 evokes: [alexander-pattern-language-web-of-shopping, find-the-underserved-gap, central-place-theory, hotelling-law-reversed, blue-ocean-location, white-space-analysis]

@@ -3,6 +3,7 @@ name: size-meeting-spaces-to-the-measured-meeting-size-not-the-largest
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: population
 agent-instruction: "Apply this when provisioning shared rooms, channels, servers or any capacity whose use comes in groups of different sizes, and the provision follows an assumed large case. The method is to measure the actual distribution of use and match supply to it. The book found that as a group grows more people hold back: in a group of 12 one person never talks, in a group of 24 six never do, and the comfortable range of a conversation, about 8 feet across, caps a round discussion at about 12. It then found, in a university's classes and a city's committees, that most meetings were small, with 73 per cent of the city's boards, commissions and committees averaging 15 or fewer, while most meeting rooms were built for far more. The rule is to make at least 70 per cent of meeting rooms really small, for 12 people or fewer, and to scatter them among the workplaces so that discussion can continue in the office. Check by counting real events by size and location, then compare the supply by size and location."
 related: [lex-t59wh, lex-zksnd]
 evokes: [alexander-pattern-language-small-meeting-rooms, classrooms-that-do-not-fit-the-classes, provisioning-for-the-peak-not-the-median, most-meetings-are-under-fifteen-people, right-sizing-from-usage-logs]

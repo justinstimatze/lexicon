@@ -3,6 +3,8 @@ name: simulation-as-diagnostic-probe
 type-in: question
 type-out: process
 _tier: atomic
+part-count: none
+part-count-alt: one
 agent-instruction: "When you can't directly observe a system, simulate it as a diagnostic probe. Build the simplest simulation that reproduces the observed behavior; the simulation's required structure constrains what the real system must contain."
 related: [lex-ah2es, lex-akfgc, lex-ctnnx, lex-eb3wf, lex-gng22, lex-hfcae, lex-m77ad, lex-p48xw, lex-rzgzr, lex-th6tr, lex-ts4qp, lex-xuna9, lex-xz9br, lex-y6pqz]
 scaffolds-from: [lex-gng22]

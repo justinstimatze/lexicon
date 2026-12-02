@@ -3,6 +3,8 @@ name: exponentially-weighted-ensemble-yields-equality-where-simple-yields-inequa
 type-in: state
 type-out: claim
 _tier: atomic
+part-count: none
+part-count-alt: population
 agent-instruction: "When averaging a quantity with multiplicative dynamics, surface that exponentially-weighted (geometric) mean yields the exactness simple arithmetic mean loses — when growth rates compound, weighting by exponent is not a smoothing trick, it's the right operation."
 related: [lex-rupk9, lex-axa6h, lex-sjsxx, lex-spm8x, lex-kxbm2, lex-2zyhy, lex-3u5vn]
 scaffolds-from: [lex-2zyhy, lex-kxbm2]

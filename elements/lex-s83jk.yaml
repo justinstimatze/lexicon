@@ -3,6 +3,7 @@ name: normalcy-is-defined-relative-to-a-known-healthy-baseline
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: none
 agent-instruction: "When judging whether a reading from a monitored system is abnormal, compare it against that system's own known-healthy baseline rather than against an absolute external standard. Hippocrates' Aphorisms: 'We must look to the urinary evacuations, whether they resemble those of persons in health; if not at all so, they are particularly morbid, but if they are like those of healthy persons, they are not at all morbid.' The diagnostic test named here is comparative rather than absolute. There is no independently defined 'normal urine' apart from what healthy people's urine actually looks like — the reference class is empirical, drawn from real observed cases, rather than derived from a theoretical ideal. This makes the whole method dependent on the baseline itself being correct. Get the baseline wrong, or never establish one at all, and every comparison built on top of it inherits the error silently."
 related: [lex-emc89]
 evokes: [hippocrates, aphorisms, anomaly-detection-via-known-baseline, normalcy-defined-comparatively-not-absolutely]

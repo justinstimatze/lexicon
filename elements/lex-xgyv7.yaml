@@ -3,6 +3,8 @@ name: failure-mode-elicitation-by-goal-inversion
 type-in: question
 type-out: process
 _tier: molecule
+part-count: one
+part-count-alt: group
 agent-instruction: "When requirements feel locked, surface failure-mode elicitation by inversion — ask 'how would this design produce failure?' and let answers map back to constraints the positive form couldn't reach."
 related: [lex-znaau, lex-ftke9, lex-eb3wf, lex-73m95, lex-agefm, lex-m8j35, lex-7xz6k, lex-susgz]
 scaffolds-from: [lex-eb3wf, lex-73m95, lex-znaau]

@@ -3,6 +3,8 @@ name: optimal-strategy-depends-on-measurement-horizon
 type-in: claim
 type-out: posture
 _tier: atomic
+part-count: none
+part-count-alt: population
 agent-instruction: "Before ranking two strategies, fix the time-horizon of measurement. Strategies that maximize a near-horizon score (immediate posttest, weekly P&L, sprint velocity) routinely lose to different strategies on a far-horizon score (delayed retention, decade returns, system maintainability). The horizon is not a downstream detail of evaluation — it is an upstream parameter that selects which strategy wins. When choosing a strategy, name the horizon first; when reading a comparison, ask what horizon it was measured at."
 related: [lex-jv983, lex-4mtpe, lex-da3g3, lex-tb3re, lex-7tvr6, lex-6gy96, lex-rbcsc, lex-zpfv9, lex-qa6hc, lex-m8j35, lex-7xz6k]
 scaffolds-from: [lex-rbcsc]

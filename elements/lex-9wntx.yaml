@@ -3,6 +3,7 @@ name: secure-payment-while-you-hold-leverage-not-after-delivering
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: two
 agent-instruction: "A service provider who waits until after delivering the service to ask for payment has already spent the only leverage that guaranteed payment — the recipient's need. The Jataka's tale of Avariya states the general rule directly through a ferryman's failure: he rows the passenger across first and only then asks for his fare, by which point the passenger's willingness to pay is no longer forced by anything. 'Ask your fare before the crossing, never on the further shore: Different minds have folk you ferry, different after and before.'"
 related: [lex-4zthj, lex-exu6r, lex-g33wg]
 evokes: [jataka, chanipata, avariya-jataka, extract-terms-at-peak-leverage, payment-before-delivery]

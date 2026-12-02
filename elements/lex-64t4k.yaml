@@ -3,6 +3,8 @@ name: an-identical-input-can-be-help-or-harm-depending-on-receiver-state
 type-in: situation
 type-out: claim
 _tier: atomic
+part-count: one
+part-count-alt: none
 agent-instruction: "When judging whether an intervention, resource, or input is 'good,' name the state of the specific system receiving it before answering, since goodness is not a fixed property of the input itself. Hippocrates' Aphorisms: 'If one give to a person in fever the same food which is given to a person in good health, what is strength to the one is disease to the other.' The identical food produces opposite effects purely as a function of the receiver's condition — nothing about the food changed between the two cases. A prescriptive practice that recommends inputs by their content alone, without first establishing the receiving system's state, is answering a question that has no context-free answer, because the same quantity that builds one system up depletes another."
 related: [lex-46mbg, lex-4rx6s, lex-huwf3]
 evokes: [hippocrates, aphorisms, what-is-strength-to-the-one-is-disease-to-the-other, no-context-free-good-treatment]

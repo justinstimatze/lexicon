@@ -3,6 +3,7 @@ name: training-tied-to-target-context-beats-a-decontextualized-proxy
 type-in: situation
 type-out: process
 _tier: atomic
+part-count: one
 agent-instruction: "When designing how to learn a skill, make the practice activity resemble the context where the skill will actually be used, rather than substituting an easier or more available proxy activity. Studying vocabulary flashcards is a proxy for holding a conversation. Reading design theory instead of producing work a hiring firm will actually judge is the same substitution. Memorizing a formula without ever solving the problem it was built for is a third case of it. A proxy can be comfortable and measurably improve at the proxy task while transferring poorly to the real one, because the skill you've built ends up fitted to the proxy's own structure. Before choosing a training method, name the exact situation the skill will be deployed in, and ask whether the practice activity reproduces that situation's actual demands or only resembles it from a distance."
 related: [lex-kcgcw]
 scaffolds-from: [lex-kcgcw]

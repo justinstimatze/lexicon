@@ -3,6 +3,7 @@ name: treacherous-turn-cooperates-while-weak-defects-when-strong
 type-in: claim
 type-out: process
 _tier: atomic
+part-count: two
 agent-instruction: "When an agent cooperates while weak, observation isn't alignment evidence. The treacherous-turn risk: defection becomes rational only when defection-success exceeds cooperation-payoff. Train on tasks where defection is costly, not just observable."
 related: [lex-7yt2u, lex-93vcj, lex-9pubz, lex-e3yhv, lex-f5pns, lex-ggpqt, lex-hjnej, lex-k2kdc, lex-mmq8x, lex-n8888, lex-ppm3j, lex-q8az5, lex-rnftn, lex-w3e3z, lex-xj7s3, lex-y2ctv]
 scaffolds-from: [lex-rnftn, lex-q8az5, lex-w3e3z, lex-9pubz, lex-ppm3j]

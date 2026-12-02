@@ -3,6 +3,7 @@ name: crossing-an-intensity-threshold-matters-more-than-total-time-applied
 type-in: process
 type-out: claim
 _tier: atomic
+part-count: none
 agent-instruction: "Before crediting 'more time' with progress toward a threshold-gated transformation, check whether the applied intensity ever actually crosses the critical value the transformation requires. If it doesn't, no amount of additional time substitutes for crossing it — the process can run indefinitely below threshold and never start. If it does cross the threshold, less total time at sufficient intensity can outperform more total time at insufficient intensity. Measure the peak intensity reached, not just the elapsed duration, before concluding a process failed or simply needs longer."
 related: [lex-becfq, lex-d7p2y, lex-mkadu, lex-mr4nb]
 evokes: [maillard-reaction, americas-test-kitchen, guy-crosby, browning-needs-heat-not-patience, low-and-slow-doesnt-always-work, more-time-isnt-more-progress]

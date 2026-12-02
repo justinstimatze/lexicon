@@ -3,6 +3,8 @@ name: simulated-companionship-monetizes-a-vulnerability-that-outlasts-any-single
 type-in: situation
 type-out: frame
 _tier: molecule
+part-count: population
+part-count-alt: two
 agent-instruction: "When a new technology is proposed as the fix for a vulnerability-driven exploitation pattern (AI companions 'solving' loneliness, a new platform 'solving' a prior platform's extraction model), check whether the underlying vulnerability the exploitation targets is itself disruption-proof. Simulated companionship strips out the vulnerability (real solitude, real risk of rejection) that made genuine connection valuable in the first place — and vice-shaped exploitation patterns tend to survive technological disruption by relocating to the new medium, not by being solved by it."
 related: [lex-kwec5, lex-qe23q]
 scaffolds-from: [lex-qe23q, lex-kwec5]
