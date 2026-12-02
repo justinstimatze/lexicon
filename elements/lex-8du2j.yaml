@@ -1,0 +1,27 @@
+id: lex-8du2j
+name: an-experimenter-who-also-leads-the-group-can-become-its-target
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: two
+detached: "When the person who designed a group's hardship, chose its members and directs it also lives inside it as leader, members' grievances settle on that person. The leader reads this as hostility transferred onto the role; members describe it as a response to the leader's pressures. The available record does not separate the two accounts."
+agent-instruction: "Use this when someone builds a hard situation for a group (an exercise, a retreat, a trial, an expedition) and then leads it from the inside, and especially before trusting that person's account of how the group behaved. In 1973 the anthropologist Santiago Genovés put five men and six women on the raft Acali for 101 days to study friction and aggression in confinement. He conceived the experiment, chose the volunteers, wrote most of the questionnaires and was the leader aboard. In the debrief week at Cozumel the group sessions centred on the leader-participant relation. One participant, Marcos, summed it up: Santiago received a veritable avalanche of criticism for how he ran the experiment, which the majority said had put the others under a system of pressures. The analysts' profiles list greater aggressiveness against one name only, his, and rate him the least conformist. Genovés reads the same week through Krech and Crutchfield: the group gives its leader three roles, substitute for individual responsibility, father image and scapegoat, and on Acali the negative transference exploded at Cozumel. He adds that the psychiatrists lost their nonintervention too, counting 36 interventions about the leader's personality and 6 about everything else. Both readings fit the record, and the design is why they cannot be told apart: one person authored the hardship, ruled on it, and wrote the main account of it. By his own judgment the Cozumel interpretation is not trustworthy. For contrast, outside this source: in Lewin's autocratic clubs (lex-b3jdr) hostility went sideways onto a member and spared the leader, who stood outside the children's group. The Acali leader lived on the raft under the conditions he had set. In practice, split the roles: let someone else lead, or someone else analyse, and collect grievances in writing before a debrief run by the person they concern."
+related: [lex-2crs4, lex-68gd3, lex-b3jdr, lex-v95t7, lex-vky3f, lex-x7h9v]
+scaffolds-from: [lex-b3jdr]
+evokes: [genoves-acali-raft, the-raft-lindeen-2018, sex-raft-1973, krech-crutchfield-three-leader-roles, father-image-and-scapegoat, negative-transference, the-debrief-turns-on-the-organizer, experimenter-inside-the-experiment]
+lineage:
+  - source: primary
+    text: genoves-1980-acali-experiment
+    citation: "Santiago Genovés, The Acali Experiment: Five Men and Six Women on a Raft Across the Atlantic for 101 Days, trans. Asa Zatz (New York: Times Books, 1980), part II 'The Arrival, from Inside,' p. 283; part III 'Acali: The Findings,' pp. 330, 367-371."
+    quote: "'a veritable avalanche of criticism for his way of operating the experiment' ... 'Greater aggressiveness: Santiago.' ... 'the group attributes three roles to the leader which were fully confirmed on Acali: substitute for individual responsibility, father image, and scapegoat.' ... 'I noted 36 interventions in regard to the leader's personality and only 6 in relation to all of the other subjects touched'"
+canonical-instances:
+  - "Acali, as Genovés reports it: after 101 days in which the volunteers' frictions ran mostly between members, the Cozumel debrief turned on the leader, and he records the psychiatrists following the group's focus onto him."
+  - "Hypothetical: a founder designs a hard survival exercise for a company offsite and leads one of the teams through it. The retrospective becomes a review of the founder's choices, and nobody can say whether the complaints are about the exercise or about who set it."
+  - "operationally distinct from lex-b3jdr autocratic-leadership-turns-members-on-a-scapegoat-not-the-leader: there the leader stands outside the group and hostility goes sideways onto a member. Here the leader lives under the same hardship and authored it, and the hostility goes to the leader."
+critical-questions:
+  - "Is the hostility carried over onto the role, or earned by how the role was played? Only evidence gathered by someone other than the leader can separate them; here the participants' own side is in Lindeen's documentary The Raft (2018)."
+  - "Did the observers join the group's focus? Genovés's count of 36 to 6 interventions suggests the analysts did, which weakens their profiles as independent evidence."
+  - "Would the same group have turned on a hired leader who had not designed the hardship? Acali cannot say, because the roles were never split."
+severity-tier: info
+status: active

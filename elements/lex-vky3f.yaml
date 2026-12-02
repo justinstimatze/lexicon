@@ -1,0 +1,27 @@
+id: lex-vky3f
+name: crowding-may-amplify-a-groups-relations-more-than-it-causes-friction
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: population
+detached: "In a small group living in very little space, conflicts are reported over personalities, sexual intimacy and smell, and almost never over space itself. Shared quarters and lack of privacy can bind such a group. Crowding as such may intensify existing relations, good or bad, without creating friction of its own."
+agent-instruction: "Use this when a conflict in a shared flat, office, vessel or camp is put down to lack of room, and someone proposes more space as the fix. On the raft Acali eleven volunteers spent 101 days with about 1.3 square metres each in the cabin. There was no private space or territory, and sleeping places were rotated. Genovés reports not a single moment of conflict over space or territory as such. When conflict came, it was over personal characteristics and sexual intimacy, and in a minor way over smell. Among 363 questionnaire responses on aggression, friction and violence, no participant named space as a cause. He goes further: the lack of space and privacy eased the strain of isolation, and the open toilet and minimal privacy held the group together. He sets this beside Freedman (1973), for whom crowding does not itself cause the pathologies seen in crowded cities but intensifies whatever social situation is already there, good or bad. He credits two conditions as well. The group became a stable 'family', which by Haythorn's work bears isolation and crowding better. And with mixed sexes and no military hierarchy, findings from all-male confinement studies did not carry over. Hold the result loosely: eleven selected volunteers answered questionnaires written by the leader, and Genovés's own diary notes some of them making it look as if they cooperated in what they knew was a coexistence experiment. The practical reading is narrower than the claim. Before redesigning a space to stop a quarrel, find out what it is about. If it is about the people, the Acali reading predicts more room will not settle it."
+related: [lex-8du2j, lex-9fy25, lex-eehxk]
+scaffolds-from: [lex-9fy25]
+evokes: [genoves-acali-raft, freedman-crowding-and-behavior, density-intensity-hypothesis, cabin-fever, close-quarters, one-point-three-square-metres-each, the-open-toilet-held-them-together, behavioral-sink-counterpoint]
+lineage:
+  - source: primary
+    text: genoves-1980-acali-experiment
+    citation: "Santiago Genovés, The Acali Experiment: Five Men and Six Women on a Raft Across the Atlantic for 101 Days, trans. Asa Zatz (New York: Times Books, 1980), part II 'From Inside Acali,' p. 118; part III 'Acali: The Findings,' pp. 407-408."
+    quote: "'There was not a single moment of conflict on Acali over space or territory per se.' ... 'Among 363 responses to our questionnaires on aggression, friction, and violence on Acali, none of the participants ever mentioned space as a cause of friction' ... 'crowding in itself is not the cause of the pathological behavior seen in some crowded urban environments, but merely intensifies the effects of pre-existing social situations, good or bad.'"
+canonical-instances:
+  - "Acali, as Genovés reports it: 101 days with about 1.3 square metres each, no private territory, rotating sleeping places, and no conflict attributed to space in 363 questionnaire responses on friction."
+  - "Hypothetical: two flatmates who get on well share a cramped flat without trouble. A pair who already resent each other fight over the bathroom schedule in an identical flat. If they move together to a larger place, the arguments come along."
+  - "operationally distinct from lex-eehxk a-shared-space-feels-alive-only-when-sized-to-its-typical-occupancy: that atom sizes public space for liveliness. This one asks whether density itself produces conflict between the people inside it."
+critical-questions:
+  - "Would participants have reported friction at all? They knew it was a coexistence experiment, and Genovés listed 'to make it look as if we are cooperating rather than to really cooperate' among their motives, so self-reports may undercount it."
+  - "Is the group stable? Genovés leans on Haythorn's point that a settled 'family' tolerates crowding better; a crowd of strangers that keeps changing may not behave the same way."
+  - "How far does one raft generalize? Eleven selected volunteers over three months is a case, and research on human crowding gives mixed results."
+severity-tier: info
+status: active

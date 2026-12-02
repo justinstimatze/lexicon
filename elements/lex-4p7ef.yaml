@@ -1,0 +1,28 @@
+id: lex-4p7ef
+name: safety-rules-tighten-easily-and-relax-rarely
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: one
+part-count-alt: population
+detached: "A safety standard is easier to keep than to change, and harder to loosen than to tighten. Its maintainers receive no credit for the benefits of a looser rule and full blame for any harm that follows one. Standards therefore drift toward the conservative end and stay there after the evidence supports relaxing them."
+agent-instruction: "Use this when a safety rule, compliance requirement or review gate seems stricter than the evidence behind it, and someone asks why nobody has fixed it. Myhrvold, Young and Bilet put the mechanism plainly for food regulation: changing a regulation is always harder than keeping it, especially when the change approves a new food or loosens an old standard, because nobody will praise public health officials for moist pork chops while plenty will blame them if someone falls ill after a standard is relaxed. Their cases show the drift. Consumer guidance kept 71 °C for pork although the FDA's own time-and-temperature table destroys Salmonella in any meat at lower settings, and they suggest three factors, without data on any: exaggerated fear of Trichinella, which commercial pork had nearly eliminated; the habit of temperature-only rules; and the courage it takes to change course when that means admitting a mistake. For chicken, a federal advisory report suggested higher final temperatures that may be needed for consumer acceptability and palatability, which the authors read as a safety rule carrying a taste judgment. The asymmetry is in who sees what. The harm a loose rule might cause is visible and attributable; the cost of a strict one is spread across everyone as ruined dinners, slower work or forgone options, and nobody is blamed for it. In practice, when a strict rule is challenged, first find out what evidence set it and when it was last reviewed. If the asymmetry is at work, loosening it will need a named owner with a mandate and cover. Rules do get relaxed: the USDA lowered its pork recommendation to 63 °C with a rest in 2011."
+related: [lex-k5vny, lex-m54nv, lex-4r854, lex-kyc5a]
+scaffolds-from: [lex-4r854]
+evokes: [modernist-cuisine, myhrvold-young-bilet, no-one-praises-moist-pork-chops, regulatory-ratchet, invisible-graveyard, cover-yourself, usda-pork-145, precautionary-drift, errors-of-omission-go-unpunished]
+lineage:
+  - source: primary
+    text: myhrvold-2011-modernist-cuisine-vol1
+    citation: "Nathan Myhrvold, Chris Young and Maxime Bilet, Modernist Cuisine: The Art and Science of Cooking, vol. 1, History and Fundamentals (Bellevue, WA: The Cooking Lab, 2011), ch. 3 'Food Safety,' pp. 173, 179, 181."
+    quote: "'Changing a regulation is always harder than keeping it intact, particularly if the change means sanctioning a new and strange food or liberalizing an old standard.' ... 'once you’ve taught people that pork needs to be overcooked, it takes some courage to change course, particularly if it means admitting you’ve made a mistake.' ... 'may be needed for consumer acceptability and palatability'"
+canonical-instances:
+  - "Pork, as Myhrvold, Young and Bilet report it: consumer sources kept 71 °C although the FDA Food Code's time-and-temperature table already covered pork at lower settings, and they name fear of Trichinella and reluctance to admit a mistake among the reasons."
+  - "operationally distinct from lex-m54nv concentrated-benefits-diffuse-costs: that atom explains which side of a policy organizes. This one is about who is blamed when a rule changes, which keeps a rule in place even when no interest group defends it."
+  - "Hypothetical: a company requires two senior sign-offs on every production change after one bad outage years ago. Change failure rates have since dropped with automated testing, but nobody proposes removing a sign-off, because whoever removes it owns the next outage."
+critical-questions:
+  - "Is the rule strict for a reason the critics cannot see? Some conservative standards protect vulnerable groups or cover measurement errors; ask what the margin is for before calling it drift."
+  - "Who would carry the blame for relaxing it, and can that person be protected? Without a mandate to loosen, the asymmetry decides the outcome."
+  - "Is this one chapter's opinion or a general regularity? The authors offer it as an explanation of food rules they think are wrong; treat the general claim as a hypothesis and look for relaxations, such as the 2011 pork change, before assuming a ratchet."
+  - "Has the rule been revisited at all? The authors' cases are rules that outlived the conditions that set them, such as Trichinella in commercial pork."
+severity-tier: info
+status: active

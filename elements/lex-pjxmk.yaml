@@ -1,0 +1,26 @@
+id: lex-pjxmk
+name: spread-the-other-category-through-a-scheme-instead-of-pooling-it
+type-in: situation
+type-out: process
+_tier: atomic
+part-count: one
+part-count-alt: population
+detached: "A classification used for statistics always receives cases that fit no defined category. If every unclassifiable case goes to one 'other' class, that class can swamp the rest. Placing an 'other' or 'not elsewhere classified' slot inside each branch keeps the uncertainty local and marks it, though recorders may overuse such slots."
+agent-instruction: "Use this when designing any scheme that sorts real cases for counting: a ticket taxonomy, a product catalogue, cause-of-death codes, survey options. Bowker and Star trace the rule through the history of the International Classification of Diseases. Uncertain cases are inevitable: doctors lack information, diseases are poorly characterized, diagnoses go unfinished, and some causes of death are softened for the family's sake. The ICD's answer was to distribute the residual categories. 'Not elsewhere classified' appears throughout the list but never as a top-level category, so the uncertainty cannot pile onto a single disease or place. The stakes were concrete: Jacques Bertillon estimated that over half of Paris deaths in 1900 would have been 'other' if all the residual categories were pooled. Early revisions even kept vague headings such as 'hemorrhage' so as not to inflate the badly-defined count. Residual slots also set the finest grain the scheme can honestly claim, and they flag uncertainty where forcing a precise code would fake positive data. Their cost is that a rushed recorder will reach for 'other' too often. So put an 'other' under each branch rather than one at the top, watch the share of each residual slot over time, and treat a growing one as a sign the categories beside it need revising."
+related: [lex-frrau, lex-v6wtd, lex-wkmp6, lex-yaeee]
+evokes: [bowker-star-sorting-things-out, residual-categories, not-elsewhere-classified, nec, other-please-specify, garbage-categories, icd-history, bertillon, misc-bucket]
+lineage:
+  - source: primary
+    text: bowker-star-1999-sorting-things-out
+    citation: "Geoffrey C. Bowker and Susan Leigh Star, Sorting Things Out: Classification and Its Consequences (Cambridge, MA: MIT Press, 1999), Introduction 'To Classify Is Human,' p. 25; ch. 4 'Classification, Coding, and Coordination,' section 'Distributed Residual Categories,' pp. 149-150."
+    quote: "'One of the simple but important rules of thumb to try to control for this degree of uncertainty is to distribute the residual categories.' ... 'Their advantage is that they can signal uncertainty at the level of data collection or interpretation under conditions where forcing a more precise designation could give a false impression of positive data.'"
+canonical-instances:
+  - "Bertillon's estimate as Bowker and Star report it: over half the causes of death in Paris in 1900 would have been 'other' had all the residual categories been gathered together."
+  - "The early ICD revision committee as Bowker and Star report it: it refused a United States proposal to drop the ill-defined headings 'eclampsia' and 'children's convulsions', because the cases would move to 'unknown causes' and discredit the statistics."
+  - "Hypothetical: a support team's ticket form has one top-level 'Other' option, which grows to a third of all tickets. Moving an 'Other billing', 'Other login' and 'Other shipping' option under each branch shrinks the unusable share and shows which branch is missing a category."
+critical-questions:
+  - "Is 'other' being used as a shortcut? The authors name the rushed recorder who overuses it; a residual slot whose share keeps climbing usually points to a category the scheme lacks."
+  - "Does keeping a vague heading distort the data? Holding cases in a defined but loose category avoids an inflated 'unknown' count by making the defined category less precise."
+  - "Who reads the residuals? A spread-out residual is only useful if someone reviews it; unreviewed, it just hides the uncertainty in smaller pieces."
+severity-tier: info
+status: active

@@ -6,7 +6,7 @@ _tier: atomic
 part-count: none
 detached: "A class can share behavior by holding an instance of another class (composition) or by extending a shared ancestor (inheritance). Under composition each piece can evolve independently. Under inheritance the pieces are bound through the ancestor, whose changes propagate unpredictably."
 agent-instruction: "When two classes share behavior, prefer composition (holding an instance) over inheritance (extending a class). Composition lets each piece evolve independently; inheritance binds them through a shared ancestor whose changes propagate unpredictably."
-related: [lex-hnfrw, lex-9akfh, lex-gfxw3, lex-z8m97, lex-spk4s, lex-jue9r, lex-dwycr, lex-ew7zx, lex-etfhv]
+related: [lex-9akfh, lex-dwycr, lex-etfhv, lex-ew7zx, lex-gfxw3, lex-hnfrw, lex-jue9r, lex-spk4s, lex-wkmp6, lex-z8m97]
 scaffolds-from: [lex-hnfrw]
 evokes: [has-a-not-is-a, runtime-flexibility-over-compile-time-rigidity, prefer-delegation-to-extension]
 lineage:

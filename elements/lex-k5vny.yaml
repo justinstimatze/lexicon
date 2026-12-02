@@ -1,0 +1,25 @@
+id: lex-k5vny
+name: a-rule-that-drops-a-tradeoff-variable-pins-the-other-at-its-extreme
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: one
+part-count-alt: population
+detached: "Where an outcome depends on two variables that trade against each other, a rule stated in one must cover every value of the other. The single threshold is set where the dropped variable contributes almost nothing, which is the extreme setting. Cases that would meet the outcome at milder settings are pushed there anyway."
+agent-instruction: "Use this when a standard, policy or checklist reduces a requirement that depends on two quantities to a single number. Myhrvold, Young and Bilet's case is food safety. Killing pathogens takes a combination of temperature and time: a lower temperature held longer does the same job as a higher one held briefly. Official consumer guidance kept only temperature, which they call perhaps the worst oversimplification in all of food safety. With time gone, the rule has to name a heat that reaches the required reduction almost instantly. Meat cooked that hot is overcooked, and few extra infections are prevented by it, because a dead pathogen gets no deader. Their tables show the alternative already existed: the FDA Food Code and federal regulations give time-and-temperature pairs, such as pork at 60 °C held for 12 minutes, while consumer sources said 71 °C and no time at all. The general move: when a requirement trades two quantities, publish the trade-off curve or a short table, not one point on it. A one-number rule is easy to state and to check, but it buys that ease by forcing everyone to the most expensive end of the curve. Before accepting such a rule, ask which variable was dropped, and what it would cost to let people choose their own point on the curve."
+related: [lex-4p7ef, lex-kyc5a, lex-6gy96]
+evokes: [modernist-cuisine, myhrvold-young-bilet, time-and-temperature, pasteurization-curve, d-value-log-reduction, temperature-only-food-safety-rules, dry-pork-chop, sous-vide, one-number-rule]
+lineage:
+  - source: primary
+    text: myhrvold-2011-modernist-cuisine-vol1
+    citation: "Nathan Myhrvold, Chris Young and Maxime Bilet, Modernist Cuisine: The Art and Science of Cooking, vol. 1, History and Fundamentals (Bellevue, WA: The Cooking Lab, 2011), ch. 3 'Food Safety,' section 'Common Misconceptions,' p. 174, and table 'Officially Recommended Times and Temperatures for Cooking Pork,' p. 179."
+    quote: "'This decision, perhaps the worst oversimplification in all of food safety, has led to years of confusion and mountains of ruined food.' ... 'Once you eliminate time from the standards, the strong tendency is to choose a temperature so hot that it can produce the required D level of pathogen reduction nearly instantaneously.'"
+canonical-instances:
+  - "Pork, as Myhrvold, Young and Bilet report it: the FDA Food Code accepts 54 °C held for 112 minutes or 60 °C for 12 minutes, while the USDA consumer site and the National Pork Board said 71 °C with no time given."
+  - "Hypothetical: a warehouse rule says every box must be shrink-wrapped five times, because nobody wanted to write a rule that depends on both the box's weight and the distance it travels. Light boxes going across the street get the same wrap as heavy ones going overseas."
+critical-questions:
+  - "Can the people following the rule actually measure the dropped variable? Time is easy to read in a kitchen; where the second variable is hard to observe, a one-number rule may be the honest choice."
+  - "What does the extreme setting cost, and who pays it? Overcooked pork is a mild cost; in other domains the extreme end of the curve can be expensive or harmful."
+  - "Was the variable dropped for simplicity or for liability? A single conservative number is easier to defend after a failure, which links this to lex-4p7ef."
+severity-tier: info
+status: active

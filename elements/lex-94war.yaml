@@ -1,0 +1,27 @@
+id: lex-94war
+name: a-complex-system-adapts-in-time-only-if-it-can-adapt-subsystem-by-subsystem
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: one
+part-count-alt: population
+detached: "Where correcting one fault can disturb others it is connected to, the time needed to correct all of them depends on the pattern of connections. If every fault can unsettle every other, correction effectively never finishes. If faults cluster into mutually independent subsystems, the whole settles in about the time one subsystem takes."
+agent-instruction: "Use this when a redesign, a reorganization or a codebase keeps failing to settle: every fix breaks something elsewhere, and the list of open problems never empties. Alexander models a design as a hundred lights, and each light stands for one possible misfit. A lit light has an even chance of going out each second, as a misfit gets corrected; an unlit one has an even chance of coming back on if any light connected to it is lit, as a fix to one thing unsettles a connected one. With no connections, everything is off in a couple of seconds. With every light connected to every other, all hundred must go out at the same moment, which takes around 10^22 years. With ten tightly connected clusters of ten that are independent of one another, the whole settles in about the time one cluster takes, roughly a quarter of an hour. His conclusion: no complex adaptive system will adapt in a reasonable time unless it can do so subsystem by subsystem, each relatively independent of the others. In a house, more light means bigger windows, which costs privacy; that pair belongs in one subsystem, but the plumbing should not. Before fixing, map which problems disturb which. Group the ones that interact, cut or weaken links between groups, and work one group to completion before opening the next."
+related: [lex-89zt8, lex-r65g4, lex-g9b38, lex-4pxrc]
+scaffolds-from: [lex-r65g4]
+evokes: [alexander-notes-on-synthesis-of-form, hundred-lights, ashby-design-for-a-brain, ultrastability, fix-one-break-two, whack-a-mole, decompose-the-design-problem, modularity, loose-coupling]
+lineage:
+  - source: primary
+    text: alexander-1964-notes-on-the-synthesis-of-form
+    citation: "Christopher Alexander, Notes on the Synthesis of Form (Cambridge, MA: Harvard University Press, 1964), ch. 3 'The Source of Good Fit,' pp. 39-43; Alexander adapts the model from W. Ross Ashby's Design for a Brain."
+    quote: "'No complex adaptive system will succeed in adapting in a reasonable amount of time unless the adaptation can proceed subsystem by subsystem, each subsystem relatively independent of the others.' ... 'restricted to one subsystem at a time'"
+canonical-instances:
+  - "Alexander's hundred lights: unconnected, all go out in about two seconds; fully connected, the expected wait is of the order of 10^22 years; ten independent clusters of ten, about a quarter of an hour."
+  - "Alexander's house example: a change for more light makes the windows bigger and allows too little privacy, so light and privacy sit in one subsystem and must be resolved together."
+  - "operationally distinct from lex-r65g4 near-decomposable-hierarchy-is-what-makes-complex-systems-comprehensible: that atom is about why near-decomposable systems can be understood and described. This atom is about how long a system takes to correct its faults, and says the time is set by how corrections propagate between them."
+critical-questions:
+  - "Are the subsystems real or drawn for convenience? A grouping that cuts through strong links leaves corrections leaking between groups, and the settling time returns."
+  - "Does the context hold still? The model assumes no new faults arrive while the old ones are being fixed; under steady outside change, even a well-partitioned system may never settle."
+  - "Are the numbers meant literally? The lights model shows orders of magnitude, not a forecast; Alexander says real systems do not behave so simply."
+severity-tier: info
+status: active

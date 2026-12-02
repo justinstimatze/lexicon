@@ -1,0 +1,27 @@
+id: lex-9urqe
+name: a-set-of-compatible-patterns-still-works-only-in-certain-orders
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: one
+part-count-alt: group
+detached: "In a pattern language, the patterns form a vocabulary and the orders they may be applied in form a grammar. A pattern that refers to several others cannot always be followed by them in any order. Some paths the network permits yield no working design, so valid sequences are recorded with the patterns."
+agent-instruction: "Use this when a team has a good catalogue of practices, components or moves that all fit together, and is about to treat them as freely combinable. Buschmann, Henney and Schmidt argue that the patterns of a pattern language are its vocabulary, and that alternatives solving the same problem are like synonyms that differ in feel. The grammar is different. If a pattern references several others, they cannot always be applied in any order, and not every path the network of links allows produces a working design. So the authors start from sequences: each valid order of application is a well-formed sentence, and the union of valid sequences is the language's grammar. In their request-handling example, COMMAND may be applied or not, but if it is, EXPLICIT INTERFACE must follow; MEMENTO and COMPOSITE can then come in either order, but only the MEMENTO-then-COMPOSITE branch may continue to COMMAND PROCESSOR, which, if used, pulls in COLLECTIONS FOR STATES, STRATEGY and NULL OBJECT in that order. The empty sequence, applying none of it, is also valid. The grammar can be written into each pattern's description, which is precise but gives no overview, or kept separately as a list of sequences, a formal notation, prose rules or a railroad diagram. A catalogue of practices is incomplete without the orders known to work and the steps that become mandatory once a predecessor is chosen."
+related: [lex-g6sp7, lex-4pxrc, lex-mdrvq, lex-gfxw3]
+scaffolds-from: [lex-g6sp7]
+evokes: [posa5-on-patterns-and-pattern-languages, pattern-sequences, patterns-are-vocabulary-sequences-are-grammar, railroad-diagram, buschmann-henney-schmidt, a-recipe-not-an-ingredient-list, order-of-operations, well-formed-sentence-of-patterns]
+lineage:
+  - source: primary
+    text: buschmann-henney-schmidt-2007-posa5
+    citation: "Frank Buschmann, Kevlin Henney and Douglas C. Schmidt, Pattern-Oriented Software Architecture, Volume 5: On Patterns and Pattern Languages (Chichester: John Wiley & Sons, 2007), ch. 10 'A Network of Patterns and More,' section 10.6 'Patterns Form Vocabulary, Sequences Illustrate Grammar,' pp. 280-284."
+    quote: "'not all paths through a pattern language that are possible from navigating its topology will create a sustainable and working design or situation' ... 'each pattern sequence can be viewed as a properly formed sentence in a pattern language'"
+canonical-instances:
+  - "The request-handling language as Buschmann, Henney and Schmidt give it: COMMAND must be followed by EXPLICIT INTERFACE, and COMMAND PROCESSOR, if applied, must be followed by COLLECTIONS FOR STATES, STRATEGY and NULL OBJECT in that order."
+  - "Hypothetical: a kitchen's prep list has the right techniques for a dish, but a new cook sears the meat after braising it. Every step is on the list and the result fails, because the list never said that searing comes first."
+  - "operationally distinct from lex-4pxrc sequence-each-step-so-a-later-step-can-repair-the-earlier-one: that atom gives one ordering principle, irreversible steps late. This atom says a whole set of compatible parts carries an ordering grammar of its own, which has to be recorded as sequences."
+critical-questions:
+  - "Is the order really constrained, or only conventional? Some listed sequences reflect what the authors happened to do; test an alternative before treating it as invalid."
+  - "Who maintains the grammar? A separate list of sequences can drift out of date when one pattern is revised. Rules embedded in each description avoid that at the cost of the overview."
+  - "Are there valid sequences no one has tried? A list of known-good orders shows what works and says nothing about orders never attempted."
+severity-tier: info
+status: active

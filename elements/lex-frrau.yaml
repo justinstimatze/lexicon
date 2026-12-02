@@ -1,0 +1,26 @@
+id: lex-frrau
+name: when-a-life-and-its-category-pull-apart-the-person-is-twisted
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: one
+part-count-alt: population
+detached: "A classification applied to a person's life runs on its own time line and criteria, while the life runs on another. When the two stay aligned, the classification passes unnoticed. When they pull against each other over a long period, the person absorbs the strain, and life course and classification each bend under it."
+agent-instruction: "Use this when someone's life is being run by a category they have been placed in: a diagnosis that sets a release date, a status that decides where they may live or work, a performance band, a benefits classification. Bowker and Star call the strain torque. Their first case is the tuberculosis sanatorium, where patients were held for years under a battery of measurements (lung capacity, temperature, x-rays) that decided how much freedom they had and when they could leave. The release date depended on the disease, on the state of medical knowledge, on public-health forms, and on how well the patient could negotiate with doctors, who read middle-class patients as more reliable. When those time lines pull against each other for long enough, life takes on what the authors call a nightmare texture. Their second case is race classification under apartheid, where the state sorted people into four groups. People who did not fit appealed their designation in large numbers, over 100,000 formal appeals, and most were denied. The authors place the two on one continuum: lives and categories are built together, and where they diverge the life is twisted to fit. When you design or apply a category to people, ask what time line it imposes, who absorbs the mismatch when a case does not fit, and what route the person has to contest it."
+related: [lex-pjxmk, lex-yaeee, lex-qs52d]
+evokes: [bowker-star-sorting-things-out, torque, classification-and-biography, the-magic-mountain, roth-timetables, apartheid-race-reclassification, falling-through-the-cracks, computer-says-no, iron-cage-of-bureaucracy]
+lineage:
+  - source: primary
+    text: bowker-star-1999-sorting-things-out
+    citation: "Geoffrey C. Bowker and Susan Leigh Star, Sorting Things Out: Classification and Its Consequences (Cambridge, MA: MIT Press, 1999), Introduction 'To Classify Is Human,' Part II summary, pp. 26-28; developed in ch. 5 'Of Tuberculosis and Trajectories' and ch. 6 'The Case of Race Classification and Reclassification under Apartheid.'"
+    quote: "'We call this agglomeration torque, a twisting of time lines that pull at each other, and bend or twist both patient biography and the process of metrication.' ... 'These torques may be petty or grand, but they are a way of understanding the coconstruction of lives and their categories.'"
+canonical-instances:
+  - "The tuberculosis sanatorium as Bowker and Star describe it from Mann's The Magic Mountain and Roth's Timetables: patients held for years, with freedom and release date set by test results and by negotiation with physicians."
+  - "Apartheid race classification as Bowker and Star report it: from 1950 South Africans were sorted into four racial groups, and over 100,000 people made formal appeals against their classification, most of them denied."
+  - "Hypothetical: a worker placed on a two-year probationary grade after a reorganization cannot apply for internal transfers until the grade expires. A family move falls in the second year, and the worker resigns, although the grade was meant only to verify skills."
+critical-questions:
+  - "Is the category or the institution doing the twisting? In both of the authors' cases a powerful institution enforced the category; a classification nobody acts on twists nothing."
+  - "Who can contest it? Torque is worst where appeals are slow or mostly refused; check the route before blaming the categories themselves."
+  - "Is alignment possible? Some mismatch is inherent wherever a single scheme meets varied lives; the design question is how much strain falls on the person and how much on the system."
+severity-tier: info
+status: active

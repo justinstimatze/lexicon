@@ -1,0 +1,26 @@
+id: lex-89zt8
+name: state-design-requirements-as-the-misfits-to-prevent
+type-in: situation
+type-out: process
+_tier: atomic
+part-count: one
+part-count-alt: group
+detached: "Good fit between a form and its context resists direct description, while specific misfits are easy to name. A design problem can be stated as a finite list of the misfits most likely to occur, with fit defined as their absence. Any such list is a selection and can omit a misfit that matters."
+agent-instruction: "Use this when a brief asks for something that 'fits' or 'works well' and nobody can say what that means, or when a requirements list keeps growing without end. Alexander starts from an engineer leveling a metal face against a standard block: bad fit shows as ink on the high spots, and good fit is only the case where there are none. The same holds for a house. It is almost impossible to characterize a house that fits its context, but easy to name what prevents fit: a kitchen hard to clean, no place to park, a child playing where cars can hit it, rain coming in, a front door you cannot find. Matching a button works the same way: you reject buttons for each discrepancy until one shows none. Stated as positive requirements, the relations between form and context are infinite and there is no principled way to choose a few. Stated as potential misfits, the list chooses itself: the relations that obtrude, demand attention and seem most likely to go wrong. Write the brief as specific failures to avoid, each one a yes-or-no that a reviewer can check, and treat the design as fitting when none occur. Keep the list open, because a misfit nobody has experienced yet is the one it will miss."
+related: [lex-94war, lex-gfb9k, lex-ccbdh]
+evokes: [alexander-notes-on-synthesis-of-form, goodness-of-fit, misfit-variables, form-and-context, ink-on-the-high-spots, matching-a-button, define-fit-by-what-goes-wrong, requirements-as-failure-modes, the-front-door-you-cannot-find]
+lineage:
+  - source: primary
+    text: alexander-1964-notes-on-the-synthesis-of-form
+    citation: "Christopher Alexander, Notes on the Synthesis of Form (Cambridge, MA: Harvard University Press, 1964), ch. 2 'Goodness of Fit,' pp. 22-27."
+    quote: "'it is the easiest thing in the world to name the specific kinds of misfit which prevent good fit' ... 'The incongruities in an ensemble are the primary data of experience.'"
+canonical-instances:
+  - "Alexander's list of house misfits: a kitchen hard to clean, no place to park, a child playing where it can be run down, rainwater coming in, overcrowding and lack of privacy, an eye-level grill that spits hot fat, and a front door that cannot be found."
+  - "Alexander's button example: to match a button from a box, one rejects each candidate for some noticed discrepancy (too large, too dark, too many holes) until one shows none, and calls that one a match."
+  - "Hypothetical: a team asked for an onboarding flow that feels easy replaces the goal with eight checks, among them that no step asks for information already given and no new user waits for an email before seeing the product. The flow ships when all eight pass."
+critical-questions:
+  - "Which misfits made the list? The list is drawn from what has already obtruded, so a context that is new to the designer can hide its most important misfit."
+  - "Can a design pass every check and still be poor? Absence of listed misfits is fit only relative to the list; Alexander concedes there is no intrinsic way to shorten it to the few that matter."
+  - "Are the misfits independent? Fixing one often unsettles another, which is the subject of Alexander's next chapter; see lex-94war."
+severity-tier: info
+status: active

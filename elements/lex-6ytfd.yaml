@@ -1,0 +1,27 @@
+id: lex-6ytfd
+name: prove-a-system-settles-by-finding-a-quantity-that-only-moves-one-way
+type-in: situation
+type-out: process
+_tier: atomic
+part-count: one
+part-count-alt: population
+detached: "A quantity that each step of a system's dynamics can lower but never raise, that has a floor, and that is constant only in one state shows the system approaches that state from any start. The approach follows without tracking the system's path, but only as far as the assumptions behind the one-way step hold."
+agent-instruction: "Use this when someone has to show that a process will settle, whatever state it starts from, and following its trajectory in detail is hopeless. Boltzmann faced this in 1872 with a gas: countless molecules, each changing its motion at every collision, and the claim to prove was that any initial distribution of energy among them ends up at the one Maxwell had found. He did not follow the molecules. He defined a single quantity of the distribution, the forerunner of what is now called H, and showed from the collision equation that every term contributing to its change is negative, so it must decrease. It can stay constant only when the distribution satisfies the equilibrium condition. Since the quantity cannot fall without limit, it must approach a minimum, which is reached at Maxwell's distribution. The method transfers: to show a negotiation, a market, a learning procedure or a queue settles, find a measure that each step can only push one way, check that it has a floor, and check that it stops moving only at the state you claim. Boltzmann himself calls the argument a mathematical device for strictly proving a known result. He also notes, as an extension, that the quantity matches, up to a constant factor, the entropy-like integral from his earlier paper, which is why the result was read as a mechanical route to the second law. The weak point, as later critics framed it, lies in the one-way step: it rests on an assumption about how collisions are counted. Reversible mechanics alone does not yield strict one-way change. Name that assumption whenever the argument is reused."
+related: [lex-4yhqs, lex-stppu, lex-da3g3]
+scaffolds-from: [lex-4yhqs]
+evokes: [boltzmann-h-theorem, weitere-studien-1872, lyapunov-function, monovariant, approach-to-maxwell-distribution, stosszahlansatz, loschmidt-reversibility-objection, arrow-of-time, potential-function-proof]
+lineage:
+  - source: primary
+    text: boltzmann-1872-weitere-studien
+    citation: "Ludwig Boltzmann, 'Weitere Studien über das Wärmegleichgewicht unter Gasmolekülen,' Sitzungsberichte der Kaiserlichen Akademie der Wissenschaften Wien 66 (1872): 275-370; reprinted in Wissenschaftliche Abhandlungen, ed. Fritz Hasenöhrl, vol. 1 (Leipzig: J. A. Barth, 1909), no. 22, pp. 316-402, here pp. 344-345."
+    quote: "'Es ist also die Größe unter dem Integralzeichen, folglich auch das ganze Integral notwendig negativ.' ... 'wie immer die Verteilung der lebendigen Kraft zu Anfang der Zeit gewesen sein mag, sie sich nach Verlauf einer sehr langen Zeit immer notwendig der von Maxwell gefundenen nähern muß' ... 'nichts weiter als ein mathematischer Kunstgriff, um einen Satz strenge zu beweisen, dessen exakter Beweis bisher nicht gelungen ist'"
+canonical-instances:
+  - "Boltzmann's 1872 proof: a single function of the velocity distribution can only decrease under collisions and is stationary only at the Maxwell distribution, so every starting distribution approaches Maxwell's."
+  - "Hypothetical: an engineer has to show that a load balancer that moves one job at a time from the busiest server to the idlest always stops. Tracing every sequence of moves is impossible, but the sum of squared loads drops with every move and cannot go below zero, so the moves must end."
+  - "operationally distinct from lex-4yhqs coarse-graining: that atom groups alike elements so a system becomes tractable. This one proves where a system ends up by finding a single one-way quantity, without tracking the path there."
+critical-questions:
+  - "Is the one-way step exact or assumed? Boltzmann's decrease depends on how collisions are counted; Loschmidt's reversibility objection of 1876 targets exactly that point."
+  - "Does the quantity have a floor? Without one, a quantity that keeps falling proves nothing about settling."
+  - "Is the stationary state unique? If the quantity stops moving in several states, the argument shows only that the system settles into one of them."
+severity-tier: info
+status: active

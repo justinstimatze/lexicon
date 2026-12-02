@@ -1,0 +1,27 @@
+id: lex-wkmp6
+name: keep-short-facet-schedules-and-assemble-compound-classes-from-them
+type-in: situation
+type-out: process
+_tier: atomic
+part-count: one
+part-count-alt: population
+detached: "An enumerative scheme lists every class ready-made, so an unlisted compound subject is filed under a broader class than its own. A faceted scheme keeps short separate schedules, one per independent characteristic, and builds each compound class by joining facet numbers with a connecting symbol. Compound classes are never listed in advance."
+agent-instruction: "Use this when a taxonomy, tag set, product catalogue or option list keeps meeting combinations it does not contain, and the reflex is to add each new combination as another entry. Ranganathan met the problem in 1924, having studied the Decimal Classification's schedules, in mathematics, literature and education, and worse in history: the enumerative scheme failed to give co-extensive class numbers, numbers as specific as the book's actual subject. The clue came from a Meccano set in a London shop. A class number should be assembled from facet numbers found in several distinct schedules, the way a toy is built from an assortment of parts. He chose the colon as the connecting digit, which named Colon Classification, and concluded that a subject must be analysed into its facets before its number can be built. The schedules turned out short, mostly well under a hundred entries each. His later history of classification puts the shift in terms of what libraries had to hold. A single enumerated schedule served while books dealt with broad subjects. Specialised books on subjects with many proliferations then required several independent facets, a schedule for each and multipartite numbers; enumeration retreated into the schedules. The cost is skill: someone has to analyse each subject. Ranganathan records the objection that this demands scholars whom the myriads of small libraries cannot afford, and answers it with organisation: centralise classification for a whole library system so that a few able classifiers serve all of it. Before adding the next combined entry, ask which independent characteristics it combines, and give each its own short list."
+related: [lex-jue9r, lex-94nsz, lex-c5j7f, lex-yaeee, lex-pjxmk, lex-9nj6a]
+scaffolds-from: [lex-jue9r]
+evokes: [ranganathan-prolegomena, colon-classification, faceted-classification, meccano-set, pmest, co-extensive-class-number, analytico-synthetic, enumerative-versus-faceted, tags-not-folders]
+lineage:
+  - source: primary
+    text: ranganathan-1967-prolegomena
+    citation: "S. R. Ranganathan, assisted by M. A. Gopinath, Prolegomena to Library Classification, 3rd ed. (Bombay: Asia Publishing House, 1967), ch. CX 'Rigidly-Faceted Classification,' sec. 2 'Colon Classification,' p. 106; ch. SC 'Guidance and Autonomy to Classifier,' pp. 452-453; ch. XG 'Abstract Classification,' p. 570."
+    quote: "'the enumerative scheme of DC failing to give co-extensive class numbers' ... 'the class number of a subject should really be got by assembling ‘Facet Numbers’ found in several distinctive schedules, even as a toy is made by assembling an assortment of parts' ... 'enumeration had to be confined to these individual schedules and could not reach the level of class numbers themselves.'"
+canonical-instances:
+  - "Colon Classification, as Ranganathan tells it: begun in 1924 after a Meccano set suggested building class numbers from parts, with the colon joining facet numbers drawn from short schedules."
+  - "Hypothetical: a clothing shop's site has a category for every combination it stocks, 'women's waterproof hiking boots' beside 'men's waterproof trail shoes', and each new line needs a new category. Splitting it into separate filters for wearer, product type, use and feature covers every combination the shop will ever stock with four short lists."
+  - "operationally distinct from lex-jue9r categorical-axis-decomposition: that atom states the general move of splitting a space into orthogonal axes. This one is the working method for a reference scheme under a stream of new compound subjects, with its costs: every entry must be analysed first, which needs trained staff somewhere in the system."
+critical-questions:
+  - "Are the characteristics really independent? Faceting assumes any value of one can combine with any value of another; where combinations are constrained, the synthesized classes include empty or impossible ones."
+  - "Who will do the analysis? Ranganathan's own answer is centralised classifiers; a scheme that leaves every user to analyse every entry will drift."
+  - "Is a browsing order still needed? A shelf or a list must still put things in one sequence, so a faceted scheme also needs a fixed order for combining its facets."
+severity-tier: info
+status: active

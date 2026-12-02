@@ -1,0 +1,27 @@
+id: lex-36m2s
+name: a-population-that-all-conforms-can-swap-its-whole-display-for-a-newcomer
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+part-count-alt: group
+detached: "Where every member of a population performs the same current version of a display, a novel version introduced by very few individuals can replace it across the whole population within a season. Across neighbouring populations, successive versions can travel in one direction as waves, so the populations hold different versions at the same time."
+agent-instruction: "Use this when a style, a format, a slang or a practice that everyone in a community shares suddenly gives way to a new one all at once, and the change then moves on to the next community. Garland and colleagues tracked humpback whale song across six breeding populations from eastern Australia to French Polynesia between 1998 and 2008. Only males sing, and within a population all singers conform to one song type at a time, which also changes gradually from year to year. Eleven song types appeared in the region over those years. Eight moved eastward, four of them across the whole region, and only one was recorded moving west. Some changes were evolution, themes altered piece by piece; others were revolutions, a song sharing no themes with the old one replacing it outright, as the dark red song did in eastern Australia in 2003, New Caledonia in 2004 and American Samoa in 2005. Earlier work they cite found that a song brought in at very low prevalence was taken up by the majority of eastern Australian singers within two to three months. The authors suggest the direction comes from eastern Australia being the largest population, with influence by occasional migrants or contact on shared routes, but say the mechanism is unclear. Garland's team leaves the mechanism open; as an extrapolation beyond the paper, two conditions seem needed. Members must be under strong pressure to match whatever is current, and something must reward the first adopters of a newcomer; for whales, whose song serves in mate attraction or male sorting, that reward is not established. Where both hold, expect long stability broken by sudden total replacement, not a gradual blend."
+related: [lex-7hdd8, lex-2bhvv, lex-u6sw3, lex-4d5q7]
+evokes: [garland-humpback-song, cultural-revolution-in-whale-song, cultural-ripples, horizontal-cultural-transmission, noad-cultural-revolution, conformity-plus-novelty, the-new-song-takes-over, catchphrase-wave, everyone-switches-at-once]
+lineage:
+  - source: primary
+    text: garland-2011-humpback-song-horizontal-transmission
+    citation: "Ellen C. Garland, Anne W. Goldizen, Melinda L. Rekdahl, Rochelle Constantine, Claire Garrigue, Nan Daeschler Hauser, M. Michael Poole, Jooke Robbins and Michael J. Noad, 'Dynamic Horizontal Cultural Transmission of Humpback Whale Song at the Ocean Basin Scale,' Current Biology 21, no. 8 (2011): 687-691, pp. 687-689."
+    quote: "'multiple song types spread rapidly and repeatedly in a unidirectional manner, like cultural ripples, eastward through the populations in the western and central South Pacific over an 11-year period' ... 'a song type, introduced at a very low initial prevalence, could then be rapidly adopted by an entire population'"
+canonical-instances:
+  - "The dark red song as Garland et al. report it: it replaced the blue song in eastern Australia in 2003, and the same replacement followed in New Caledonia in 2004 and American Samoa in 2005."
+  - "The black song as Garland et al. trace it: from the western Australian population in 1995 to French Polynesia in 2001, crossing two ocean basins over seven years."
+  - "Hypothetical: every team in a company writes status reports in the same template. A newly hired director brings a one-page format, three teams adopt it within a quarter, and within a year the old template is gone company-wide, first in the headquarters office and then in the regional ones."
+  - "operationally distinct from lex-7hdd8 fashion-cycle-elite-novelty-mass-imitation-elite-departure: that atom explains turnover by elites leaving a trend once the mass copies it. This atom requires no status tiers: every member already conforms, and a novel version replaces the shared one, spreading population to population."
+critical-questions:
+  - "Is it really transmission? The authors rule out genes (too fast) and ecology (similar habitats sing differently), but the social-learning mechanism itself is not observed."
+  - "Why that direction? The largest-population explanation is offered as a possibility; photo-identification studies found low interchange between populations with no clear direction."
+  - "Is the conformity total? The pattern depends on every member matching the current version; in a community where several versions coexist comfortably, expect blending instead of revolutions."
+severity-tier: info
+status: active

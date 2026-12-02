@@ -1,0 +1,27 @@
+id: lex-3259a
+name: act-as-if-you-feel-it-and-the-feeling-tends-to-follow
+type-in: situation
+type-out: process
+_tier: atomic
+part-count: one
+part-count-alt: two
+detached: "Conduct is more directly under voluntary control than feeling. Adopting the posture, actions and speech that go with a feeling can bring the feeling on, while struggling against an unwanted feeling keeps attention on it. The effect of posed expression on felt emotion is real in some studies but small."
+agent-instruction: "Use this when someone is stuck waiting to feel confident, cheerful or kindly before acting, or is fighting a bad mood head-on and losing. William James, in his 1899 address 'The Gospel of Relaxation,' draws a practical rule from his theory of emotion. Action seems to follow feeling, he says, but the two go together, and action is the one the will controls directly; regulate it and the feeling is regulated indirectly. So to regain cheerfulness, sit up and act and speak as if it were already there; to feel brave, act as if brave; to feel kindly toward someone you have been at odds with, deliberately smile, ask after them and say friendly things. The other half matters as much: wrestling with a bad feeling only fixes attention on it, while acting from a better one lets the old one fade. In practice, pick the smallest outward act the wanted state would produce and do it now, instead of rehearsing the argument with the feeling. Hold the claim to its size. Later research on posed smiles and postures finds effects on reported feeling that are small and inconsistent, and the hormonal claims made for power posing failed to replicate. The rule works best as a way to start acting, not as a promise that the feeling will arrive on cue."
+related: [lex-6b644, lex-8grce, lex-mthv9, lex-pkfbt]
+scaffolds-from: [lex-8grce]
+evokes: [william-james-talks-to-teachers, gospel-of-relaxation, act-as-if, fake-it-till-you-make-it, sit-up-cheerfully, everyone-wants-to-be-cary-grant, motion-creates-emotion, facial-feedback, smile-until-you-mean-it]
+lineage:
+  - source: primary
+    text: james-1899-talks-to-teachers
+    citation: "William James, 'The Gospel of Relaxation,' in Talks to Teachers on Psychology: And to Students on Some of Life's Ideals (New York: Henry Holt, 1899), pp. 201-202."
+    quote: "'Thus the sovereign voluntary path to cheerfulness, if our spontaneous cheerfulness be lost, is to sit up cheerfully, to look round cheerfully, and to act and speak as if cheerfulness were already there.' ... 'To wrestle with a bad feeling only pins our attention on it, and keeps it still fastened in the mind'"
+canonical-instances:
+  - "James's own examples: to feel brave, act as if brave; to feel kindly toward a former enemy, smile, ask sympathetic questions and say genial things, since one hearty laugh together does more than hours of inward wrestling with uncharitable feeling."
+  - "Hypothetical: a new team lead who feels like an impostor in the first weeks starts each meeting by stating the agenda and calling on people by name, as a confident lead would. Within a month the meetings run that way whether or not the lead feels sure."
+  - "operationally distinct from lex-8grce perceived-bodily-reverberation-constitutes-rather-than-follows-emotion: that atom is James's theory that bodily response is part of the emotion. This atom is the rule of conduct he drew from it, aimed at the person who wants to change how they feel."
+critical-questions:
+  - "How big is the effect? Posed-expression studies report small and inconsistent effects on felt emotion; one large replication of the pen-in-mouth smile study found none. Expect a nudge, not a switch."
+  - "Is the act honest? Acting cheerful to lift one's own mood differs from performing a confidence one lacks for others to rely on; see lex-pkfbt."
+  - "Is suppression being passed off as transformation? A bad feeling may be signalling a real problem, and acting it away can bury that signal; check what the feeling is about first."
+severity-tier: info
+status: active

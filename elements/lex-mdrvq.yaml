@@ -1,0 +1,26 @@
+id: lex-mdrvq
+name: apply-one-pattern-at-a-time-starting-with-the-most-important-problem
+type-in: situation
+type-out: process
+_tier: atomic
+part-count: one
+part-count-alt: group
+detached: "In design by patterns, each applied pattern constrains the options for every later one. Patterns are applied one at a time, the most important problem first, with its solution governing later ones. Several go together only where the combined problem was solved before. Design proceeds pattern by pattern; implementation follows once the design is stable."
+agent-instruction: "Use this when a design, a plan or an organizational change is being assembled from several known solutions, and someone proposes applying them all at once. Buschmann, Henney and Schmidt give two reasons for one pattern at a time. First, focus: each step should resolve the problem in front of it under its own forces. Apply several together and attention drifts to how they combine, away from whether the problem got solved. Second, priority: each pattern constrains and limits the solution space for those applied after it, so choosing which to apply first is choosing which problem matters most, and that problem's solution should govern the rest. Applying several together signals that nobody decided. The rule holds even when a larger pattern suggests smaller ones to implement it: until the larger one is in place you cannot tell which of the smaller ones are needed or which alternative fits. Two exceptions: take bigger strides only where the combined problem has been solved several times before, or where a known compound pattern covers it. And one pattern at a time governs design, not build. Integrate patterns into a stable whole first and implement it in one step afterwards, which avoids reworking code each time a new pattern is added."
+related: [lex-9urqe, lex-4pxrc, lex-g6sp7, lex-brd74]
+scaffolds-from: [lex-g6sp7]
+evokes: [posa5-on-patterns-and-pattern-languages, piecemeal-growth, the-whole-precedes-its-parts, one-pattern-at-a-time, jack-of-all-trades-master-of-none, first-things-first, design-before-implementation, buschmann-henney-schmidt]
+lineage:
+  - source: primary
+    text: buschmann-henney-schmidt-2007-posa5
+    citation: "Frank Buschmann, Kevlin Henney and Douglas C. Schmidt, Pattern-Oriented Software Architecture, Volume 5: On Patterns and Pattern Languages (Chichester: John Wiley & Sons, 2007), ch. 11 'A Billion Different Implementations,' section 11.4 'One Pattern at a Time,' pp. 306-308."
+    quote: "'Each design, structure, or implementation created by a pattern constrains and limits the solution space for the patterns applied thereafter.' ... 'the most important problem should be resolved first, and its solution should govern the solutions of subsequent problems'"
+canonical-instances:
+  - "Hypothetical: a team adopting a message queue, a retry policy and a caching layer in one sprint cannot tell afterwards which change caused the duplicate orders. Introducing the queue first, deciding on retries once its delivery guarantees are visible, and caching last would have settled each choice against a known base."
+  - "Hypothetical: a new manager reorganizes reporting lines, changes the meeting schedule and swaps the planning tool in the same month. The meeting schedule is redesigned twice because it was set before the reporting lines it depends on had settled."
+critical-questions:
+  - "Is the problem new to this team? The authors allow larger strides where a combined problem has been solved several times before; insisting on single steps there only slows familiar work."
+  - "Has the most important problem been named? One pattern at a time only helps if the order reflects a real priority and not the order the ideas arrived in."
+  - "Does design-by-steps leak into build-by-steps? The authors separate the two: integrating patterns one at a time does not mean implementing each fully before the next."
+severity-tier: info
+status: active
