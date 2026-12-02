@@ -1,0 +1,31 @@
+id: lex-9fy25
+name: required-contact-breeds-liking-that-breeds-unrequired-contact
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: two
+detached: "People placed together by a task interact more than the task needs. Liking tends to grow with that interaction and adds still more, so a social life builds on top of the work. The circle holds only while their activities are not irritating, no authority sits between them, and the group is not failing."
+agent-instruction: "Use this when a group formed by assignment (a shift, a project team, a ward, a crew) has grown habits, jokes, favours and loyalties nobody planned, or when you are deciding whether putting people together will make them get along. Homans' hypothesis from the Bank Wiring Room is a circle: the work throws people together, interaction tends to raise liking, and the liking produces more interaction than the work requires. Through that circle a group builds a social life over its formal one, which he calls elaboration. He states it in differential form, so it predicts the direction of change, not a level. The same mechanism runs in reverse (see lex-ru8mq). Do not apply it unconditionally. Homans names three conditions under which it fails, and they matter more than the headline: (1) if one party's activity irritates the other, more contact breeds more dislike; (2) if one person is the other's boss, contact stays near what the job requires and the feeling is respect mixed with constraint, not friendship (see lex-t5hyq); (3) if the group is failing in its environment, contact speeds its break-up through mutual blame. Before predicting warmth from proximity, check all three. Homans' evidence is one observed work group, and he calls the claim a hypothesis, not a theorem."
+related: [lex-8svdr, lex-mzzgc, lex-ru8mq, lex-t5hyq, lex-x4zuq, lex-zfthp]
+evokes: [homans-the-human-group, bank-wiring-observation-room, elaboration-of-the-internal-system, thrown-together, propinquity, the-office-that-becomes-a-friend-group, other-things-being-equal, interaction-sentiment-activity]
+lineage:
+  - source: primary
+    text: homans-1950-the-human-group
+    citation: "George C. Homans, The Human Group (New York: Harcourt, Brace, 1950; Transaction reprint 1993 with introductions by A. Paul Hare and Richard Brian Polley, reissued Routledge 2017), ch. 5 'The Internal System: The Group as a Whole,' pp. 112, 116-117."
+    quote: "'If the frequency of interaction between two or more persons increases, the degree of their liking for one another will increase, and vice versa.' (p. 112) ... 'Interaction is accompanied by friendliness among the members of a group only if the group as a whole is maintaining itself in its environment.' (p. 117)"
+  - source: cross-attestation
+    text: roethlisberger-dickson-1939-management-and-the-worker
+    citation: "F. J. Roethlisberger and William J. Dickson, Management and the Worker (Cambridge, MA: Harvard University Press, 1939), Bank Wiring Observation Room chapters, section on the group's internal organization, p. 505. The original observers on the helping that grew up beyond what the work required."
+    quote: "'While there was no written rule to this effect, helping one another, like job trading, was in practice forbidden.' ... 'The wiremen said that it made them feel good to be helped.' (p. 505)"
+canonical-instances:
+  - "The Bank Wiring Observation Room at Western Electric's Hawthorne Works (1931-32), as Homans reads it from Roethlisberger and Dickson: fourteen men moved into a separate room to wire telephone equipment soon traded help, played games and formed cliques far beyond what the wiring required. They also came to feel some antagonism toward the men left behind in the department."
+  - "Hypothetical: a hospital assigns two night-shift nurses to the same ward. After a few months they cover for each other's breaks, eat together and swap rotas, none of which the roster asks for. When one of them is promoted to charge nurse, the swapping and the shared meals thin out to what the shift requires."
+  - "Hypothetical: a product team is co-located to speed up a launch. The launch slips twice, the leads start blaming each other in the stand-up, and more time in the same room makes the friction worse, the group-failure condition overriding the circle."
+  - "operationally distinct from lex-mzzgc in-group-cohesion-does-not-imply-out-group-hostility: Homans adds a further hypothesis that inward solidarity brings outward hostility (p. 113). That atom records the later evidence against that coupling. This atom keeps only the inward circle of contact and liking, which does not depend on it."
+critical-questions:
+  - "Which condition holds here? If either party's activity irritates the other, if one is the other's superior, or if the group is failing, the prediction reverses or stalls."
+  - "Is the evidence strong enough for the use? Homans offers the Bank Wiring group as illustration, not proof (p. 114). Later work on propinquity and cohesion largely supports a positive link, but proximity has also been found to predict who people dislike, which fits his irritation condition."
+  - "Where does the elaboration stop? Homans says time limits interaction and admits he cannot say what sets the ceiling (pp. 112-113)."
+severity-tier: info
+status: active

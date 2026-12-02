@@ -1,0 +1,26 @@
+id: lex-sb4h3
+name: a-leader-avoids-owing-favours-to-low-ranked-members
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: two
+detached: "In a small informal group, the leader gives more to followers than followers give back, and accepts favours only from those just below. The obligations stay unspoken while relations run smoothly and surface when a relationship breaks down. A leader who can no longer give may pull back from the group."
+agent-instruction: "Use this when reading a small group's informal hierarchy, or when a leader's standing looks shaky for reasons nobody names. Whyte's conclusion from the Cornerville gangs: cohesion rests on a system of mutual obligations, and status tracks how well each member meets them. A low-ranked man can default without losing much, because his position already reflects his record; the leader cannot, because everyone depends on him. Money shows the structure most clearly. Sam Franco, an often-unemployed gang leader, spent on his closest lieutenants and on members near the bottom, took loans of fifty cents at most from the two men ranked just below them, repaying them at once. From the four lowest members, who nearly always had more money than he did, he never borrowed at all. Doc took money from Danny, his near-equal, and avoided taking any from the followers. Whyte is careful that the leader need not have more money; the pattern is social, a leader not putting himself under obligation to those below. The obligations stay invisible while things run smoothly and come out as complaints about services owed when a friendship breaks. When Doc was out of work and could not pay his way, he made excuses to skip outings and took walks alone rather than ask anybody for anything. Check who owes whom before assuming a leader's authority is secure."
+related: [lex-9u4qh, lex-f358e, lex-hbg94, lex-t5hyq, lex-zfthp]
+evokes: [whyte-street-corner-society, corner-boy-code, the-leader-picks-up-the-check, never-borrow-from-below, doc-and-danny, batted-out, reciprocity-and-rank, gift-and-hierarchy]
+lineage:
+  - source: primary
+    text: whyte-1943-street-corner-society
+    citation: "William Foote Whyte, Street Corner Society: The Social Structure of an Italian Slum, 4th ed. (Chicago: University of Chicago Press, 1993), Conclusion, section 1 'The Gang and the Individual.'"
+    quote: "'The leader spends more money on his followers than they on him.' ... 'Unconsciously, and in some cases consciously, the leader refrains from putting himself under obligations to those with low status in the group.'"
+canonical-instances:
+  - "Sam Franco and the Millers as Whyte reports them: often out of work, Sam still spent what money he had on his closest friends and on members near the bottom, borrowed no more than fifty cents at a time from the men just below his lieutenants, and never borrowed from the four lowest members, who usually had more money than he did."
+  - "Doc out of work, in his own words to Whyte: when he had no money he made excuses, and took walks alone. He accepted money only from Danny, his near-equal, and refused even Danny's two dollars in a week when Danny was short himself."
+  - "Hypothetical: a team lead who always buys the first round lets a junior colleague cover a lunch during a lean month. Over the following weeks the junior starts pushing back in meetings in a way they had not before."
+critical-questions:
+  - "How far does this generalize? Whyte draws on a handful of 1930s corner gangs; formal organizations with salaries and titles may carry status through other channels."
+  - "Is the leader avoiding obligation or simply generous? Whyte reads the pattern as social because the leader did not have more money than others; the telling sign is whom the leader accepts help from."
+  - "What happens when the leader cannot give? Doc's withdrawal and his dizzy spells while out of work suggest the cost falls on the leader's participation; watch for a leader who drops out of group activity during a personal shortfall."
+severity-tier: info
+status: active

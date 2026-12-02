@@ -1,0 +1,26 @@
+id: lex-x4zuq
+name: a-crew-that-has-worked-together-outperforms-fresher-strangers
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: two
+detached: "A team whose members have already worked together makes fewer team errors than one assembled fresh, even when the newly assembled members are individually more rested. Mishaps cluster at the start of a team's shared work, before members have learned through experience how to operate together."
+agent-instruction: "Use this when deciding whether to rotate people through teams, staff a critical job with a pickup crew, or break up a team that works. Hackman's claim in his chapter on what makes a real team: stable membership improves team performance, because members learn how to work together and that learning lives in the team, not in any one member. Two pieces of evidence carry it. The NTSB found most incidents in its database occurred on a crew's first day flying together, and many on the very first flight. A NASA simulator study meant to measure fatigue found that tired crews returning from several days together made fewer crew errors than rested pilots who had not flown together, even though the tired individuals made more personal mistakes. Hackman calls the evidence incontrovertible, yet airlines assign pilots to trips as individuals by seniority bidding, so crews constantly re-form. He reports that managers resist the finding out of a belief that teams kept together grow lax and too forgiving, and says he found no evidence that performance turns down with tenure, except in research and development teams. Before reshuffling, weigh the lost shared experience as a real cost. Where rotation cannot be avoided, treat a new crew's first flights as its most exposed, and as an inference from that, schedule the hardest work later where the job allows; Hackman's own remedy is to invest in the first hours: an explicit launch and a briefing on how this crew will work."
+related: [lex-rd89c, lex-cjuc8, lex-9fy25]
+evokes: [hackman-leading-teams, first-trip-flying-together, ntsb-crew-pairing, nasa-ames-fatigue-study, pickup-crew, team-stability, rotation-has-a-cost, a-real-team]
+lineage:
+  - source: primary
+    text: hackman-2002-leading-teams
+    citation: "J. Richard Hackman, Leading Teams: Setting the Stage for Great Performances (Boston: Harvard Business School Press, 2002), ch. 2 'A Real Team,' section on stable membership, citing National Transportation Safety Board (1994) and the NASA Ames crew-fatigue study."
+    quote: "'They found that 73 percent of the incidents in the NTSB database occurred on a crew's first day of flying together, and 44 percent of those took place on a crew's very first flight.' ... 'Having experience working together as a team more than overcame the debilitating effects of individual fatigue.'"
+canonical-instances:
+  - "The NASA Ames simulator study Hackman describes: crews returning from several days on the line were individually more tired and made more individual errors, but as crews made significantly fewer errors than rested pilots who had not yet flown together."
+  - "Hypothetical: a hospital staffs its trauma bay from a float pool so that no two nurses work together on consecutive nights. Each nurse is fully certified, yet handoffs and who-does-what in the first minutes of a case are renegotiated every shift."
+  - "Hypothetical: a software company reorganizes its on-call rotation quarterly to spread knowledge. The first week after each reshuffle produces most of the quarter's paging escalations."
+critical-questions:
+  - "What is the base rate? The share of incidents on first days only means something against the share of flights flown by first-day crews, which the passage does not give."
+  - "Does stability ever hurt? Hackman finds a decline only for research and development teams, where Katz found productivity peaking at about three years together; Hackman notes in his endnotes that a later study of 181 R&D teams (Allen, Katz, Grady and Slavin 1988) did not replicate that curve. Most other teams, on his reading, keep improving."
+  - "Is the gain from the team or from the task? A crew that has flown together has also flown that route and aircraft recently; separate team learning from task familiarity before crediting the team."
+severity-tier: info
+status: active

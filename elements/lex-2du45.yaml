@@ -1,0 +1,26 @@
+id: lex-2du45
+name: a-colony-tracks-a-resource-through-each-members-encounter-rate
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+part-count-alt: group
+detached: "In some ant colonies, no individual assesses food supply or directs work. Each worker's chance of starting a task rises with how often it has recently met returning workers of a certain kind. Because success raises the return rate, the colony's overall effort follows the resource within minutes."
+agent-instruction: "Use this when a distributed system has to match effort to a fluctuating supply without anyone measuring the supply: a pool of workers pulling jobs, volunteers responding to need, a market adjusting output. Gordon's harvester ants show one way. Foragers bring a seed straight back as soon as they find one, so the rate at which successful foragers return is an indirect measure of how much food is out there. Inside the nest, an inactive forager senses only how often it meets returning foragers through brief antennal contacts, responding to the combination of two odors, a returning forager's hydrocarbon profile and the food it carries; removing the foragers that return without food had no effect. A high enough encounter rate makes it much more likely to go out. Because each ant responds only to very recent encounters, on the scale of seconds, the colony responds to recent shifts. When Gordon's team removed returning foragers for three minutes, the rate of departures slowed within two. No ant counts the food or tells others what to do. What carries the information is how often contacts happen. The design lesson: let each unit act on how often it hears from successful peers, with a short memory, and the aggregate tracks the resource. Gordon is explicit that the advantage of reacting this fast, for seeds that sit in the soil for months, is unclear; the speed may simply reflect the ants' short memory."
+related: [lex-4d5q7, lex-aefph, lex-c646m, lex-s7qxv, lex-vuafu]
+evokes: [gordon-ant-encounters, harvester-ants, interaction-networks, antennal-contact, no-one-is-in-charge, go-to-the-ant-thou-sluggard, rate-not-message, pull-based-work, returning-foragers]
+lineage:
+  - source: primary
+    text: gordon-2010-ant-encounters
+    citation: "Deborah M. Gordon, Ant Encounters: Interaction Networks and Colony Behavior (Princeton, NJ: Princeton University Press, 2010), ch. 3 'Interaction Networks,' pp. 54-55, 59."
+    quote: "'Surprisingly, a change in the rate of forager return translates very quickly, within minutes, to a change in the rate at which more foragers go out.' ... 'Harvester ant colonies adjust their behavior to food supply using a network of brief antennal contacts. Each ant reacts only to the rate at which it meets other ants of a certain task.'"
+canonical-instances:
+  - "Gordon's removal experiment as she reports it: taking away returning harvester-ant foragers for 3 minutes lowered the rate at which foragers came back, and the rate at which others left the nest slowed within 2 minutes."
+  - "Hypothetical: a support team lets agents pick up new tickets whenever they see colleagues closing tickets quickly in the shared queue. On a slow day closures thin out, fewer agents pick up, and staffing on the queue falls without anyone deciding it should."
+  - "operationally distinct from lex-c646m coordinated-aggregate-from-local-perception-rules-with-no-central-control: that atom is about spatial coordination from neighbour-matching rules, as in flocking. This atom is about allocating effort to a task, using the recent rate of encounters with successful peers as an indirect measure of a resource."
+critical-questions:
+  - "Does success really show up as return rate? The mechanism works because a forager's trip length depends on how long it searched; where success and contact rate are decoupled, the signal misleads."
+  - "How short should memory be? Gordon ties the colony's fast response to the ants' short memory. Lengthening it would smooth out noise at the cost of lagging real change."
+  - "How far does the ant case transfer? Most of Gordon's evidence comes from one harvester-ant species in the field. In her chapter on species differences she notes that ant species differ greatly in the tempo of their reactions."
+severity-tier: info
+status: active

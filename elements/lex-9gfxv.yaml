@@ -1,0 +1,26 @@
+id: lex-9gfxv
+name: a-group-accepts-the-facts-it-finds-itself
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: one
+detached: "Facts a group has previously rejected are accepted most fully when its own members find them, at which point the group holds them as its own. Acceptance of new values is tied to belonging to the group that holds them, and grows where members share a strong sense of being in the same boat."
+agent-instruction: "Use this when evidence a group has rejected needs to land: a team that dismisses a customer survey, a community that distrusts an outside report, a department told by consultants what is wrong with it. Lewin's claim about re-education: people take on new values and facts by joining a group that holds them; being told is weak by comparison. Two consequences follow. First, a teacher, doctor or consultant who stays on the other side of a status gap is an obstacle; the two have to feel like members of one group on the matter at hand. Second, a group trusts the facts its own members dig up the way it trusts itself. Delivered from outside, the same facts stay 'other people's facts', in Lewin's phrase. Lewin draws the practical rule himself: research turns into action to the degree that the people who must act take part in the fact-finding. Before presenting findings to a group that has resisted them, ask whether its members could gather or check the evidence themselves, and whether the presenter can be on the inside of the group for this question. Lewin's support here is drawn from re-education practice (alcoholics, delinquents, prejudice), not from a controlled test."
+related: [lex-b3jdr, lex-et9wf, lex-k95ke, lex-stpke, lex-suwd6, lex-zfthp]
+evokes: [lewin-resolving-social-conflicts, re-education, in-grouping, their-facts-not-other-peoples-facts, we-feeling, everyone-in-the-same-boat, participatory-fact-finding, action-research, not-invented-here]
+lineage:
+  - source: primary
+    text: lewin-1948-resolving-social-conflicts
+    citation: "Kurt Lewin, Resolving Social Conflicts: Selected Papers on Group Dynamics, ed. Gertrud Weiss Lewin (New York: Harper & Brothers, 1948), ch. 4 'Conduct, Knowledge, and Acceptance of New Values' (with Paul Grabbe), pp. 67-68."
+    quote: "'The chances for re-education seem to be increased whenever a strong we-feeling is created.' (p. 67) ... 'This principle of in-grouping makes understandable why complete acceptance of previously rejected facts can be achieved best through the discovery of these facts by the group members themselves.' (p. 68)"
+canonical-instances:
+  - "Hypothetical: a hospital ward rejects an audit showing its hand-washing rate is low. The infection-control lead stops presenting audits and instead has two of the ward's own nurses observe and count for a week. The ward accepts their figure, which is close to the audit's, and changes its routine."
+  - "Hypothetical: an engineering team dismisses a consultant's finding that its releases are the main source of outages. When the team runs its own incident review and traces the same pattern, it schedules the fix in the next sprint."
+  - "operationally distinct from lex-et9wf a-small-scale-demonstration-lets-the-subject-draw-their-own-damning-conclusion: that atom is a one-to-one persuasion move, staging a demonstration so one person draws the conclusion. This atom is about a group, where the conclusion has to become the group's own through members' fact-finding and shared belonging."
+critical-questions:
+  - "Is the group's own fact-finding honest? A group that runs its own inquiry can also steer it toward the answer it prefers; self-discovery raises acceptance, not accuracy."
+  - "Can the presenter really be inside the group? Lewin asks that teacher and student feel like members of one group on the question at hand; a status gap that cannot be bridged may need a different messenger."
+  - "How strong is the evidence? Lewin and Grabbe argue from re-education practice and clinical observation, not from an experiment, so treat this as a working principle."
+severity-tier: info
+status: active

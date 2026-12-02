@@ -1,0 +1,28 @@
+id: lex-ru8mq
+name: when-shared-work-goes-warmth-and-feuds-fade-together
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: population
+detached: "When the activities members of a community carry on together decline, interaction among them falls, and the voluntary social life built on it falls too. Feelings toward one another weaken in both directions: friendliness and antagonism both drift toward indifference. Subgroup divisions and an agreed ranking blur along with the unity of the whole."
+agent-instruction: "Use this when a town, congregation, workplace or club is described as 'not what it was', or when a change will remove shared work from a group (remote work, outsourcing, consolidation of services, the closing of a school or mill). Homans' Hilltown chapter runs his contact-and-liking circle in reverse. As the joint activities a community carries on decline (the town's own businesses, its government, its church), the frequency of interaction in that shared work falls, and the visiting, parties and fraternal orders built on top of it decline too. The distinctive prediction is that sentiment weakens in both directions. Hilltowners in 1945 felt less mutual good will than in 1845, but also less mutual bad feeling; religious rivalries cooled and gossip lost its emotional charge. Subgroups and a recognized class order, which need a unified whole to divide, blurred as well. So a decline in visible conflict is not evidence of health: it can be the same fade as the decline in warmth. Homans stresses that individuals may still have full social lives elsewhere; what is lost is the community as a group. To predict the effect of removing shared work, count which voluntary activities rode on it."
+related: [lex-9fy25, lex-9u4qh]
+scaffolds-from: [lex-9fy25]
+evokes: [homans-the-human-group, hilltown, social-disintegration, the-town-thats-not-what-it-was, centrifugal-not-centripetal, less-feuding-is-not-more-health, decline-of-the-external-system, when-the-mill-closes]
+lineage:
+  - source: primary
+    text: homans-1950-the-human-group
+    citation: "George C. Homans, The Human Group (New York: Harcourt, Brace, 1950; Transaction reprint 1993, reissued Routledge 2017), ch. 13 'Social Disintegration: Hilltown,' pp. 360-361, drawing on David L. Hatch's study of a New England town."
+    quote: "'As the frequency of interaction between the members of a group decreases in the external system, so the frequency of interaction decreases in the internal system.' (p. 360) ... 'In Hilltown this rule seems to have held good for sentiments of antagonism as well as for sentiments of friendliness. Both retreated toward some neutral value.' (p. 361)"
+canonical-instances:
+  - "Hilltown, the pseudonymous New England town Homans takes from Hatch's 1948 study: from the 1850s to 1945 local industry, town government and a church broken by schism all shrank. Informal visiting, parties and the fraternal orders declined with them, and attitudes toward members of other churches became more moderate."
+  - "Hypothetical: a team moves to fully remote work. Within a year the after-work drinks have stopped, and so has the long-running feud between two senior members, who now meet only in scheduled calls and feel little about each other either way."
+  - "Hypothetical: a village loses its primary school, the main reason parents met daily. The parish fair stops running a few years later, and an old dispute over the playing field is no longer mentioned at council meetings."
+  - "operationally distinct from lex-9fy25 required-contact-breeds-liking-that-breeds-unrequired-contact: that atom is the building circle and its failure conditions. This atom is the same circle unwinding, with the prediction specific to decline that antagonism fades along with friendliness."
+critical-questions:
+  - "Did shared work decline first, or did something else (migration, generational turnover) drive both? Hilltown is one town, read from one study, and the order of causes is Homans's interpretation."
+  - "Is the cooling of conflict being counted as a gain? The rule predicts that feuds and friendships fade together."
+  - "Has the social life moved rather than vanished? Homans notes individuals may have full social lives outside the town; the loss is to this group, not necessarily to its members."
+severity-tier: info
+status: active

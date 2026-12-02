@@ -1,0 +1,27 @@
+id: lex-yppgp
+name: concurrence-seeking-in-a-cohesive-group-overrides-appraisal
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: one
+detached: "In a close-knit decision group, members' pull toward agreement can outweigh their appraisal of alternatives. Doubts go unspoken, silence is taken as consent, dissenters meet pressure, and some members screen out unwelcome information. The group can then commit to a course with warnings discounted and risks unexamined. The empirical support for this model is weak."
+agent-instruction: "Use this when a small decision group is converging fast and comfortably on a risky course: nobody objecting, warnings explained away, the opponent dismissed as weak or evil. Janis's groupthink is a model of how in-group pressure for unanimity overrides realistic appraisal. He lists eight symptoms in three types: overestimating the group (illusion of invulnerability, unquestioned belief in its own morality), closed-mindedness (collective rationalizing of warnings, stereotyped views of opponents), and pressure toward uniformity (self-censorship, an illusion of unanimity built partly on reading silence as consent, direct pressure on dissenters, self-appointed mindguards who screen out adverse information). Treat the symptom list as a checklist for spotting the pattern, not as proof that cohesion causes it. Decades of later research found little support for the full causal model, and historians have contested several of his case readings. The procedures are the most usable part. They cost little and help against premature consensus whatever its cause, and Janis himself calls them hypotheses to be tested. The leader assigns everyone the role of critical evaluator and visibly accepts criticism. The leader withholds their own preference at the start. Outside experts are brought in to challenge. Before the group commits, it holds a 'second-chance' meeting where every member argues against their own favourite position."
+related: [lex-2qzfm, lex-9u4qh, lex-eb3wf, lex-f5pns, lex-k95ke, lex-v64bg, lex-x7h9v, lex-yv8ag]
+evokes: [janis-groupthink, bay-of-pigs, victims-of-groupthink, illusion-of-unanimity, mindguards, silence-means-consent, second-chance-meeting, devils-advocate, nobody-wanted-to-rock-the-boat, the-abilene-paradox]
+lineage:
+  - source: primary
+    text: janis-1982-groupthink
+    citation: "Irving L. Janis, Groupthink: Psychological Studies of Policy Decisions and Fiascoes, 2nd ed. (Boston: Houghton Mifflin, 1982), ch. 1, p. 9 (definition); ch. 8 'The Groupthink Syndrome,' pp. 174-175 (eight symptoms); ch. 11 'Preventing Groupthink,' pp. 262, 271 (prescriptions, second-chance meeting)."
+    quote: "'I use the term \"groupthink\" as a quick and easy way to refer to a mode of thinking that people engage in when they are deeply involved in a cohesive in-group, when the members' strivings for unanimity override their motivation to realistically appraise alternative courses of action.' (p. 9) ... 'A shared illusion of unanimity concerning judgments conforming to the majority view (partly resulting from self-censorship of deviations, augmented by the false assumption that silence means consent)' (p. 175)"
+canonical-instances:
+  - "The Bay of Pigs invasion plan (1961), Janis's central case: Kennedy's advisers approved a plan built on assumptions few had examined, with doubts kept private and contrary intelligence screened out. Later archival work has argued that politics, not only group dynamics, drove the decision."
+  - "The Cuban missile crisis (1962), Janis's contrasting case: largely the same people, working under different procedures, produced a decision process he reads as largely free of groupthink. Kennedy stayed away from early sessions, outside experts were questioned on their grounds, and the committee split into subgroups that then debated each other (ch. 6)."
+  - "Hypothetical: a board of five long-time colleagues approves an acquisition in one meeting. Two members have doubts about the target's books, each assumes the others are satisfied, and the vote is unanimous."
+  - "operationally distinct from lex-v64bg visible-deviation-from-group-norms-attracts-correction-pressure: that atom is the general pressure on anyone who deviates from a norm. This atom is a decision group's specific failure, where that pressure, together with self-censorship and screened information, replaces appraisal of the options."
+critical-questions:
+  - "How strong is the evidence? Reviews in the 1990s (Esser 1998; Fuller and Aldag 1998) found mostly partial and often little empirical support for the groupthink model, especially for cohesion as its cause. Use the symptoms as prompts, not as a diagnosis."
+  - "Was it groupthink or something else? A unanimous bad decision can come from shared bad information, political pressure or a leader's fixed preference; Kramer's 1998 re-examination of the Bay of Pigs and Vietnam decisions, using declassified documents, pointed to political considerations."
+  - "Will the remedy survive the leader? Janis says every procedure fails if the leader shows displeasure at dissent; check what the leader does, not what the process says."
+severity-tier: info
+status: active

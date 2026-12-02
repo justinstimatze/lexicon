@@ -1,0 +1,27 @@
+id: lex-8svdr
+name: task-progress-strains-relations-so-a-meeting-swings-to-repair
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: two
+detached: "In a working group, attention to the task creates strain in the members' relations, and attention then turns to easing it. While the group attends only to relations, the task stalls and attention returns to it. Over a meeting the emphasis alternates, often ending with joking, then praise and agreement, after a decision."
+agent-instruction: "Use this when reading or running a meeting: when laughter or sharp words break out right after a decision, when a group that only socializes gets nothing done, or when a meeting that went straight through its agenda leaves people sore. Bales built his observation categories around a split between task acts (giving and asking for information, opinion and suggestion) and social-emotional acts (agreeing, joking, showing solidarity, and their negative mirrors). His model: work on the task creates strain in the members' relations, attention swings to repairing it, and too long on repair stalls the task, so the group oscillates around a moving balance. In an idealized one-hour meeting that ends well he expects a rough order: orientation to the facts, then evaluation against members' values, then control (ways and means), then decision, then a burst of joking that releases the tension built up, then praise that knits the group back together. Treat the sequence as a tendency, not a script. Bales calls it highly idealized and says every kind of act can occur at any moment, with phases overlapping, failing and recurring. The usable part: build time after a hard decision for release and repair, and read a group stuck in pleasantries as one avoiding the strain of the task. Distinct from lex-663sq: Tuckman's stages run over a group's life; this cycle runs inside a single meeting."
+related: [lex-663sq, lex-8wj5a, lex-9fy25, lex-cjuc8]
+evokes: [bales-interaction-process-analysis, twelve-category-observation-system, task-area-and-social-emotional-area, orientation-evaluation-control, the-joke-after-the-decision, tension-release, knitting-the-group-back-together, small-group-equilibrium]
+lineage:
+  - source: primary
+    text: bales-1950-interaction-process-analysis
+    citation: "Robert F. Bales, Interaction Process Analysis: A Method for the Study of Small Groups (Cambridge, MA: Addison-Wesley, 1950; Midway reprint, University of Chicago Press, 1976), ch. 1 'Description of the Method,' pp. 8, 10-12."
+    quote: "'When attention is given to the task, strains are created in the social and emotional relations of the members of the group, and attention then turns to the solution of these problems.' (p. 8) ... 'Then a period of laughing and joking might appear as a penultimate phase, releasing and dissipating the various tensions created in the process up to that point.' (p. 11)"
+canonical-instances:
+  - "Hypothetical: a hiring panel argues for forty minutes and finally picks a candidate over one member's objection. Someone makes a joke about the coffee, the room laughs harder than the joke deserves, and the chair thanks each person by name before they leave."
+  - "Hypothetical: a neighbourhood committee spends most of every meeting catching up and praising each other's gardens. The budget item is carried over for the third month running, and two members start arriving with printed agendas."
+  - "Hypothetical: a sprint retrospective runs through its action items in fifteen tight minutes with no small talk. Two people message each other afterward about who was blamed, the repair happening outside the meeting because no time was left for it inside."
+  - "operationally distinct from lex-663sq group-development-sequence-forming-storming-norming-performing: Tuckman's stages describe a group's development over weeks or months. This atom is the short cycle of task and repair inside one meeting, which recurs whatever stage the group is in."
+critical-questions:
+  - "Is the order real or imposed? Bales offers the phase order as an idealized illustration (pp. 11-12). Later decision-development research, notably Poole's multiple-sequence model in the early 1980s, found that groups reach decisions by several different paths."
+  - "Is the joking release or avoidance? Joking right after a decision fits the model; joking that keeps a decision from being reached is the stall the model also predicts."
+  - "Does the cycle hold beyond small face-to-face groups? Bales's method was built for groups of a few people in one room."
+severity-tier: info
+status: active

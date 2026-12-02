@@ -1,0 +1,32 @@
+id: lex-9u4qh
+name: small-group-control-is-a-web-of-linked-losses
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: one
+detached: "In a small group, a member who breaks a norm loses future favours, friendships and rank at once, a loss far out of proportion to the breach. The more elements of group life are tied together, the stronger this pull toward the norm, and the weaker it is for a member who can easily leave."
+agent-instruction: "Use this when explaining why a small group gets high conformity with no formal enforcement, or when designing discipline for a team. Homans' claim from his analysis of the Norton Street gang: in a small group social control is not a separate activity. A member who fails to return a favour risks the next favour, which is plain self-interest, and also risks friendship, association and rank, because these elements of group life depend on one another. The punishment is out of proportion to the offence, and that is why it works. Two corollaries do the practical work. First, the denser the linkage among a group's activities, sentiments and interactions, the stronger its control; a group that shares only one activity has little to withdraw. Second, control depends on the member's ways out: a loss of rank may push a member who has other groups to leave this one entirely instead of falling back into line. Homans's advice to leaders follows: put less into punishing infractions and more into keeping up the conditions under which the group disciplines itself, since formal punishment is weak without informal controls behind it. Before adding a formal sanction, ask what the member already stands to lose informally and how easy it is to leave."
+related: [lex-hrugc, lex-ru8mq, lex-sb4h3, lex-yppgp, lex-z6kq3, lex-zfthp]
+evokes: [homans-the-human-group, norton-street-gang, whyte-street-corner-society, law-and-order-arise-out-of-the-processes-they-govern, malinowski-crime-and-custom, mary-parker-follett-the-interacting-is-the-control, the-punishment-does-not-fit-the-crime, informal-sanctions, exit-weakens-control]
+lineage:
+  - source: primary
+    text: homans-1950-the-human-group
+    citation: "George C. Homans, The Human Group (New York: Harcourt, Brace, 1950; Transaction reprint 1993, reissued Routledge 2017), ch. 11 'Social Control,' pp. 289-290, analysing W. F. Whyte's Street Corner Society (1943) and citing Malinowski, Crime and Custom in Savage Society, and Mary Parker Follett."
+    quote: "'In the small group, social control is not a separate activity, but is inherent or implicit in the relations we have already shown to exist among the elements of behavior.' (p. 289) ... 'the more fully a group becomes a social system, the greater its control over an individual member.' (p. 289)"
+  - source: cross-attestation
+    text: malinowski-1926-crime-and-custom-in-savage-society
+    citation: "Bronislaw Malinowski, Crime and Custom in Savage Society (London: Kegan Paul, Trench, Trubner, 1926), section 'Law and Order,' p. 59. Trobriand law as an aspect of the configuration of obligations, not a separate institution; Homans quotes this passage on p. 290."
+    quote: "'Law represents rather an aspect of their tribal life, one side of their structure, than any independent, self-contained social arrangements.' (p. 59)"
+canonical-instances:
+  - "The Nortons, Whyte's corner gang in Boston's North End in the late 1930s, as Homans analyses them: a member who did not return a favour lost credit for future favours, and also friendship and standing in the gang, with no rule book or officer involved."
+  - "Hypothetical: a long-standing climbing club has no written code, yet members almost never skip their turn on belay duty. A member who does finds the invitations to weekend trips, the shared car rides and the say in route choice all thinning at once."
+  - "Hypothetical: a member of a neighbourhood book club who has just joined a second club barely reacts to being frozen out after missing their hosting turn, and drifts to the other club: the exit condition weakening control."
+  - "operationally distinct from lex-hrugc publicity-forces-a-public-stand-on-a-privately-tolerated-deviation: that atom is about how making a breach public changes the group's response. This atom is about why the ordinary informal response is strong in the first place: many linked losses, scaled by how hard it is to leave."
+critical-questions:
+  - "How linked is this group's life? A group that shares one activity, such as a monthly meeting and nothing else, has little to withdraw."
+  - "What are the member's ways out? A member with other groups to join may answer a loss of rank by leaving."
+  - "Is the out-of-proportion penalty fair? The mechanism explains conformity; it says nothing about whether the norm deserves it, and the same web can enforce a bad norm."
+  - "How far does the evidence reach? Homans draws the claim from one corner gang, read through Whyte's ethnography, and supports it with Malinowski and Follett rather than with a measured test."
+severity-tier: info
+status: active

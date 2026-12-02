@@ -1,0 +1,26 @@
+id: lex-b3jdr
+name: autocratic-leadership-turns-members-on-a-scapegoat-not-the-leader
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: two
+detached: "Under an autocratic leader, members' tension is often directed not at the leader but at one of their own number, who may be driven out. Cooperation among members weakens and must be ordered by the leader. A shift from democratic to autocratic leadership changes the group within a short time; the reverse shift takes longer."
+agent-instruction: "Use this when a team under a controlling leader keeps turning on one member, or when weighing how fast a leadership change will show. In the club experiments Lewin reports from Ronald Lippitt and Ralph White at the Iowa Child Welfare Research Station, groups of children were run under autocratic and democratic leaders, and later laissez-faire ones as well. Under autocracy, aggression went not against the leader but sideways, against one child at a time, two of whom were treated so badly they stopped coming. Lewin's reading: autocracy blocks every route to status except dominating others, which sets the members against one another; little spontaneous cooperation forms, and work groups have to be ordered together and fall apart when left alone. Two further findings matter in practice. Laissez-faire is not democracy: the later clubs showed a striking difference between the two, in democracy's favour. Autocracy itself produced two reactions, aggression in some groups and apathy in others. And the change ran faster one way: autocracy took hold within a half hour on the first day, while learning democracy took longer, which Lewin puts as 'Autocracy is imposed upon the individual. Democracy he has to learn.' When a group under tight control keeps producing a victim, look at the structure before the victim, and do not expect a looser leader to undo it at once."
+related: [lex-2crs4, lex-8wj5a, lex-9gfxv, lex-stpke, lex-x7h9v, lex-z6kq3]
+evokes: [lewin-lippitt-white, social-climates-experiment, autocratic-democratic-laissez-faire, scapegoating-under-autocracy, democracy-has-to-be-learned, kick-the-dog, iowa-child-welfare-research-station, laissez-faire-is-not-democracy]
+lineage:
+  - source: primary
+    text: lewin-1948-resolving-social-conflicts
+    citation: "Kurt Lewin, Resolving Social Conflicts: Selected Papers on Group Dynamics, ed. Gertrud Weiss Lewin (New York: Harper & Brothers, 1948), ch. 5 'Experiments in Social Space,' pp. 79-82, reporting the leadership experiments of Ronald Lippitt and Ralph K. White."
+    quote: "'The children in the autocratic group ganged together not against their leader, but against one of the children and treated him so badly that he ceased coming to the club.' (p. 80) ... 'Autocracy is imposed upon the individual. Democracy he has to learn.' (p. 82)"
+canonical-instances:
+  - "The Iowa club experiments of the late 1930s as Lewin reports them: in Lippitt's mask-making clubs of ten- and eleven-year-old boys and girls, under an autocratic leader two different children were scapegoated within twelve sessions, while the democratic group showed more individuality, more 'we' feeling and work groups that formed on their own and held together about twice as long."
+  - "Hypothetical: a kitchen run by a head chef who decides everything and shouts down questions has a new line cook blamed for each slow service. Two cooks in a row quit within a month, and the chef's style is never discussed."
+  - "operationally distinct from lex-2crs4 a-scapegoater-who-overinvests-becomes-the-next-scapegoat: that atom is about projected shame among the persecutors. This atom locates the cause in the leadership structure, which blocks other routes to status and turns tension sideways."
+critical-questions:
+  - "How much can the experiments bear? They used a handful of small clubs of ten- and eleven-year-olds, with adult leaders following set rules for each style; the results are vivid but the sample is tiny and the setting artificial."
+  - "Is the leader autocratic or merely directive? Lewin's authoritarian leader determined all policy and dictated the steps one at a time, so the children never saw where the work was going; firm but explained direction may not produce the same structure."
+  - "Is the victim chosen by the structure or by a trait? Check whether the same member would be targeted under a different leader before attributing it to autocracy."
+severity-tier: info
+status: active

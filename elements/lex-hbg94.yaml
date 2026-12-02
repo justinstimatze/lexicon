@@ -1,0 +1,26 @@
+id: lex-hbg94
+name: a-groups-expectations-hold-members-performance-to-their-rank
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: one
+detached: "Where an activity becomes a group's main arena for standing, members' performance in it can come to match their rank. Higher-ranked members are expected to do well and lapses are excused; when a lower-ranked member does well, others call it luck and press the member back toward the expected level."
+agent-instruction: "Use this when a team's performance ranking looks suspiciously like its social ranking: the senior people always score well, the juniors never break through, and nobody can say why. Whyte found it among the Nortons, a corner gang he lived alongside. Once Saturday-night bowling became the gang's main social activity, the season's scores showed a very close correspondence between social position and performance. Frank, a semiprofessional ballplayer who practised more than the leaders, never broke into the first team while he was at the bottom of the group. The group held the pattern in place. Choosing sides several times a night reminded each man of what was expected of him. When a leader bowled badly it was bad luck; when a follower threatened to rise, the others shouted that he was lucky, 'bowling over his head'. Most of this pressure came from the followers on one another. Doc told Whyte that if Alec or Joe had won, the leaders would have called it lucky, arranged another match to ruin them, and put them in their places. Before reading a team's results as a measure of ability, check whether the setting lets a low-ranked person succeed without being talked back down."
+related: [lex-f358e, lex-sb4h3, lex-z3qjg, lex-z6kq3, lex-zfthp]
+evokes: [whyte-street-corner-society, nortons-bowling, bowling-over-his-head, put-them-in-their-places, corner-boys, cornerville, choosing-sides, the-juniors-never-win, status-shapes-performance]
+lineage:
+  - source: primary
+    text: whyte-1943-street-corner-society
+    citation: "William Foote Whyte, Street Corner Society: The Social Structure of an Italian Slum, 4th ed. (Chicago: University of Chicago Press, 1993), part I, ch. 1 'Doc and His Boys,' section 2 'Bowling and Social Ranking.'"
+    quote: "'The records of the season 1937–38 show a very close correspondence between social position and bowling performance. This developed because bowling became the primary social activity of the group.' ... 'When a follower threatened to better his position, the remarks took quite a different form. The boys shouted at him that he was lucky, that he was “bowling over his head.”'"
+canonical-instances:
+  - "The Nortons' prize match of April 1938 as Whyte reports it: the leaders had predicted the order of finish, and leaving aside Whyte himself and one outsider, the results came out almost exactly as the leaders expected. Joe Dodge did better than expected but could not break through the leaders' ranks, and Alec, who had made the season's highest single score, finished last."
+  - "Hypothetical: in a sales team's weekly pipeline review, the two senior reps' slipped deals are put down to market timing while a junior's strong month is called a fluke. The junior's numbers drift back down over the next quarter."
+  - "operationally distinct from lex-zfthp a-members-rank-tracks-how-closely-they-live-the-groups-real-norms: that atom runs from conduct to rank. This atom runs the other way, from rank to performance, with the group's remarks holding each member to the level their rank predicts."
+critical-questions:
+  - "How far does one gang generalize? Whyte's evidence is one group over one season, observed by a participant who was himself in the contest; read it as a well-documented case, not a measured effect."
+  - "Is the correlation running the other way? Better bowlers might simply rise in a group that prizes bowling; Whyte's counter-evidence is Frank, whose athletic skill did not translate while his standing was low."
+  - "Does the setting let an upset stand? Whyte notes his own win was 'permitted' because he sat outside the rank order; check whether a low-ranked member's success gets credited or explained away."
+severity-tier: info
+status: active

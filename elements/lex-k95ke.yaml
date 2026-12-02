@@ -1,0 +1,26 @@
+id: lex-k95ke
+name: arguing-with-people-who-disagree-beats-reasoning-alone
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: two
+detached: "On problems with a demonstrable answer, small groups whose members disagree but share an interest in getting it right, and exchange arguments, often reach the correct answer far more often than individuals working alone. Groups whose members already agree tend instead toward stronger, more extreme versions of the views they started with."
+agent-instruction: "Use this when deciding whether to solve a reasoning problem alone or put it to a group, or when a group discussion is drifting toward consensus. Mercier and Sperber's clearest evidence is the Wason four-card selection task, a logic puzzle that individuals solve around 15 percent of the time, and students at top universities only 20 to 25 percent. In Moshman and Geil's controlled study, small groups that discussed it reached 80 percent correct. The improvement has replicated, usually less dramatically, and extends to other problems; transcripts show the winning answer prevails by argument, not because its holder is the most confident. Two conditions matter. Members must disagree, so each scrutinizes the others' reasons, and they must share an interest in the right answer, so good arguments get accepted. When members already agree, nobody scrutinizes, and discussion supplies fresh reasons for what they already believe; the result is group polarization, overconfidence and belief perseverance. So seat at least one person who holds a different view, ask for reasons rather than votes, and be wary of a discussion where everyone agreed from the start. Mercier and Sperber's broader claim, that reason evolved for argument, is a contested theory; the group effect stands on the experiments."
+related: [lex-4678d, lex-ythes, lex-yppgp, lex-9gfxv]
+evokes: [mercier-sperber-enigma-of-reason, moshman-and-geil, wason-selection-task-in-groups, twelve-angry-men, argumentative-theory-of-reasoning, interactionist-view-of-reason, devils-advocate, group-polarization, the-best-argument-wins]
+lineage:
+  - source: primary
+    text: mercier-sperber-2017-enigma-of-reason
+    citation: "Hugo Mercier and Dan Sperber, The Enigma of Reason (Cambridge, MA: Harvard University Press, 2017), ch. 15 'The Bright Side of Reason,' reporting Moshman and Geil (1998); ch. 13 'The Dark Side of Reason' on like-minded groups."
+    quote: "'While individual performance was its usual low—around 15 percent correct—something extraordinary was happening in the course of group discussions. More than half of the groups were getting it right. When Moshman teamed with Molly Geil to conduct a controlled version of this informal experiment, groups reached 80 percent of correct answers.' ... 'Just like solitary reasoners, groups of like-minded people can be victims of belief polarization, overconfidence, and belief perseverance.'"
+canonical-instances:
+  - "Moshman and Geil's study (1998) as Mercier and Sperber report it: on the standard selection task, which individual participants seldom solve, small discussion groups reached 80 percent correct."
+  - "Hypothetical: a reading group splits on whether a statistics claim in a paper holds. Two members walk through the arithmetic aloud, a third spots the denominator error, and all three end up agreeing on the corrected figure."
+  - "operationally distinct from lex-ythes aggregating-multiple-independent-judgments-beats-single-judgment-when-errors-are-uncorrelated: that atom pools separate judgments without discussion. This atom is about members exchanging and testing each other's arguments, which helps on problems with a demonstrable answer and backfires when members already agree."
+critical-questions:
+  - "Does the problem have a demonstrable answer? The strongest results are on logic and math tasks where a correct argument, once stated, is recognizable; on value questions the gain is less clear."
+  - "Do members really disagree and share the goal? Like-minded groups polarize, and groups with opposed stakes argue to win; check both conditions before relying on discussion."
+  - "Is the theory carrying the claim? The argumentative theory of reasoning is debated. Separately, the group gain on reasoning tasks has replicated, though usually at a smaller size than Moshman and Geil found."
+severity-tier: info
+status: active

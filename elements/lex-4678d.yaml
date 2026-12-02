@@ -1,0 +1,26 @@
+id: lex-4678d
+name: people-judge-others-reasons-harder-than-their-own
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: one
+part-count-alt: two
+detached: "When producing reasons for a view already held, a reasoner tends to collect support and check its quality little. When evaluating the same reasons attributed to someone else, the same reasoner applies stricter standards and rejects weak ones more often. Solitary reasoning from a strong opinion therefore tends to confirm it."
+agent-instruction: "Use this when checking your own argument, or when someone's solo reasoning has hardened into confidence. Mercier and Sperber describe reason as biased and lazy in production: it finds justifications for the view the reasoner already holds and makes little effort to assess them. Evaluation is different. Faced with someone else's argument, people are much more demanding, and they reject poor reasons while still accepting good ones. The sharpest test is an experiment by Trouche, Johansson, Hall and Mercier. Participants answered five simple reasoning problems, then gave reasons for their answers; only 14 percent changed their minds while doing so. Later they were shown one of their own arguments presented as another participant's. About half did not notice the switch, and of those, more than half the time they found their own argument wanting. Bad reasons were the likelier to be rejected. The practical reading: rereading your own case is a weak check, because production is where the slack is. Get the argument in front of someone who does not already hold the conclusion, or recast it as someone else's and judge it cold. Mercier and Sperber's evolutionary explanation, that reason evolved for justifying oneself and convincing others, is a contested theory; the production-evaluation gap stands on the experiments, not on the theory."
+related: [lex-k95ke, lex-t9fs7, lex-6nj6k, lex-jafkg]
+evokes: [mercier-sperber-enigma-of-reason, argumentative-theory-of-reasoning, biased-and-lazy, myside-bias, choice-blindness-for-arguments, trouche-johansson-hall, rubber-duck-review, would-you-accept-this-from-a-colleague, quality-control-of-arguments]
+lineage:
+  - source: primary
+    text: mercier-sperber-2017-enigma-of-reason
+    citation: "Hugo Mercier and Dan Sperber, The Enigma of Reason (Cambridge, MA: Harvard University Press, 2017), Introduction; ch. 12 'Quality Control: How We Evaluate Arguments,' reporting Trouche, Johansson, Hall and Mercier (2016)."
+    quote: "'human reason is both biased and lazy. Biased because it overwhelmingly finds justifications and arguments that support the reasoner’s point of view, lazy because reason makes little effort to assess the quality of the justifications and arguments it produces.' ... 'Even though they had deemed the argument good enough to be produced, they became much more critical of it when they thought it was someone else’s, and more than half of the time, they found it wanting.'"
+canonical-instances:
+  - "The Trouche et al. fruit-shop experiment as Mercier and Sperber report it: told that her own argument was another participant's, a participant they call Rawan judged it on its merits. About half of all participants missed the switch, and those who missed it rejected their own argument more than half the time."
+  - "Hypothetical: an engineer writes a design doc arguing for a rewrite and rereads it twice without finding a problem. A colleague who preferred a patch reads it once and finds the migration-cost estimate assumes no data backfill."
+  - "operationally distinct from lex-t9fs7 confirmation-bias: that atom is the general tendency to favour confirming evidence. This atom is the specific gap between producing and evaluating reasons, and its remedy is to move the evaluation to someone else or to recast the argument as someone else's."
+critical-questions:
+  - "How far does the evidence reach? The core experiment used simple reasoning problems with lay participants; the gap may be smaller for practised reviewers or larger on charged topics."
+  - "Is the theory carrying the claim? The argumentative theory of reasoning is debated; use the measured asymmetry, not the evolutionary story, when the stakes are real."
+  - "Is the evaluator really neutral? Stricter evaluation helps only if the evaluator lacks a stake in the opposite conclusion; a motivated critic is lazy about its own side in turn."
+severity-tier: info
+status: active

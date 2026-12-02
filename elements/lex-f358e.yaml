@@ -1,0 +1,27 @@
+id: lex-f358e
+name: ask-each-member-whom-they-would-choose-to-see-a-groups-real-structure
+type-in: situation
+type-out: process
+_tier: atomic
+part-count: group
+part-count-alt: one
+detached: "A group's formal arrangement and the observations of an outsider or a well-placed informant often differ from the structure of attraction among its members. Asking every member to name preferred associates for a specific shared activity, with the answers to be acted on, yields a map of mutual pairs, chains, much-chosen members and isolates."
+agent-instruction: "Use this when you need to know how a team, class, ward or household is really organized, and the org chart, your own impressions, or the manager's account are the only sources so far. Moreno, working at the New York State Training School for Girls in Hudson, compared three ways of reading a group. Watching from outside gave a rough sort into isolates, pairs, and a bunch around a leader. Joining the group, or asking the person best placed to know it (the teacher, the housemother, the foreman), gave a finer picture but a skewed one: the observer became attached to some parts and blind to others, and the informant's own partnerships distorted the view. His sociometric test instead makes each member the author: every person names whom they would like to sit beside, live with, or work with, first choice, second choice and so on, and is told the choices will probably be put into effect. Three features carry it: everyone is included, the choice is about a definite activity, and the stake is real, so answers are not an academic exercise. Charted, the choices show who is chosen by many, who is chosen by no one, which choices are mutual, and how groups link across formal lines. Moreno found the chosen structure differed widely from the assigned one, differed by criterion (home versus work), and that the gap between them was a source of conflict. Ask for a named criterion, keep the answers confidential, and only promise to act on them if you can."
+related: [lex-zfthp, lex-345w3, lex-hbg94, lex-sb4h3, lex-4d5q7]
+evokes: [moreno-who-shall-survive, sociometry, sociogram, sociometric-test, hudson-training-school, who-would-you-like-to-sit-next-to, stars-and-isolates, the-org-chart-is-not-the-network, mutual-choice, ask-the-members-not-the-foreman]
+lineage:
+  - source: primary
+    text: moreno-1934-who-shall-survive
+    citation: "J. L. Moreno, Who Shall Survive? A New Approach to the Problem of Human Interrelations (Washington, DC: Nervous and Mental Disease Publishing Co., 1934), Part I, ch. III 'Definition and Method,' pp. 10-14."
+    quote: "'It revealed that the underlying psychological structure of a group differs widely from its social manifestations' ... 'The selected informer due to the mechanism of partnership had often an inaccurate insight into the workings of the group.'"
+canonical-instances:
+  - "Moreno's home-group test at Hudson as he reports it: the whole population was called together, told that the people they lived with had been placed there by the administration, and asked to name their first to fifth choices of housemates anywhere in the community, on the understanding that those chosen would probably be assigned to live with them."
+  - "Hypothetical: a new department head asks each of twelve analysts, privately, which two colleagues they would most want on their next project. Two analysts the previous manager described as central are named by no one, and a quiet contractor is named by seven."
+  - "operationally distinct from lex-zfthp a-members-rank-tracks-how-closely-they-live-the-groups-real-norms: that atom explains why members hold the rank they do. This atom is a method for measuring the structure of attraction directly from members' own choices, without relying on an observer's reading of rank."
+critical-questions:
+  - "Is the stake real? Moreno's test depends on members believing their choices will be acted on; a survey with no consequence measures something closer to politeness."
+  - "Which criterion was asked? The same people group differently for living, working or playing, so a map drawn on one criterion does not transfer to another."
+  - "Who is harmed by the map? A chart that exposes isolates and rejections can be used against the people on it; confidentiality and a plan for the isolated come before the survey."
+  - "How firm is the evidence? Moreno's results come largely from one reformatory population in the early 1930s, reported by Moreno himself; the method has lasted far better than his broader claims about society."
+severity-tier: info
+status: active

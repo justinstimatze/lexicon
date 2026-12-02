@@ -1,0 +1,28 @@
+id: lex-cjuc8
+name: team-coaching-lands-best-at-natural-breakpoints
+type-in: situation
+type-out: posture
+_tier: atomic
+part-count: group
+part-count-alt: one
+detached: "Teams are most receptive to particular kinds of help at particular points in a work cycle: engagement at the start, strategy near the midpoint, learning at the end. Between those points they tend to keep their established trajectory, and attempts at major change made then may be fended off."
+agent-instruction: "Use this when deciding when to intervene in a team's work: when to raise strategy, when to run a retrospective, when to push on effort. Hackman, building on Connie Gersick's field study of project teams, argues that timing decides whether coaching helps. Gersick found teams settle on an approach at their first meeting and keep it until almost exactly halfway to their deadline, then undergo a concentrated transition and revise it. Hackman maps three kinds of coaching onto that rhythm: motivational coaching (engagement, effort) at the launch, consultative coaching (performance strategy) at the midpoint, educational coaching (learning from the work) after the work is done. A laboratory study by Anita Woolley supports the midpoint half: a strategy intervention helped near the midpoint and did not help at the start, before members had experience with the task, while an intervention on interpersonal relations made no difference at any time. Between milestones, small nudges such as recognizing good team behaviour as it happens still work; major redirection mostly does not. Practical reading: schedule the strategy conversation for the midpoint, hold the lessons-learned review for after the deadline, and spend the kickoff on engagement and clarity rather than on detailed strategy. For open-ended work, create artificial midpoints and ends."
+related: [lex-8svdr, lex-663sq, lex-x4zuq, lex-rd89c]
+scaffolds-from: [lex-663sq]
+evokes: [hackman-leading-teams, gersick-midpoint-transition, punctuated-equilibrium-in-groups, woolley-architecture-task, launch-midcourse-review, motivational-consultative-educational, retrospective-timing, half-time-team-talk]
+lineage:
+  - source: primary
+    text: hackman-2002-leading-teams
+    citation: "J. Richard Hackman, Leading Teams: Setting the Stage for Great Performances (Boston: Harvard Business School Press, 2002), ch. 6 'Expert Coaching,' sections on beginnings, midpoints and ends, drawing on Gersick (1988) and Woolley (1998)."
+    quote: "'Although groups are especially open to motivational, consultative, and educational interventions at their beginnings, midpoints, and ends, respectively, that does not mean that coaches should be silent or absent at other times in the team life cycle.'"
+canonical-instances:
+  - "Woolley's laboratory study as Hackman reports it: teams built a model college residence hall out of Lego bricks. A strategy intervention helped when it came near the midpoint and was useless at the start, and an interpersonal-relations intervention had no effect whenever it came."
+  - "Hackman's basketball example: halftime is the built-in midpoint where a coach can change a team's strategy, which is part of why basketball suits coaching."
+  - "Hypothetical: a product team's lead brings a strategy review to the kickoff of a twelve-week project. The team nods it through and ignores it. The same review in week six, after the first prototype disappointed, leads to a change of approach."
+  - "operationally distinct from lex-8svdr task-progress-strains-relations-so-a-meeting-swings-to-repair: that atom is the task-repair cycle inside one meeting. This atom is about the windows across a whole project when outside help can change a team's course."
+critical-questions:
+  - "Does this team have a real midpoint? Gersick's teams had fixed deadlines; for open-ended work, the breakpoint has to be created before it can be used."
+  - "How strong is the timing evidence? Gersick's field study covered a handful of teams, and Woolley's support comes from one laboratory task."
+  - "Is the help aimed at the right process? Woolley found the interpersonal intervention did nothing at any time; timing will not rescue coaching aimed at the wrong thing."
+severity-tier: info
+status: active

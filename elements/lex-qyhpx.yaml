@@ -1,0 +1,27 @@
+id: lex-qyhpx
+name: judging-risks-one-at-a-time-makes-choices-too-timid
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: one
+part-count-alt: group
+detached: "Decision makers often evaluate each risky choice by itself, apart from concurrent choices and future similar ones. Loss aversion then weighs heavily on each, and favourable gambles get declined that would be accepted as part of a portfolio. Evaluating outcomes less often, or grouping similar decisions under one policy, reduces this."
+agent-instruction: "Use this when a person or organization keeps turning down modest bets with positive expected value, or when separate units each make sensible-looking risk calls that add up to a poor overall position. Kahneman and Lovallo call it narrow framing: people consider decision problems one at a time, isolating each from other pending choices and from the future opportunities that will resemble it. Taken alone, a gamble with a possible loss looks bad because losses weigh roughly twice as much as gains; taken as one of many, the losses and gains pool and the same gamble looks attractive. Their examples: respondents to Samuelson's problem reject a single 50-50 bet to win $200 or lose $100 but accept many plays of it, especially when the combined distribution is shown. In a Tversky-Kahneman pair of concurrent decisions, most people pick a sure gain in one and a gamble on losses in the other, a combination that is dominated by the pair they reject. In a company, one division facing losses tends toward risk-seeking while another facing gains tends toward caution, and the conjunction can be poor policy. The remedies they name are organizational. Recognize recurring decisions and set one risk policy for the class, and evaluate results less often, so that credit and blame are assigned over a run of gambles rather than each one. Check that the bets really are independent and recurring before aggregating; a policy cannot pool risks that all fail together."
+related: [lex-7tvr6, lex-ythes, lex-rd89c]
+evokes: [kahneman-lovallo-timid-choices, narrow-framing, isolation-errors, samuelsons-colleague, win-a-few-lose-a-few, risk-policy-not-risk-choice, myopic-loss-aversion, portfolio-view, one-bet-at-a-time]
+lineage:
+  - source: primary
+    text: kahneman-lovallo-1993-timid-choices-bold-forecasts
+    citation: "Daniel Kahneman and Dan Lovallo, 'Timid Choices and Bold Forecasts: A Cognitive Perspective on Risk Taking,' Management Science 39, no. 1 (1993): 17-31, sections 'Narrow Decision Frames' (p. 19), 'The Costs of Isolation' (p. 20), and 'Narrow Framing' (p. 23)."
+    quote: "'We have suggested that people tend to make decisions one at a time' ... 'reducing the frequency of evaluations can mitigate the inhibiting effects of loss aversion on risk taking'"
+canonical-instances:
+  - "Samuelson's problem (1963) as Kahneman and Lovallo report it: many respondents reject one play of a gamble with equal chances to win $200 or lose $100, yet would accept multiple plays of the same gamble."
+  - "The concurrent-decisions problem from Tversky and Kahneman as reported in the paper: 84 percent chose a sure gain of $240 over a 25 percent chance at $1,000, and most chose a 75 percent chance of losing $1,000 over a sure loss of $750, a combination dominated by the pair they rejected."
+  - "Hypothetical: a venture team reviews each seed investment on its own merits at its own quarterly meeting and passes on most, because each could go to zero. Reviewed as a fund of twenty such bets, the same pipeline clears the team's return target."
+  - "operationally distinct from lex-7tvr6 outside-view-anchor-on-reference-class-base-rate-before-inside-view: that atom is the forecasting half of the same paper, correcting optimism by looking at a reference class. This atom is the choice half, correcting excess caution by pooling a decision with its siblings."
+critical-questions:
+  - "Are the decisions really a class? Aggregation only helps when the bets are roughly independent; correlated risks that fail together give no pooling benefit."
+  - "Who bears each loss? A policy that is sound for the firm may still ruin the individual manager who is judged on one outcome; Kahneman and Lovallo tie the fix to changing how performance is evaluated."
+  - "Is the caution actually excessive? Some single decisions are one-offs, and declining a gamble that could cause ruin is not narrow framing."
+severity-tier: info
+status: active

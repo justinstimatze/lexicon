@@ -1,0 +1,32 @@
+id: lex-z6kq3
+name: heckling-a-low-ranked-clique-for-deviance-entrenches-the-deviance
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: two
+detached: "A higher-ranked subgroup rebukes a lower-ranked one for falling short of a shared norm. The rebuke marks the lower subgroup as inferior again, its members draw closer together, and the shortfall becomes one way they answer back. Rounds of rebuke and answer can widen the gap until outside limits, such as dismissal, halt it."
+agent-instruction: "Use this when one part of a group keeps falling short of a shared standard and another part keeps calling it out, and the shortfall is getting worse rather than better. Homans, following Roethlisberger and Dickson's account of the Bank Wiring Room, describes a spiral: the lower-ranked clique resented the other's claim to superiority, expressed the resentment in exactly the conduct the other disliked (noise and low output), was heckled as 'chiselers' for it, and was thereby subordinated further and drawn closer together. Homans reports that the low clique kept output down partly to get back at the high one, and that the heckling held it in its subordinate place while strengthening its solidarity. Reading the low output as a marker of membership, so that pressure to raise it is felt as pressure to concede rank, is an extrapolation beyond Homans. Roethlisberger and Dickson put the relation between position and output as running both ways. Before adding more public correction, ask whether the correction carries a ranking message, and whether the shortfall has become a marker of identity. If it has, more correction from the higher group feeds the spiral. Something that does not carry the ranking message may work better: correction from a neutral party, from inside the lower subgroup, or a change in the arrangement that fixed the ranking. Homans names three forces that held the spiral in check: the clique's partial acceptance of the group norm, its members' wages, and the risk of being fired."
+related: [lex-9u4qh, lex-b3jdr, lex-hbg94, lex-ux9fh, lex-zfthp]
+scaffolds-from: [lex-zfthp]
+evokes: [homans-the-human-group, chiselers, the-vicious-spiral, getting-back-at-them, bank-wiring-cliques, correction-heard-as-rank, low-output-as-a-badge, roethlisberger-and-dickson, management-and-the-worker]
+lineage:
+  - source: primary
+    text: homans-1950-the-human-group
+    citation: "George C. Homans, The Human Group (New York: Harcourt, Brace, 1950; Transaction reprint 1993, reissued Routledge 2017), ch. 6 'The Internal System: Differentiation Within the Group,' pp. 142-143, quoting F. J. Roethlisberger and W. J. Dickson, Management and the Worker (1939), p. 521."
+    quote: "'The interesting thing about these tactics was that they served to subordinate clique B still further and as a result to strengthen their internal solidarity still more.' (p. 142, quoting Management and the Worker, 521)"
+  - source: cross-attestation
+    text: roethlisberger-dickson-1939-management-and-the-worker
+    citation: "F. J. Roethlisberger and William J. Dickson, Management and the Worker (Cambridge, MA: Harvard University Press, 1939), Bank Wiring Observation Room chapter 'Social Control of Work Behavior,' pp. 520-521. The original account Homans quotes, including the mutual dependence of position and output."
+    quote: "'The answer is that the relation worked both ways; position in the group influenced output, and output influenced position in the group.' (p. 520) ... 'The interesting thing about these tactics was that they served to subordinate clique B still further and as a result to strengthen their internal solidarity still more.' (p. 521)"
+canonical-instances:
+  - "The Bank Wiring Room (1931-32): the connector wiremen heckled the selector wiremen of clique B for low output and called them 'chiselers'. Clique B kept its output low to get back at them, and the low output in turn confirmed its low rank, until the group's output norm and the threat of dismissal set a floor."
+  - "Hypothetical: in a secondary school, the top set's teachers publicly compare the bottom set's homework rates with their own. The bottom set starts treating unfinished homework as a shared joke, and the rates fall further after each comparison."
+  - "Hypothetical: a headquarters team circulates a league table naming the regional office with the slowest ticket closures. The regional staff close ranks, start keeping an informal tally of headquarters' own misses, and the closure times do not improve."
+  - "operationally distinct from lex-ux9fh subculture-as-parallel-status-hierarchy-when-mainstream-blocked: that atom is about a blocked population building its own ladder of status. This atom is the face-to-face spiral inside a single group, where the higher subgroup's correction is itself what pushes the lower one to hold its deviant conduct."
+critical-questions:
+  - "Is the shortfall a marker of identity or just a lack of skill? The spiral needs the first; a lack of skill or resources calls for help, not a change of messenger."
+  - "What sets the floor? Homans points to the group's shared norm, the members' wages and the risk of being fired. Where none of these holds, nothing stops the spiral."
+  - "How strong is the evidence? It is one clique in one observed group, interpreted by the original investigators; the interpretation is theirs and Homans's, not a measured effect."
+severity-tier: info
+status: active

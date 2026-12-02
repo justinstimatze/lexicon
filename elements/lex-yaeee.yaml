@@ -1,0 +1,26 @@
+id: lex-yaeee
+name: a-vocabulary-admits-terms-on-three-warrants-that-trade-against-each-other
+type-in: situation
+type-out: frame
+_tier: atomic
+part-count: one
+part-count-alt: group
+detached: "A controlled vocabulary admits terms on three grounds: the term appears in the literature described, searchers use it, or it fills a place in the structure. Terms from writers and searchers keep the vocabulary close to how people speak and leave its structure thin. Structural terms make the hierarchy navigable using words nobody says."
+agent-instruction: "Use this when building a taxonomy, a tag set, a thesaurus, a product category tree or the field names of a schema, and someone asks whether a term belongs. Svenonius sets out the three traditional criteria. Literary warrant, Hulme's principle from 1911, says the vocabulary should be derived from the literature it describes: decide what the literature is, then take its expressions of aboutness as candidate terms. Use warrant says that is necessary but not sufficient, because writers and searchers do not share a vocabulary; Cutter's rule that usage is the supreme arbiter meant the usage of people looking for information. Studies of search logs she cites found the match between users' words and indexing vocabularies poor at the level of words and much better at the level of concepts, so the fix is to carry every name by which a concept is known. Structural warrant admits terms neither group uses because they hold the hierarchy together: the Art and Architecture Thesaurus adds Masonry vaults, a term used by neither authors nor searchers, to gather Brick, Stone and Tile vaults. Leaning on the first two builds bottom-up and gives up structure; leaning on the third builds top-down, as Dewey and Ranganathan did, and gives up user convenience. Ask of every disputed term which warrant it has, and add the names searchers actually type as lead-in terms pointing to the preferred one."
+related: [lex-v6wtd, lex-qs52d, lex-3d2he]
+evokes: [svenonius-intellectual-foundation, literary-warrant, use-warrant, structural-warrant, hulme-1911, usage-is-the-supreme-arbiter, masonry-vaults, top-down-vs-bottom-up-taxonomy, folksonomy-vs-taxonomy, what-would-a-searcher-type]
+lineage:
+  - source: primary
+    text: svenonius-2000-intellectual-foundation-information-organization
+    citation: "Elaine Svenonius, The Intellectual Foundation of Information Organization (Cambridge, MA: MIT Press, 2000), ch. 8 'Subject Languages: Introduction, Vocabulary Selection, and Classification,' section 'Warrant.'"
+    quote: "'it enjoins that the vocabulary of a subject language be empirically derived from the literature it is intended to describe' ... 'there is no guarantee that the vocabulary of those who create the literature of a discipline will match the vocabulary of those who search for it' ... 'An overemphasis on literary or user warrant (a bottom-up approach) sacrifices structure'"
+canonical-instances:
+  - "The Art and Architecture Thesaurus as Svenonius reports it: Masonry vaults, a term used by neither authors nor searchers, is supplied so that Brick vaults, Stone vaults and Tile vaults collect under one heading."
+  - "Dewey Decimal Classification headings of the form Kinds of, such as Kinds of schools (344.071-344.072), which Svenonius gives as subjects no one would write or search for but which carry collocation and navigation."
+  - "Hypothetical: an online shop names its categories from supplier catalogues. Shoppers search for trainers and find nothing, because every product sits under athletic footwear; adding the shoppers' word as a pointer to the existing category fixes it without renaming anything."
+critical-questions:
+  - "Which literature? Literary warrant needs a defined body of texts, and a scheme built on one country's or one discipline's literature misfits users elsewhere; Svenonius cites the Dewey Decimal Classification's warrant base as an example."
+  - "Whose usage? Searchers differ among themselves, so use warrant usually means many lead-in names for one concept rather than a single winning term."
+  - "Is the structural term pulling its weight? A supplied term that nobody uses must earn its place by gathering or navigation; otherwise it is overhead."
+severity-tier: info
+status: active

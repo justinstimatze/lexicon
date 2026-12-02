@@ -1,0 +1,32 @@
+id: lex-t5hyq
+name: whoever-originates-the-contact-earns-respect-not-ease
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: two
+part-count-alt: group
+detached: "Between two people, friendliness and ease tend to rise with how often they interact and fall with how often one of them starts the interaction for the other. Where one regularly initiates, the other's feeling leans toward respect, or under strain toward hostility, and contact settles near what the shared work requires."
+agent-instruction: "Use this when a manager, parent, officer or team lead wonders why frequent contact with the people under them has not produced the easy rapport they have with peers, or why joining subordinates socially falls flat. Homans' rule from his Tikopia chapter: the strength of friendliness and freedom from restraint between two people varies directly with how often they interact and inversely with how often one originates interaction for the other. The person who habitually starts things (gives orders, calls the meeting, sets the topic) collects respect, or hostility when things go badly, and contact tends to shrink to what the work requires. Homans places relationships on a spectrum, from a sea captain with near-total authority to a street-corner leader whose followers could walk away, and the effect is strongest at the captain's end. His rule 6 for leaders follows from it: a leader who joins followers socially keeps originating interaction there too, so everyone waits for the leader to set the pace, and either the leader's rank drops or the ease that equals share is lost. To get ease, reduce origination: let the other person start things. To keep authority, accept that ease will be rationed. This is not a case for strict hierarchy. Homans rejects the military caste line explicitly; equals will still sort themselves into their own social groups."
+related: [lex-8wj5a, lex-9fy25, lex-mawtm, lex-sb4h3, lex-shhk7]
+scaffolds-from: [lex-9fy25]
+evokes: [homans-the-human-group, origination-of-interaction, the-divinity-that-hedges-the-superior, father-and-son-in-tikopia, the-captain-at-sea, officers-dont-fraternize, everyone-waits-for-the-boss, the-boss-at-the-office-party]
+lineage:
+  - source: primary
+    text: homans-1950-the-human-group
+    citation: "George C. Homans, The Human Group (New York: Harcourt, Brace, 1950; Transaction reprint 1993, reissued Routledge 2017), ch. 10 'A System of Interpersonal Relations,' p. 247, drawing on Raymond Firth's Tikopia ethnography; ch. 16 'The Job of the Leader,' rule 6, pp. 431-432."
+    quote: "'the strength of sentiments of friendliness and freedom from restraint between two men varies directly with the frequency of interaction between the two and inversely with the frequency with which one originates interaction for the other.' (p. 247)"
+  - source: cross-attestation
+    text: firth-1936-we-the-tikopia
+    citation: "Raymond Firth, We, the Tikopia: A Sociological Study of Kinship in Primitive Polynesia (London: George Allen & Unwin, 1936), ch. 'The Kin of Father and Mother,' p. 212. The ethnography Homans draws on: respect and restriction between son and father, sanctioned freedom between nephew and mother's brother."
+    quote: "'one may contrast to a considerable extent the type of behaviour between, say, son and father, with that of nephew and mother's brother.' (p. 212)"
+canonical-instances:
+  - "Tikopia, as Homans reads Firth: a father directs his sons in most of life's activities, and the tie is one of respect and restraint. Brothers, who interact as equals, have a freer tie. The mother's brother, who holds no authority over his sister's son, is the relative the boy can be easy and familiar with."
+  - "Hypothetical: a department head starts eating lunch with the junior analysts to build rapport. The conversation stalls until the head speaks, people wait for the head to leave before relaxing, and after a few weeks the analysts start eating earlier."
+  - "Hypothetical: a parent who sets every family outing finds the teenager guarded on outings but chatty in the car, where the teenager picks the music and the topic."
+  - "operationally distinct from lex-shhk7 joking-relationship-defuses-structural-tension-via-ritualised-licensed-teasing: that atom is a ritual license that lets tension be discharged. This atom is the underlying variable, who originates interaction for whom, which predicts where restraint will appear and why kin without authority can be the easy ones."
+critical-questions:
+  - "Who actually originates? Formal rank and real initiation can come apart. Track who starts the interactions, not who holds the title."
+  - "Is the relationship near the captain's end or the street-corner end? The effect weakens where subordinates chose the leader and can leave."
+  - "How far does the evidence go? It is an ethnographic generalization from Firth's Tikopia and Whyte's corner gang, stated as a rule; Homans offers no measured test of the inverse relation."
+severity-tier: info
+status: active

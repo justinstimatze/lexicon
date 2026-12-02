@@ -1,0 +1,32 @@
+id: lex-zfthp
+name: a-members-rank-tracks-how-closely-they-live-the-groups-real-norms
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: one
+detached: "Within a group, members are ranked by how closely their conduct matches the norms the group actually enforces, not the ones it only professes. The relation runs both ways: conformity raises rank, and high rank holds conduct near the norms. Members secure in rank are often allowed small departures that would cost a newcomer."
+agent-instruction: "Use this to read who stands high in a group, or to predict how someone's conduct will move as their standing changes. Homans' hypothesis: the higher a person's rank, the more nearly their activities conform to the group's norms, and the relation is mutual. Living up to the norms raises rank, and rank, once held, keeps conduct near them; his own label is noblesse oblige. Two qualifiers do most of the work. First, the norms that count are the actual, sanctioned ones, not the ones given lip service, so find the real norm before scoring anyone against it. In the Bank Wiring Room it was an output of about two equipments a day, with too much as much a breach as too little. Second, Homans adds a 'social security' factor: an established member who is sure of their rank gets leeway, a joke instead of a sanction, while a newcomer is held to strict conformity. So the strict conformist may be climbing, and the occasional rule-breaker may be secure. Rank also needs agreement: a person cannot rank high on self-evaluation alone, because the group's norms are the only shared yardstick. When ranking looks arbitrary, check whether you are measuring against the stated norm instead of the enforced one."
+related: [lex-8wj5a, lex-9fy25, lex-9gfxv, lex-9u4qh, lex-dun6c, lex-f358e, lex-hbg94, lex-mawtm, lex-sb4h3, lex-z6kq3]
+scaffolds-from: [lex-9fy25]
+evokes: [homans-the-human-group, noblesse-oblige, bank-wiring-cliques, connector-versus-selector-wiremen, lip-service-norms, the-real-rules-versus-the-posted-ones, leeway-for-the-established-member, rank-as-group-evaluation]
+lineage:
+  - source: primary
+    text: homans-1950-the-human-group
+    citation: "George C. Homans, The Human Group (New York: Harcourt, Brace, 1950; Transaction reprint 1993, reissued Routledge 2017), ch. 6 'The Internal System: Differentiation Within the Group,' pp. 141, 143-144."
+    quote: "'the higher the rank of a person within a group, the more nearly his activities conform to the norms of the group.' (p. 141) ... 'Up to a point, the surer a man is of his rank in a group, the less he has to worry about conforming to its norms.' (p. 144)"
+  - source: cross-attestation
+    text: roethlisberger-dickson-1939-management-and-the-worker
+    citation: "F. J. Roethlisberger and William J. Dickson, Management and the Worker (Cambridge, MA: Harvard University Press, 1939), Bank Wiring Observation Room chapter 'Social Control of Work Behavior,' p. 522. After listing the group's four rules (not too much work, not too little, no informing on an associate, no officiousness), the authors tie standing to conformity with them."
+    quote: "'It may be concluded that the individual's position in the group was in large part determined by the extent to which his behavior was in accord with these sentiments.' (p. 522)"
+canonical-instances:
+  - "The Bank Wiring Room's two cliques, as Homans reads them: clique A, the connector wiremen, held the group's output standard of about two equipments a day and felt superior; clique B, mostly selector wiremen, fell further from it and ranked lower. Two social isolates erred the other way, turning out a little more than the norm."
+  - "Hypothetical: in a volunteer fire company the most respected member is the one who never misses a call-out and never takes credit, which is the company's working norm. The written bylaws about uniform and paperwork are routinely ignored by everyone, and following them earns no standing at all."
+  - "Hypothetical: a senior engineer can skip the team's code-review ritual on a trivial fix and draw only a teasing comment. A new hire who does the same gets a pointed message from the lead, the leeway following security of rank."
+  - "operationally distinct from lex-dun6c insecure-standing-produces-public-overconformity-that-overshoots-the-groups-baseline: that atom is about the insecure member's overshoot and its public channel. This atom is about how rank is assigned in the first place, by distance from the enforced norm, with the secure-member leeway as its qualifier."
+critical-questions:
+  - "Which norm is being enforced? Scoring members against a stated rule the group ignores will misread every rank."
+  - "Is the high-ranked member conforming or exempt? Homans's own leeway factor means a secure member may depart from minor norms, so conformity predicts rank best for members whose standing is still in play."
+  - "How far does the evidence reach? The hypothesis rests on two observed groups, the Bank Wiring Room and Whyte's Norton Street gang, and Homans states it as a hypothesis to be tested."
+severity-tier: info
+status: active

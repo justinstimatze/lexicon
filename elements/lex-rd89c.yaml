@@ -1,0 +1,27 @@
+id: lex-rd89c
+name: team-outcomes-get-credited-to-the-leader
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: population
+detached: "Outcomes produced by a team are commonly credited or blamed on its leader, by outside observers and by the members themselves. Leader inaction is also read as a cause. A team's results become read as evidence about the leader's traits, while the conditions the team worked under go unexamined."
+agent-instruction: "Use this when a team's success or failure is being explained by its leader: a coach fired after a losing run, a manager praised for a quarter the team carried, a review that asks what the lead did wrong. Hackman names it the leader attribution error: credit and blame for team outcomes flow to the leader far beyond what the leader's actions explain. It runs both ways, success and failure, and team members commit it about their own team, not only outsiders. He cites Richard Corn's study in which members asked for the root cause of their team's performance named someone's personality or behaviour, often the leader's, in over 60 percent of explanations for well-performing teams and 40 percent for poorly performing ones. The error has a cost beyond unfairness: it sends the search for remedies to leader traits and styles, where decades of research have found little, and away from the conditions that shape team performance (a real team, compelling direction, enabling structure, supportive context, well-timed coaching). Before attributing a team result to its leader, ask what would have happened under the same conditions with a different leader, and list the conditions first. Hackman does not deny that leaders sometimes decide the outcome; the claim is about systematic overattribution, building on Meindl's research on the romance of leadership."
+related: [lex-cjuc8, lex-cpq3s, lex-qyhpx, lex-x4zuq]
+evokes: [hackman-leading-teams, leader-attribution-error, romance-of-leadership, meindl, fire-the-coach, the-conductor-gets-the-review, conditions-not-styles, fundamental-attribution-error-for-teams]
+lineage:
+  - source: primary
+    text: hackman-2002-leading-teams
+    citation: "J. Richard Hackman, Leading Teams: Setting the Stage for Great Performances (Boston: Harvard Business School Press, 2002), ch. 7 'Imperatives for Leaders,' drawing on James Meindl and colleagues (1985) and Meindl (1990) on the romance of leadership."
+    quote: "'Our tendency to assign to the leader credit or blame for successes or failures that actually are team outcomes is so strong and pervasive that I'm tempted to call it the \"leader attribution error.\"'"
+canonical-instances:
+  - "Hackman's own examples: the standard remedy for an athletic team on a losing streak is to replace the coach, and it is the conductor who is excoriated in reviews of a poor orchestral performance."
+  - "Hypothetical: a sales region beats its target in a year when a competitor exits the market. The regional head is promoted on the result, and the next region they run, with no such windfall, misses."
+  - "Hypothetical: a project team ships late because the vendor slipped twice. The retrospective spends its hour on the project lead's communication style."
+  - "operationally distinct from lex-cpq3s voters-punish-incumbents-for-suffering-regardless-of-causal-responsibility: that atom is about electorates holding office-holders responsible for outcomes no one controlled. This atom is about crediting a team's own collective work to its single most visible member, by insiders as well as outsiders."
+critical-questions:
+  - "What would a different leader have done under the same conditions? If the answer is 'about the same', the attribution is doing the error's work."
+  - "Is the leader's real contribution in the conditions? Hackman's view is that leaders matter mostly by setting up the conditions; crediting their personality hides that."
+  - "Is this overcorrecting? Some outcomes do turn on a leader's call; the error lies in crediting the leader more often and more heavily than the leader's actions explain."
+severity-tier: info
+status: active

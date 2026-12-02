@@ -1,0 +1,28 @@
+id: lex-mawtm
+name: an-unobeyed-order-spends-the-authority-of-the-next
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: two
+detached: "A leader's rank and the authority of the leader's orders depend on each other. An order that is given and not obeyed lowers the leader's rank, and with it the followers' presumption that later orders will be obeyed. Orders issued where obedience is unlikely therefore weaken the orders that come after them."
+agent-instruction: "Use this before issuing an instruction, policy or deadline that you are not confident will be followed, or when an authority figure's directives have started to be ignored across the board. Homans' rule 4 for leaders: the leader will not give orders that will not be obeyed. A leader's social rank and the authority of their orders are mutually dependent, so a disobeyed order is not a single failure. It lowers the leader's rank and the presumption that the next order will be obeyed, and Homans adds that nothing confuses followers more or makes them doubt the leader's competence faster. The rule is the converse of rule 3: when followers expect an order and will obey it, the leader must give it. Practical checks before issuing: Can this be obeyed with the resources people have? Will it be enforced, and if not, will the group's own norms carry it? Is it going through the people through whom action is actually secured (Homans's rule 5, established channels)? An instruction that fails these checks is better left unsaid, reshaped, or prepared for, because issuing it spends authority that later, more important orders will need. This also explains why ignored rules are costly to leave standing: each visible non-compliance is a small spending of the same stock."
+related: [lex-8wj5a, lex-h2ehw, lex-t5hyq, lex-zfthp]
+scaffolds-from: [lex-zfthp]
+evokes: [homans-the-human-group, the-job-of-the-leader, never-give-an-order-that-wont-be-obeyed, authority-as-a-presumption, unenforced-rules-cheapen-the-rest, being-right, credibility-as-a-stock]
+lineage:
+  - source: primary
+    text: homans-1950-the-human-group
+    citation: "George C. Homans, The Human Group (New York: Harcourt, Brace, 1950; Transaction reprint 1993, reissued Routledge 2017), ch. 16 'The Job of the Leader,' rule 4, p. 429."
+    quote: "'His social rank is in mutual dependence with the authority of his orders. When he gives orders that are not obeyed, he has by that fact undermined his rank and hence the presumption on the part of the members of his group that his future orders are to be obeyed.' (p. 429)"
+canonical-instances:
+  - "Hypothetical: a new head of department announces that all reports must now be filed by Friday noon. Half the team ignores it, nothing happens, and when a genuinely urgent compliance deadline is announced a month later it is treated as another soft suggestion."
+  - "Hypothetical: a sports captain calls for a set play the team has not practised. It falls apart, and for the rest of the match players start improvising rather than waiting for the captain's calls."
+  - "Hypothetical: a building posts a sign forbidding bicycles in the lobby but never removes any. Residents start ignoring the sign about propping open the fire doors too."
+  - "operationally distinct from lex-h2ehw trust-as-substrate-for-obedience: that atom says trust is what makes an order feel safe to follow. This atom runs the other way, from compliance back to rank: each order's fate changes the authority available to the next one."
+critical-questions:
+  - "Would leaving the order unsaid be worse? Some orders must be given even at risk, as rule 3 says; the rule warns against orders that cannot or will not be obeyed, not against hard ones."
+  - "Is the failure one of obedience or of channel? An order that went around the people who actually get things done may fail for that reason alone."
+  - "How general is the evidence? The rule is Homans's distillation from the groups studied in the book, offered as practical advice rather than a tested finding."
+severity-tier: info
+status: active

@@ -1,0 +1,26 @@
+id: lex-v6wtd
+name: finding-one-known-item-and-gathering-all-that-belong-together-are-different-jobs
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: one
+part-count-alt: population
+detached: "A retrieval system can serve two objectives: locating one item already known, and bringing together every item in a set, such as one work's editions or one author's writings under different names. Matching the character strings on items serves the first. The second requires interpretive work that string matching cannot perform, and costs more."
+agent-instruction: "Use this when designing or judging any search, catalog, index or deduplication system, or when someone says search already works because the known item comes up. Svenonius keeps apart two objectives that an IFLA study group's statement had merged into one. The finding objective is met when a user holding an author, title or subject can locate that one document. The collocating objective is met when the system brings together sets: all documents belonging to the same work, all editions, all works by an author, all documents on a subject. She calls bringing like things together the primary act of information organization. The two come apart in practice. A keyword system that only manipulates the strings printed on documents finds well and collocates poorly; it cannot put a book credited to Mark Twain next to one credited to Samuel Clemens. Collocation needs someone to do research: establish that a document is known by more than one title, or that an author wrote under several names. That is why it is the costly part, and the first thing cut when a system is built cheaply. Measuring it also takes two numbers. Recall alone is trivial, since scanning every record gives 100 percent; precision, the share of retrieved records that are relevant, has to be measured with it, and the two often trade against each other. Before trusting a system, test it on a set, not a known item: search for everything by one person or about one thing, and count what is missing and what is noise."
+related: [lex-yaeee, lex-6xw55, lex-qs52d]
+evokes: [svenonius-intellectual-foundation, bibliographic-objectives, collocation, mark-twain-and-samuel-clemens, cutter-objects-of-a-catalog, precision-and-recall, cranfield-experiments, known-item-search, entity-resolution, find-all-not-find-one]
+lineage:
+  - source: primary
+    text: svenonius-2000-intellectual-foundation-information-organization
+    citation: "Elaine Svenonius, The Intellectual Foundation of Information Organization (Cambridge, MA: MIT Press, 2000), ch. 2 'Bibliographic Objectives,' sections on the finding and collocating objectives and on full- and less-than-full-featured systems."
+    quote: "'Collocation without discrimination is meaningless.' ... 'Such systems cannot bring together a document represented as being by Mark Twain and another as being by Samuel Clemens.'"
+canonical-instances:
+  - "Svenonius's example of a minimally featured system: a keyword index that works only on the strings printed on documents retrieves a Mark Twain title by that name, but cannot gather it with documents credited to Samuel Clemens."
+  - "The Cranfield measures as Svenonius reports them: Cleverdon's team began with recall, found that examining every record trivially reaches 100 percent, and added precision to measure whether only relevant records were brought together."
+  - "Hypothetical: a customer database finds any single customer by email instantly, yet a count of customers in one city comes out a third too high because the same people appear under maiden names, initials and old addresses."
+critical-questions:
+  - "Do users need the set? Svenonius reports a second Cranfield experiment in which an index language giving only partial subject collocation satisfied users as well as one giving full collocation; other studies have found conflicting results."
+  - "Who pays for the research? Collocation needs someone to establish variant names and titles; if no one is funded to do it, the objective is stated but not met."
+  - "Is relevance defined? Precision and recall both depend on a judgment of what is relevant, which Svenonius names as their chief difficulty."
+severity-tier: info
+status: active

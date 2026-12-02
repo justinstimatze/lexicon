@@ -1,0 +1,27 @@
+id: lex-8wj5a
+name: role-differentiation-and-solidarity-erode-each-other
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+part-count-alt: population
+detached: "As a group's roles become more specialized and formal, differences in status, resources and control grow, and relations between role-holders become less solidary. As solidarity grows across those role lines, the roles blur and authority grows less able to require what is unpleasant. The group tends toward a balance between the two pressures."
+agent-instruction: "Use this when a team is formalizing (titles, budgets, a manager appointed from among peers) and the old closeness is fading, or when a close-knit group has stopped holding anyone to account. Bales states two linked sets of hypotheses. First, as functional problems press harder, roles specialize; specialized roles bring unequal access to resources and centralized control, each of which raises its holder's status, and growing status differences make relations between persons less solid, more neutral or antagonistic. Second, the pressure runs back: solidarity between people in differentiated roles pulls those roles toward the diffuse and informal, with losses Bales names directly, including nepotism, favouritism, reward cut loose from performance, and authority unable to demand what is necessary but unpleasant, difficult or dangerous. Neither pressure wins outright; the system settles where neutrality is strongest between the most different roles. Practical reading: expect formalization to cost warmth, and expect warmth across a reporting line to cost enforcement. Decide which you need in each relationship rather than assuming you can maximize both. Bales offers these as hypotheses for all small groups, not as measured results."
+related: [lex-8svdr, lex-b3jdr, lex-mawtm, lex-t5hyq, lex-zfthp]
+evokes: [bales-interaction-process-analysis, strains-are-created-toward, nepotism-and-favouritism, the-promoted-peer, cant-discipline-a-friend, formalization-costs-warmth, solidarity-and-status-are-incompatible]
+lineage:
+  - source: primary
+    text: bales-1950-interaction-process-analysis
+    citation: "Robert F. Bales, Interaction Process Analysis: A Method for the Study of Small Groups (Cambridge, MA: Addison-Wesley, 1950; Midway reprint, University of Chicago Press, 1976), ch. 5 'Analysis and Interpretation,' pp. 153-156."
+    quote: "'as the functional roles performed by persons in a group become more specific, differentiated, and formal, strains are created toward a less solidary relation between them.' (p. 154) ... 'As solidarity increases between those in authority and those subjected to control, strains are created toward a more diffuse, less differentiated, and less formal exercise of authority' (p. 156)"
+canonical-instances:
+  - "Hypothetical: three founders run a small studio as equals. When it grows to fifteen people, one of them becomes managing director with sign-off on budgets. Within a year the three no longer have dinner together, and the other two describe the director as 'management'."
+  - "Hypothetical: a shift supervisor promoted from the crew stays close friends with former crewmates. When one of them keeps skipping safety checks, the supervisor cannot bring themselves to write it up, and the rest of the crew starts skipping checks too."
+  - "Hypothetical: a family business pays every relative the same share regardless of role. The relative who does the bookkeeping stops doing it carefully, the reward having come loose from the task, as Bales's property hypothesis predicts."
+  - "operationally distinct from lex-t5hyq whoever-originates-the-contact-earns-respect-not-ease: that atom is about one pair and who starts their interactions. This atom is the group-level trade-off between how differentiated the roles are and how solidary the people in them can be."
+critical-questions:
+  - "Which side is the group short of? A group losing enforcement needs more distance across the authority line; a group losing cohesion may be over-formalized. The diagnosis decides the remedy."
+  - "Are these findings or proposals? Bales labels them a series of hypotheses and says predicting the actual balance is very difficult (p. 158). Treat them as a frame to check, not a law."
+  - "Can one person hold both? Some leaders keep warmth and enforce standards; the hypothesis predicts strain between the two and leaves room for managing it."
+severity-tier: info
+status: active
