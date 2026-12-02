@@ -141,7 +141,7 @@ export function ScaleView() {
       </div>
 
       <Dialog open={!!selected} onOpenChange={(open) => !open && setSelected(null)}>
-        <DialogContent title={selected ? selected.name : "Detail"} description={selected?.id}>
+        <DialogContent title={selected ? selected.name.replace(/-/g, " ") : "Detail"} description={selected?.id}>
           <DialogBody>
             {selected && (
               <>

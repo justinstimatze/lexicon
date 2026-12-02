@@ -3,6 +3,7 @@ import { getGraph } from "@/lib/graphStore"
 import type { LexNode } from "@/lib/graph"
 import { recordVisit, useTrail } from "@/lib/trail"
 import { fetchAtomDetail, type AtomDetail } from "@/lib/atomDetail"
+import { humanize, placementOf } from "@/lib/superchunks"
 
 const graph = getGraph()
 const nodesById = new Map(graph.nodes.map((n) => [n.id, n]))
@@ -103,7 +104,10 @@ export function AtomCard({
   // as its own title (the Trace tab's pattern panel).
   compact?: boolean
 }) {
-  const cluster = graph.clusters.find((c) => c.id === node.cluster)
+  // The Louvain cluster badge only earns its place where clicking it
+  // filters the view (List, Pivot); elsewhere the Map placement says more.
+  const cluster = onClusterClick ? graph.clusters.find((c) => c.id === node.cluster) : undefined
+  const placement = placementOf(node.id)
   useEffect(() => {
     recordVisit(node.id, node.name)
   }, [node.id, node.name])
@@ -136,7 +140,7 @@ export function AtomCard({
       {!compact && (
         <>
           <div className="text-ink-faint">{node.id}</div>
-          <div className="mb-1.5 text-base leading-snug font-bold text-foreground">{node.name}</div>
+          <div className="mb-1.5 text-base leading-snug font-bold text-foreground">{humanize(node.name)}</div>
         </>
       )}
       <div className="flex flex-wrap items-center gap-x-1.5 text-ink-dim">
@@ -148,35 +152,35 @@ export function AtomCard({
         <span className="text-ink-faint">·</span>
         <span>in-degree {node.in_degree}</span>
       </div>
-      {cluster &&
-        (onClusterClick ? (
-          <button
-            type="button"
-            onClick={() => onClusterClick(cluster.id)}
-            title="Filter to this cluster"
-            className="mt-1 flex items-start gap-1.5 text-left text-ink-dim hover:text-primary"
-          >
-            <span className="mt-1 inline-block h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: cluster.color }} />
-            <span className="underline decoration-dotted underline-offset-2">{cluster.label}</span>
-          </button>
-        ) : (
-          <div className="mt-1 flex items-start gap-1.5 text-left text-ink-dim">
-            <span className="mt-1 inline-block h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: cluster.color }} />
-            <span>{cluster.label}</span>
-          </div>
-        ))}
+      {placement && (
+        <div className="mt-1 text-ink-dim">
+          {placement.family} <span className="text-ink-faint">›</span> {placement.group}
+        </div>
+      )}
+      {cluster && onClusterClick && (
+        <button
+          type="button"
+          onClick={() => onClusterClick(cluster.id)}
+          title="Filter to this cluster"
+          className="mt-1 flex items-start gap-1.5 text-left text-ink-dim hover:text-primary"
+        >
+          <span className="mt-1 inline-block h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: cluster.color }} />
+          <span className="underline decoration-dotted underline-offset-2">{cluster.label}</span>
+        </button>
+      )}
       {detailLoading && (
         <div className="mt-2.5 text-ink-faint italic">loading…</div>
-      )}
-      {detail?.agent_instruction && (
-        <div className="mt-2.5 border-l-2 border-primary/40 pl-2 text-ink italic">
-          {detail.agent_instruction}
-        </div>
       )}
       {detail?.detached && (
         <div className="mt-2.5">
           <div className="mb-0.5 text-ink-faint uppercase tracking-wide">seen from outside</div>
-          <p className="text-ink-dim">{detail.detached}</p>
+          <p className="text-foreground">{detail.detached}</p>
+        </div>
+      )}
+      {detail?.agent_instruction && (
+        <div className="mt-2.5">
+          <div className="mb-0.5 text-ink-faint uppercase tracking-wide">when you meet it</div>
+          <div className="border-l-2 border-primary/40 pl-2 text-ink italic">{detail.agent_instruction}</div>
         </div>
       )}
       {examples.length > 0 && (

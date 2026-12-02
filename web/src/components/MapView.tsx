@@ -95,7 +95,7 @@ export function MapView() {
       </div>
 
       <Dialog open={!!selected} onOpenChange={(o) => !o && setSelected(null)}>
-        <DialogContent title={selected ? selected.name : "Detail"} description={selected?.id}>
+        <DialogContent title={selected ? selected.name.replace(/-/g, " ") : "Detail"} description={selected?.id}>
           <DialogBody>{selected && <AtomCard node={selected} onAtomClick={open} />}</DialogBody>
         </DialogContent>
       </Dialog>

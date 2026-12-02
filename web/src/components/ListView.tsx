@@ -298,7 +298,7 @@ export function ListView() {
       </div>
 
       <Dialog open={!!selected} onOpenChange={(open) => !open && navigate("/list")}>
-        <DialogContent title={selected ? selected.name : "Atom detail"} description={selected?.id}>
+        <DialogContent title={selected ? selected.name.replace(/-/g, " ") : "Atom detail"} description={selected?.id}>
           <DialogBody>
             {selected && <AtomCard node={selected} onClusterClick={filterToCluster} onAtomClick={jumpToAtom} />}
           </DialogBody>
