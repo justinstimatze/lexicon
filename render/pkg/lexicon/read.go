@@ -92,11 +92,17 @@ type Pattern struct {
 // lens fallback, etc.) as plain strings, so a caller can log them without
 // Read writing to stderr itself.
 type Result struct {
-	Context     string
-	TopK        int
-	LensUsed    bool
-	Patterns    []Pattern
-	Diagnostics []string
+	Context  string
+	TopK     int
+	LensUsed bool
+	// Mode is how the patterns were chosen: "embed+lens" (the normal
+	// path), "lens" (a pool small enough to send whole) or "lexical"
+	// (word matching). DegradedReason says why it is not "embed+lens";
+	// it is empty when the caller asked for lexical with NoLens.
+	Mode           string
+	DegradedReason string
+	Patterns       []Pattern
+	Diagnostics    []string
 }
 
 // Corpus is the elements pool and frame-status register, loaded once and
@@ -178,7 +184,8 @@ func (corp *Corpus) Score(ctx context.Context, contextStr string, opts ReadOptio
 		topK = 3
 	}
 
-	picked, scores, lexMatch, lensUsed, diag := corp.ScoreRaw(ctx, contextStr, topK, opts.NoLens)
+	raw := corp.ScoreWithMode(ctx, contextStr, topK, opts.NoLens)
+	picked, scores, lexMatch, lensUsed, diag := raw.Picked, raw.Scores, raw.LexMatch, raw.LensUsed, raw.Diagnostics
 
 	patterns := make([]Pattern, 0, len(picked))
 	for _, e := range picked {
@@ -215,11 +222,13 @@ func (corp *Corpus) Score(ctx context.Context, contextStr string, opts ReadOptio
 	}
 
 	return &Result{
-		Context:     contextStr,
-		TopK:        topK,
-		LensUsed:    lensUsed,
-		Patterns:    patterns,
-		Diagnostics: diag,
+		Context:        contextStr,
+		TopK:           topK,
+		LensUsed:       lensUsed,
+		Mode:           raw.Mode,
+		DegradedReason: raw.DegradedReason,
+		Patterns:       patterns,
+		Diagnostics:    diag,
 	}, nil
 }
 
@@ -230,22 +239,55 @@ func (corp *Corpus) Score(ctx context.Context, contextStr string, opts ReadOptio
 // *types.LexEntry access per surfaced atom, not the Pattern struct).
 // Prefer Score unless you specifically need this.
 func (corp *Corpus) ScoreRaw(ctx context.Context, contextStr string, topK int, noLens bool) (picked []*types.LexEntry, scores map[string]float64, lexMatch map[string]bool, lensUsed bool, diag []string) {
+	r := corp.ScoreWithMode(ctx, contextStr, topK, noLens)
+	return r.Picked, r.Scores, r.LexMatch, r.LensUsed, r.Diagnostics
+}
+
+// RawResult is ScoreRaw's output plus the matching mode (see Result.Mode).
+type RawResult struct {
+	Picked         []*types.LexEntry
+	Scores         map[string]float64
+	LexMatch       map[string]bool
+	LensUsed       bool
+	Mode           string
+	DegradedReason string
+	Diagnostics    []string
+}
+
+// ScoreWithMode is ScoreRaw that also reports how the patterns were chosen.
+func (corp *Corpus) ScoreWithMode(ctx context.Context, contextStr string, topK int, noLens bool) RawResult {
+	var (
+		picked   []*types.LexEntry
+		scores   map[string]float64
+		lexMatch map[string]bool
+		lensUsed bool
+		diag     []string
+		narrowed bool
+		reason   string
+	)
 	pool, allEntries, fsMap := corp.pool, corp.allEntries, corp.fsMap
 	candidatePool := allEntries
 	var lensConfidences map[string]float64
+	switch {
+	case noLens:
+	case lens.Disabled():
+		reason = "lens switched off (LEXICON_LENS_DISABLED)"
+	}
 	if !noLens && !lens.Disabled() {
 		if c, err := client.New(); err != nil {
+			reason = "lens unavailable: no Anthropic API key"
 			diag = append(diag, fmt.Sprintf("lens: client init: %v (falling back to lexical full-pool)", err))
 		} else {
 			lensInput := allEntries
-			narrowed := false
 			embedCtx, embedCancel := context.WithTimeout(ctx, ResolveEmbedGateBudget())
 			gateRes, gateErr := embedgate.Score(embedCtx, contextStr, allEntries, embedgate.TopK())
 			embedCancel()
 			switch {
 			case errors.Is(gateErr, embedgate.ErrColdCache):
+				reason = "prototype cache is cold (run lexicon build-prototypes)"
 				diag = append(diag, "embed gate: prototype cache cold (run: lexicon build-prototypes)")
 			case gateErr != nil:
+				reason = "embedding host unreachable (" + embedgate.OllamaURL() + ")"
 				diag = append(diag, fmt.Sprintf("embed gate: %v", gateErr))
 			case len(gateRes) > 0:
 				if n, active, logMsg := DecideEmbedNarrowing(gateRes, pool, embedgate.Threshold(), len(allEntries)); active && len(n) > 0 {
@@ -273,8 +315,10 @@ func (corp *Corpus) ScoreRaw(ctx context.Context, contextStr string, topK int, n
 				lensRes, lensErr := lens.Filter(ctx, contextStr, lensInput, c, false)
 				switch {
 				case lensErr != nil:
+					reason = "lens call failed"
 					diag = append(diag, fmt.Sprintf("lens: %v (falling back to lexical full-pool)", lensErr))
 				case len(lensRes.Entries) == 0:
+					reason = "lens found nothing relevant"
 					diag = append(diag, "lens: no semantically relevant primitives — falling back to lexical full-pool")
 				default:
 					diag = append(diag, fmt.Sprintf("lens: %d -> %d candidates", len(lensInput), len(lensRes.Entries)))
@@ -308,8 +352,19 @@ func (corp *Corpus) ScoreRaw(ctx context.Context, contextStr string, topK int, n
 		Confidences:  lensConfidences,
 		FrameStatus:  fsMap,
 	})
+	mode := "lexical"
+	switch {
+	case lensUsed && narrowed:
+		mode, reason = "embed+lens", ""
+	case lensUsed:
+		mode, reason = "lens", ""
+	}
+	done := func() RawResult {
+		return RawResult{Picked: picked, Scores: scores, LexMatch: lexMatch, LensUsed: lensUsed,
+			Mode: mode, DegradedReason: reason, Diagnostics: diag}
+	}
 	if len(results) == 0 {
-		return nil, nil, nil, lensUsed, diag
+		return done()
 	}
 
 	picked = make([]*types.LexEntry, 0, len(results))
@@ -322,7 +377,7 @@ func (corp *Corpus) ScoreRaw(ctx context.Context, contextStr string, topK int, n
 			lexMatch[r.PrimitiveID] = strings.Contains(r.Reason, "token-in-vocab")
 		}
 	}
-	return picked, scores, lexMatch, lensUsed, diag
+	return done()
 }
 
 func gloss(e *types.LexEntry) string {

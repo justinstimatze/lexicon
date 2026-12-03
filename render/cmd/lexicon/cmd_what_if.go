@@ -214,7 +214,8 @@ func runPatternID(renderDir, contextStr string, topK int, noLens, explainFlag, d
 		outputFormat = format[0]
 	}
 	corp := loadCorpusOrFatal(renderDir)
-	picked, scores, lexMatch, lensUsed, diag := corp.ScoreRaw(context.Background(), contextStr, topK, noLens)
+	raw := corp.ScoreWithMode(context.Background(), contextStr, topK, noLens)
+	picked, scores, lexMatch, diag := raw.Picked, raw.Scores, raw.LexMatch, raw.Diagnostics
 	for _, d := range diag {
 		fmt.Fprintln(os.Stderr, d)
 	}
@@ -224,7 +225,7 @@ func runPatternID(renderDir, contextStr string, topK int, noLens, explainFlag, d
 	}
 
 	if outputFormat == "json" {
-		fmt.Println(formatPatternIDJSON(contextStr, picked, scores, lexMatch, corp.Pool(), corp.FrameStatus(), lensUsed, topK, detail))
+		fmt.Println(formatPatternIDJSON(contextStr, picked, scores, lexMatch, corp.Pool(), corp.FrameStatus(), raw, topK, detail))
 		return
 	}
 	emitOutput(formatPatternID(contextStr, picked, scores, corp.Pool(), corp.FrameStatus()), explainFlag)
@@ -246,7 +247,7 @@ func runPatternID(renderDir, contextStr string, topK int, noLens, explainFlag, d
 // costs real per-call tokens for content most callers never read. detail=true
 // restores the original always-everything shape for a caller doing deep
 // analysis on a single passage.
-func formatPatternIDJSON(contextStr string, picked []*types.LexEntry, scores map[string]float64, lexMatch map[string]bool, pool map[string]*types.LexEntry, fsMap framestatus.Map, lensUsed bool, topK int, detail bool) string {
+func formatPatternIDJSON(contextStr string, picked []*types.LexEntry, scores map[string]float64, lexMatch map[string]bool, pool map[string]*types.LexEntry, fsMap framestatus.Map, raw pkglexicon.RawResult, topK int, detail bool) string {
 	maxAdjacencies := 3
 	maxCQs := 0
 	if detail {
@@ -278,6 +279,8 @@ func formatPatternIDJSON(contextStr string, picked []*types.LexEntry, scores map
 		Context  string    `json:"context"`
 		TopK     int       `json:"top_k"`
 		LensUsed bool      `json:"lens_used"`
+		Mode     string    `json:"mode"`
+		Degraded string    `json:"degraded_reason,omitempty"`
 		Patterns []pattern `json:"patterns"`
 	}
 
@@ -323,7 +326,9 @@ func formatPatternIDJSON(contextStr string, picked []*types.LexEntry, scores map
 	doc := out{
 		Context:  strings.TrimSpace(contextStr),
 		TopK:     topK,
-		LensUsed: lensUsed,
+		LensUsed: raw.LensUsed,
+		Mode:     raw.Mode,
+		Degraded: raw.DegradedReason,
 		Patterns: patterns,
 	}
 	buf, err := jsonMarshalIndent(doc)
