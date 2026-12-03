@@ -32,8 +32,22 @@ Usage:
                                  --no-lens forces pure lexical re-rank on
                                  the full pool, the pre-V13 behavior)
   lexicon log <vibe> [--count N] [--notes "..."]
-  lexicon hook                  (Claude Code UserPromptSubmit hook;
-                                 reads JSON from stdin, emits to stdout)
+  lexicon hook [--defer]        (Claude Code UserPromptSubmit hook;
+                                 reads JSON from stdin, emits to stdout.
+                                 --defer writes the match to a pending
+                                 file instead, for deliver to print)
+  lexicon deliver               (synchronous UserPromptSubmit half of
+                                 hook --defer: prints and removes the
+                                 session's pending match, if any)
+  lexicon build-prototypes [--force]
+                                (embed every atom with Ollama and write
+                                 the prototype cache the embed gate
+                                 reads; rerun after changing the model)
+  lexicon superchunks [-base <path>] [-out <path>]
+                                (place current atoms into the frozen
+                                 families > groups > clusters layering
+                                 of docs/superchunks.json; JSON for the
+                                 web app's Map tab. Default stdout.)
   lexicon mark-fire <event-id> <vibe> [--notes "..."]
                                 (tag a per-fire vibe to fire-tags.jsonl;
                                  hook_event_id comes from fires.jsonl
