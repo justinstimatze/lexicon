@@ -101,12 +101,23 @@ a fake client.Client implementation).
 
 ## Claude Code hook (use-loop integration)
 
-The CLI is human-invoked, which means the use-loop only closes when
-the user remembers to invoke it mid-conversation. The
-`UserPromptSubmit` hook closes the loop by running `lexicon gate`
-against every Claude Code prompt and injecting the top matched
-primitives into the conversation context as a `system-reminder` —
-Claude can then choose whether to deploy them.
+The `UserPromptSubmit` hook matches every Claude Code prompt against
+the catalog and adds the best-matching patterns to Claude's context,
+so nobody has to remember to run the CLI mid-conversation.
+
+A match takes several seconds: load the elements, embed the prompt,
+run the lens. That is too long to hold a prompt for, so the hook runs
+in two halves:
+
+- `lexicon hook --defer` runs asynchronously on each prompt, computes
+  the match and writes it to `~/.claude/lexicon/pending/<session>.json`.
+- `lexicon deliver` runs synchronously on the next prompt, prints the
+  pending match if there is one, and deletes it. It loads nothing, so
+  it returns at once.
+
+A match therefore arrives one prompt late, labelled with the message
+it was matched on. Each session keeps only its newest pending match,
+and `deliver` drops one older than 30 minutes.
 
 ### Install
 
@@ -117,27 +128,28 @@ Claude can then choose whether to deploy them.
    # → ~/go/bin/lexicon (must be on PATH)
    ```
 
-2. Add to `~/.claude/settings.json`:
+2. Add both halves to `~/.claude/settings.json`:
    ```json
    {
      "hooks": {
        "UserPromptSubmit": [
-         {"hooks": [{"type": "command", "command": "lexicon hook"}]}
+         {"hooks": [{"type": "command", "async": true,
+                     "command": "env LEXICON_ELEMENTS_DIR=/path/to/lexicon/elements lexicon hook --defer"}]},
+         {"hooks": [{"type": "command", "timeout": 5,
+                     "command": "env LEXICON_ELEMENTS_DIR=/path/to/lexicon/elements lexicon deliver"}]}
        ]
-     },
-     "env": {
-       "LEXICON_ELEMENTS_DIR": "/path/to/lexicon/elements"
      }
    }
    ```
 
-   The `LEXICON_ELEMENTS_DIR` env var is required because hooks
-   run from arbitrary CWDs — without it the binary can't find
-   elements/.
+   `LEXICON_ELEMENTS_DIR` is required because hooks run from whatever
+   directory Claude Code is in. If Ollama runs on another machine, add
+   `LEXICON_OLLAMA_URL=...` to the `hook --defer` command too (see
+   below).
 
 3. Optional skip:
    ```bash
-   export LEXICON_SKIP=1   # short-circuits before any work
+   export LEXICON_SKIP=1   # both halves exit before any work
    ```
 
 ### Embeddings and the lens
@@ -183,29 +195,54 @@ fallback as `"lens_used": false` and names the cause on stderr.
 
 ### Behavior
 
-- Reads UserPromptSubmit JSON from stdin (`{prompt, cwd, session_id, ...}`).
-- Extracts vocabulary tokens from the prompt (drops stop-words, length<3).
-- Runs `gate.Run` with the prompt as context + extracted vocab.
-- If top-k score ≥ 0.50, emits `additionalContext` JSON listing the
-  top 3 primitives with their type signature, tier, score, and
-  first canonical instance.
-- Defensive on every error path: panics, decode failures, a missing
-  elements/ dir all log silently to `~/.claude/lexicon/hook.log` and
-  return without emitting (a broken lexicon never blocks a Claude
-  turn).
+For each prompt, `hook --defer`:
+
+1. Skips empty prompts, Claude Code's own system events, short
+   steering chores ("ok continue"), and prompts that name a `lex-` id,
+   since those are about the catalog itself.
+2. Narrows the catalog to about 20 candidates by embedding similarity.
+   With Ollama unreachable or the prototype cache cold, it skips this
+   step and hands the lens the whole catalog.
+3. Has the lens pick from the candidates, with a confidence for each.
+   If the top pick is below 0.7, the hook stays silent.
+4. Without the lens, falls back to word scoring over the whole catalog
+   and stays silent below a score of 0.95.
+5. Injects up to 3 patterns, each with its name, id, confidence and
+   first canonical instance, and only when at least one of them has an
+   `agent-instruction`. When the top two are within 0.15 of each other,
+   the injection asks Claude to put one distinguishing question to the
+   user instead of asserting a pick.
+
+Every error path logs to `~/.claude/lexicon/hook.log` and exits
+without output, so a broken lexicon never blocks a turn. Each call
+appends timings to `metrics.jsonl` (read by `lexicon doctor`) and each
+injection to `fires.jsonl`, both in `~/.claude/lexicon/`.
+
+| Variable | Default | What it does |
+|---|---|---|
+| `LEXICON_HOOK_TOP_K` | `3` | patterns per injection (1–8) |
+| `LEXICON_LENS_MIN_CONFIDENCE` | `0.7` | lens confidence below which the hook stays silent; `0` turns the check off |
+| `LEXICON_HOOK_THRESHOLD` | `0.95` | word-score floor when the lens didn't run |
+| `LEXICON_AMBIGUITY_GAP` | `0.15` | top-two gap below which the injection asks a question instead |
+| `LEXICON_CONTEXT_TURNS` | `0` | also match on this many earlier user turns |
+| `LEXICON_DELIVER_MAX_AGE_MS` | `1800000` | `deliver` drops a pending match older than this |
+| `LEXICON_CAPTURE_PROMPTS` | unset | `1` stores the full prompt in `fires.jsonl`, not only a 120-character snippet |
 
 ### Test the hook
 
+Without `--defer`, `lexicon hook` prints its injection straight away,
+which is the easiest way to check a setup:
+
 ```bash
-echo '{"prompt":"user mid-bind on expert claims about credibility","cwd":"/tmp","session_id":"test","hook_event_name":"UserPromptSubmit"}' \
+echo '{"prompt":"my manager keeps citing an outside consultant as the final word on our architecture","cwd":"/tmp","session_id":"test","hook_event_name":"UserPromptSubmit"}' \
   | LEXICON_ELEMENTS_DIR=$PWD/../elements go run ./cmd/lexicon hook
 ```
 
-Should emit JSON with `lex-kebfa argument-from-expert-opinion` as
-the top match (score ≈ 1.12 — molecule deployment-base 0.7 ×
-status-mult 0.7 × name-token-match 1.6 = 0.784, but token "expert"
-matches name AND vocab-boost compounds: 0.49 × 1.6 = 0.784, capped
-because molecule-base wins).
+With the embeddings and the lens working, this prints
+`hookSpecificOutput` JSON whose priority match is a consultant or
+expert-authority pattern, with a lens confidence of 0.7 or more. No
+output means the hook stayed silent or failed; the last lines of
+`~/.claude/lexicon/hook.log` say which.
 
 ## Using lexicon from another Go project
 
