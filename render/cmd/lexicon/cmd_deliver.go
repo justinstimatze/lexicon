@@ -19,6 +19,7 @@ import (
 	"path/filepath"
 	"regexp"
 	"strconv"
+	"strings"
 	"time"
 )
 
@@ -113,9 +114,97 @@ func cmdDeliver(args []string) {
 		hookLog("deliver", "stdin decode: %s", err)
 		return
 	}
+	if notice := takeDegradedNotice(in.SessionID); notice != "" {
+		emitHookResponse(notice)
+		return
+	}
 	p, ok := takePendingInjection(in.SessionID, resolveDeliverMaxAge(), time.Now().UTC())
 	if !ok {
 		return
 	}
 	emitHookResponse(formatDelivered(p))
+}
+
+// degradedState records that `hook --defer` paused matching for a
+// session, and whether `deliver` has said so yet. It lives beside the
+// pending file. The hook removes it as soon as the lens runs normally.
+type degradedState struct {
+	Since    time.Time `json:"since"`
+	Reason   string    `json:"reason"`
+	Notified bool      `json:"notified"`
+}
+
+func degradedPath(sessionID string) (string, bool) {
+	p, ok := pendingPath(sessionID)
+	if !ok {
+		return "", false
+	}
+	return strings.TrimSuffix(p, ".json") + ".degraded.json", true
+}
+
+// markDegraded records a paused match. An existing record keeps its
+// original start time and notified flag, so a long outage is announced
+// once, dated from when it began.
+func markDegraded(sessionID, reason string, now time.Time) error {
+	path, ok := degradedPath(sessionID)
+	if !ok {
+		return os.ErrInvalid
+	}
+	st := degradedState{Since: now.UTC(), Reason: reason}
+	if data, err := os.ReadFile(path); err == nil {
+		var old degradedState
+		if json.Unmarshal(data, &old) == nil && !old.Since.IsZero() {
+			st.Since, st.Notified = old.Since, old.Notified
+		}
+	}
+	return writeJSONAtomic(path, st)
+}
+
+func clearDegraded(sessionID string) {
+	if path, ok := degradedPath(sessionID); ok {
+		_ = os.Remove(path)
+	}
+}
+
+// takeDegradedNotice returns the one-line notice for a paused session the
+// first time it is asked, and "" afterwards until the pause clears.
+func takeDegradedNotice(sessionID string) string {
+	path, ok := degradedPath(sessionID)
+	if !ok {
+		return ""
+	}
+	data, err := os.ReadFile(path)
+	if err != nil {
+		return ""
+	}
+	var st degradedState
+	if json.Unmarshal(data, &st) != nil || st.Notified {
+		return ""
+	}
+	st.Notified = true
+	if err := writeJSONAtomic(path, st); err != nil {
+		return ""
+	}
+	return formatDegradedNotice(st)
+}
+
+func formatDegradedNotice(st degradedState) string {
+	return "lexicon: pattern matching is paused for this session since " +
+		st.Since.Local().Format("15:04") + ": " + st.Reason +
+		". Patterns will appear again once it recovers; nothing else is needed."
+}
+
+func writeJSONAtomic(path string, v any) error {
+	if err := os.MkdirAll(filepath.Dir(path), 0o700); err != nil {
+		return err
+	}
+	data, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+	tmp := path + ".tmp"
+	if err := os.WriteFile(tmp, data, 0o600); err != nil {
+		return err
+	}
+	return os.Rename(tmp, path)
 }

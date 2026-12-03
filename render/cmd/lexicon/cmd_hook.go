@@ -253,12 +253,15 @@ func cmdHook(renderDir string, args []string) {
 	gateRes, gateErr := embedgate.Score(embedCtx, matchText, entries, embedgate.TopK())
 	embedCancel()
 	rec.EmbedGateMs = time.Since(tEmbed).Milliseconds()
+	degradedReason := ""
 	if errors.Is(gateErr, embedgate.ErrColdCache) {
-		rec.Outcome = "embed-gate-cold"
-		hookLog("hook", "embed gate: prototype cache cold; using full-pool lens (warm off-path: lexicon build-prototypes)")
+		degradedReason = "prototype cache is cold (run lexicon build-prototypes)"
 	} else if gateErr != nil {
-		hookLog("hook", "embed gate: %s (falling back to full-pool lens)", gateErr)
-	} else if len(gateRes) > 0 {
+		degradedReason = "embedding host unreachable (" + embedgate.OllamaURL() + ")"
+		hookLog("hook", "embed gate: %s", gateErr)
+	} else if len(gateRes) == 0 {
+		degradedReason = "embedding gate returned no candidates"
+	} else {
 		rec.EmbedTopSim = gateRes[0].Score
 		narrowed, active, logMsg := pkglexicon.DecideEmbedNarrowing(gateRes, pool, embedgate.Threshold(), rec.PoolSize)
 		entries = narrowed
@@ -284,6 +287,19 @@ func cmdHook(renderDir string, args []string) {
 			lensDisabled = true
 		}
 	}
+	// One policy with pkg/lexicon's ScoreRaw: without embed narrowing the
+	// lens would get the whole catalog, a call that is slow, costly and
+	// unreliable. Word matching is no substitute in a conversation: its
+	// picks on these prompts were noise. So the hook goes quiet and tells
+	// `deliver` why, which says so once.
+	if degradedReason != "" && !lensDisabled {
+		rec.Outcome = "silence-degraded"
+		hookLog("hook", "degraded: %s; matching paused", degradedReason)
+		if err := markDegraded(in.SessionID, degradedReason, time.Now()); err != nil {
+			hookLog("hook", "degraded: write state: %s", err)
+		}
+		return
+	}
 	rec.LensCalled = !lensDisabled
 	// Backstop wall-clock cap on the lens stage. lens.Filter already self-caps
 	// at its own (env-tunable) DefaultTimeout, so in the normal case the inner
@@ -301,8 +317,14 @@ func cmdHook(renderDir string, args []string) {
 	rec.CacheReadTokens = lensRes.Usage.CacheReadTokens
 	rec.CacheCreationTokens = lensRes.Usage.CacheCreationTokens
 	if lensErr != nil {
-		hookLog("hook", "lens: %s (falling back to lexical full-pool)", lensErr)
+		rec.Outcome = "silence-degraded"
+		hookLog("hook", "lens: %s; matching paused", lensErr)
+		if err := markDegraded(in.SessionID, "lens call failed", time.Now()); err != nil {
+			hookLog("hook", "degraded: write state: %s", err)
+		}
+		return
 	} else if !lensDisabled {
+		clearDegraded(in.SessionID)
 		// V13 TASK 8: even if Mode 1 (informed picks) is empty, the
 		// lens's stuck/contradiction signals can still trigger Mode 2
 		// (tarot) or Mode 3 (contradiction placeholder). So we don't
@@ -351,8 +373,12 @@ func cmdHook(renderDir string, args []string) {
 			})
 		}
 		rec.GateMs = 0
-	} else {
-		// Fallback path only (lens disabled/errored) — the lensActive
+	} else if lensDisabled {
+		// Word matching only when the lens is switched off on purpose
+		// (LEXICON_LENS_DISABLED=1 or no API key). A lens that ran and
+		// found nothing confident is an answer, not a failure to route
+		// around: the hook stays quiet then.
+		// Fallback path only (lens disabled) — the lensActive
 		// branch above already trusts lens order directly and never
 		// reaches here. lensRes was assigned unconditionally above, so
 		// lensRes.Confidences may still carry entries even when Mode-1
@@ -409,8 +435,8 @@ func cmdHook(renderDir string, args []string) {
 	contextStr := formatHookInjection(results, pool, lensRes)
 	if contextStr == "" {
 		// Nothing to surface — no Mode 1 fire AND no Mode 2/3 signals.
-		if lensActive && len(results) == 0 {
-			rec.Outcome = "silence-conf" // already logged above
+		if !lensDisabled {
+			rec.Outcome = "silence-conf" // the lens ran and found nothing confident
 		} else if !lensActive {
 			rec.Outcome = "silence-threshold"
 			hookLog("hook", "no result above threshold (top=%.2f)", topScore(results))
@@ -959,6 +985,15 @@ func isChorePrompt(prompt string) bool {
 	return true
 }
 
+// scoreLabel names what a result's score is: a lens confidence (0-1) or,
+// with the lens switched off, an unbounded word-matching score.
+func scoreLabel(r types.GateResult) string {
+	if r.Reason == "lens" {
+		return "lens conf"
+	}
+	return "word score"
+}
+
 // formatHookInjection builds the V13 slimemold-shaped output.
 //
 // Three sections, any can be empty:
@@ -988,8 +1023,8 @@ func formatHookInjection(results []types.GateResult, pool map[string]*types.LexE
 		top := results[0]
 		topEntry, ok := pool[top.PrimitiveID]
 		if ok {
-			fmt.Fprintf(&b, "Priority match: **%s** (%s, %s → %s, %s, lens conf=%.2f)\n",
-				topEntry.Name, topEntry.ID, topEntry.TypeIn, topEntry.TypeOut, topEntry.Tier, top.Score)
+			fmt.Fprintf(&b, "Priority match: **%s** (%s, %s → %s, %s, %s=%.2f)\n",
+				topEntry.Name, topEntry.ID, topEntry.TypeIn, topEntry.TypeOut, topEntry.Tier, scoreLabel(top), top.Score)
 			if lensRes.TopSuggestedMention != "" {
 				fmt.Fprintf(&b, "Suggested mention: %q\n", lensRes.TopSuggestedMention)
 			}
@@ -1000,8 +1035,8 @@ func formatHookInjection(results []types.GateResult, pool map[string]*types.LexE
 				b.WriteString("\nAdditional matches (only if more relevant than the priority):\n")
 				for _, r := range results[1:] {
 					if entry, ok := pool[r.PrimitiveID]; ok {
-						fmt.Fprintf(&b, "- **%s** (%s, lens conf=%.2f) — %s\n",
-							entry.Name, entry.ID, r.Score, briefMechanism(entry))
+						fmt.Fprintf(&b, "- **%s** (%s, %s=%.2f) — %s\n",
+							entry.Name, entry.ID, scoreLabel(r), r.Score, briefMechanism(entry))
 					}
 				}
 			}

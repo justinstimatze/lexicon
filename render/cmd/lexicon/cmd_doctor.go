@@ -25,21 +25,22 @@ import (
 )
 
 const (
-	defaultDoctorWindow      = 100  // most-recent calls considered for latency rollups
+	defaultDoctorWindow      = 100    // most-recent calls considered for latency rollups
 	doctorCostPerCall        = 0.0012 // $/call legacy estimate; used only when no token data exists
 	doctorAlertFiresMB       = 50.0
 	doctorAlertMetricsMB     = 10.0
-	doctorAlertP95Sec        = 7.0  // alert when total p95 exceeds this (within 1s of 8s lens timeout)
+	doctorAlertP95Sec        = 7.0 // alert when total p95 exceeds this (within 1s of 8s lens timeout)
 	doctorAlertLensDownPct   = 50
+	doctorAlertDegradedPct   = 10 // alert when hook --defer paused matching in more than this share of calls
 	doctorCostWindowDuration = 30 * 24 * time.Hour
 
 	// Haiku 4.5 pricing as of 2025/2026 (per-token, USD).
 	// Source: https://www.anthropic.com/pricing — Haiku 4.5 = $1/MTok in / $5/MTok out;
 	// ephemeral 5min cache = 1.25x input (write) and 0.10x input (read).
-	priceHaikuInput         = 1.0 / 1_000_000      // $0.000001 per input token
-	priceHaikuOutput        = 5.0 / 1_000_000      // $0.000005 per output token
-	priceHaikuCacheWrite5m  = 1.25 / 1_000_000     // $0.00000125 per cache-creation token
-	priceHaikuCacheRead     = 0.10 / 1_000_000     // $0.00000010 per cache-read token
+	priceHaikuInput        = 1.0 / 1_000_000  // $0.000001 per input token
+	priceHaikuOutput       = 5.0 / 1_000_000  // $0.000005 per output token
+	priceHaikuCacheWrite5m = 1.25 / 1_000_000 // $0.00000125 per cache-creation token
+	priceHaikuCacheRead    = 0.10 / 1_000_000 // $0.00000010 per cache-read token
 )
 
 func cmdDoctor(renderDir string, args []string) {
@@ -67,8 +68,8 @@ type doctorStats struct {
 	GeneratedAt   string             `json:"generated_at"`
 	LexiconDir    string             `json:"lexicon_dir"`
 	Files         []doctorFileStat   `json:"files"`
-	ElementsDir  string             `json:"elements_dir"`
-	ElementsN    int                `json:"elements_entries"`
+	ElementsDir   string             `json:"elements_dir"`
+	ElementsN     int                `json:"elements_entries"`
 	Window        int                `json:"window"`
 	Outcomes      map[string]int     `json:"outcomes"`
 	LatencyTotal  doctorLatencyStat  `json:"latency_total_ms"`
@@ -101,17 +102,17 @@ type doctorLatencyStat struct {
 }
 
 type doctorCostEstimate struct {
-	WindowDays          int     `json:"window_days"`
-	LensCalls           int     `json:"lens_calls"`
-	CacheHits           int     `json:"cache_hits"`           // V13: calls where CacheReadTokens > 0
-	CacheHitRatePct     int     `json:"cache_hit_rate_pct"`   // V13: 100 * CacheHits / LensCalls
-	InputTokensTotal    int64   `json:"input_tokens_total"`
-	OutputTokensTotal   int64   `json:"output_tokens_total"`
-	CacheReadTotal      int64   `json:"cache_read_tokens_total"`
-	CacheCreationTotal  int64   `json:"cache_creation_tokens_total"`
-	USD                 float64 `json:"usd"`
-	USDExact            bool    `json:"usd_exact"` // true when computed from token counts
-	Note                string  `json:"note"`
+	WindowDays         int     `json:"window_days"`
+	LensCalls          int     `json:"lens_calls"`
+	CacheHits          int     `json:"cache_hits"`         // V13: calls where CacheReadTokens > 0
+	CacheHitRatePct    int     `json:"cache_hit_rate_pct"` // V13: 100 * CacheHits / LensCalls
+	InputTokensTotal   int64   `json:"input_tokens_total"`
+	OutputTokensTotal  int64   `json:"output_tokens_total"`
+	CacheReadTotal     int64   `json:"cache_read_tokens_total"`
+	CacheCreationTotal int64   `json:"cache_creation_tokens_total"`
+	USD                float64 `json:"usd"`
+	USDExact           bool    `json:"usd_exact"` // true when computed from token counts
+	Note               string  `json:"note"`
 }
 
 func collectDoctorStats(lexDir, renderDir string, window int) doctorStats {
@@ -358,7 +359,20 @@ func computeAlerts(s doctorStats) []string {
 			alerts = append(alerts, fmt.Sprintf("lens disabled in %d%% of last %d calls — check ANTHROPIC_API_KEY and ~/.claude/lexicon/.env", downPct, s.LensTotal))
 		}
 	}
+	if total := sumOutcomes(s.Outcomes); total > 0 {
+		if pct := 100 * s.Outcomes["silence-degraded"] / total; pct > doctorAlertDegradedPct {
+			alerts = append(alerts, fmt.Sprintf("matching paused in %d%% of last %d calls (embedding host or lens down) — see hook.log for \"degraded:\" lines", pct, total))
+		}
+	}
 	return alerts
+}
+
+func sumOutcomes(m map[string]int) int {
+	n := 0
+	for _, v := range m {
+		n += v
+	}
+	return n
 }
 
 func formatDoctorReport(s doctorStats) string {

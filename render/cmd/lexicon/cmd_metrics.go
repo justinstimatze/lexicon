@@ -33,6 +33,7 @@ import (
 //   - "silence-lens-empty"   lens returned [] (nothing relevant)
 //   - "silence-conf"         lens top conf < LEXICON_LENS_MIN_CONFIDENCE
 //   - "silence-threshold"    gate top score < threshold (lens-disabled path)
+//   - "silence-degraded"     embed gate or lens could not run; matching paused (deliver says so once)
 //   - "silence-embed-gate"   V14: embedding gate top sim < threshold (no lens call)
 //   - "silence-empty-context" injection text empty (degenerate case)
 //   - "fire"                 normal fire; injection emitted
