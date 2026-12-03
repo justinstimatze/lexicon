@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react"
+import { useSearchParams } from "react-router-dom"
 import { getGraph } from "@/lib/graphStore"
 import type { LexNode } from "@/lib/graph"
 import { AtomCard } from "@/components/AtomCard"
@@ -41,11 +42,40 @@ function matches(id: string, q: string): boolean {
   return !!n && (n.name.includes(q) || n.id.includes(q))
 }
 
+function groupMatchCount(g: Group, q: string): number {
+  return g.clusters.reduce((s, c) => s + c.atoms.filter((id) => matches(id, q)).length, 0)
+}
+
 export function MapView() {
-  const [query, setQuery] = useState("")
+  // Filter (?q=) and open groups (?open=g01,g07) live in the URL, so a
+  // view can be linked or reloaded as it was.
+  const [params, setParams] = useSearchParams()
+  const query = params.get("q") ?? ""
+  const openGroups = useMemo(() => new Set((params.get("open") ?? "").split(",").filter(Boolean)), [params])
+  function setParam(key: string, value: string) {
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        if (value) next.set(key, value)
+        else next.delete(key)
+        return next
+      },
+      { replace: true },
+    )
+  }
+  function toggleGroup(id: string, open: boolean) {
+    const s = new Set(openGroups)
+    if (open) s.add(id)
+    else s.delete(id)
+    setParam("open", [...s].sort().join(","))
+  }
   const [selected, setSelected] = useState<LexNode | null>(null)
   const q = query.trim().toLowerCase().replace(/\s+/g, "-")
-  const total = families.reduce((s, f) => s + f.size, 0) + unplaced.length
+  const counts = useMemo(
+    () => new Map(families.map((f) => [f.id, f.groups.reduce((s, g) => s + groupMatchCount(g, q), 0)])),
+    [q],
+  )
+  const unplacedShown = useMemo(() => unplaced.filter((id) => matches(id, q)), [q])
 
   function open(id: string) {
     const n = nodesById.get(id)
@@ -66,30 +96,32 @@ export function MapView() {
           id="map-search"
           type="search"
           value={query}
-          onChange={(e) => setQuery(e.target.value)}
+          onChange={(e) => setParam("q", e.target.value)}
           placeholder="filter by name"
           aria-label="Filter entries by name"
           className="h-8 w-56 max-w-full rounded-sm border border-rule bg-background px-2 text-sm text-foreground placeholder:text-ink-faint focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
         />
       </header>
 
-      <FamilyStrip total={total} />
+      <FamilyStrip counts={counts} unplacedCount={unplacedShown.length} />
 
       <div className="flex flex-col gap-10">
         {families.map((f) => (
-          <FamilySection key={f.id} family={f} q={q} onOpen={open} />
+          <FamilySection key={f.id} family={f} q={q} shown={counts.get(f.id) ?? 0} openGroups={openGroups} onToggle={toggleGroup} onOpen={open} />
         ))}
         {unplaced.length > 0 && (
           <section id="map-unplaced" className="flex scroll-mt-24 flex-col gap-3 border-t border-dashed border-rule pt-8">
             <div className="flex flex-wrap items-baseline gap-x-3">
               <h2 className="text-lg font-semibold text-foreground">Not yet placed</h2>
-              <span className="ml-auto font-mono text-[11px] text-ink-faint tabular-nums">{unplaced.length} entries</span>
+              <span className="ml-auto font-mono text-[11px] text-ink-faint tabular-nums">
+                {q ? `${unplacedShown.length} of ${unplaced.length}` : unplaced.length} entries
+              </span>
             </div>
             <p className="max-w-[68ch] text-ink-dim">
               Entries with no links yet, or linked only to each other in small islands, have no neighbours inside a
               group to place them by.
             </p>
-            <AtomList ids={unplaced.filter((id) => matches(id, q))} onOpen={open} />
+            <AtomList ids={unplacedShown} onOpen={open} />
           </section>
         )}
       </div>
@@ -103,7 +135,9 @@ export function MapView() {
   )
 }
 
-function FamilyStrip({ total }: { total: number }) {
+function FamilyStrip({ counts, unplacedCount }: { counts: Map<string, number>; unplacedCount: number }) {
+  const total = [...counts.values()].reduce((s, n) => s + n, 0) + unplacedCount
+  if (total === 0) return null
   return (
     <nav aria-label="Families" className="flex flex-col gap-2">
       <div className="flex h-9 w-full overflow-hidden rounded-sm border border-rule">
@@ -115,16 +149,16 @@ function FamilyStrip({ total }: { total: number }) {
               e.preventDefault()
               document.getElementById(`map-${f.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" })
             }}
-            title={`${f.name}: ${f.size} entries`}
-            style={{ width: `${(100 * f.size) / total}%` }}
+            title={`${f.name}: ${counts.get(f.id) ?? 0} entries`}
+            style={{ width: `${(100 * (counts.get(f.id) ?? 0)) / total}%` }}
             className="flex min-w-0 items-center justify-center overflow-hidden border-r border-rule bg-muted px-1 font-mono text-[10px] text-foreground no-underline last:border-r-0 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           >
-            <span className="truncate">{f.name}</span>
+            {(100 * (counts.get(f.id) ?? 0)) / total >= 8 && <span className="truncate">{f.name}</span>}
           </a>
         ))}
         <span
-          title={`Not yet placed: ${unplaced.length} entries`}
-          style={{ width: `${(100 * unplaced.length) / total}%` }}
+          title={`Not yet placed: ${unplacedCount} entries`}
+          style={{ width: `${(100 * unplacedCount) / total}%` }}
           className="bg-bg-well"
         />
       </div>
@@ -133,7 +167,21 @@ function FamilyStrip({ total }: { total: number }) {
   )
 }
 
-function FamilySection({ family, q, onOpen }: { family: Family; q: string; onOpen: (id: string) => void }) {
+function FamilySection({
+  family,
+  q,
+  shown,
+  openGroups,
+  onToggle,
+  onOpen,
+}: {
+  family: Family
+  q: string
+  shown: number
+  openGroups: Set<string>
+  onToggle: (id: string, open: boolean) => void
+  onOpen: (id: string) => void
+}) {
   const groups = family.groups
     .map((g) => ({ ...g, clusters: g.clusters.map((c) => ({ ...c, atoms: c.atoms.filter((id) => matches(id, q)) })).filter((c) => c.atoms.length) }))
     .filter((g) => g.clusters.length)
@@ -145,22 +193,39 @@ function FamilySection({ family, q, onOpen }: { family: Family; q: string; onOpe
           {family.name}
         </h2>
         <span className="ml-auto font-mono text-[11px] text-ink-faint tabular-nums">
-          {family.groups.length} groups · {family.size} entries
+          {family.groups.length} groups · {q ? `${shown} of ${family.size}` : family.size} entries
         </span>
       </div>
       <div className="flex flex-col divide-y divide-rule border-y border-rule">
         {groups.map((g) => (
-          <GroupBlock key={g.id} group={g} open={!!q} onOpen={onOpen} />
+          <GroupBlock key={g.id} group={g} open={!!q || openGroups.has(g.id)} onToggle={onToggle} onOpen={onOpen} />
         ))}
       </div>
     </section>
   )
 }
 
-function GroupBlock({ group, open, onOpen }: { group: Group; open: boolean; onOpen: (id: string) => void }) {
+function GroupBlock({
+  group,
+  open,
+  onToggle,
+  onOpen,
+}: {
+  group: Group
+  open: boolean
+  onToggle: (id: string, open: boolean) => void
+  onOpen: (id: string) => void
+}) {
   const size = group.clusters.reduce((s, c) => s + c.atoms.length, 0)
   return (
-    <details open={open || undefined} className="group py-2">
+    <details
+      open={open}
+      onToggle={(e) => {
+        const now = (e.currentTarget as HTMLDetailsElement).open
+        if (now !== open) onToggle(group.id, now)
+      }}
+      className="group py-2"
+    >
       <summary className="flex cursor-pointer list-none flex-wrap items-baseline gap-x-3 gap-y-0.5 rounded-sm px-1 py-1 hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60">
         <span className="font-mono text-[11px] text-ink-faint group-open:rotate-90">›</span>
         <span className="font-medium text-foreground">{group.name}</span>
@@ -199,6 +264,7 @@ function AtomList({ ids, onOpen }: { ids: string[]; onOpen: (id: string) => void
             <li key={id} className="min-w-0">
               <button
                 onClick={() => onOpen(id)}
+                title={humanize(n.name)}
                 className="w-full min-w-0 truncate border-l-2 border-rule py-0.5 pl-2 text-left text-sm text-foreground hover:border-primary hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
               >
                 {humanize(n.name)}

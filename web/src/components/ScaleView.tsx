@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react"
+import { useSearchParams } from "react-router-dom"
 import { getGraph } from "@/lib/graphStore"
 import type { LexNode, PartCount } from "@/lib/graph"
 import { AtomCard } from "@/components/AtomCard"
@@ -68,7 +69,20 @@ function bandNodes(firmOnly: boolean, key: PartCount): LexNode[] {
 export function ScaleView() {
   const [firmOnly, setFirmOnly] = useState(false)
   const [selected, setSelected] = useState<LexNode | null>(null)
-  const [query, setQuery] = useState("")
+  // The filter lives in the URL (?q=) so a filtered view can be linked.
+  const [params, setParams] = useSearchParams()
+  const query = params.get("q") ?? ""
+  function setQuery(q: string) {
+    setParams(
+      (prev) => {
+        const next = new URLSearchParams(prev)
+        if (q) next.set("q", q)
+        else next.delete("q")
+        return next
+      },
+      { replace: true },
+    )
+  }
 
   const totals = useMemo(() => {
     const t = new Map<PartCount, { all: number; firm: number }>()
@@ -117,14 +131,14 @@ export function ScaleView() {
               onChange={(e) => setFirmOnly(e.target.checked)}
               className="accent-primary"
             />
-            firm calls only
+            settled only
           </label>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-3.5 border-l-2 border-primary" /> firm
+            <span className="inline-block h-3.5 border-l-2 border-primary" /> settled
           </span>
           <span className="flex items-center gap-1.5">
-            <span className="inline-block h-3.5 border-l-2 border-dashed border-rule" /> provisional (the runner-up
-            bin is shown after it)
+            <span className="inline-block h-3.5 border-l-2 border-dashed border-rule" /> could also fit the size named
+            after it
           </span>
         </div>
       </header>
@@ -147,7 +161,7 @@ export function ScaleView() {
               <>
                 <p className="mb-3 font-mono text-[11px] text-ink-faint">
                   scale: {selected.part_count ? BAND_LABEL[selected.part_count] : "unlabelled"}
-                  {selected.part_count_alt ? ` · provisional, runner-up: ${BAND_LABEL[selected.part_count_alt]}` : ""}
+                  {selected.part_count_alt ? ` · could also be ${BAND_LABEL[selected.part_count_alt]}` : ""}
                 </p>
                 <AtomCard node={selected} onAtomClick={jumpToAtom} />
               </>
@@ -176,7 +190,7 @@ function ScaleStrip({ totals, grand }: { totals: Map<PartCount, { all: number; f
                 e.preventDefault()
                 document.getElementById(`scale-${b.key}`)?.scrollIntoView({ behavior: "smooth", block: "start" })
               }}
-              title={`${b.label}: ${t.all} entries, ${t.firm} firm`}
+              title={`${b.label}: ${t.all} entries, ${t.firm} settled`}
               style={{ width: `${pct}%` }}
               className={
                 "relative flex min-w-0 items-center justify-center overflow-hidden border-r border-rule font-mono text-[10px] text-foreground no-underline last:border-r-0 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 " +
@@ -194,13 +208,17 @@ function ScaleStrip({ totals, grand }: { totals: Map<PartCount, { all: number; f
         })}
       </div>
       <p className="font-mono text-[10px] text-ink-faint">
-        width = share of entries · shaded part = firm calls · scale grows left to right, then the actor-free shelf
+        width = share of entries · shaded = settled · smallest setting on the left, entries with no actors last
       </p>
     </nav>
   )
 }
 
 const PAGE = 30
+// On a phone each band opens with a short list, so all five bands stay
+// within a few screens; "show more" still reaches the rest.
+const PAGE_PHONE = 8
+const isPhone = () => typeof window !== "undefined" && window.matchMedia("(max-width: 639px)").matches
 
 function humanize(name: string): string {
   return name.replace(/-/g, " ")
@@ -219,7 +237,7 @@ function BandSection({
   totals?: { all: number; firm: number }
   onOpen: (n: LexNode) => void
 }) {
-  const [limit, setLimit] = useState(PAGE)
+  const [limit, setLimit] = useState(() => (isPhone() ? PAGE_PHONE : PAGE))
   // Firm calls first, then the most-linked entries (the band's hubs).
   const nodes = useMemo(() => {
     const q = query.trim().toLowerCase()
@@ -238,7 +256,7 @@ function BandSection({
           </h2>
           <span className="font-mono text-[11px] tracking-[0.06em] text-ink-faint uppercase">{band.regime}</span>
           <span className="ml-auto font-mono text-[11px] text-ink-faint tabular-nums">
-            {totals ? `${totals.all} entries · ${totals.firm} firm` : "no entries"}
+            {totals ? `${totals.all} entries · ${totals.firm} settled` : "no entries"}
           </span>
         </div>
         <p className="max-w-[68ch] text-ink-dim italic">{band.image}</p>
@@ -252,7 +270,7 @@ function BandSection({
             <li key={n.id} className="min-w-0">
               <button
                 onClick={() => onOpen(n)}
-                title={n.part_count_alt ? `provisional, runner-up: ${BAND_LABEL[n.part_count_alt]}` : "firm"}
+                title={`${humanize(n.name)}${n.part_count_alt ? ` (could also be ${BAND_LABEL[n.part_count_alt]})` : ""}`}
                 className={
                   "flex w-full min-w-0 items-baseline gap-2 border-l-2 py-1 pl-2 text-left text-sm hover:bg-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60 " +
                   (n.part_count_alt ? "border-dashed border-rule text-ink-dim" : "border-primary text-foreground")
@@ -260,7 +278,7 @@ function BandSection({
               >
                 <span className="min-w-0 flex-1 truncate">{humanize(n.name)}</span>
                 {n.part_count_alt && (
-                  <span className="shrink-0 font-mono text-[10px] text-ink-faint">or {n.part_count_alt}</span>
+                  <span className="shrink-0 font-mono text-[10px] text-ink-faint">or {BAND_LABEL[n.part_count_alt]}</span>
                 )}
               </button>
             </li>
