@@ -25,6 +25,14 @@ func cmdRead(renderDir string, args []string) {
 	args = reorderFlagsFirst(args)
 	_ = fl.Parse(args)
 
+	// read returns no patterns when the embed host misses its budget, so
+	// give it the deferred hook's 30s rather than the prompt-path 6s: a
+	// read is not on anyone's keystroke path. MCP's lexicon_read runs
+	// this command, so it gets the same budget.
+	if os.Getenv("LEXICON_EMBED_GATE_BUDGET_MS") == "" {
+		_ = os.Setenv("LEXICON_EMBED_GATE_BUDGET_MS", "30000")
+	}
+
 	rest := fl.Args()
 	var src io.Reader = os.Stdin
 	srcName := "stdin"
