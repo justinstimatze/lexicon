@@ -167,9 +167,9 @@ and `deliver` drops one older than 30 minutes.
 ### Embeddings and the lens
 
 Matching quality depends on two optional services. Without them the
-hook, `lexicon read` and the MCP server still work, but fall back to
-word matching, which picks far weaker patterns. `read` reports the
-fallback as `"lens_used": false` and names the cause on stderr.
+hook pauses (see Behavior below), while `lexicon read` and the MCP
+server fall back to word matching, which picks far weaker patterns.
+`read` reports this as `"mode": "lexical"` with a `degraded_reason`.
 
 1. **An Ollama host with `nomic-embed-text`** narrows the full catalog
    to about 20 candidates by embedding similarity.
@@ -189,7 +189,7 @@ fallback as `"lens_used": false` and names the cause on stderr.
    ```
    The remote host's Ollama must listen beyond localhost
    (`OLLAMA_HOST=0.0.0.0`). An unreachable host fails its connect in
-   one second, and the call falls back to word matching.
+   one second, and the match degrades as described above.
 2. **An Anthropic API key** runs the semantic lens that picks the
    final patterns from those candidates. Put `ANTHROPIC_API_KEY=...`
    in `~/.claude/lexicon/.env` (or `render/.env`).
@@ -213,12 +213,13 @@ For each prompt, `hook --defer`:
    steering chores ("ok continue"), and prompts that name a `lex-` id,
    since those are about the catalog itself.
 2. Narrows the catalog to about 20 candidates by embedding similarity.
-   With Ollama unreachable or the prototype cache cold, it skips this
-   step and hands the lens the whole catalog.
 3. Has the lens pick from the candidates, with a confidence for each.
    If the top pick is below 0.7, the hook stays silent.
-4. Without the lens, falls back to word scoring over the whole catalog
-   and stays silent below a score of 0.95.
+4. If Ollama is unreachable, the prototype cache is cold or the lens
+   call fails, pauses matching for the session. `deliver` says so in
+   one line, once per outage, and matching resumes by itself. Word
+   scoring over the whole catalog (silent below 0.95) runs only when
+   the lens is switched off on purpose.
 5. Injects up to 3 patterns, each with its name, id, confidence and
    first canonical instance, and only when at least one of them has an
    `agent-instruction`. When the top two are within 0.15 of each other,
