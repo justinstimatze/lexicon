@@ -114,17 +114,16 @@ export function AtomCard({
   const trail = useTrail()
   const rest = trail.filter((t) => t.id !== node.id)
 
-  const [detail, setDetail] = useState<AtomDetail | null>(null)
-  const [detailLoading, setDetailLoading] = useState(true)
+  // The fetched detail is stored with the id it belongs to, so a card that
+  // switches atoms shows "loading" until the new one arrives without
+  // resetting state inside the effect.
+  const [loaded, setLoaded] = useState<{ id: string; detail: AtomDetail | null } | null>(null)
+  const detailLoading = loaded?.id !== node.id
+  const detail = detailLoading ? null : loaded.detail
   useEffect(() => {
     let cancelled = false
-    setDetail(null)
-    setDetailLoading(true)
     fetchAtomDetail(node.id).then((d) => {
-      if (!cancelled) {
-        setDetail(d)
-        setDetailLoading(false)
-      }
+      if (!cancelled) setLoaded({ id: node.id, detail: d })
     })
     return () => {
       cancelled = true
