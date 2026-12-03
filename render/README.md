@@ -140,6 +140,47 @@ Claude can then choose whether to deploy them.
    export LEXICON_SKIP=1   # short-circuits before any work
    ```
 
+### Embeddings and the lens
+
+Matching quality depends on two optional services. Without them the
+hook, `lexicon read` and the MCP server still work, but fall back to
+word matching, which picks far weaker patterns. `read` reports the
+fallback as `"lens_used": false` and names the cause on stderr.
+
+1. **An Ollama host with `nomic-embed-text`** narrows the full catalog
+   to about 20 candidates by embedding similarity.
+   ```bash
+   ollama pull nomic-embed-text            # on the machine running Ollama
+   lexicon build-prototypes                # embeds every atom; takes minutes
+   ```
+   The prototype cache lands in `~/.claude/lexicon/prototypes.json`
+   (`LEXICON_CACHE_DIR` moves it). Rebuild it after changing the model.
+   Ollama defaults to `http://localhost:11434`. To use another machine,
+   such as a GPU box, set `LEXICON_OLLAMA_URL` in the hook's and MCP
+   server's environment and in your shell:
+   ```bash
+   export LEXICON_OLLAMA_URL=http://gpu-box:11434
+   # or a fallback list, tried in order (250 ms connect probe each):
+   export LEXICON_OLLAMA_URL=http://gpu-box:11434,http://localhost:11434
+   ```
+   The remote host's Ollama must listen beyond localhost
+   (`OLLAMA_HOST=0.0.0.0`). An unreachable host fails its connect in
+   one second, and the call falls back to word matching.
+2. **An Anthropic API key** runs the semantic lens that picks the
+   final patterns from those candidates. Put `ANTHROPIC_API_KEY=...`
+   in `~/.claude/lexicon/.env` (or `render/.env`).
+
+| Variable | Default | What it does |
+|---|---|---|
+| `LEXICON_OLLAMA_URL` | `http://localhost:11434` | Ollama host, or a comma-separated fallback list |
+| `LEXICON_EMBED_MODEL` | `nomic-embed-text` | embedding model; rebuild prototypes after changing it |
+| `LEXICON_EMBED_KEEP_ALIVE` | `-1` (never unload) | how long Ollama keeps the model loaded |
+| `LEXICON_EMBED_GATE_BUDGET_MS` | `6000` | time allowed for the embedding step of a match |
+| `LEXICON_EMBED_TIMEOUT_MS` | `60000` | backstop on any single embed call |
+| `LEXICON_LENS_DISABLED` | unset | `1` skips the lens |
+
+`lexicon doctor` reports how often the lens was skipped in recent calls.
+
 ### Behavior
 
 - Reads UserPromptSubmit JSON from stdin (`{prompt, cwd, session_id, ...}`).
