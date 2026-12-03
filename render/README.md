@@ -177,7 +177,7 @@ server fall back to word matching, which picks far weaker patterns.
    ollama pull nomic-embed-text            # on the machine running Ollama
    lexicon build-prototypes                # embeds every atom; takes minutes
    ```
-   The prototype cache lands in `~/.claude/lexicon/prototypes.json`
+   The prototype cache lands in `~/.claude/lexicon/prototypes.gob`
    (`LEXICON_CACHE_DIR` moves it). Rebuild it after changing the model.
    Ollama defaults to `http://localhost:11434`. To use another machine,
    such as a GPU box, set `LEXICON_OLLAMA_URL` in the hook's and MCP

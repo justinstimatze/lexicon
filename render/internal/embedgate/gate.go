@@ -11,12 +11,15 @@
 package embedgate
 
 import (
+	"bufio"
 	"context"
 	"crypto/sha256"
+	"encoding/gob"
 	"encoding/hex"
 	"encoding/json"
 	"errors"
 	"fmt"
+	"io/fs"
 	"os"
 	"path/filepath"
 	"sort"
@@ -202,17 +205,51 @@ type protoCache struct {
 	Entries map[string]protoEntry `json:"entries"`
 }
 
-// CachePath returns the on-disk cache location. ~/.claude/lexicon/prototypes.json
-// by default; LEXICON_CACHE_DIR overrides the parent.
-func CachePath() string {
+// diskCache is the on-disk form: gob with float32 vectors. The earlier
+// float64 JSON file was 216 MB and every hook run parsed all of it, which
+// put each run near 500 MB resident; float32 keeps cosine scores well
+// inside the precision the gate's thresholds use.
+type diskCache struct {
+	Model   string
+	Entries map[string]diskEntry
+}
+
+type diskEntry struct {
+	Hash    string
+	Vectors [][]float32
+}
+
+// The file is a stream of gob messages: one diskHeader, then one diskRecord
+// per atom. Decoding one record at a time keeps the decoder's buffer to a
+// single atom instead of the whole file.
+type diskHeader struct {
+	Model string
+	N     int
+}
+
+type diskRecord struct {
+	ID      string
+	Hash    string
+	Vectors [][]float32
+}
+
+func cacheDir() string {
 	dir := os.Getenv("LEXICON_CACHE_DIR")
 	if dir == "" {
 		home, _ := os.UserHomeDir()
 		dir = filepath.Join(home, ".claude", "lexicon")
 	}
 	_ = os.MkdirAll(dir, 0o700)
-	return filepath.Join(dir, "prototypes.json")
+	return dir
 }
+
+// CachePath returns the on-disk cache location. ~/.claude/lexicon/prototypes.gob
+// by default; LEXICON_CACHE_DIR overrides the parent.
+func CachePath() string { return filepath.Join(cacheDir(), "prototypes.gob") }
+
+// legacyCachePath is the float64 JSON cache that prototypes.gob replaced.
+// readCache migrates it once and then deletes it.
+func legacyCachePath() string { return filepath.Join(cacheDir(), "prototypes.json") }
 
 // protoHash returns the content fingerprint for one atom's prototype text. A
 // cached entry stays valid only while this hash matches what it was embedded
@@ -225,19 +262,89 @@ func protoHash(text string) string {
 // readCache loads the on-disk cache, or a zero-value cache if the file is
 // absent, corrupt, or was built under a different embed model.
 func readCache() protoCache {
-	empty := protoCache{Model: EmbedModel(), Entries: map[string]protoEntry{}}
-	b, err := os.ReadFile(CachePath())
+	dc := readDisk()
+	pc := protoCache{Model: dc.Model, Entries: make(map[string]protoEntry, len(dc.Entries))}
+	for id, e := range dc.Entries {
+		vs := make([][]float64, len(e.Vectors))
+		for i, v := range e.Vectors {
+			w := make([]float64, len(v))
+			for j, x := range v {
+				w[j] = float64(x)
+			}
+			vs[i] = w
+		}
+		pc.Entries[id] = protoEntry{Hash: e.Hash, Vectors: vs}
+	}
+	return pc
+}
+
+// readDisk loads the cache as stored (float32), or an empty cache if the
+// file is absent, corrupt, or from another embed model. The hook scores
+// straight from this form, so it never holds a float64 copy of the set.
+func readDisk() diskCache {
+	empty := diskCache{Model: EmbedModel(), Entries: map[string]diskEntry{}}
+	f, err := os.Open(CachePath())
+	if errors.Is(err, fs.ErrNotExist) {
+		if pc, ok := migrateLegacyCache(); ok {
+			return toDisk(pc)
+		}
+		return empty
+	}
 	if err != nil {
 		return empty
 	}
+	defer f.Close()
+	dec := gob.NewDecoder(bufio.NewReaderSize(f, 1<<16))
+	var h diskHeader
+	if dec.Decode(&h) != nil || h.Model != EmbedModel() {
+		return empty
+	}
+	dc := diskCache{Model: h.Model, Entries: make(map[string]diskEntry, h.N)}
+	for i := 0; i < h.N; i++ {
+		var r diskRecord
+		if dec.Decode(&r) != nil {
+			return empty
+		}
+		dc.Entries[r.ID] = diskEntry{Hash: r.Hash, Vectors: r.Vectors}
+	}
+	return dc
+}
+
+func toDisk(pc protoCache) diskCache {
+	dc := diskCache{Model: pc.Model, Entries: make(map[string]diskEntry, len(pc.Entries))}
+	for id, e := range pc.Entries {
+		vs := make([][]float32, len(e.Vectors))
+		for i, v := range e.Vectors {
+			w := make([]float32, len(v))
+			for j, x := range v {
+				w[j] = float32(x)
+			}
+			vs[i] = w
+		}
+		dc.Entries[id] = diskEntry{Hash: e.Hash, Vectors: vs}
+	}
+	return dc
+}
+
+// migrateLegacyCache reads a prototypes.json left by an older build,
+// rewrites it as prototypes.gob, and removes the JSON once the gob is in
+// place. A JSON built under another model is left alone and ignored.
+func migrateLegacyCache() (protoCache, bool) {
+	b, err := os.ReadFile(legacyCachePath())
+	if err != nil {
+		return protoCache{}, false
+	}
 	var pc protoCache
 	if json.Unmarshal(b, &pc) != nil || pc.Model != EmbedModel() {
-		return empty
+		return protoCache{}, false
 	}
 	if pc.Entries == nil {
 		pc.Entries = map[string]protoEntry{}
 	}
-	return pc
+	if persistCache(pc) == nil {
+		_ = os.Remove(legacyCachePath())
+	}
+	return pc, true
 }
 
 // LoadOrBuildPrototypes returns the per-atom prototype vectors. Atoms whose
@@ -334,7 +441,7 @@ func LoadOrBuildPrototypes(ctx context.Context, atoms []*types.LexEntry) (map[st
 				cached[m.id] = perAtomVecs[m.id]
 			}
 		}
-		persistCache(pc)
+		_ = persistCache(pc)
 	}
 
 	if buildErr != nil && len(cached) > 0 {
@@ -356,29 +463,48 @@ func LoadOrBuildPrototypes(ctx context.Context, atoms []*types.LexEntry) (map[st
 // file. Best-effort: any IO error is swallowed — the cache is a latency
 // optimization, not a source of truth, and the in-memory vectors are already
 // usable for this call.
-func persistCache(pc protoCache) {
-	b, err := json.Marshal(pc)
-	if err != nil {
-		return
-	}
+func persistCache(pc protoCache) error {
+	dc := toDisk(pc)
 	dir := filepath.Dir(CachePath())
-	tmp, err := os.CreateTemp(dir, "prototypes-*.json.tmp")
+	tmp, err := os.CreateTemp(dir, "prototypes-*.gob.tmp")
 	if err != nil {
-		return
+		return err
 	}
 	tmpName := tmp.Name()
-	if _, err := tmp.Write(b); err != nil {
+	w := bufio.NewWriterSize(tmp, 1<<20)
+	enc := gob.NewEncoder(w)
+	err = enc.Encode(diskHeader{Model: dc.Model, N: len(dc.Entries)})
+	ids := make([]string, 0, len(dc.Entries))
+	for id := range dc.Entries {
+		ids = append(ids, id)
+	}
+	sort.Strings(ids)
+	for _, id := range ids {
+		if err != nil {
+			break
+		}
+		e := dc.Entries[id]
+		err = enc.Encode(diskRecord{ID: id, Hash: e.Hash, Vectors: e.Vectors})
+	}
+	if err != nil {
 		_ = tmp.Close()
 		_ = os.Remove(tmpName)
-		return
+		return err
+	}
+	if err := w.Flush(); err != nil {
+		_ = tmp.Close()
+		_ = os.Remove(tmpName)
+		return err
 	}
 	if err := tmp.Close(); err != nil {
 		_ = os.Remove(tmpName)
-		return
+		return err
 	}
 	if err := os.Rename(tmpName, CachePath()); err != nil {
 		_ = os.Remove(tmpName)
+		return err
 	}
+	return nil
 }
 
 // ErrColdCache means NO atom in the pool has a valid cached prototype (empty
@@ -409,32 +535,53 @@ var ErrColdCache = errors.New("embedgate: prototype cache cold (run: lexicon bui
 // reader.
 var (
 	memoMu    sync.Mutex
-	memoCache *protoCache
+	memoCache *diskCache
 	memoSize  int64
 	memoMod   time.Time
 )
 
-func readCacheMemo() protoCache {
+func readCacheMemo() diskCache {
 	fi, err := os.Stat(CachePath())
 	if err != nil {
-		return readCache()
+		return readDisk()
 	}
 	memoMu.Lock()
 	defer memoMu.Unlock()
 	if memoCache != nil && fi.Size() == memoSize && fi.ModTime().Equal(memoMod) {
 		return *memoCache
 	}
-	pc := readCache()
-	memoCache, memoSize, memoMod = &pc, fi.Size(), fi.ModTime()
-	return pc
+	dc := readDisk()
+	memoCache, memoSize, memoMod = &dc, fi.Size(), fi.ModTime()
+	return dc
 }
 
 func loadCachedPrototypes(atoms []*types.LexEntry) map[string][][]float64 {
+	v32 := loadCachedPrototypes32(atoms)
+	if v32 == nil {
+		return nil
+	}
+	out := make(map[string][][]float64, len(v32))
+	for id, vs := range v32 {
+		w := make([][]float64, len(vs))
+		for i, v := range vs {
+			w[i] = make([]float64, len(v))
+			for j, x := range v {
+				w[i][j] = float64(x)
+			}
+		}
+		out[id] = w
+	}
+	return out
+}
+
+// loadCachedPrototypes32 is loadCachedPrototypes without the float64 copy;
+// Score uses it so a hook run holds the vector set once, as stored.
+func loadCachedPrototypes32(atoms []*types.LexEntry) map[string][][]float32 {
 	pc := readCacheMemo()
 	if len(pc.Entries) == 0 {
 		return nil
 	}
-	out := make(map[string][][]float64, len(atoms))
+	out := make(map[string][][]float32, len(atoms))
 	for _, a := range atoms {
 		e, ok := pc.Entries[a.ID]
 		texts := PrototypeTexts(a)
@@ -468,7 +615,7 @@ func Score(ctx context.Context, prompt string, atoms []*types.LexEntry, k int) (
 	if k <= 0 {
 		k = DefaultTopK
 	}
-	protos := loadCachedPrototypes(atoms)
+	protos := loadCachedPrototypes32(atoms)
 	if len(protos) == 0 {
 		return nil, ErrColdCache
 	}
@@ -482,11 +629,29 @@ func Score(ctx context.Context, prompt string, atoms []*types.LexEntry, k int) (
 		if !ok {
 			continue
 		}
-		scores = append(scores, Result{AtomID: a.ID, Score: BestCosine(pv[0], vecs)})
+		scores = append(scores, Result{AtomID: a.ID, Score: bestCosine32(pv[0], vecs)})
 	}
 	sort.Slice(scores, func(i, j int) bool { return scores[i].Score > scores[j].Score })
 	if len(scores) > k {
 		scores = scores[:k]
 	}
 	return scores, nil
+}
+
+// bestCosine32 is BestCosine over float32 prototype vectors.
+func bestCosine32(query []float64, vectors [][]float32) float64 {
+	best := -2.0
+	for _, v := range vectors {
+		if len(v) != len(query) {
+			continue
+		}
+		var dot float64
+		for i, x := range v {
+			dot += query[i] * float64(x)
+		}
+		if dot > best {
+			best = dot
+		}
+	}
+	return best
 }

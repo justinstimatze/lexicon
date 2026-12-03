@@ -2,7 +2,7 @@ package main
 
 // cmd_build_prototypes.go — warm the embedgate prototype cache. One-shot
 // subcommand; run after elements changes (or on first use) to force a fresh
-// embedding pass. The cache lives at ~/.claude/lexicon/prototypes.json, keyed
+// embedding pass. The cache lives at ~/.claude/lexicon/prototypes.gob, keyed
 // per-atom by content hash (so only new/edited atoms re-embed) and wholesale
 // by model — explicit warm is for predictable first-call latency, not
 // correctness.
@@ -41,6 +41,8 @@ func cmdBuildPrototypes(renderDir string, args []string) {
 
 	if *force {
 		_ = os.Remove(embedgate.CachePath())
+		// A pre-gob JSON cache would otherwise be migrated straight back in.
+		_ = os.Remove(filepath.Join(filepath.Dir(embedgate.CachePath()), "prototypes.json"))
 	}
 
 	fmt.Printf("model: %s\nollama: %s\natoms: %d\ncache: %s\n",

@@ -294,7 +294,7 @@ if [[ -x "$REPO_ROOT/scripts/private/clean-names.sh" ]]; then
 fi
 
 # Off-path prototype warm. The embedgate prototype cache
-# (~/.claude/lexicon/prototypes.json) is keyed by elements content, so the
+# (~/.claude/lexicon/prototypes.gob) is keyed by elements content, so the
 # elements change we just validated invalidates it. Rebuilding it is a
 # minutes-long, one-embed-per-atom ollama job — it MUST NOT run on the blocking
 # UserPromptSubmit hook path (the hook is now warm-only and falls back to the

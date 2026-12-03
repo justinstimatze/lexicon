@@ -2,8 +2,10 @@ package embedgate
 
 import (
 	"context"
+	"encoding/json"
 	"errors"
 	"math"
+	"os"
 	"testing"
 
 	"github.com/justinstimatze/lexicon/render/internal/types"
@@ -189,7 +191,8 @@ func TestPersistPrototypes_MultiInstanceRoundTrip(t *testing.T) {
 		t.Fatalf("warm multi-instance cache not returned in full: got %v", got)
 	}
 	for i, want := range seeded {
-		if vecs[i][0] != want[0] || vecs[i][1] != want[1] {
+		// Stored as float32 on disk, so equal to float32 precision.
+		if math.Abs(vecs[i][0]-want[0]) > 1e-6 || math.Abs(vecs[i][1]-want[1]) > 1e-6 {
 			t.Errorf("vector[%d] = %v, want %v", i, vecs[i], want)
 		}
 	}
@@ -318,5 +321,33 @@ func TestLoadOrBuildPrototypes_NothingAvailableErrors(t *testing.T) {
 	cancel()
 	if _, err := LoadOrBuildPrototypes(ctx, []*types.LexEntry{a}); err == nil {
 		t.Errorf("expected error when nothing cached and build cannot run")
+	}
+}
+
+// TestLegacyJSONCacheMigrates: a prototypes.json from an older build is
+// read once, rewritten as prototypes.gob, and removed.
+func TestLegacyJSONCacheMigrates(t *testing.T) {
+	t.Setenv("LEXICON_CACHE_DIR", t.TempDir())
+	a := &types.LexEntry{ID: "lex-0001", Name: "alpha", CanonicalInstances: []string{"one"}}
+	legacy := protoCache{
+		Model:   EmbedModel(),
+		Entries: map[string]protoEntry{"lex-0001": {Hash: protoTextsHash(PrototypeTexts(a)), Vectors: [][]float64{{0.6, 0.8}}}},
+	}
+	b, err := json.Marshal(legacy)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := os.WriteFile(legacyCachePath(), b, 0o600); err != nil {
+		t.Fatal(err)
+	}
+	got := loadCachedPrototypes([]*types.LexEntry{a})
+	if len(got["lex-0001"]) != 1 || math.Abs(got["lex-0001"][0][1]-0.8) > 1e-6 {
+		t.Fatalf("legacy cache not read: %v", got)
+	}
+	if _, err := os.Stat(CachePath()); err != nil {
+		t.Errorf("gob cache not written: %v", err)
+	}
+	if _, err := os.Stat(legacyCachePath()); !os.IsNotExist(err) {
+		t.Errorf("legacy JSON still present (err=%v)", err)
 	}
 }
