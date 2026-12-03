@@ -1,5 +1,5 @@
-// Package framestatus operationalizes the oracle-risk register
-// (docs/audits/oracle-risk-full-register.md) at render time.
+// Package framestatus serves the blind-coded frame-status of each
+// CQ-bearing atom at render time.
 //
 // Every CQ-bearing atom was blind-coded for CQ-terminus and mapped to a
 // frame-status (elements-design Principle 10):
@@ -12,21 +12,23 @@
 //     LENS, never as a finding (surfacing-as-finding is the crypto-tarot
 //     failure the whole register exists to prevent).
 //
-// The register markdown is the single source of truth; this package parses
-// it rather than duplicating the classification into a generated file (no
-// second copy to drift). Fail-soft by design: if the register is missing or
-// unparseable, lookups return ok=false and the caller simply omits the
-// frame annotation — the render still works, it just loses the honesty
-// labels (with a one-time stderr note from the caller).
+// The classification lives in register.tsv next to this file, embedded in
+// the binary, keyed by current atom ids. It was converted from the
+// blind-coding audit's markdown register through docs/id-migration-map.csv;
+// the audit itself stays a local working note. Edit register.tsv directly
+// when an atom is recoded. An atom absent from it is unclassified, and the
+// caller omits the frame annotation.
 package framestatus
 
 import (
 	"bufio"
+	_ "embed"
 	"io"
-	"os"
-	"path/filepath"
 	"strings"
 )
+
+//go:embed register.tsv
+var registerTSV string
 
 // Status is the frame-status of an atom: "navigational", "mixed", or
 // "constitutive". Empty string means unclassified (not in the register —
@@ -49,93 +51,41 @@ type Entry struct {
 // Map is a lex-id → Entry lookup parsed from the register.
 type Map map[string]Entry
 
-// RegisterRelPath is the register's location relative to renderDir
-// (render/ is a sibling of docs/ at the repo root).
-var RegisterRelPath = filepath.Join("..", "docs", "audits", "oracle-risk-full-register.md")
-
-// Load parses the register at <renderDir>/../docs/audits/... into a Map.
-// Returns an empty Map and a non-nil error if the file can't be read; a
-// partial Map on a malformed table is acceptable (best-effort, fail-soft).
+// Load returns the embedded register. renderDir is unused and the error is
+// always nil; both stay so the callers' fail-soft handling keeps compiling.
 func Load(renderDir string) (Map, error) {
-	path := filepath.Join(renderDir, RegisterRelPath)
-	f, err := os.Open(path)
-	if err != nil {
-		return Map{}, err
-	}
-	defer f.Close()
-	return parse(f), nil
+	return parse(strings.NewReader(registerTSV)), nil
 }
 
-// section tracks which register pool the scanner is currently inside.
-type section int
-
-const (
-	secNone section = iota
-	secConstitutive
-	secMixed
-	secNavigational
-)
-
-// parse scans the register markdown. Section is set by the "## A./B./C."
-// headers; rows are table lines whose first cell starts with "lex-".
-// Constitutive/Navigational tables are | id | name | prov |; the Mixed
-// table is | id | name | handle | prov |.
+// parse reads tab-separated rows: id, frame-status, and for mixed atoms the
+// checkable handle. Lines starting with # and rows with an unknown status
+// are skipped.
 func parse(r io.Reader) Map {
 	m := Map{}
 	sc := bufio.NewScanner(r)
 	sc.Buffer(make([]byte, 0, 64*1024), 1024*1024)
-	cur := secNone
 	for sc.Scan() {
-		line := strings.TrimSpace(sc.Text())
-		if strings.HasPrefix(line, "#") {
-			low := strings.ToLower(line)
-			switch {
-			case strings.Contains(low, "constitutive pool"):
-				cur = secConstitutive
-			case strings.Contains(low, "mixed pool"):
-				cur = secMixed
-			case strings.Contains(low, "navigational"):
-				cur = secNavigational
-			}
+		line := sc.Text()
+		if line == "" || strings.HasPrefix(line, "#") {
 			continue
 		}
-		if cur == secNone || !strings.HasPrefix(line, "|") {
+		cells := strings.SplitN(line, "\t", 3)
+		if len(cells) < 2 || !strings.HasPrefix(cells[0], "lex-") {
 			continue
 		}
-		cells := splitRow(line)
-		if len(cells) == 0 || !strings.HasPrefix(cells[0], "lex-") {
-			continue // header row, separator row, or non-data line
-		}
-		id := cells[0]
-		switch cur {
-		case secConstitutive:
-			m[id] = Entry{Status: Constitutive}
-		case secNavigational:
-			m[id] = Entry{Status: Navigational}
-		case secMixed:
-			handle := ""
-			if len(cells) >= 3 {
-				handle = cells[2]
+		e := Entry{Status: Status(cells[1])}
+		switch e.Status {
+		case Navigational, Constitutive:
+		case Mixed:
+			if len(cells) == 3 {
+				e.Handle = cells[2]
 			}
-			m[id] = Entry{Status: Mixed, Handle: handle}
+		default:
+			continue
 		}
+		m[cells[0]] = e
 	}
 	return m
-}
-
-// splitRow splits a markdown table row into trimmed cells, dropping the
-// empty leading/trailing cells produced by the bounding pipes.
-func splitRow(line string) []string {
-	parts := strings.Split(line, "|")
-	out := make([]string, 0, len(parts))
-	for _, p := range parts {
-		p = strings.TrimSpace(p)
-		if p == "" {
-			continue
-		}
-		out = append(out, p)
-	}
-	return out
 }
 
 // Lookup returns the Entry for an id and whether it was classified.
