@@ -153,7 +153,7 @@ function FamilyStrip({ counts, unplacedCount }: { counts: Map<string, number>; u
             style={{ width: `${(100 * (counts.get(f.id) ?? 0)) / total}%` }}
             className="flex min-w-0 items-center justify-center overflow-hidden border-r border-rule bg-muted px-1 font-mono text-[10px] text-foreground no-underline last:border-r-0 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary/60"
           >
-            {(100 * (counts.get(f.id) ?? 0)) / total >= 8 && <span className="truncate">{f.name}</span>}
+            {(100 * (counts.get(f.id) ?? 0)) / total >= 8 && <span className="hidden truncate sm:inline">{f.name}</span>}
           </a>
         ))}
         <span
@@ -162,7 +162,25 @@ function FamilyStrip({ counts, unplacedCount }: { counts: Map<string, number>; u
           className="bg-bg-well"
         />
       </div>
-      <p className="font-mono text-[10px] text-ink-faint">width = share of entries · the last sliver is not yet placed</p>
+      <ul className="flex flex-wrap gap-x-4 gap-y-1 text-sm sm:hidden">
+        {families.map((f) => (
+          <li key={f.id}>
+            <a
+              href={`#map-${f.id}`}
+              onClick={(e) => {
+                e.preventDefault()
+                document.getElementById(`map-${f.id}`)?.scrollIntoView({ behavior: "smooth", block: "start" })
+              }}
+              className="text-foreground underline decoration-rule underline-offset-2 hover:decoration-primary"
+            >
+              {f.name} <span className="font-mono text-[11px] text-ink-faint tabular-nums">{counts.get(f.id) ?? 0}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <p className="font-mono text-[10px] text-ink-faint">
+        width = share of entries · the dark end is entries not yet placed in a group
+      </p>
     </nav>
   )
 }

@@ -164,10 +164,12 @@ function AppShell() {
                 content area -- pb-1.5 gives it room to live inside the box
                 instead of past it, which is what was creating real (if tiny)
                 vertical overflow for that promoted auto to find and turn into a
-                scrollbar. */}
+                scrollbar.
+                Below sm the tabs wrap instead: a phone showed the strip cut
+                at "READI…" with no cue that it scrolled. */}
             <TabsList
               variant="line"
-              className="!h-auto min-w-0 flex-nowrap items-center gap-4 overflow-x-auto overflow-y-hidden overscroll-x-contain !pt-0 !px-0 !pb-1.5"
+              className="!h-auto min-w-0 flex-wrap items-center gap-x-4 gap-y-2 sm:flex-nowrap overflow-x-auto overflow-y-hidden overscroll-x-contain !pt-0 !px-0 !pb-1.5"
             >
               <TabsTrigger value="about" className={TAB_CLASS}>
                 About
