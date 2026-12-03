@@ -219,13 +219,16 @@ func runPatternID(renderDir, contextStr string, topK int, noLens, explainFlag, d
 	for _, d := range diag {
 		fmt.Fprintln(os.Stderr, d)
 	}
-	if len(picked) == 0 {
-		fmt.Fprintln(os.Stderr, "(no patterns surfaced)")
-		return
-	}
-
 	if outputFormat == "json" {
 		fmt.Println(formatPatternIDJSON(contextStr, picked, scores, lexMatch, corp.Pool(), corp.FrameStatus(), raw, topK, detail))
+		return
+	}
+	if len(picked) == 0 {
+		if raw.DegradedReason != "" {
+			fmt.Fprintf(os.Stderr, "(no patterns surfaced: %s)\n", raw.DegradedReason)
+		} else {
+			fmt.Fprintln(os.Stderr, "(no patterns surfaced)")
+		}
 		return
 	}
 	emitOutput(formatPatternID(contextStr, picked, scores, corp.Pool(), corp.FrameStatus()), explainFlag)

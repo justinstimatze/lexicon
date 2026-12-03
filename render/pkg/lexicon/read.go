@@ -96,9 +96,11 @@ type Result struct {
 	TopK     int
 	LensUsed bool
 	// Mode is how the patterns were chosen: "embed+lens" (the normal
-	// path), "lens" (a pool small enough to send whole) or "lexical"
-	// (word matching). DegradedReason says why it is not "embed+lens";
-	// it is empty when the caller asked for lexical with NoLens.
+	// path), "lens" (a pool small enough to send whole), "lexical" (word
+	// matching, only when the lens is off on purpose or has no API key)
+	// or "none" (the lens could not run or found nothing: no patterns).
+	// DegradedReason says why it is not "embed+lens"; it is empty when
+	// the caller asked for lexical with NoLens.
 	Mode           string
 	DegradedReason string
 	Patterns       []Pattern
@@ -264,6 +266,13 @@ func (corp *Corpus) ScoreWithMode(ctx context.Context, contextStr string, topK i
 		diag     []string
 		narrowed bool
 		reason   string
+		// failClosed is set when the lens should have run but could not,
+		// or ran and found nothing. Word matching on the full pool is not
+		// a fallback there: a cold read returned five unrelated atoms at
+		// one identical score for an off-topic passage and for every
+		// passage with the embed host down. So the result is empty, with
+		// DegradedReason saying why, the same policy as the hook.
+		failClosed bool
 	)
 	pool, allEntries, fsMap := corp.pool, corp.allEntries, corp.fsMap
 	candidatePool := allEntries
@@ -310,16 +319,19 @@ func (corp *Corpus) ScoreWithMode(ctx context.Context, contextStr string, topK i
 			// or narrowing that DID fire) is unaffected.
 			skipLens := !narrowed && len(lens.ChunkPool(lensInput, fullPoolLensBudget)) > 1
 			if skipLens {
-				diag = append(diag, fmt.Sprintf("lens: unnarrowed pool of %d entries exceeds a safe single lens call — skipping lens, lexical full-pool", len(lensInput)))
+				diag = append(diag, fmt.Sprintf("lens: skipped, %d entries is too many to send without embedding narrowing", len(lensInput)))
+				failClosed = true
 			} else {
 				lensRes, lensErr := lens.Filter(ctx, contextStr, lensInput, c, false)
 				switch {
 				case lensErr != nil:
 					reason = "lens call failed"
-					diag = append(diag, fmt.Sprintf("lens: %v (falling back to lexical full-pool)", lensErr))
+					diag = append(diag, fmt.Sprintf("lens: %v", lensErr))
+					failClosed = true
 				case len(lensRes.Entries) == 0:
 					reason = "lens found nothing relevant"
-					diag = append(diag, "lens: no semantically relevant primitives — falling back to lexical full-pool")
+					diag = append(diag, "lens: nothing relevant")
+					failClosed = true
 				default:
 					diag = append(diag, fmt.Sprintf("lens: %d -> %d candidates", len(lensInput), len(lensRes.Entries)))
 					candidatePool = lensRes.Entries
@@ -340,6 +352,9 @@ func (corp *Corpus) ScoreWithMode(ctx context.Context, contextStr string, topK i
 	// lower-confidence keyword-boosted atom ranked first over a
 	// higher-confidence one (Federalist ¶3: 0.45 over 0.82). So the vocab
 	// signal is used only on the fallback path, where nothing better exists.
+	if failClosed {
+		return RawResult{Mode: "none", DegradedReason: reason, Diagnostics: diag}
+	}
 	var vocab []string
 	if !lensUsed {
 		vocab = ExtractPromptVocab(contextStr)

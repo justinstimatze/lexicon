@@ -258,9 +258,11 @@ func readToolDefinition() map[string]any {
 		"description": "Surface the top-K lexicon atoms firing on a passage of text. JSON: " +
 			"{context, top_k, lens_used, mode, degraded_reason?, patterns:[{id, name, tier, " +
 			"score, frame_status, gloss, agent_instruction, type_in, type_out, " +
-			"adjacencies:[{id, name}]}]}. mode is embed+lens normally; lexical means word " +
-			"matching only (degraded_reason says why) and the picks are much weaker: say so " +
-			"rather than present them as findings. " +
+			"adjacencies:[{id, name}]}]}. mode is embed+lens normally; none means no patterns " +
+			"because the lens could not run or found nothing relevant (degraded_reason says which: " +
+			"an unreachable embedding host is an outage, not a finding about the passage); lexical " +
+			"means word matching only, when the lens is switched off, and the picks are much weaker: " +
+			"say so rather than present them as findings. " +
 			"agent_instruction is the 'when-you-see-this-do-this' rule. detached, when " +
 			"present, restates the mechanism as an observer with no stake would see it " +
 			"(roles and flows, no motives or blame): offer it when the user is too close " +

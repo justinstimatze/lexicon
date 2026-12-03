@@ -166,10 +166,12 @@ and `deliver` drops one older than 30 minutes.
 
 ### Embeddings and the lens
 
-Matching quality depends on two optional services. Without them the
-hook pauses (see Behavior below), while `lexicon read` and the MCP
-server fall back to word matching, which picks far weaker patterns.
-`read` reports this as `"mode": "lexical"` with a `degraded_reason`.
+Matching depends on two services. When the embedding host is down, or
+the lens fails or finds nothing relevant, the hook stays silent (see
+Behavior below) and `lexicon read` and the MCP server return no
+patterns, as `"mode": "none"` with a `degraded_reason`. Word matching
+runs only when there is no Anthropic key or you pass `--no-lens`; it
+picks far weaker patterns and is reported as `"mode": "lexical"`.
 
 1. **An Ollama host with `nomic-embed-text`** narrows the full catalog
    to about 20 candidates by embedding similarity.
