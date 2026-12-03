@@ -50,6 +50,21 @@ type MessageRequest struct {
 	UserText     string
 	MaxTokens    int
 	Model        string
+	// Tool, when set, forces the reply through one tool call whose input
+	// the API holds to Tool's schema (strict tool use). The answer then
+	// arrives as MessageResponse.ToolInput, never as prose the caller has
+	// to dig JSON out of. Only use it with a model whose thinking is off:
+	// a forced tool_choice is rejected when thinking is on.
+	Tool *ToolSpec
+}
+
+// ToolSpec is a single forced tool: its name, what it is for, and the
+// JSON Schema of its input (an object; every property listed in Required).
+type ToolSpec struct {
+	Name        string
+	Description string
+	Properties  map[string]any
+	Required    []string
 }
 
 // MessageResponse is the small slice of the SDK response lexicon
@@ -59,6 +74,7 @@ type MessageRequest struct {
 // prompt-cache accounting (zero when no caching is in play).
 type MessageResponse struct {
 	Text                string
+	ToolInput           string // the forced tool call's input JSON, when MessageRequest.Tool was set
 	InputTokens         int64
 	OutputTokens        int64
 	CacheReadTokens     int64
@@ -109,18 +125,24 @@ func (s *sdkClient) CreateMessage(ctx context.Context, req MessageRequest) (Mess
 	if err != nil {
 		return MessageResponse{}, fmt.Errorf("client: anthropic: %w", err)
 	}
-	var text string
+	var text, toolInput string
 	for _, block := range resp.Content {
-		if block.Type == "text" {
+		switch {
+		case block.Type == "text" && text == "":
 			text = block.Text
-			break
+		case block.Type == "tool_use" && req.Tool != nil && block.Name == req.Tool.Name && toolInput == "":
+			toolInput = string(block.Input)
 		}
 	}
-	if text == "" {
+	switch {
+	case req.Tool != nil && toolInput == "":
+		return MessageResponse{}, fmt.Errorf("client: anthropic response had no %s tool call (stop_reason %s)", req.Tool.Name, resp.StopReason)
+	case req.Tool == nil && text == "":
 		return MessageResponse{}, errors.New("client: anthropic response had no text block")
 	}
 	return MessageResponse{
 		Text:                text,
+		ToolInput:           toolInput,
 		InputTokens:         resp.Usage.InputTokens,
 		OutputTokens:        resp.Usage.OutputTokens,
 		CacheReadTokens:     resp.Usage.CacheReadInputTokens,
@@ -187,6 +209,19 @@ func buildParams(req MessageRequest) anthropic.MessageNewParams {
 		Messages: []anthropic.MessageParam{
 			anthropic.NewUserMessage(anthropic.NewTextBlock(req.UserText)),
 		},
+	}
+	if t := req.Tool; t != nil {
+		p.Tools = []anthropic.ToolUnionParam{{OfTool: &anthropic.ToolParam{
+			Name:        t.Name,
+			Description: anthropic.String(t.Description),
+			Strict:      anthropic.Bool(true),
+			InputSchema: anthropic.ToolInputSchemaParam{
+				Properties:  t.Properties,
+				Required:    t.Required,
+				ExtraFields: map[string]any{"additionalProperties": false},
+			},
+		}}}
+		p.ToolChoice = anthropic.ToolChoiceParamOfTool(t.Name)
 	}
 	quietThinking(model, &p)
 	return p
