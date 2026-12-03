@@ -11,14 +11,26 @@ from struct-as-source-of-truth).*
 ## Layout
 
 ```
-cmd/lexicon/                  CLI binary (one file per subcommand)
+cmd/lexicon/                  CLI binary, one cmd_<name>.go per subcommand
   main.go                       dispatch + .env loader
+  cmd_hook.go                   lexicon hook [--defer] (UserPromptSubmit matcher)
+  cmd_deliver.go                lexicon deliver (prints a deferred match)
+  cmd_read.go                   lexicon read: match a passage, JSON out
+  cmd_mcp.go                    lexicon mcp: the MCP server
   cmd_render.go                 lexicon render <id> [--mode --context --why]
-  cmd_gate.go                   lexicon gate [--context --vocab --top-k]
-  cmd_log.go                    lexicon log <vibe> [--count --notes]
+  cmd_gate.go                   lexicon gate: lens + word scoring, no embed step
+  cmd_build_prototypes.go       lexicon build-prototypes (embedding cache)
+  cmd_doctor.go                 lexicon doctor (hook latency + outcomes)
+  cmd_lint.go, cmd_db.go        lexicon lint, lexicon db build/lint/query
+pkg/lexicon/                  Stable Go API for the read path (see below)
 internal/types/               LexEntry, RenderMode, SessionTag, etc.
 internal/loader/              YAML reader + min-required-field validation
+internal/embedgate/           Ollama embeddings: prompt vs per-atom prototypes
+internal/lens/                Claude call that picks patterns from the candidates
 internal/gate/                Deterministic filter+rank, context-stance classifier
+internal/extrapolate/         Adjacency frontier of a set of atoms
+internal/probe/               Disambiguating questions for an ambiguous match
+internal/viz/                 Graph, pivot and matrix exports for the web app
 internal/session/             Append-only session-log.jsonl writer
 internal/db/                  SQLite structural index derived from elements/*.yaml
                               (lexicon db build/query/lint/stats); YAML stays canonical
