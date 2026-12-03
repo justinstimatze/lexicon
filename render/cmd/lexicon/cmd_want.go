@@ -404,11 +404,11 @@ func isLikelySurname(s string) bool {
 //   - MISSING: nothing meaningful matched.
 func matchItem(it wantedItem, index []indexedFile) wantStatus {
 	type scored struct {
-		f          indexedFile
-		score      int
-		authorHit  bool
-		yearHit    bool
-		titleHits  int
+		f         indexedFile
+		score     int
+		authorHit bool
+		yearHit   bool
+		titleHits int
 	}
 	var authorHits []scored
 	var weakHits []scored

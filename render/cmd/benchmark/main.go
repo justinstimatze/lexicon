@@ -17,9 +17,10 @@
 // edit to the production hook should mirror here.
 //
 // Usage: from render/, run `go run ./cmd/benchmark`
-//        --threshold 0.84    (override threshold; default = production)
-//        --top-k 3           (override top-k; default = production)
-//        --category polya    (filter to one category)
+//
+//	--threshold 0.84    (override threshold; default = production)
+//	--top-k 3           (override top-k; default = production)
+//	--category polya    (filter to one category)
 package main
 
 import (
@@ -57,13 +58,13 @@ type benchmarkFile struct {
 }
 
 type promptResult struct {
-	prompt          benchmarkPrompt
-	vocab           []string
-	gateResults     []types.GateResult
-	firesAtThresh   []string
-	hits            []string
-	missesExpected  []string
-	spuriousFires   []string
+	prompt         benchmarkPrompt
+	vocab          []string
+	gateResults    []types.GateResult
+	firesAtThresh  []string
+	hits           []string
+	missesExpected []string
+	spuriousFires  []string
 }
 
 // MUST stay in sync with cmd_hook.go::hookStopWords (V7 expanded list).
@@ -205,8 +206,8 @@ func main() {
 
 	// Aggregate by category
 	type catStats struct {
-		category   string
-		count      int
+		category string
+		count    int
 		// for non-silent prompts:
 		nonSilent     int
 		totalFires    int

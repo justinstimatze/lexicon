@@ -27,11 +27,11 @@ import (
 
 // NamedModel is one row of the rediscovery set.
 type NamedModel struct {
-	ID          string
-	Name        string
-	Source      string
-	ShouldFire  []string  // elements entry IDs that should fire to recover this model
-	Excerpts    []Excerpt
+	ID         string
+	Name       string
+	Source     string
+	ShouldFire []string // elements entry IDs that should fire to recover this model
+	Excerpts   []Excerpt
 }
 
 // Excerpt is one labeled passage. Fired is the binary firing vector
@@ -45,24 +45,24 @@ type Excerpt struct {
 
 // Result aggregates the three metric outputs.
 type Result struct {
-	PerModelRecovery     []ModelRecovery
-	OverallRecoveryRate  float64
+	PerModelRecovery      []ModelRecovery
+	OverallRecoveryRate   float64
 	EntryDiscriminativity []EntryDiscrim
-	PairwiseRedundancy   []PairRedundancy
+	PairwiseRedundancy    []PairRedundancy
 }
 
 // ModelRecovery is the recovery rate for one named model:
 // fraction of excerpts in which the should_fire set is fully
 // covered by the actual firings.
 type ModelRecovery struct {
-	ModelID         string
-	ModelName       string
-	ExcerptCount    int
-	FullyRecovered  int
+	ModelID            string
+	ModelName          string
+	ExcerptCount       int
+	FullyRecovered     int
 	PartiallyRecovered int
-	NotRecovered    int
-	Rate            float64 // FullyRecovered / ExcerptCount
-	MeanCoverage    float64 // mean fraction of should_fire entries actually fired
+	NotRecovered       int
+	Rate               float64 // FullyRecovered / ExcerptCount
+	MeanCoverage       float64 // mean fraction of should_fire entries actually fired
 }
 
 // EntryDiscrim is one (entry, model) χ² discriminativity score.

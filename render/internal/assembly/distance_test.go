@@ -144,7 +144,7 @@ func TestRankNeighborsSkipsAtomsWithoutComposition(t *testing.T) {
 	}
 	sub := map[string]*types.LexEntry{
 		"lex-A":     host,
-		"lex-atom1": {ID: "lex-atom1", TypeIn: "claim"},   // no assembly, no decomposes-into
+		"lex-atom1": {ID: "lex-atom1", TypeIn: "claim"},     // no assembly, no decomposes-into
 		"lex-mol1":  {ID: "lex-mol1", Assembly: "lex-0001"}, // has assembly
 	}
 	got := RankNeighbors(host, sub, DefaultWeights(), 5)

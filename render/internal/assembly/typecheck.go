@@ -45,8 +45,8 @@ func TypeCheck(node Node, host *types.LexEntry, elements map[string]*types.LexEn
 
 type typechecker struct {
 	elements map[string]*types.LexEntry
-	host      *types.LexEntry
-	diags     []Diagnostic
+	host     *types.LexEntry
+	diags    []Diagnostic
 }
 
 func (tc *typechecker) check(n Node) {

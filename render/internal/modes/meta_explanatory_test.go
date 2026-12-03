@@ -35,7 +35,7 @@ func TestMetaExplanatoryIncludesLoadBearingFields(t *testing.T) {
 		"named assembly of atoms", // tier-in-prose
 		"claim → posture",
 		"appeal-to-authority", // evokes
-		"lex-q9asc",            // decomposes
+		"lex-q9asc",           // decomposes
 		"lex-dm5te",
 		"lex-af9ax", // related
 		"walton/wrm-2008 ch.3",

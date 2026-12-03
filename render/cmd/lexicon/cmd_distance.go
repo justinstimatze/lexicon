@@ -109,7 +109,7 @@ func printAllNeighbors(sub map[string]*types.LexEntry, w assembly.Weights, k int
 		fmt.Println("- **TED** is Zhang-Shasha unit-cost tree-edit distance over parsed `assembly:` trees.")
 		fmt.Println("- **type-mismatch** is 1 when host and neighbor differ on `type-in` or `type-out`, else 0.")
 		fmt.Println("")
-		fmt.Println("Read the breakdown, not the score: a 1-edit neighbor under TED is the chess-opening-tree "+
+		fmt.Println("Read the breakdown, not the score: a 1-edit neighbor under TED is the chess-opening-tree " +
 			"analog (one atom or op swapped). Large Jaccard with low TED means same shape, different atoms.")
 		fmt.Println("")
 	}

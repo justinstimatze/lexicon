@@ -32,15 +32,15 @@ type coverageItem struct {
 }
 
 var (
-	yearRE        = regexp.MustCompile(`(?:^|[^0-9])((?:17|18|19|20)\d{2})(?:[^0-9]|$)`)
-	nonAlnumRE    = regexp.MustCompile(`[^a-z0-9]+`)
-	camelSplitRE  = regexp.MustCompile(`([a-z])([A-Z])`)
-	longFormExts  = map[string]bool{".pdf": true, ".epub": true, ".djvu": true, ".mobi": true, ".azw3": true, ".lit": true}
+	yearRE       = regexp.MustCompile(`(?:^|[^0-9])((?:17|18|19|20)\d{2})(?:[^0-9]|$)`)
+	nonAlnumRE   = regexp.MustCompile(`[^a-z0-9]+`)
+	camelSplitRE = regexp.MustCompile(`([a-z])([A-Z])`)
+	longFormExts = map[string]bool{".pdf": true, ".epub": true, ".djvu": true, ".mobi": true, ".azw3": true, ".lit": true}
 	// textFormExts count as works only at the top level of refs/ — see
 	// collectRefs. A Project Gutenberg .txt of Leviathan is as much a
 	// primary as a scanned .pdf of it; a .txt inside a scraped corpus
 	// directory is not.
-	textFormExts = map[string]bool{".txt": true, ".html": true, ".md": true}
+	textFormExts  = map[string]bool{".txt": true, ".html": true, ".md": true}
 	stripSuffixRE = regexp.MustCompile(`-(?:mining-pass|no-mint|survey|pass)(?:-\d+)?(?:-deferred)?$`)
 )
 

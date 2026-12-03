@@ -25,15 +25,15 @@ const AntiPatternMaxN = 8
 // composition-operations.md §"Why bonds matter" promises but never
 // delivers.
 type AntiPattern struct {
-	Name             string   // synthesized: <molecule-name>-without-<missing-atom-name>
-	ParentID         string   // host molecule's lex-id
-	ParentName       string   // host molecule's name
-	MissingID        string   // the atom whose absence defines this anti-pattern
-	MissingName      string   // its name (or "<unnamed>" if absent from elements)
-	RemainingIDs     []string // (n-1) subset
-	RemainingNames   []string // names matching RemainingIDs (or id when name unavailable)
-	FailureModeTODO  string   // human review needed
-	AttestationTODO  string   // human review needed
+	Name            string   // synthesized: <molecule-name>-without-<missing-atom-name>
+	ParentID        string   // host molecule's lex-id
+	ParentName      string   // host molecule's name
+	MissingID       string   // the atom whose absence defines this anti-pattern
+	MissingName     string   // its name (or "<unnamed>" if absent from elements)
+	RemainingIDs    []string // (n-1) subset
+	RemainingNames  []string // names matching RemainingIDs (or id when name unavailable)
+	FailureModeTODO string   // human review needed
+	AttestationTODO string   // human review needed
 }
 
 // EnumerateAntiPatterns generates anti-pattern candidates for every

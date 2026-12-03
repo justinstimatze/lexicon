@@ -126,9 +126,9 @@ func main() {
 	// Per-prompt: collect ALL gate results above 0 (no threshold filter)
 	// then bucket by which thresholds they would clear.
 	type promptOutcome struct {
-		prompt     string
-		topK       []types.GateResult
-		vocabSize  int
+		prompt    string
+		topK      []types.GateResult
+		vocabSize int
 	}
 	outcomes := make([]promptOutcome, 0, len(curatedPrompts))
 	for _, p := range curatedPrompts {

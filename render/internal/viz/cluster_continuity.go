@@ -15,7 +15,7 @@ import (
 // far smaller (low hundreds, not 1000+): 32^4 ≈ 1M is ample headroom.
 const (
 	clusterIDAlphabet = "23456789abcdefghjkmnpqrstuvwxyz"
-	clusterIDLen       = 4
+	clusterIDLen      = 4
 )
 
 // drawClusterCode returns a "c"-prefixed opaque code not already in

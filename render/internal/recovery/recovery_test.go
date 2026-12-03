@@ -34,9 +34,9 @@ func TestPerModelRecoveryPartial(t *testing.T) {
 		Name:       "two-piece-model",
 		ShouldFire: []string{"lex-A", "lex-B"},
 		Excerpts: []Excerpt{
-			{ID: "e1", Fired: map[string]bool{"lex-A": true}},  // partial
+			{ID: "e1", Fired: map[string]bool{"lex-A": true}},                // partial
 			{ID: "e2", Fired: map[string]bool{"lex-A": true, "lex-B": true}}, // full
-			{ID: "e3", Fired: map[string]bool{"lex-C": true}},  // none of should_fire
+			{ID: "e3", Fired: map[string]bool{"lex-C": true}},                // none of should_fire
 		},
 	}}
 	res := Compute(models)

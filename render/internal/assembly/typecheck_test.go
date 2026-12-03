@@ -15,7 +15,7 @@ func fixture() map[string]*types.LexEntry {
 	return map[string]*types.LexEntry{
 		"lex-fake2": {ID: "lex-fake2", TypeIn: "claim", TypeOut: "frame"},
 		"lex-fake3": {ID: "lex-fake3", TypeIn: "frame", TypeOut: "posture"},
-		"lex-fake4": {ID: "lex-fake4", TypeIn: "claim", TypeOut: "posture"}, // bad fit after lex-fake3
+		"lex-fake4": {ID: "lex-fake4", TypeIn: "claim", TypeOut: "posture"},  // bad fit after lex-fake3
 		"lex-4yhqs": {ID: "lex-4yhqs", TypeIn: "claim", TypeOut: "claim"},    // fixed-point shape
 		"lex-chp44": {ID: "lex-chp44", TypeIn: "claim", TypeOut: "question"}, // not fixed-point
 		"lex-fake5": {ID: "lex-fake5", TypeIn: "state", TypeOut: "process"},

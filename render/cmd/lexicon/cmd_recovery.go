@@ -53,18 +53,18 @@ type rediscoveryFile struct {
 }
 
 type rediscoveryModel struct {
-	ID         string                `yaml:"id"`
-	Name       string                `yaml:"name"`
-	Source     string                `yaml:"source"`
-	ShouldFire []string              `yaml:"should_fire"`
-	Excerpts   []rediscoveryExcerpt  `yaml:"excerpts"`
+	ID         string               `yaml:"id"`
+	Name       string               `yaml:"name"`
+	Source     string               `yaml:"source"`
+	ShouldFire []string             `yaml:"should_fire"`
+	Excerpts   []rediscoveryExcerpt `yaml:"excerpts"`
 }
 
 type rediscoveryExcerpt struct {
-	ID                 string          `yaml:"id"`
-	Text               string          `yaml:"text"`
-	Fired              map[string]bool `yaml:"fired"`
-	ShouldFireExtra    []string        `yaml:"should_fire_in_addition"`
+	ID              string          `yaml:"id"`
+	Text            string          `yaml:"text"`
+	Fired           map[string]bool `yaml:"fired"`
+	ShouldFireExtra []string        `yaml:"should_fire_in_addition"`
 }
 
 func loadRediscoverySet(path string) ([]recovery.NamedModel, error) {
