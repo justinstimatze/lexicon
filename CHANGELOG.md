@@ -4,6 +4,58 @@ Releases are git tags; the tag is the only version string. Earlier tags
 (v0.1.2 through v0.1.5, all 2026-08-31) predate this file and were
 Pages deploys of the web app with no separate notes.
 
+## v0.3.0 — 2026-12-02
+
+### Added
+
+- **Map tab**: the catalog grouped the way a vocabulary is, in families,
+  then groups, then clusters, built from the links between entries
+  rather than their topics. The layering is frozen in
+  `docs/superchunks.json` with hand-written names, and `lexicon
+  superchunks` places new atoms into it by a vote of their linked
+  neighbours. Filters and open groups live in the URL.
+- **Scale tab and `part-count`**: every active atom says how many
+  parties its mechanism needs (one mind, two, a group, a population),
+  and the Scale tab lays the catalog out by that size.
+- **`detached:`** on every active atom: the mechanism retold as an
+  outside observer would see it, with roles only and no motive or blame.
+  The atom card leads with it, and `read` returns it.
+- **`lexicon --version`**, from the git tag (`make install` bakes it in;
+  a plain `go install` reports the module version or VCS revision).
+- About 100 new atoms from new primary sources and a group-scale mining
+  pass, plus ML-theory and crystal field layers.
+
+### Changed
+
+- **Matching fails closed.** When the embedding host is unreachable, or
+  the lens fails or finds nothing relevant, the hook stays silent and
+  says so once per outage, and `read` and MCP's `lexicon_read` return no
+  patterns, with `mode: "none"` and a `degraded_reason`. Before, all
+  three fell back to word matching, which in a cold read returned
+  unrelated patterns for every passage with the host down. Word matching
+  now runs only with `--no-lens`, `LEXICON_LENS_DISABLED` or no API key,
+  reported as `mode: "lexical"`.
+- `read` reports which path chose its patterns (`mode`: `embed+lens`,
+  `lens`, `lexical`, `none`), and waits up to 30 s for the embedding
+  host instead of 6 s, since it is off any keystroke path.
+- The lens answers through a forced strict tool call, so its output
+  shape is enforced by the API instead of parsed out of free text.
+- `LEXICON_OLLAMA_URL` takes a list of fallback hosts, and the embed
+  gate fails fast when a host is off.
+- The prototype cache is a streamed float32 gob: the hook's memory went
+  from about 530 MB to 160 MB and its embed step from about 10 s to 3.5 s.
+- Render's models moved to Sonnet 5.5 and Haiku 5.5.
+
+### Fixed
+
+- Frame-status labels (navigational, mixed, constitutive) had matched
+  nothing since the id renumbering, because the register was keyed on
+  old ids and read from a gitignored file. It is now embedded in the
+  binary under current ids, so constitutive atoms are down-weighted
+  again and `read` labels them.
+- Phone layout: the tabs wrap instead of being cut off, and the Map
+  lists its families by name under the share bar.
+
 ## v0.2.0 — 2026-09-07
 
 ### Added

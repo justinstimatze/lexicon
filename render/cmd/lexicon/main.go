@@ -22,7 +22,7 @@ import (
 	"github.com/justinstimatze/lexicon/render/internal/client"
 )
 
-const help = `lexicon — v0 render function (CLI)
+const help = `lexicon — pattern catalog CLI (lexicon --version prints the build)
 
 Usage:
   lexicon render <lex-id> [--mode <mode>] [--context <text>] [--why]
@@ -368,6 +368,8 @@ func main() {
 	switch os.Args[1] {
 	case "-h", "--help", "help":
 		fmt.Print(help)
+	case "-v", "--version", "version":
+		fmt.Println("lexicon", buildVersion())
 	case "render":
 		cmdRender(renderDir, os.Args[2:])
 	case "shuffle":

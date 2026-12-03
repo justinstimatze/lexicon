@@ -136,8 +136,8 @@ and `deliver` drops one older than 30 minutes.
 1. Build + install the binary on PATH:
    ```bash
    cd render  # from the repo root
-   go install ./cmd/lexicon
-   # → ~/go/bin/lexicon (must be on PATH)
+   make install   # go install with the git tag baked in
+   # → ~/go/bin/lexicon (must be on PATH); lexicon --version prints the tag
    ```
 
 2. Add both halves to `~/.claude/settings.json`:
