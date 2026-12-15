@@ -1,0 +1,24 @@
+id: lex-6j443
+name: the-tune-of-speech-to-babies-carries-its-meaning-alone
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: two
+detached: "A caregiver speaks to an infant who knows no words. With the words filtered out of recordings, adult listeners could still tell approval, prohibition, comfort or a call for attention from the tune, and did so more accurately than for the same speakers addressing adults."
+agent-instruction: "Use this when a listener cannot follow the words: an infant, an animal, someone with a new language or under great stress. Fernald removed the words from mothers' speech and found that adults could identify the intent from intonation, with higher accuracy when the speech was addressed to infants than to adults. Give each intention its own distinct tune and keep it consistent, with 'no' sounding unlike 'well done'. When words and tune disagree, expect this listener to go by the tune. The test was of adult listeners, so it shows the cue is available to infants and does not show that they use it."
+related: [lex-35dhj, lex-mmety]
+evokes: [fernald-1989, is-the-melody-the-message, motherese, baby-talk, its-not-what-you-said-its-how, talking-to-a-dog, low-pass-filtered-speech, reading-the-room-in-a-foreign-language]
+lineage:
+  - source: primary
+    text: fernald-1989-intonation-and-communicative-intent
+    citation: "Anne Fernald, 'Intonation and Communicative Intent in Mothers' Speech to Infants: Is the Melody the Message?', Child Development 60(6): 1497-1510, 1989; abstract, p. 1497."
+    quote: "'Listeners were able to use intonation to identify the speaker's intent' [...] 'higher accuracy in infant-directed speech than in adult-directed speech.'"
+canonical-instances:
+  - "Fernald's test (1989): 50 vocalisations from five mothers, with the words filtered out, played to 80 adults who chose among five intentions. Parents and students without experience of infants both did better on the speech addressed to infants."
+  - "Hypothetical: a nurse on a ward where few patients share a language with the staff uses one falling, slow phrase for 'all done' and a short, sharp one for 'keep still'. By the second day patients respond before the interpreter speaks."
+  - "operationally distinct from lex-35dhj (children infer implicit norms as they infer grammar): lex-35dhj is learning a rule from many examples. Here the meaning is carried by the form of a single utterance, before any rule is learned."
+critical-questions:
+  - "Do infants read it? The listeners were adults. Fernald calls the patterns potentially meaningful to an infant, and other work has to show the response."
+  - "Is the tune shared between languages? This study recorded a small group of mothers in one setting. Test before relying on it across cultures."
+  - "Were the comparison recordings fair? The speech to adults was partly role-played. Fernald discusses this and argues that it was expressive enough for the contrast to hold."
+status: active

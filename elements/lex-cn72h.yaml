@@ -1,0 +1,25 @@
+id: lex-cn72h
+name: a-successful-denunciation-rewrites-who-the-person-always-was
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "A speaker, accepted as speaking for the group, describes one act by one member as typical of a kind of person opposed to what the group values. Witnesses who accept this replace the member's earlier identity with a lower one, treated as having been the real one from the start."
+agent-instruction: "Use this when someone is being publicly shamed, expelled or disowned, or when a past is being reread in light of one act. Garfinkel lists what a denunciation needs in order to work: the act is shown as typical of a kind of person, the speaker stands for the group's values and not a private grudge, and witnesses come to see the person as outside. The new identity is then read backward as what was true all along. To judge whether a denunciation will hold, or to resist one, find the missing condition. Showing the speaker has a personal stake, or that the act was out of pattern, breaks it."
+related: [lex-9yxm6, lex-p26va]
+scaffolds-from: [lex-9yxm6]
+evokes: [garfinkel-1956-degradation-ceremonies, status-degradation-ceremony, he-was-never-one-of-us, looking-back-the-signs-were-there, court-martial-stripping-of-rank, cancellation, struggle-session, drummed-out]
+lineage:
+  - source: primary
+    text: garfinkel-1956-conditions-of-successful-degradation-ceremonies
+    citation: "Harold Garfinkel, 'Conditions of Successful Degradation Ceremonies', American Journal of Sociology 61(5): 420-424, 1956; abstract, p. 420."
+    quote: "'To reconstitute the other as a social object, the denouncer must get the witnesses to appreciate the perpetrator and the blameworthy event as instances of an extraordinary uniformity, in dialectical contrast to ultimately valued, routine orders of personnel and action. The denouncer must publicly claim and manage the status of bona fide representative of the group of witnesses. From this position he must name the perpetrator an \"outsider.\"'"
+canonical-instances:
+  - "Garfinkel's own examples of the backward reading (p. 421): the person whose neighbour died at their hands becomes a 'murderer', and the person who passes information to enemies is said to have been an informer 'in essence' and 'all along'."
+  - "Hypothetical: a treasurer is found to have borrowed from the club account. At the meeting the chair speaks in the name of the founding members, and within a week people recall small things from years back that now count as signs."
+  - "operationally distinct from lex-p26va (rite of passage): lex-p26va moves a person openly from one status to another, and the old status stays true of the past. Here the move downward is presented as a discovery, so the past changes too."
+critical-questions:
+  - "Did it work? Garfinkel describes conditions of success, and denunciations often fail. A speaker seen as settling a score, or a witness who treats the act as a one-off, is enough to stop it."
+  - "Is total identity at stake, or only conduct? A fine or a warning that leaves the person a member in good standing is a sanction, not a degradation ceremony."
+  - "Is there a way back? The paper covers the stripping of status and does not describe restoration, so check whether the group has any rite for it."
+status: active

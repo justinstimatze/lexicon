@@ -1,0 +1,25 @@
+id: lex-dy8ha
+name: toppling-a-power-hands-it-to-whoever-is-ready-to-step-in
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "A crowd removes or weakens those who hold power but has no body prepared to hold it. The opening does not last. Whichever organised party was already positioned, at home or abroad, takes the place, and the outcome follows that party's aims more than the crowd's."
+agent-instruction: "Use this when a plan ends at removing someone: a government, a chief executive, a platform, a standard. Bevins, after interviewing participants in the mass protests of 2010 to 2020, reports the lesson two opponents from São Paulo gave in the same words: there is no such thing as a political vacuum. Before pushing, list who is organised and waiting, and what each would do with the place. If none of them is you or someone you would accept, build that capacity first or change the demand. To read a past upheaval, look at who was ready on the day as well as who was in the street."
+related: [lex-6wha5, lex-5d8hm, lex-sc4uz]
+scaffolds-from: [lex-6wha5]
+evokes: [bevins-2023-if-we-burn, no-such-thing-as-a-political-vacuum, the-mass-protest-decade, who-is-waiting-in-the-wings, tahrir-to-sisi, brazil-june-2013, fire-the-ceo-then-what, the-dog-that-caught-the-car]
+lineage:
+  - source: primary
+    text: bevins-2023-if-we-burn
+    citation: "Vincent Bevins, If We Burn: The Mass Protest Decade and the Missing Revolution (PublicAffairs, 2023), ch. 20, 'Reconstructing the Past'."
+    quote: "'The idea is that if you blow a hole in the center of the political system, taking power away from those who have it, then someone else is going to enter the empty space and take it. Unclaimed political power exerts an irresistible gravitational pull on anyone who might want it, and at every moment in recorded history, someone has wanted it.'"
+canonical-instances:
+  - "Bevins's own tally (2023): in Egypt it was the military that filled the gap, in Bahrain Saudi Arabia and the Gulf Cooperation Council, in Kyiv a different set of oligarchs, in Hong Kong Beijing."
+  - "Hypothetical: a volunteer group votes out a domineering treasurer with no successor lined up. The only other person with the bank login takes over the accounts, and by spring the decisions as well."
+  - "operationally distinct from lex-6wha5 (an organised minority rules the majority): lex-6wha5 describes who governs in ordinary times. This entry is about the moment after a removal, when readiness decides between several organised parties."
+critical-questions:
+  - "Was anyone really displaced? In Brazil in 2013 the president lost influence and kept office, so the gap was partial and filled over years."
+  - "Is the outcome being read backward? Whoever ended up in power will look as if they had been ready. Check for evidence of their organisation from before the event."
+  - "Is holding still the safer choice? The rule says prepare for the succession. It does not say that removing a bad power is a mistake."
+status: active

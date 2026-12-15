@@ -1,0 +1,25 @@
+id: lex-gpk8f
+name: an-unfamiliar-make-warns-of-someone-whose-conduct-is-unknown
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: two
+detached: "A person finds a tool made in an unfamiliar way. The difference tells them its maker belongs to another group, so they cannot assume shared rules about land, hunting or conduct, and they grow uneasy. A tool made the familiar way lets them assume those rules, even when its maker is a stranger."
+agent-instruction: "Use this when a difference in style that changes nothing about function draws unease, or when a house style is defended harder than its usefulness explains. Wiessner showed San hunters arrows from other language groups. They were anxious about meeting the makers, and said a man who makes arrows the same way probably shares their values on hunting and land. A shared way of making things works as a cheap forecast of conduct. Ask what the reader of the object infers about its maker, and check that inference directly, since style can be copied and good conduct can come in an unfamiliar form."
+related: [lex-4ydm6]
+scaffolds-from: [lex-4ydm6]
+evokes: [wiessner-1983, emblemic-style, kalahari-san-arrows, a-strange-arrow-in-a-dead-animal, tabs-versus-spaces, this-code-wasnt-written-by-one-of-us, regional-accent-in-objects, maker-unknown]
+lineage:
+  - source: primary
+    text: wiessner-1983-style-and-social-information-kalahari-san
+    citation: "Polly Wiessner, 'Style and Social Information in Kalahari San Projectile Points', American Antiquity 48(2): 253-276, 1983; 'Emblemic Style', p. 257, and the arrow interviews, p. 269."
+    quote: "'Although afraid of !Kung strangers as well, they said that if a man makes arrows in the same way, one could be fairly sure that he shares similar values around hunting, landrights, and general conduct.'"
+canonical-instances:
+  - "Wiessner's interviews (1983): !Kung hunters shown G/wi and !Xo arrows reacted with surprise and anxiety, and discussed what they would do on finding a dead animal with such an arrow in their own area. Shown arrows from distant !Kung, they saw no difference."
+  - "Hypothetical: a reviewer opens a patch whose naming and layout match nothing in the project. Before reading the logic they are already checking it for things they would normally trust."
+  - "operationally distinct from lex-4ydm6 (in-group/out-group ethical dualism): lex-4ydm6 is the double standard itself. This entry is about how an object, with no person present, tells its finder which side of the line the maker falls on."
+critical-questions:
+  - "Did the makers mean to signal? Wiessner reports that most San at the centre of a language group were only vaguely aware of the others, so the group marker was not a deliberate message. The reading is the finder's."
+  - "Is it style or function? Some hunters also judged the foreign points as better or worse weapons. Separate that from unease about the maker."
+  - "Is signalling the right account at all? Sackett argued in print that such variation can come from habits of making learned in a group, with no signalling role. The finder's inference survives either way."
+status: active

@@ -1,0 +1,24 @@
+id: lex-ty4pz
+name: making-one-unidentifiable-member-answer-for-all-frees-the-rest
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "Children in costume, unnamed, are left alone with sweets and told to take one. When one child in the group is told they will answer for anything missing, and that child is unnamed too, the group takes more. Where the children have given their names, naming one to answer has no clear effect."
+agent-instruction: "Use this when responsibility for a group is assigned to one person, especially a weak one, while nobody can be identified. Diener and colleagues watched more than 1,300 trick-or-treaters. Stealing rose with anonymity and with being in a group, and was highest when everyone was anonymous and the smallest child had been made responsible. A named scapegoat who cannot be traced tells the others they will not pay. Before appointing someone accountable, check that they can be identified, that they have power over the others, and that each person's own conduct can still be seen."
+related: [lex-zfxbw, lex-h4exp]
+evokes: [diener-1976-halloween, trick-or-treat-candy-bowl, take-only-one, shared-login-audit-trail, the-intern-signed-off, behind-the-mask, scapegoat-on-paper, who-left-the-kitchen-like-this]
+lineage:
+  - source: primary
+    text: diener-fraser-beaman-kelem-1976-halloween-stealing
+    citation: "Edward Diener, Scott C. Fraser, Arthur L. Beaman and Roger T. Kelem, 'Effects of Deindividuation Variables on Stealing Among Halloween Trick-or-Treaters', Journal of Personality and Social Psychology 33(2): 178-183, 1976; abstract, p. 178."
+    quote: "'Significantly more stealing was observed under conditions of anonymity' [...] 'Altered responsibility affected the transgression rate only when both the leader and members were anonymous. The highest rates of stealing occurred among anonymous children in groups with altered responsibility.'"
+canonical-instances:
+  - "The study's figures (Table 1): 7.5 per cent of children who were alone and had given their names took extra, against 57.2 per cent of anonymous children in groups and 80 per cent where the group was anonymous and the smallest child had been made responsible."
+  - "Hypothetical: a shared kitchen rota names the newest tenant as the person responsible for the washing-up, with no record of who cooked. The sink gets worse."
+  - "operationally distinct from lex-zfxbw (unverifiable observation induces self-monitoring): there the thought of being watched restrains each person. Here the reverse is set up, with nobody identifiable and the blame already placed on someone else."
+critical-questions:
+  - "Is it anonymity or an altered state of mind? The authors frame the result as deindividuation. Later reviews found little support for a loss of self-awareness and more for people following the norms of the situation. The behaviour stands without that theory."
+  - "Was the person responsible chosen for weakness? In the study it was the smallest child, picked as the easiest to make a scapegoat. A respected, identifiable leader may have the opposite effect, as the authors note."
+  - "How large were the groups compared? The condition with the highest rate rests on 80 children, so treat the ranking as firmer than the exact percentages."
+status: active

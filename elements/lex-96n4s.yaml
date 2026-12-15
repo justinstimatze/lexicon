@@ -1,0 +1,25 @@
+id: lex-96n4s
+name: where-men-can-marry-many-wives-wealth-passes-to-sons
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "Across societies, the more common it is for a man to have several wives, the more inheritance goes to sons alone. One account: where extra wives cost wealth, property left to a son can add grandchildren, while property left to a daughter adds few. No heir or parent need calculate this."
+agent-instruction: "Use this when an inheritance custom is explained only by tradition or by prejudice, or when asking what would make a son-preferring custom fade. Hartung compared several hundred societies and found inheritance by males only in 58 per cent of monogamous societies, 80 per cent of those with limited polygyny and 97 per cent of those where it is general. His explanation is that families pass wealth where it can multiply descendants. Take the correlation as firmer than the explanation. Look for what wealth can buy an heir of each sex in the society at hand, and for who controls the land or herd."
+related: [lex-5dnd9, lex-2t5qw]
+scaffolds-from: [lex-5dnd9]
+evokes: [hartung-1982, polygyny-and-inheritance, bridewealth, trivers-willard, male-line-succession, cattle-for-wives, keeping-the-farm-in-the-family, ethnographic-atlas]
+lineage:
+  - source: primary
+    text: hartung-1982-polygyny-and-inheritance-of-wealth
+    citation: "John Hartung, 'Polygyny and Inheritance of Wealth', Current Anthropology 23(1): 1-12, 1982; p. 1 and fig. 6, p. 4."
+    quote: "'humans tend to transmit wealth to male descendants where polygyny is possible' [...] 'All of these analyses indicate a positive relationship between male bias in inheritance and polygyny.'"
+canonical-instances:
+  - "Figure 6 (1982): of 411 societies, males alone inherited in 44 of 76 without polygyny, 106 of 133 with limited polygyny and 196 of 202 where more than a fifth of marriages were polygynous."
+  - "Hypothetical: in a herding district where bride price is paid in cattle, a parent with one son and one daughter leaves the herd to the son. When a school certificate begins to matter more than cattle, the next generation divides its savings evenly."
+  - "operationally distinct from lex-5dnd9 (inclusive fitness): lex-5dnd9 is the general rule that selection counts relatives by relatedness. Here son and daughter are equally related, and the difference lies in what wealth can do for each."
+critical-questions:
+  - "Which came first? Wealth held by men may make polygyny possible, in place of polygyny drawing wealth to sons. Commenters on the paper raised this, and a correlation cannot settle it."
+  - "Are the societies independent cases? Neighbours share customs. Hartung repeats the test corrected for language family and the relationship holds, with fewer cases."
+  - "Is the evolutionary reading needed? Control of land, residence after marriage and warfare also favour male heirs, and each makes its own predictions."
+status: active

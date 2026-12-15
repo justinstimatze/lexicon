@@ -1,0 +1,24 @@
+id: lex-894ke
+name: a-healer-works-on-symbols-the-sufferers-feelings-are-tied-to
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: two
+detached: "A sufferer and a healer share a general account of how the world works. The healer describes the trouble as a case within that account, ties the sufferer's feelings to particular symbols taken from it, then acts on the symbols. As the symbols change, the feelings change with them."
+agent-instruction: "Use this when asking how a ritual, a counselling method or a bedside manner could help without acting on the body, or when comparing healing traditions that contradict each other. Dow argues that shamanism, religious healing and Western psychotherapy share four steps: a shared story, a problem persuasively restated inside it, feelings attached to symbols drawn from it, and work on the symbols that lets the sufferer move the feelings. Check the steps in order when a treatment falls flat. Often the story was never shared, or the restatement did not persuade. Claim relief of distress, not cure of disease."
+related: [lex-3jxuw, lex-3yvwm]
+evokes: [dow-1986, symbolic-healing, shaman-and-therapist, naming-the-demon, levi-strauss-effectiveness-of-symbols, empty-chair-exercise, burn-the-letter, a-diagnosis-that-finally-fits]
+lineage:
+  - source: primary
+    text: dow-1986-universal-aspects-of-symbolic-healing
+    citation: "James Dow, 'Universal Aspects of Symbolic Healing: A Theoretical Synthesis', American Anthropologist 88(1): 56-69, 1986; p. 56."
+    quote: "'1. The experiences of healers and healed are generalized with culture-specific symbols in cultural myth. 2. A suffering patient comes to a healer who persuades the patient that the problem can be defined in terms of the myth. 3. The healer attaches the patient's emotions to transactional symbols particularized from the general myth. 4. The healer manipulates the transactional symbols to help the patient transact his or her own emotions.'"
+canonical-instances:
+  - "Dow's comparison: in much magical healing the healer dramatizes the mythic world, often from a trance or a dream about the patient, while the patient stays passive. In psychotherapy the patient is asked to supply and project the world, and the therapist guides."
+  - "Hypothetical: a grief counsellor asks a client to write to the person who died and then decide what to do with the letter. The letter comes to hold the anger, and folding it away is something the client can do when 'let go' was not."
+  - "operationally distinct from lex-3jxuw (ritual re-enactment of origins): lex-3jxuw explains why a founding story must be performed again to have force. This entry explains the step from story to relief, through symbols the sufferer's own feelings are attached to."
+critical-questions:
+  - "Is anything else doing the work? Dow says many symbolic systems also use effective physical and drug treatments and does not claim the symbolic part is always the main one. Time, attention and natural recovery need ruling out too."
+  - "What is being claimed to improve? The structure is about emotion. It gives no grounds for expecting change in an infection or a tumour."
+  - "Does the sufferer share the story? A patient who does not accept the account has no symbols for the healer to work with."
+status: active

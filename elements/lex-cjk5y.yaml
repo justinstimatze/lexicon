@@ -1,0 +1,24 @@
+id: lex-cjk5y
+name: when-a-complex-tool-arrives-the-work-around-it-shifts-to-men
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "Across societies, when a more complex tool or process replaces a simpler one, the activity it belongs to and tasks near it are more often assigned to men. Where fields are ploughed, men do the planting more often than where they are not, though planting itself needs no plough."
+agent-instruction: "Use this when a new tool enters work that one group has done, and nobody has said who will do the work afterwards. Murdock and Provost compared 185 societies and found that a more complex artifact tends to bring men into the whole activity, including steps the tool does not touch. Watch the neighbouring tasks, since they move without a decision. If the people who did the work are meant to keep it, settle training, ownership and title before the tool arrives. The pattern is a tendency with many exceptions, and it describes who was assigned the work and gives no evidence about who could do it."
+related: [lex-49fa3, lex-hkrn7]
+evokes: [murdock-provost-1973, plough-and-hoe, boserup, from-computers-to-programmers, brewsters-to-brewers, who-gets-trained-on-the-new-machine, mechanised-milking, sexual-division-of-labour]
+lineage:
+  - source: primary
+    text: murdock-provost-1973-factors-in-the-division-of-labor-by-sex
+    citation: "George P. Murdock and Caterina Provost, 'Factors in the Division of Labor by Sex: A Cross-Cultural Analysis', Ethnology 12(2): 203-225, 1973; 'Factor E' and Table 6, p. 212."
+    quote: "'The introduction of the plow, for example, seems to have increased masculine participation in all agricultural operations and not alone in soil preparation.'"
+canonical-instances:
+  - "Table 6 (1973): planting was done wholly or mainly by men in 23 of 36 societies with the plough, and in 39 of 105 without it."
+  - "Hypothetical: a village cooperative where women have always pressed the oil buys a powered press. A year later men run the press, and also the filtering and the sales, which are done as before."
+  - "operationally distinct from lex-49fa3 (patriarchal seclusion as a reaction to commoditization): lex-49fa3 traces exclusion to debt and markets. This entry ties a narrower shift, in who does a given task, to the tool used for it."
+critical-questions:
+  - "Is it the tool or something that came with it? Societies with ploughs also differ in animals, crops, population and the state. The comparison shows association."
+  - "Did the work shift here, or was it already men's? Look for who did the task before the tool."
+  - "Does it still hold where hiring and training are open to all? The sample is of mostly pre-industrial societies, and the assignment is custom that people can change."
+status: active

@@ -1,0 +1,24 @@
+id: lex-z8thg
+name: looks-go-on-shaping-treatment-after-people-know-you
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: two
+detached: "People agree fairly closely on who is good-looking, within and across cultures. Those rated good-looking are judged and treated more favourably, by strangers and also by people who know them. Acquaintance does not remove the difference, though common sayings hold that it does."
+agent-instruction: "Use this when someone says looks matter only for first impressions, or when a close colleague's judgment is trusted to be free of them. Langlois and colleagues ran 11 meta-analyses. Raters agreed on attractiveness, and attractive children and adults were judged and treated better even by people who knew them. So knowing someone well is no safeguard. Where a decision matters, as in grading, hiring or discipline, hide the person or fix the criteria before meeting them. Attractive people also differed somewhat in behaviour, so a gap in outcomes is not by itself proof of bias."
+related: [lex-ck29j, lex-kskyh]
+evokes: [langlois-2000, beauty-is-in-the-eye-of-the-beholder-tested, never-judge-a-book-by-its-cover, halo-effect, teachers-pet, what-is-beautiful-is-good, pretty-privilege, blind-audition]
+lineage:
+  - source: primary
+    text: langlois-et-al-2000-maxims-or-myths-of-beauty
+    citation: "Judith H. Langlois, Lisa Kalakanis, Adam J. Rubenstein, Andrea Larson, Monica Hallam and Monica Smoot, 'Maxims or Myths of Beauty? A Meta-Analytic and Theoretical Review', Psychological Bulletin 126(3): 390-423, 2000; abstract, p. 390."
+    quote: "'attractive children and adults are judged more positively than unattractive children and adults, even by those who know them; (c) attractive children and adults are treated more positively than unattractive children and adults, even by those who know them'"
+canonical-instances:
+  - "The three sayings the review tests (2000, p. 390): beauty is in the eye of the beholder, never judge a book by its cover, and beauty is only skin-deep. The pooled evidence went against each as a description of how people behave."
+  - "Hypothetical: a teacher who has taught the same class for two years marks essays with names on, then again with names hidden. The marks that move most belong to the pupils visitors always remark on."
+  - "operationally distinct from lex-ck29j (plain-looking workers earn less at equal skill): lex-ck29j is a difference in pay. This entry is the finding that familiarity fails to remove the favour, in children as in adults."
+critical-questions:
+  - "Which way does it run? Favourable treatment may produce the better behaviour, or the behaviour may colour the rating of looks. The meta-analyses pool mostly associations."
+  - "How large is the effect here? A pooled average says little about one teacher or one office. Compare judgments with the person hidden."
+  - "Does agreement between raters extend to this group? Agreement was high on average. Ratings within a couple or a family can still depart from it."
+status: active

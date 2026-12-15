@@ -1,0 +1,25 @@
+id: lex-sc4uz
+name: a-movement-that-wont-speak-for-itself-is-spoken-for
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "Many people act together without spokespeople, shared demands or a way to agree on any. Observers cannot read one meaning from the event. Reporters, politicians and later claimants supply one, and the version told by whoever has the widest reach becomes what the event was about."
+agent-instruction: "Use this when a leaderless protest, a walkout or a viral complaint is being explained by people who were not chosen to explain it. Bevins concludes that the leaderless mass protest is illegible: facts about it can be collected without end, and they will not add up to one authoritative reading, so its meaning gets imposed from outside. If you are in such a group, settle who may speak and the few things they may say before the event, even if you want no other leadership. If you are watching one, ask who is doing the interpreting and what they gain. A poll of motives will not settle it."
+related: [lex-dy8ha, lex-5d8hm]
+scaffolds-from: [lex-dy8ha]
+evokes: [bevins-2023-if-we-burn, those-who-cannot-represent-themselves-will-be-represented, what-are-their-demands, no-spokesperson, it-is-not-about-twenty-cents, horizontalism, the-estallido, hashtag-without-an-owner]
+lineage:
+  - source: primary
+    text: bevins-2023-if-we-burn
+    citation: "Vincent Bevins, If We Burn: The Mass Protest Decade and the Missing Revolution (PublicAffairs, 2023), ch. 20, 'Reconstructing the Past'. Bevins credits Cihan Tuğal with the paraphrase of Marx."
+    quote: "'the horizontally structured, digitally coordinated, leaderless mass protest is fundamentally illegible' [...] 'This means that the significance of these events will be imposed upon them from the outside.' [...] 'movements that cannot speak for themselves will be spoken for'"
+canonical-instances:
+  - "Chile after 2019, in Bevins's account: many people in the plaza said Gabriel Boric was imposing a deal they had not asked for. Bevins thinks they were right, and that the form of the uprising made some such imposition unavoidable."
+  - "Hypothetical: forty employees log off at noon in protest and issue no statement. By evening the company blog has described it as a request for more flexible hours."
+  - "operationally distinct from lex-dy8ha (a toppled power passes to whoever is ready): that entry is about who takes the office. This one is about who takes the meaning, which can be settled even when nobody leaves office."
+critical-questions:
+  - "Is there truly no voice? Some movements that call themselves leaderless have people who control the stage, the account or the list. Then the problem is an unacknowledged leader (lex-5d8hm)."
+  - "Is being hard to read an advantage here? Where spokespeople would be arrested or bought, a group may accept losing control of the story."
+  - "Would a spokesperson have changed the outcome? A clear statement can still be ignored or misreported. The claim is that having none guarantees someone else will supply it."
+status: active

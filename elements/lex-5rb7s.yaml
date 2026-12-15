@@ -1,0 +1,25 @@
+id: lex-5rb7s
+name: expertise-built-on-those-who-sought-help-mistakes-steadiness-for-denial
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "Specialists form their picture of how people respond to loss from those who come for treatment. People who stay steady seldom come, so specialists seldom see them. When steadiness is noticed it is classed as rare or as suppressed distress, and treatment designed for severe cases is extended to everyone exposed."
+agent-instruction: "Use this when a norm for how people ought to react comes from the people who turned up for help, or when someone coping well is told they must be in denial. Bonanno's review finds that many people keep a stable level of functioning after bereavement or violence, that this differs from breaking down and recovering, and that clinicians long read it as pathology because their evidence came from patients. Ask who is missing from the specialist's caseload. Be slow to offer everyone a treatment built for the worst affected; he reviews cases where that did no good or did harm."
+related: [lex-tmy67, lex-2jaf6]
+scaffolds-from: [lex-tmy67]
+evokes: [bonanno-2004, youre-in-denial, why-arent-you-crying, mandatory-debriefing, absent-grief, the-cases-a-doctor-never-sees, support-tickets-are-not-the-user-base, worried-well]
+lineage:
+  - source: primary
+    text: bonanno-2004-loss-trauma-and-human-resilience
+    citation: "George A. Bonanno, 'Loss, Trauma, and Human Resilience: Have We Underestimated the Human Capacity to Thrive After Extremely Aversive Events?', American Psychologist 59(1): 20-28, 2004; abstract, p. 20."
+    quote: "'Unfortunately, because much of psychology’s knowledge about how adults cope with loss or trauma has come from individuals who sought treatment or exhibited great distress, loss and trauma theorists have often viewed this type of resilience as either rare or pathological.'"
+canonical-instances:
+  - "Absent grief, as Bonanno reviews it (2004, p. 23): Bowlby and others classed the lack of prolonged distress after a death as disordered mourning or defensive denial. In a five-year study that looked for delayed grief with a reliable composite measure, no participant showed it."
+  - "Hypothetical: a support team that reads only tickets concludes that nobody understands the new billing page and rebuilds it. Most customers had used it without trouble and so never wrote in."
+  - "operationally distinct from lex-tmy67 (non-random selection as bias): lex-tmy67 is the statistical fact that a selected sample distorts an estimate. This entry adds what follows when experts hold the estimate: the unseen majority, once seen, is diagnosed."
+critical-questions:
+  - "How common is steadiness? Bonanno says many, and in some cases most. Later work argues that the figure depends on the statistical model and on how many areas of life are measured, so use 'common' and avoid a percentage."
+  - "Could this person be in trouble all the same? The finding is about groups. Bonanno accepts that delayed PTSD exists, in roughly 5 to 10 per cent of those exposed, usually with raised symptoms from the start."
+  - "Is the specialist's sample really help-seekers? A field that also follows unselected people over time does not have this blind spot."
+status: active

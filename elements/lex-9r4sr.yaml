@@ -1,0 +1,25 @@
+id: lex-9r4sr
+name: judging-each-pair-once-prunes-a-space-too-large-to-search
+type-in: situation
+type-out: process
+_tier: atomic
+part-count: none
+detached: "A problem has several dimensions, each with a few options. Full combinations multiply with each added dimension, while pairs of options grow far more slowly. Each pair is judged once for whether both can hold together. Every combination containing a rejected pair drops out unexamined, leaving a smaller set to study."
+agent-instruction: "Use this when a list of choices has been crossed into more combinations than anyone can review. Ritchey's cross-consistency assessment judges pairs: for every two options from different dimensions, can they coexist? A field of 100,000 combinations needs only a few hundred such judgments. Strike out every combination that contains an impossible pair and study what survives. Judge possibility only, and leave desirability for later, or you will prune the unfamiliar along with the impossible. If two options cannot be judged, the terms are probably vague; fix the definition before going on."
+related: [lex-c5j7f, lex-dwey5]
+scaffolds-from: [lex-c5j7f]
+evokes: [ritchey-2015, cross-consistency-assessment, morphological-field, pairwise-compatibility-matrix, which-of-these-cant-go-together, swedish-bomb-shelter-study, constraint-propagation, product-configurator-rules]
+lineage:
+  - source: primary
+    text: ritchey-2015-principles-of-cross-consistency-assessment
+    citation: "Tom Ritchey, 'Principles of Cross-Consistency Assessment in General Morphological Modelling', Acta Morphologica Generalis 4(2), Swedish Morphological Society, 2015; abstract, p. 1, and p. 5. The shelter example is from Ritchey, 'General Morphological Analysis' (2002, revised 2013)."
+    quote: "'the Cross-Consistency Assessment (CCA) both serves as a check on the integrity and clarity of the concepts being employed, and allows us to identify and weed out all internally incompatible relationships in order to reduce the total problem space of the morphological field to a smaller, internally consistent solution space' [...] 'a field of 100,000 formal configurations requires no more than a few hundred pair-wise evaluations in order to create a solution space'"
+canonical-instances:
+  - "Ritchey's study of Swedish bomb-shelter policy: a six-dimension segment has 2,304 combinations. The single judgment that 'all get same shelter quality' cannot go with any geographical priority removes every combination containing such a pair."
+  - "Hypothetical: a couple planning a move list city, budget, commute, school and house type. Noting once that the cheapest budget rules out the two central districts removes a third of the options before any viewing."
+  - "operationally distinct from lex-c5j7f (exhaustive parameter cross-product): lex-c5j7f builds the full box so that unthought-of combinations appear, and evaluates the cells. This entry is the step that makes a large box usable, by judging pairs in place of whole combinations."
+critical-questions:
+  - "Do conflicts come only in pairs? Three options can be impossible together while every two of them are fine. Pair judgments will let such a combination through, so the survivors still need a look."
+  - "Is a pair impossible, or just unusual or unwelcome? Pruning on taste defeats the purpose of building the full space."
+  - "Are the same constraints being imposed twice? Ritchey warns that marking two dimensions as directly linked, when each is only linked to a third, over-constrains the model and removes workable combinations."
+status: active

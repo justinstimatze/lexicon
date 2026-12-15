@@ -1,0 +1,25 @@
+id: lex-6qmwr
+name: judging-the-act-not-the-person-lets-bystanders-pick-one-side
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "When two people fight, onlookers who split evenly make the fight long and costly. If all back the stronger, the stronger gains licence to exploit. If all back whoever did not commit a publicly recognised wrong act, they land on one side together, and which person they back changes from dispute to dispute."
+agent-instruction: "Use this when onlookers to a conflict are sorting out whom to support, or when a moral argument seems to be about something other than harm. DeScioli and Kurzban treat moral judgment as a way for third parties to choose the same side. Backing the stronger party coordinates everyone but hands the strong a licence to exploit. Backing friends balances power but splits the onlookers and escalates the fight. Judging the act gives everyone a shared signal tied to no particular person. Ask which of the three rules the onlookers are using, and expect pressure to call a disputed act a recognised wrong, since that call settles the sides."
+related: [lex-k6wka, lex-k3cst]
+scaffolds-from: [lex-k6wka]
+evokes: [descioli-kurzban-2013, side-taking, whose-side-are-you-on, taking-the-high-ground-wins-allies, coin-flip-everyone-can-see, callout-thread, hr-asks-what-happened-not-who, blind-justice]
+lineage:
+  - source: primary
+    text: descioli-kurzban-2013-solution-to-the-mysteries-of-morality
+    citation: "Peter DeScioli and Robert Kurzban, 'A Solution to the Mysteries of Morality', Psychological Bulletin 139(2): 477-496, 2013; abstract, p. 477, and 'The Problem of Choosing Sides', p. 483."
+    quote: "'We propose that moral cognition is designed to manage both of these problems by implementing a dynamic coordination strategy in which bystanders coordinate side-taking based on a public signal derived from disputants’ actions rather than their identities. By focusing on disputants’ actions, bystanders can dynamically change which individuals they support across different disputes, simultaneously solving the problems of coordination and exploitation.' [...] 'The key advantage of a coin flip (or an analogous signal) is that it is impartial, not tied to individual identity.'"
+canonical-instances:
+  - "The authors' own contrast case: spotted hyenas side with the higher-ranked fighter. That keeps bystanders on one side, at the price of entrenching whoever is already on top."
+  - "Hypothetical: two flatmates fall out and their shared friends compare notes. Nobody asks who is the better friend. They ask who read whose messages, and once that is established the friends line up together, including some who were closer to the person they now side against."
+  - "operationally distinct from lex-k6wka (focal point): lex-k6wka explains how parties converge on any salient option without talking. This entry says moral rules are the focal point onlookers use for choosing sides, and explains why one tied to acts beats one tied to rank or friendship."
+critical-questions:
+  - "Is this tested or proposed? The 2013 paper is a theoretical argument that fits known findings such as impartial condemnation and rules against acts whatever their benefit. It does not by itself show that moral judgment evolved for this."
+  - "Is the group really converging on the act? People can cite the act while siding with a friend. The authors say the appearance of impartiality is what matters most, so check whether the same act by the other party drew the same response."
+  - "What happens when the wrongness of the act is itself disputed? Then the signal is not public and the onlookers split as they would by loyalty."
+status: active

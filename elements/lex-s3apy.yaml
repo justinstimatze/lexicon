@@ -1,0 +1,25 @@
+id: lex-s3apy
+name: refine-in-small-steps-and-put-off-choosing-representations
+type-in: situation
+type-out: process
+_tier: atomic
+part-count: none
+detached: "A task is first written as a few broad instructions. Each step breaks some of them into finer ones and refines the data they share, stating the decision made and the alternatives passed over. Choices about how data is represented come last, so the early steps stay valid if those choices change."
+agent-instruction: "Use this when a plan or program is being written straight down at full detail, or when an early choice of format has fixed everything after it. Wirth's procedure: state the solution in a few broad instructions, then refine one step at a time, tasks and data together, until every instruction can be carried out directly. Each step embodies design decisions, so say what was decided and what else was possible. Split decisions that only look tied together, and defer those about representation as long as you can. When a late requirement breaks the design, go back to the step whose decision it contradicts and refine again from there."
+related: [lex-w5qfe, lex-r65g4]
+scaffolds-from: [lex-r65g4]
+evokes: [wirth-1971, stepwise-refinement, top-down-design, eight-queens-problem, pseudocode-first, outline-before-paragraphs, dont-pick-the-database-yet, tree-of-design-decisions]
+lineage:
+  - source: primary
+    text: wirth-1971-program-development-by-stepwise-refinement
+    citation: "Niklaus Wirth, 'Program Development by Stepwise Refinement', Communications of the ACM 14(4): 221-227, 1971; section 1, Introduction."
+    quote: "'A guideline in the process of stepwise refinement should be the principle to decompose decisions as much as possible, to untangle aspects which are only seemingly interdependent, and to defer those decisions which concern details of representation as long as possible. This will result in programs which are easier to adapt to different environments (languages and computers), where different representations may be required.'"
+canonical-instances:
+  - "Wirth's worked example (1971): placing eight queens on a chessboard so that none attacks another. The program starts as a handful of instructions about trying and checking columns, and how the board is stored is settled only after the steps that use it are written."
+  - "Hypothetical: an events team drafts a conference as 'people arrive, learn, meet, leave' and refines each part in turn. Whether badges are paper or an app waits until they know what the badge has to do."
+  - "operationally distinct from lex-w5qfe (iterative refinement against feedback): lex-w5qfe revises a provisional target after testing it. Here the target can stay fixed while the description grows finer, and what is put off is the choice of representation."
+critical-questions:
+  - "Is the top level understood well enough to write? In unfamiliar territory the first broad steps may be wrong, and a small trial from the bottom up teaches more."
+  - "Is the deferred choice really independent? If speed or cost rests on the representation, putting it off hides the main risk."
+  - "Are the alternatives being recorded? Wirth asks for decisions to be explicit. Without that, going back up the tree means guessing why a branch was taken."
+status: active

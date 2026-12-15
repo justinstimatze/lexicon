@@ -1,0 +1,25 @@
+id: lex-w6fsm
+name: the-right-to-gossip-marks-who-belongs
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "Members of a group talk about each other's faults among themselves. An outsider who joins in is rebuffed. Telling a stranger such a story either shows that the stranger does not belong or admits them without the others' consent. Newcomers become full members partly by learning the stock of stories."
+agent-instruction: "Use this when someone new is snubbed for a criticism every insider makes, or when you are deciding whether a newcomer has really been let in. Gluckman treats gossip and scandal as a privilege of membership. Insiders may run each other down; the same words from outside offend. Watch who is told the stories, who may repeat them, and who falls silent when someone enters. He adds that shared scandal gives a group a past and keeps its rivalries within bounds, so a place with no gossip may be a collection of households and not a community."
+related: [lex-xdc7z, lex-nqxt9]
+scaffolds-from: [lex-nqxt9]
+evokes: [gluckman-1963-gossip-and-scandal, only-i-can-insult-my-brother, in-on-the-story, the-new-hire-who-joked-too-soon, makah, town-planners-should-cause-scandal, who-goes-quiet-when-you-walk-in, airing-dirty-laundry]
+lineage:
+  - source: primary
+    text: gluckman-1963-gossip-and-scandal
+    citation: "Max Gluckman, 'Papers in Honor of Melville J. Herskovits: Gossip and Scandal', Current Anthropology 4(3): 307-316, 1963; pp. 313-314."
+    quote: "'When you gossip about your friends to strangers you are either showing the strangers that they do not belong, or you are admitting them to a privilege and to membership of a group without consulting the other people involved.'"
+canonical-instances:
+  - "The anthropologist in the Welsh border village Gluckman discusses: after a whist drive the landlady and friends were criticising a woman's play. When the anthropologist joined in, the landlady pointed out that the woman was a prospective relative by marriage."
+  - "Hypothetical: a new engineer hears the whole team mock the old deploy script and adds a joke. The room cools. Two years later the same joke gets a laugh."
+  - "operationally distinct from lex-xdc7z (gossip spreads reputation) and lex-nqxt9 (gossip enforces norms): both concern what gossip carries about its target. This entry concerns what taking part says about the speaker and the listener."
+critical-questions:
+  - "Is the rebuff about membership, or was the remark simply crueller or wrong? Compare how the group takes the same remark from an insider."
+  - "Does the talk unite this group? Gluckman's claim covers gossip aimed at keeping a group together. He allows that where the group is already failing, scandal can speed the break-up."
+  - "Is the account testable? Critics of functional explanations object that people gossip for their own ends, and group unity may be a by-product."
+status: active

@@ -1,0 +1,24 @@
+id: lex-ekmx5
+name: warlike-societies-play-more-combat-sport-not-less
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "If fighting games drained off a store of aggression, societies with many of them would fight fewer wars. A comparison of twenty societies found the reverse: those that often made war usually had combative sports, and those that seldom did usually lacked them. The two appear to be learned together."
+agent-instruction: "Use this when someone defends a violent game, a rant or a rough sport as a safety valve. Sipes set two models against each other. If aggression builds up like pressure and needs an outlet, combat sports and war should trade off. If aggression is a learned pattern, they should appear together. In his sample they appeared together. Ask which way the evidence runs in the case at hand, and whether practice at something has been assumed to use it up. A count of twenty societies shows association. It does not show that the sport causes the war."
+related: [lex-h23g4]
+evokes: [sipes-1973, safety-valve-theory, letting-off-steam, war-minus-the-shooting, punch-a-pillow-therapy, rage-room, catharsis-myth, drive-discharge-versus-culture-pattern]
+lineage:
+  - source: primary
+    text: sipes-1973-war-sports-and-aggression
+    citation: "Richard G. Sipes, 'War, Sports and Aggression: An Empirical Test of Two Rival Theories', American Anthropologist 75(1): 64-86, 1973; results, p. 71."
+    quote: "'The cross-cultural study shows that where we find warlike behavior we typically find combative sports and where war is relatively rare combative sports tend to be absent.'"
+canonical-instances:
+  - "Sipes's sample (1973): ten warlike and ten relatively peaceful societies, with a phi coefficient of 0.6035 between war and combative sports. A second study, of the United States over time, found no sign that such sports fell as military activity rose."
+  - "Hypothetical: a team starts a weekly session for venting about customers, to get it out of their system. A few months on, the contempt has moved into the support replies."
+  - "operationally distinct from lex-h23g4 (ritual transgression stabilises or catalyses depending on background crisis): lex-h23g4 concerns licensed rule-breaking and the conditions around it. This entry tests the narrower claim that practising a behaviour uses up the urge to do it."
+critical-questions:
+  - "Could something else produce both? War and combative sport may share a cause, such as training young men for raiding. The result is against the outlet model and does not pick out one cause."
+  - "How sound is the coding? Twenty societies, coded from ethnographies. A second coder agreed on 95 per cent of the sports coding."
+  - "Does it apply to one person? The comparison is between societies. Claims about a particular player or a particular game need evidence at that level."
+status: active

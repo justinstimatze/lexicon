@@ -1,0 +1,25 @@
+id: lex-7b724
+name: being-seen-in-demand-creates-the-demand
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "On one campus a student's standing as a date rested on how often others were seen to seek them out. Students therefore staged signs of demand: being paged several times, turning down late invitations, appearing with many partners. The appearance drew further invitations, which then confirmed it."
+agent-instruction: "Use this when the main evidence that something is worth wanting is that others want it: a candidate, a venue, a startup raising money. Waller described dating at a 1930s American college as a rating contest in which popularity was the most important ground for popularity, and students put on signs of being sought after. Ask what remains of the rating once the signs of demand are set aside. If you are the one being rated, expect availability to count against you. If you are choosing, look for evidence the candidate could not have staged."
+related: [lex-hbgcb, lex-5kjya]
+scaffolds-from: [lex-hbgcb]
+evokes: [waller-1937, rating-and-dating-complex, nothing-succeeds-like-success, let-the-phone-ring, playing-hard-to-get, fully-booked-until-march, competing-offers, queue-outside-an-empty-club]
+lineage:
+  - source: primary
+    text: waller-1937-the-rating-and-dating-complex
+    citation: "Willard Waller, 'The Rating and Dating Complex', American Sociological Review 2(5): 727-734, 1937; p. 730."
+    quote: "'here as nowhere else nothing succeeds like success. Therefore the clever coed contrives to give the impression of being much sought after even if she is not. It has been reported by many observers that a girl who is called to the telephone in the dormitories will often allow herself to be called several times, in order to give all the other girls ample opportunity to hear her paged.'"
+canonical-instances:
+  - "Waller on the men of the same campus (1937, p. 730): their rating depended on belonging to a leading fraternity, spending money, dress, manner, dancing and access to a car. Each was something other students could see."
+  - "Hypothetical: a restaurant turns away early callers for its first month and tells them it is full. By the second month it is."
+  - "operationally distinct from lex-hbgcb (social proof as action signal): lex-hbgcb explains why onlookers follow visible demand. This entry is the move by the one being rated, who manufactures the visible demand, and the loop that makes it true."
+critical-questions:
+  - "Is there independent quality underneath? High demand can be earned. The pattern needs demand itself to be a main ground for the rating."
+  - "Is Waller's campus typical? He describes one college with about six men to every woman, says the pattern varied widely between schools, and later historians have questioned how general it was."
+  - "What happens when the staging is noticed? Once raters expect it, the signal loses force and costlier proofs replace it."
+status: active

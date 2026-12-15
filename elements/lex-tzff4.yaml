@@ -1,0 +1,24 @@
+id: lex-tzff4
+name: pooling-food-before-eating-makes-it-worth-stealing
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "When food must be gathered into one place and held before it is eaten, the pile becomes valuable and open to theft. Stronger individuals can wait and take it. Those who gather then gain by having a defender, and arrangements for protection can follow from the delay itself."
+agent-instruction: "Use this when a process starts to collect value in one place before using it: a batch queue, a warehouse, a pooled fund. Wrangham and colleagues argue that cooking did this to food, since it had to be carried to a fire and wait there, where a dominant animal could take it. Ask who can now profit by waiting, who bears the loss, and what the producers will give up for protection. Shortening the delay or splitting the pile can cost less than guarding it. Their further claim, that this produced human pair bonds nearly two million years ago, is a disputed hypothesis; keep it apart from the simple point about stockpiles."
+related: [lex-cbe5b, lex-h4jkz]
+evokes: [wrangham-1999, the-raw-and-the-stolen, producer-scrounger-game, the-little-red-hen, protection-racket, honeypot, payday-robbery, tolerated-theft]
+lineage:
+  - source: primary
+    text: wrangham-et-al-1999-the-raw-and-the-stolen
+    citation: "Richard W. Wrangham, James Holland Jones, Greg Laden, David Pilbeam and NancyLou Conklin-Brittain, 'The Raw and the Stolen: Cooking and the Ecology of Human Origins', Current Anthropology 40(5): 567-594, 1999; abstract, p. 567."
+    quote: "'The adoption of cooking required delay of the consumption of food while it was accumulated and/ or brought to a processing area, and accumulations of food were valuable and stealable.'"
+canonical-instances:
+  - "The authors' animal comparison (1999): in bird flocks some individuals search for food patches while others wait and feed at what has been found. They expect the dominant to scrounge more where rank differences are large."
+  - "Hypothetical: a market's stallholders used to bank takings daily. When the bank cuts its visits to once a week, the cash box grows, and within a month the stallholders are paying someone to sit beside it."
+  - "operationally distinct from lex-cbe5b (food sharing as insurance): lex-cbe5b explains why people give away food that will not keep. This entry is about food that is being kept, and what the keeping invites."
+critical-questions:
+  - "Is the pile the cause? Theft also happens at the point of gathering. Check that losses rose when the holding time did."
+  - "Is the story about human origins being borrowed as proof? Commenters on the paper objected that secure hearths are far younger than the date proposed. The stockpile point does not depend on that date."
+  - "Do the producers need a guard? Eating on the spot, hiding the food or sharing it at once are other answers to the same risk."
+status: active

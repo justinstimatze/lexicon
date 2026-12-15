@@ -1,0 +1,25 @@
+id: lex-bfh48
+name: a-greeting-that-asks-a-question-can-demand-an-account
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: two
+detached: "One person meets another on the road and greets them by asking where they are going. The question is a routine greeting and also a real request: the asker expects an answer and may judge it. The person asked can comply, or give a vague reply that keeps the matter back."
+agent-instruction: "Use this when a friendly opener feels like an inspection, or when you are told a greeting is empty and no answer is expected. Duranti studied greetings in a Samoan community. One common form, 'where are you going?', seeks information, and the speaker feels entitled to an answer; the question itself works as social control. He argues against the view that greetings carry no content. Ask whether the greeter would notice a false or vague reply. If so, treat the opener as a question about your business, and treat vagueness as the usual polite refusal."
+related: [lex-p96n3, lex-22xk5]
+scaffolds-from: [lex-p96n3]
+evokes: [duranti-1997, where-are-you-going, samoan-greetings, and-what-brings-you-here, busy-weekend, just-checking-in, nosy-neighbour-hello, phatic-communion-is-not-the-whole-story]
+lineage:
+  - source: primary
+    text: duranti-1997-universal-and-culture-specific-properties-of-greetings
+    citation: "Alessandro Duranti, 'Universal and Culture-Specific Properties of Greetings', Journal of Linguistic Anthropology 7(1): 63-97, 1997; abstract, p. 63, and the section on the 'Where are you going?' greeting, p. 84."
+    quote: "'These exchanges show, contra claims in the greetings literature, that not all greetings are devoid of propositional content' [...] 'In greetings, Samoans accomplish various social acts, including searching for new information and sanctioning social behavior.'"
+canonical-instances:
+  - "Duranti's Samoan case (1997): the greeting 'where are you going?' makes people deal with who has a right to know their whereabouts. Those who ask feel they have a right to an answer, and withholding one is a form of resistance."
+  - "Hypothetical: a manager passes a desk at ten past nine with a cheerful 'just getting in?' It is a hello, and the person at the desk explains about the train."
+  - "operationally distinct from lex-p96n3 (a greeting certifies the relationship): lex-p96n3 is the work a greeting does whatever its words. Here the words matter, because they ask for something and the answer can be used."
+critical-questions:
+  - "Is an answer really expected? English 'how are you?' is usually answered by formula. Test whether a false reply would count as a lie to the person asking."
+  - "Does the greeter have the standing to ask? The same words between equals who are both free to ignore them carry little control."
+  - "How far does this travel? The evidence is one Samoan community, set against claims based mostly on English. It shows greetings can carry content, and leaves open how often they do."
+status: active

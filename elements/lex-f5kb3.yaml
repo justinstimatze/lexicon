@@ -1,0 +1,25 @@
+id: lex-f5kb3
+name: a-feeling-missing-from-the-record-may-never-have-been-asked-about
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "Scholars held that one emotion belonged to one civilisation. A search of accounts of 166 societies found it in 147. In nearly all the rest, observers had recorded the behaviour and had not asked about the motive, so the accounts could not show whether the emotion was there."
+agent-instruction: "Use this when an experience is said not to exist among some group because nobody has reported it. Jankowiak and Fischer searched ethnographies for passionate love, long described as a European invention, and found it in 88.5 per cent of the sampled cultures. Of the 19 where they did not, only one ethnographer had considered the question and denied it. Before accepting an absence, ask whether anyone looked, and whether the form used had a place to record it. Sort the cases into found, looked for and not found, and never asked. Presence somewhere in a culture still says little about how common or approved it is."
+related: [lex-8vcfb, lex-22kep]
+scaffolds-from: [lex-8vcfb]
+evokes: [jankowiak-fischer-1992, romantic-love-as-a-western-invention, absence-of-evidence, nobody-told-us-because-nobody-asked, not-on-the-intake-form, no-complaints-received, troubadours, standard-cross-cultural-sample]
+lineage:
+  - source: primary
+    text: jankowiak-fischer-1992-cross-cultural-perspective-on-romantic-love
+    citation: "William R. Jankowiak and Edward F. Fischer, 'A Cross-Cultural Perspective on Romantic Love', Ethnology 31(2): 149-155, 1992; p. 153."
+    quote: "'The other eighteen ethnographies note that sexual affairs do occur, but do not explore the motive for entering into these, and thus we are unable to determine if romantic love is one of the motives.'"
+canonical-instances:
+  - "The tally (1992, p. 153): at least one incident of passionate love documented in 147 of 166 cultures, and no evidence found in 19."
+  - "Hypothetical: a clinic reports that none of its older patients are lonely. The intake form asks about falls, sleep and medication."
+  - "operationally distinct from lex-8vcfb (absence of an expected event as positive evidence): lex-8vcfb applies when someone was watching and the event would have shown. This entry is the check that comes first, whether anyone was."
+critical-questions:
+  - "How low is the bar for 'found'? One documented incident counted as presence. That supports existence in a culture and says nothing on frequency."
+  - "Are the authors reading the gaps their own way? They believe the 19 blanks are oversight. The blanks are equally open to the other reading until someone asks."
+  - "Is it the same emotion under the same name? Coders worked from a definition applied to other people's descriptions, and some cases will be mislabelled both ways."
+status: active
