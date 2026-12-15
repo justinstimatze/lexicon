@@ -21,7 +21,7 @@ lineage:
 canonical-instances:
   - "the RFC author asserts that protocol P does X — the claim 'P does X' continues as the principal output, with attribution 'said-by-RFC-author' attached as side-channel"
   - "Dr. Y (oncology) said treatment T helps cancer C — input claim 'T helps C' remains the principal claim; 'attributed-to-Y' rides as metadata on the same claim"
-  - "the move 'where did you read that?' explicitly invokes this atom — the conversational ask attaches the attribution side-channel to a free-floating assertion, which is the substrate-prerequisite for downstream credibility-assessment (lex-dm5te) and defeater-attachment (lex-af9ax). The claim itself doesn't change; what changes is whether the attribution metadata is now present"
+  - "the move 'where did you read that?' explicitly invokes this atom — the conversational ask attaches the attribution side-channel to a free-floating assertion, which is the prerequisite for downstream credibility-assessment (lex-dm5te) and defeater-attachment (lex-af9ax). The claim itself doesn't change; what changes is whether the attribution metadata is now present"
 critical-questions:
   - "did the source actually assert this, or was it framed/paraphrased/inferred? Walton's CQ3 — if the chain is 'I heard from X who said Y meant Z,' the attribution has degraded to hearsay before reaching the claim"
   - "is the attribution the right metadata to attach, or is it being used as the critical argument? if acceptance rides on WHO said it rather than WHAT was said + position-to-know, this is ad verecundiam disguised as source-attribution"
