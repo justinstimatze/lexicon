@@ -1,0 +1,26 @@
+id: lex-f2ydj
+name: a-rite-outlives-the-status-change-it-once-announced
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "A ceremony at a fixed age once announced a girl's entry into womanhood, staged by her family. As schooling lengthens and marriage comes later, the ceremony continues in a new form: peers replace relatives, each girl chooses her own version, such as a party or a trip abroad, and it no longer confers adult status."
+agent-instruction: "When a traditional ceremony persists but its form is shifting from a family or community event to a personally chosen one, check whether the status change it used to mark still happens at that point. Surface Cavagnoud's finding: once the transition is postponed, the rite can survive as a personal milestone that no longer moves anyone into a new status, and the new status arrives gradually, unmarked."
+related: [lex-p26va, lex-k7m6e]
+scaffolds-from: [lex-p26va]
+evokes: [cavagnoud-2013-the-quinceanera, quinceanera, fiesta-de-quince-anos, sweet-sixteen, prom-night, emerging-adulthood, peer-group-replaces-kin, coming-of-age-without-arrival]
+lineage:
+  - source: primary
+    text: cavagnoud-2013-the-quinceanera
+    citation: "Robin Cavagnoud, 'The Quinceañera: Towards an Individualization of the Fifteenth Birthday Celebration for Young Peruvian Girls', AnthropoChildren no. 3, January 2013. Fieldwork in Peru, chiefly Lima. The claim: in its traditional form, the fifteenth-birthday rite is staged by nuclear and extended family and marks entry into womanhood ahead of marriage; in its contemporary forms, more common in middle and upper classes, peers replace kin, girls choose parties, trips abroad or cosmetic surgery, and the rite no longer marks the formal entry into adulthood, which is postponed into a new phase of youth."
+    quote: "'In its traditional staging, mainly among popular classes, the role of nuclear and extended family is fundamental. This rite of passage announces marriage and marks the introduction into womanhood. On the contrary, its contemporary forms put emphasis on peers' participation to the detriment of family and relatives.' [...] 'In its contemporary manifestations, however, it turns to a greater individualization and does not symbolize anymore the formal entry into womanhood.' [...] 'Each girl chooses her own quinceañera celebration and this event represents now a gradual transition to adulthood.'"
+canonical-instances:
+  - "Cavagnoud's own case (Peru, 2013): a 22-year-old informant describes how the father-daughter dance has given way to a group choreography rehearsed by friends, long 'princess' dresses to short fashionable ones, and adult relatives on the guest list to an almost entirely young crowd."
+  - "Cavagnoud's own case: girls from wealthier families take a trip abroad with friends instead of a party, which he reads as a first experience of living apart from the family rather than an entry into womanhood."
+  - "Hypothetical: a high-school prom keeps its formal dress, its court and its photographs, but none of the students expects to marry, leave home or start work afterwards. It marks the end of school as a personal memory, while the move into adult life comes years later in no single step."
+  - "operationally distinct from lex-p26va (a rite of passage publicly marks a status transition): lex-p26va is the rite doing its job. This atom is the rite continuing after the transition it marked has moved elsewhere in the life course."
+critical-questions:
+  - "Has the status change moved, or disappeared? Cavagnoud finds adulthood postponed into a phase of 'youth', not abolished. Look for where the transition now happens, if anywhere."
+  - "Is this one country's class pattern? The modern forms he describes are more common in middle and upper classes in Lima; the traditional form persists in popular classes, and US Latino quinceañeras may follow other paths."
+  - "Is individualization the loss of the rite or its update? Cavagnoud says the ritual dimension is not depreciated; the change is in who it is for and what it confers."
+status: active

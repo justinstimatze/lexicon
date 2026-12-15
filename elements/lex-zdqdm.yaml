@@ -1,0 +1,29 @@
+id: lex-zdqdm
+name: an-emblem-stands-in-for-a-group-too-complex-to-picture
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "A group is too large and complex for any member to hold in mind whole. A visible sign of the group takes its place, and members' feelings toward the group attach to the sign. Members then act toward the sign as though it were the group itself, sometimes at real cost."
+agent-instruction: "When people pour loyalty, money or risk into a flag, mascot, logo, jersey or name, surface that the emblem may be standing in for a group too complex to picture, so the feeling has fixed on the sign. Ask what the sign represents and whether the action serves that, before treating the emblem's fate as the group's fate."
+related: [lex-3yvwm, lex-4ckek, lex-4ydm6, lex-59kyt, lex-d2uq6, lex-jy27d, lex-k7m6e, lex-kx5fj, lex-utfem, lex-wc5gq]
+scaffolds-from: [lex-k7m6e]
+evokes: [durkheim-1912-elementary-forms, the-totem-is-the-flag-of-the-clan, dies-for-his-flag, team-mascot-as-totem, colours-and-crest, rallying-around-the-flag, the-badge-on-the-shirt, symbol-mistaken-for-the-thing]
+lineage:
+  - source: primary
+    text: durkheim-1912-elementary-forms
+    citation: "Émile Durkheim, The Elementary Forms of the Religious Life (Alcan, Paris, 1912; Joseph Ward Swain trans., George Allen & Unwin, 1915; Project Gutenberg ebook #41360), Book II, Chapter VII, 'Origins of These Beliefs (end): Origin of the Idea of the Totemic Principle or Mana', sections I and III. The claim: the totem is a symbol of two things at once, the totemic god and the clan, and the clan's members fix their feelings about the clan onto the totem because the clan itself is too complex a reality to be pictured. Durkheim gives the soldier and the flag as the modern case of the same mechanism: the sign is treated as if it were the reality it represents."
+    quote: "'But it is also the symbol of the determined society called the clan. It is its flag; it is the sign by which each clan distinguishes itself from the others, the visible mark of its personality, a mark borne by everything which is a part of the clan under any title whatsoever, men, beasts or things.' [...] 'The soldier who dies for his flag, dies for his country; but as a matter of fact, in his own consciousness, it is the flag that has the first place.' [...] 'He loses sight of the fact that the flag is only a sign, and that it has no value in itself, but only brings to mind the reality that it represents; it is treated as if it were this reality itself. Now the totem is the flag of the clan.' [...] 'for the clan is too complex a reality to be represented clearly in all its complex unity by such rudimentary intelligences.'"
+canonical-instances:
+  - "Durkheim's own modern case (Elementary Forms, Book II Ch. VII): a regimental standard captured in battle. Whether one standard stays with the enemy does not decide the war, yet soldiers die to retake it, because their feeling for the country has fixed on its sign."
+  - "Hypothetical: a university's mascot, colours and fight song. Students, alumni and townspeople who will never meet one another share the mascot; a rival stealing or defacing it provokes a response sized to an attack on the school, though no student, building or budget line was touched."
+  - "Hypothetical: a parish hurling club in rural Ireland under the Gaelic Athletic Association, where the club is organised by parish and the colours are the parish's. Old players who emigrated decades ago still fly the colours on the day of the county final; the jersey stands for a place and its families, which no one could picture whole."
+  - "Hypothetical: a company rebrands and replaces a decades-old logo. Long-serving staff protest as though the company itself were being dismantled, though products, people and ownership are unchanged."
+  - "operationally distinct from lex-k7m6e (collective effervescence): lex-k7m6e is how the group's energy is generated in shared coordinated action. This atom is where that energy is then stored, the sign it fixes on, and the behaviour that follows when the sign is treated as the group."
+  - "operationally distinct from lex-4ckek (reification): reification is social relations appearing as relations between things in general. This atom is the narrower case of one group and its one emblem, with the stated cause that the group is too complex to picture."
+critical-questions:
+  - "Is the emblem doing representational work, or is it only decoration? Discriminator: would members feel an attack on the sign as an attack on themselves? If yes, the mechanism applies."
+  - "Is defending the sign serving the group in this case? Sometimes it does: a flag rallied around can hold a scattered group together. The mechanism fails when the sign's fate is traded for the group's real interests, as in Durkheim's soldier retaking a standard that decides nothing."
+  - "Durkheim calls the clan members 'rudimentary intelligences'. That is his era's condescension and not part of the mechanism: his own soldier example shows modern minds doing the same. Cite the mechanism without the ranking."
+  - "Who controls the emblem? Whoever designs, licenses or carries the sign can direct feeling meant for the group, which is why flags, mascots and brand marks are contested property."
+status: active

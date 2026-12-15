@@ -1,0 +1,26 @@
+id: lex-wc5gq
+name: sport-turns-combative-once-a-larger-unit-stakes-its-prestige
+type-in: situation
+type-out: warning
+_tier: atomic
+part-count: population
+detached: "Players on an informal pitch play for exercise and fun. When a school, town or nation is felt to be disgraced by a loss, the same game becomes hostile, and spectators and nations treat results as tests of collective worth. International contests then add to ill-will between the countries rather than reducing it."
+agent-instruction: "When a game, contest or ranking is proposed as a way to build goodwill between groups, surface Orwell's warning: once a larger unit feels its prestige rides on the result, the contest tends to sharpen rivalry. Ask whether the format mixes the groups on one side or sets them against each other."
+related: [lex-vt45b, lex-utfem, lex-zdqdm, lex-67kjp, lex-4ydm6, lex-ksqk8]
+scaffolds-from: [lex-utfem]
+evokes: [orwell-1945-the-sporting-spirit, war-minus-the-shooting, mimic-warfare, sport-diplomacy, 1945-dynamo-tour, national-virtue-on-the-scoreboard, body-line-bowling]
+lineage:
+  - source: primary
+    text: orwell-1945-the-sporting-spirit
+    citation: "George Orwell, 'The Sporting Spirit', Tribune, 14 December 1945, written after the Moscow Dynamo football team's tour of Britain. The claim: sport played for its own sake is harmless, but once a player feels some larger unit will be disgraced by a loss, it arouses combative passions, and at the international level it is mimic warfare that adds to ill-will between nations."
+    quote: "'On the village green, where you pick up sides and no feeling of local patriotism is involved, it is possible to play simply for the fun and exercise: but as soon as the question of prestige arises, as soon as you feel that you and some larger unit will be disgraced if you lose, the most savage combative instincts are aroused.' [...] 'At the international level sport is frankly mimic warfare.' [...] 'Serious sport has nothing to do with fair play. It is bound up with hatred, jealousy, boastfulness, disregard of all rules and sadistic pleasure in witnessing violence: in other words it is war minus the shooting.'"
+canonical-instances:
+  - "Orwell's own case: the Moscow Dynamo tour of Britain in November 1945, meant as a gesture of Anglo-Soviet friendship, produced a fight between players at the Arsenal match and a dispute over whether Arsenal had fielded a national side."
+  - "Orwell's further cases from the same essay: the body-line bowling controversy in Anglo-Australian cricket, and the 1936 Olympic Games."
+  - "Hypothetical: two neighbouring villages hold a friendly match each summer with mixed teams. A regional league begins and puts them on opposite sides; within a few seasons the fixture needs stewards, and the villages' councils stop cooperating on a shared road."
+  - "operationally distinct from lex-vt45b (Veblen on athletic training): lex-vt45b is about what training does to the player's temperament. This atom is about the spectators and the collective whose prestige is staked, which Orwell calls the significant thing."
+critical-questions:
+  - "Is a larger unit's prestige actually staked? Orwell's own exception is the village green with picked-up sides. The mechanism needs the felt link between the result and a group's standing."
+  - "Does the format mix the groups or oppose them? Mousa (2020, Science) found that mixing Christian and Muslim players on the same amateur football teams in post-ISIS Iraq improved behaviour toward teammates, with weaker effects beyond the team. That fits Orwell's line: opposing sides sharpen rivalry, shared sides can soften it."
+  - "Is this a finding or a polemic? Orwell argues from cases and general principles, not measurement. Use it as a warning to test against the specific contest."
+status: active

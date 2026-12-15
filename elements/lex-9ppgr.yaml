@@ -1,0 +1,25 @@
+id: lex-9ppgr
+name: crediting-a-power-above-all-factions-lets-a-divided-people-give-thanks
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "A leader of a country at war with itself proclaims a national day of thanks. The proclamation credits the year's good fortune to a power above every party, says no human hand produced it, and asks the whole people to give thanks with one voice and to grieve together for the war's victims."
+agent-instruction: "When a leader of a divided group calls for a shared celebration or thanks, look at whom the credit is given to. Surface Lincoln's 1863 move: crediting the good to a source above every faction lets people on opposing sides join in without conceding anything to each other. Ask whether the ceremony unites, or only stages unity for one side."
+related: [lex-qqbdg, lex-k7m6e, lex-d2uq6]
+scaffolds-from: [lex-k7m6e]
+evokes: [lincoln-1863-thanksgiving-proclamation, no-human-counsel-hath-devised, with-one-heart-and-one-voice, last-thursday-of-november, sarah-josepha-hale, national-day-of-thanksgiving, civil-religion, thanksgiving-dinner]
+lineage:
+  - source: primary
+    text: lincoln-1863-thanksgiving-proclamation
+    citation: "Abraham Lincoln, Proclamation of Thanksgiving, Washington, 3 October 1863 (countersigned by William H. Seward, Secretary of State). The claim, read from the text: in the midst of civil war the President credits the year's harvests, peace with foreign states and growth to God rather than to any human agency, asks the whole people to give thanks 'as with one heart and one voice' on the last Thursday of November, and joins penitence for 'national perverseness' and care for the war's widows, orphans and mourners to the thanks."
+    quote: "'In the midst of a civil war of unequaled magnitude and severity' [...] 'No human counsel hath devised, nor hath any mortal hand worked out these great things. They are the gracious gifts of the Most High God, who while dealing with us in anger for our sins, hath nevertheless remembered mercy.' [...] 'It has seemed to me fit and proper that they should be solemnly, reverently, and gratefully acknowledged as with one heart and one voice by the whole American people.'"
+canonical-instances:
+  - "Lincoln's own case: the October 1863 proclamation set the last Thursday of November as a national day of Thanksgiving, after which presidents proclaimed it every year. It was issued three months after Gettysburg while the Confederacy was still in the field."
+  - "Hypothetical: after a bitter merger, the new chief executive opens the first all-hands by thanking 'the customers who stayed with both of us through this', rather than either founding team, and asks everyone to remember colleagues who were laid off. Neither side's leaders have to concede that the other side was right."
+  - "operationally distinct from lex-d2uq6 (a celebration of shared ideals sharpens the exclusion it hides): lex-d2uq6 is what the celebration does to those it leaves out. This atom is the device by which a divided group's leader makes joint celebration possible at all."
+critical-questions:
+  - "Is the unifying intent in the text, or read into it? The proclamation states the facts quoted; that the providential framing is chosen to avoid crediting a faction is an interpretation. Check the setting before attributing a strategy to the speaker."
+  - "Who was in fact able to join? An 1863 proclamation from Washington reached Union citizens; the Confederacy did not observe it. 'The whole American people' named a unity the war denied."
+  - "Does crediting a higher power also remove accountability? 'No mortal hand' covers harvests and also the war's conduct; the same device can shield leaders from blame as well as from credit."
+status: active

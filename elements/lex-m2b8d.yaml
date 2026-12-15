@@ -1,0 +1,25 @@
+id: lex-m2b8d
+name: a-wage-cap-defended-as-the-products-defining-feature
+type-in: claim
+type-out: warning
+_tier: atomic
+part-count: population
+detached: "Employers in an industry agree to pay workers nothing or a capped amount. They defend the agreement by defining the product as one made by unpaid workers, so the restraint appears as part of what is being sold. A court calls the argument circular: the definition presupposes the restraint it is meant to justify."
+agent-instruction: "When a group of employers or buyers justifies holding down pay by saying low pay is what makes the product special (amateurism, tradition, purity, love of the work), surface Kavanaugh's test: would this argument be accepted from restaurants, hospitals or law firms? If not, the product definition may be the restraint under another name."
+related: [lex-5xdpb, lex-4f5ch, lex-4uuxy, lex-vt45b, lex-utfem]
+evokes: [ncaa-v-alston-2021, kavanaugh-concurrence, amateurism, student-athlete, price-fixing-labor, monopsony, labor-of-love, exposure-as-payment]
+lineage:
+  - source: primary
+    text: ncaa-v-alston-2021
+    citation: "National Collegiate Athletic Association v. Alston, 594 U.S. ___ (2021), Supreme Court of the United States, slip opinion, Kavanaugh, J., concurring. The Court unanimously upheld an injunction against NCAA limits on education-related benefits for student athletes. Kavanaugh's concurrence addresses the remaining compensation rules and the NCAA's defence that the product of college sports is defined by athletes not being paid."
+    quote: "'The NCAA nonetheless asserts that its compensation rules are procompetitive because those rules help define the product of college sports.' [...] 'In my view, that argument is circular and unpersuasive.' [...] 'Price-fixing labor is price-fixing labor.' [...] 'Or to put it in more doctrinal terms, a monopsony cannot launder its price-fixing of labor by calling it product definition.' [...] 'Nowhere else in America can businesses get away with agreeing not to pay their workers a fair market rate on the theory that their product is defined by not paying their workers a fair market rate.'"
+canonical-instances:
+  - "NCAA v. Alston (2021): Kavanaugh lists the comparisons the NCAA's argument fails: restaurants cutting cooks' wages because customers prefer food from low-paid cooks, hospitals capping nurses' pay for a purer form of caring, movie studios cutting crew benefits for a spirit of amateurism."
+  - "Hypothetical: a group of arts festivals agrees to pay performers only in exposure, arguing that the festivals' character depends on performers who come for love of the art. Each festival could raise fees alone; the agreement is what keeps them at zero."
+  - "The Olympic amateur rule: for most of the twentieth century the IOC barred professional athletes on the stated ground that amateurism defined the Games, while athletes in state-supported programmes competed as nominal amateurs."
+  - "operationally distinct from lex-5xdpb (moral language launders cruelty into justice): lex-5xdpb is moral vocabulary covering a private motive. This atom is the narrower economic move of writing the restraint into the definition of the product."
+critical-questions:
+  - "Is the restraint collective? A single employer paying little is a different case. The mechanism needs an agreement among employers or buyers, with the product definition offered as its defence."
+  - "Does the definition track something consumers actually value apart from the restraint? Kavanaugh calls the NCAA's version circular; other definitions may be honest, as when a craft guild's standard is about method, not pay."
+  - "This is one Justice's concurrence, not the holding. The Court's holding is narrower, on education-related benefits; cite the concurrence as an argument, not as settled law."
+status: active

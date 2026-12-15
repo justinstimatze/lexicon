@@ -1,0 +1,24 @@
+id: lex-geu6e
+name: a-rule-on-the-front-strip-alone-shapes-a-whole-neighbourhoods-look
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "A planner cannot control what houses owners will build. The plan instead requires every house to stand a set distance back from the road and every owner to keep one or two trees in front. Applied to every lot, the margin rule gives the whole place a common appearance that no single owner chose."
+agent-instruction: "When a group wants a shared character from many independent owners or contributors it cannot direct, look for the narrow strip it can govern: the boundary each one presents to the common space. Surface Olmsted's Riverside rule: a uniform requirement on that margin alone can produce the shared look, while leaving the interior free."
+related: [lex-8vcqt, lex-d5eew]
+evokes: [olmsted-vaux-1868-riverside-preliminary-report, riverside-illinois, front-yard-setback, building-line, deed-restriction, street-trees, suburban-lawn, homeowners-association-rules]
+lineage:
+  - source: primary
+    text: olmsted-vaux-1868-riverside-preliminary-report
+    citation: "Olmsted, Vaux & Co., Preliminary Report upon the Proposed Suburban Village at Riverside, near Chicago (Sutton, Bowne & Co., New York, 1868). The claim: since the plan cannot control the form of the houses, it requires a minimum setback from the highway and one or two living trees in front of each house; with roadside planting, these few rules give the whole suburb, however far extended, a more general and pervading peaceful aspect than suburbs grown up haphazardly."
+    quote: "'We cannot judiciously attempt to control the form of the houses which men shall build, we can only, at most, take care that if they build very ugly and inappropriate houses, they shall not be allowed to force them disagreeably upon our attention when we desire to pass along the road upon which they stand. We can require that no house shall be built within a certain number of feet of the highway, and we can insist that each house-holder shall maintain one or two living trees between his house and his highway-line.' [...] 'an aspect of secluded peacefulness and tranquility more general and pervading than can possibly be found in suburbs which have grown up in a desultory hap-hazard way.'"
+canonical-instances:
+  - "Olmsted and Vaux's own case: Riverside, Illinois, laid out under this plan, with houses set back from curving roads and trees in front of each lot."
+  - "Hypothetical: an open-source project cannot dictate how contributors structure their internal code, so it enforces only a formatter and a public-API lint on every pull request. The project reads as one codebase even though no one designed its insides."
+  - "operationally distinct from lex-8vcqt (an ornament loses status if it hints at earning): lex-8vcqt is about why the lawn is kept unproductive. This atom is about how a rule on the front margin, applied everywhere, makes the lawns read as one landscape."
+critical-questions:
+  - "Is the common look worth what the margin rule excludes? Setbacks and deed rules also priced out and, in many later suburbs, explicitly excluded buyers; a rule about appearance can carry a rule about who."
+  - "Does the margin rule hold without enforcement? Olmsted's 'we can insist' assumes deeds or an authority; check who enforces it once the developer leaves."
+  - "Is the shared look the margin rule's doing, or the roads, planting and public greens around it? The report pairs the setback with public planting; the rule alone may not be enough."
+status: active

@@ -1,0 +1,25 @@
+id: lex-s9dtx
+name: a-tip-justified-as-reward-is-paid-whatever-the-service
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "Customers leave a voluntary payment after a service, often in places they will never return to. Asked, most say a poor service should earn less. In practice most pay close to the usual amount whatever the service, and many report feeling pressure to do so."
+agent-instruction: "When a payment or reward is defended as an incentive for good performance, check whether it actually varies with performance. Surface Azar's tipping finding: a norm can keep the payment flowing at nearly the same rate regardless, so the stated incentive story and the behaviour come apart. Embarrassment and a sense of fairness keep the payment flowing where nobody checks the service."
+related: [lex-8vcqt, lex-xyf9x]
+evokes: [azar-2005-why-pay-extra, lynn-mccall-2000-tipping-and-service-quality, stiffing, do-you-feel-pressured-to-tip, ben-zion-karni-1977, one-time-customer-still-tips, tip-jar, suggested-gratuity-screen]
+lineage:
+  - source: primary
+    text: azar-2005-why-pay-extra
+    citation: "Ofer H. Azar, 'Why Pay Extra? Tipping and the Importance of Social Norms and Feelings in Economic Theory', Ben-Gurion University of the Negev, EconWPA working paper 0503005, 2005 (published in revised form in the Journal of Socio-Economics 36(2), 2007). The claim: a self-interest model predicts that one-time customers never tip, yet most do; most people say poor service should be punished with a lower tip, yet they feel pressured to tip regardless, and measured tips vary only a little with service quality."
+    quote: "'ignoring social norms and feelings, we should expect one-time customers never to tip; this contradicts the behavior we observe in practice: most people tip regardless of whether they plan to patronize the establishment again.' [...] 'even though most people express opinions in favor of punishing poor service, they usually feel pressured to tip regardless of service quality.' [...] 'empirical studies of tipping found that tips are indeed positively correlated with service quality, although the difference between tips given for good and mediocre service is small'"
+canonical-instances:
+  - "Azar's reported poll (2005): to the question 'Do you feel pressured to tip at a restaurant even if you feel you received bad service?', 69 percent of 3,778 online voters answered yes."
+  - "Bodvarsson and Gibson (1999), as Azar reports it: asked hypothetically, people say they would tip much more for good service than for bad, while field data show a small difference."
+  - "Hypothetical: a café's card reader opens on a screen offering 18, 20 or 25 percent for a coffee handed across the counter. Most customers tap a percentage even though no table service was given, because skipping it in front of the barista feels rude."
+  - "operationally distinct from lex-xyf9x (a gratuity reinstates servility): lex-xyf9x is the critic's charge about rank. This atom is the measured gap between the reward story and what people actually pay."
+critical-questions:
+  - "Does the payment vary with performance at all? The literature Azar cites finds a positive but small effect; 'whatever the service' is an approximation, and the size of the gap is what to check in a given setting."
+  - "Is the pressure internal (guilt, fairness) or external (being watched)? Azar groups them as feelings and norms. Tipping in front of the worker and tipping on an anonymous screen can differ."
+  - "This is a working-paper version; wording and figures may differ from the 2007 journal article. The 69 percent figure comes from a self-selected online poll."
+status: active

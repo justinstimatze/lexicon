@@ -1,0 +1,27 @@
+id: lex-vt45b
+name: athletic-training-breeds-predatory-traits-that-pay-the-individual-not-the-group
+type-in: claim
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "A society defends a contact sport as building physique and character. An observer finds the training selects and sharpens aggressive, cunning traits while dropping the cooperative ones. The physical vigour may benefit everyone; the temperament it trains benefits the individual in competition, not necessarily the collectivity."
+agent-instruction: "When a sport, game or training regime is defended as building character, surface Veblen's test: which traits does it actually select and reward, and do those traits serve the player or the community? Treat the answer as an empirical question about this regime, not a verdict on sport."
+related: [lex-4ydm6, lex-5kjya, lex-67kjp, lex-8vcqt, lex-epczs, lex-ksqk8, lex-m2b8d, lex-suent, lex-wc5gq, lex-ynqj9]
+scaffolds-from: [lex-5kjya]
+evokes: [veblen-1899-theory-of-the-leisure-class, modern-survivals-of-prowess, football-is-to-physical-culture-as-the-bull-fight-to-agriculture, exotic-ferocity-and-cunning, sport-builds-character, muscular-christianity, predatory-temperament]
+lineage:
+  - source: primary
+    text: veblen-1899-theory-of-the-leisure-class
+    citation: "Thorstein Veblen, The Theory of the Leisure Class: An Economic Study in the Evolution of Institutions (Macmillan, New York, 1899; Project Gutenberg ebook #833), Chapter Ten, 'Modern Survivals of Prowess'. The claim: football's defenders justify it as physical and moral development, but its training selects and accentuates the aggressive traits of an earlier predatory culture and suppresses the traits that redeemed it. The physical vigour may serve the community; the temperament serves the individual in competition, as against the collectivity."
+    quote: "'It has been said, not inaptly, that the relation of football to physical culture is much the same as that of the bull-fight to agriculture. Serviceability for these lusory institutions requires sedulous training or breeding.' [...] 'The culture bestowed in football gives a product of exotic ferocity and cunning. It is a rehabilitation of the early barbarian temperament, together with a suppression of those details of temperament, which, as seen from the standpoint of the social and economic exigencies, are the redeeming features of the savage character.' [...] 'The spiritual traits which go with athletic sports are likewise economically advantageous to the individual, as contradistinguished from the interests of the collectivity.'"
+canonical-instances:
+  - "Veblen's own case (Theory of the Leisure Class, Ch. Ten): American college football of the 1890s, defended by respectable society as building a manly spirit in players and spectators. Veblen answers with the bull-fight analogy: the training is to physical culture what bull-breeding is to farming."
+  - "Hypothetical: a school board debates cutting a varsity contact-sport programme. One side argues it teaches discipline and teamwork; the other lists which behaviours the coaching actually rewards in games, such as drawing fouls and intimidating opponents. Veblen's test is the second list."
+  - "Hypothetical: sumo stables in Japan train wrestlers in a strict hierarchy of chores, deference and ritual purity alongside the bouts. Set beside Veblen's football case, it shows that a combat sport's training can select for deference and restraint as well as ferocity, so the traits selected depend on the regime, not on combat as such."
+  - "operationally distinct from lex-5kjya (conspicuous waste): lex-5kjya is costly display as a status signal. This atom is about what the training does to the trainee's temperament, which holds even when no one is watching."
+critical-questions:
+  - "Is this an empirical finding or a thesis? Veblen argues it from the structure of the game and the leisure-class theory, with no measurement. Treat it as a test to apply, and check the evidence for the specific sport and training regime before concluding."
+  - "Which traits does this regime reward? Look at what wins games and what coaches praise, not at what the sport's advocates say it teaches. Regimes differ: the same sport can be coached for intimidation or for restraint."
+  - "Does the physical benefit stand apart from the temperament? Veblen concedes the vigour serves everyone. The claim is narrower: the temperament serves the individual in competition."
+  - "Veblen's vocabulary ('savage', 'barbarian', 'ferine') ranks cultures on a ladder that does not hold. The mechanism is about which traits a training regime selects for, and survives without the ranking."
+status: active

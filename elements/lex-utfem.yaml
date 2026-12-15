@@ -1,0 +1,31 @@
+id: lex-utfem
+name: fans-claim-a-winners-glory-they-did-nothing-to-earn
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "After their team wins, supporters display the connection more: they wear its colours and say 'we won'. After a loss, many say 'they lost' and put the colours away. Supporters whose identity is bound up with the team display it more after wins and drop it less after losses."
+agent-instruction: "When someone advertises a tie to a success they did not cause (an alma mater's title, a hometown celebrity, a winning party), or quietly drops a tie after a failure, surface reflected glory and its mirror, cutting off reflected failure. Ask how central the tie is to their identity: the more central, the more they bask and the less they cut off."
+related: [lex-345ta, lex-4ydm6, lex-5kjya, lex-m2b8d, lex-wc5gq, lex-wgab3, lex-zdqdm]
+scaffolds-from: [lex-zdqdm]
+evokes: [cialdini-1976-basking-in-reflected-glory, wann-branscombe-1990-die-hard-and-fair-weather-fans, birging, corfing, we-won-they-lost, game-day-jersey, bandwagon-fan, die-hard-fan]
+lineage:
+  - source: primary
+    text: cialdini-etal-1976-basking-in-reflected-glory
+    citation: "Robert B. Cialdini, Richard J. Borden, Avril Thorne, Marcus Randall Walker, Stephen Freeman and Lloyd Reynolds Sloan, 'Basking in Reflected Glory: Three (Football) Field Studies', Journal of Personality and Social Psychology 34(3), 1976, 366-375. Three field studies at seven universities with major football programmes: students wore school-identifying apparel more on the Monday after a win, and used 'we' more when describing a victory than a loss, most strongly after a personal failure had threatened their public image."
+    quote: "'people appear to feel that they can share in the glory of a successful other with whom they are in some way associated; one manifestation of this feeling is the public trumpeting of the association.' [...] 'All three studies showed this effect to occur even though the person striving to bask in the glory of a successful source was not involved in the cause of the source's success.'"
+  - source: primary
+    text: wann-branscombe-1990-die-hard-and-fair-weather-fans
+    citation: "Daniel L. Wann and Nyla R. Branscombe, 'Die-Hard and Fair-Weather Fans: Effects of Identification on BIRGing and CORFing Tendencies', Journal of Sport and Social Issues 14(2), 1990, 103-117. Fans' identification with a team moderated both tendencies: highly identified fans reported more basking after wins and less cutting-off after losses."
+    quote: "'Persons high in identification showed an increased tendency to bask in the glow of victory, relative to persons moderate or low in allegiance.' [...] 'thereby showing a reduction in the tendency to CORF relative to those low in identification.'"
+canonical-instances:
+  - "Cialdini et al. 1976, Experiment 1: observers counted school-identifying apparel in introductory psychology classes at seven universities on the Mondays after football games; more students wore it after wins than after losses or ties."
+  - "Cialdini et al. 1976, Experiments 2 and 3: students phoned and asked about a recent game said 'we won' for victories and more often 'they lost' for defeats; in Experiment 3, 26% used 'we' for a victory against 13.5% for a nonvictory."
+  - "Hypothetical: after a national cricket team wins a world cup, people across the country who never played wear the team shirt to work and say 'we beat them'. After a heavy defeat a week later, the shirts are gone, except among the supporters who travel to every match."
+  - "Hypothetical: an employee mentions in every introduction that their company built a famous product, which shipped years before they joined, and stops mentioning the company once it is in the news for a scandal."
+  - "operationally distinct from lex-wgab3 (fair-weather associates exposed by a change in fortune): lex-wgab3 is about what a reversal reveals to the person abandoned. This atom is the associate's own self-presentation, measured on both the winning and the losing side."
+critical-questions:
+  - "Is the display tracking the outcome, or something else? Cialdini's effects are modest (26% against 13.5% for 'we'), and Sigelman (1986, Social Psychology Quarterly) found no basking in yard signs after an election. Treat it as a tendency with real but limited size, not a law."
+  - "How central is the tie to the person's identity? Wann and Branscombe's finding is that identification moderates both directions; a die-hard and a casual fan respond to the same loss differently. Their measures were self-reports, so they show what fans say they would do."
+  - "Is the person also exposed to the failure? Cutting off is cheaper for someone whose standing is not tied to the group; for a die-hard it costs part of the self, which is why they keep the colours on."
+status: active

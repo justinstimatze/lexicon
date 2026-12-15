@@ -1,0 +1,25 @@
+id: lex-y7nw8
+name: a-decision-delayed-until-everyone-has-argued-it-becomes-their-own-act
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "A leadership could have announced a decision months earlier and gained from acting sooner. It waited while the question was argued in newspapers, assemblies and private conversation. When it was announced, people across the group treated it as their own act, and an observer expects less resistance than an early announcement would have met."
+agent-instruction: "When a group must choose between deciding fast and deciding after the question has been argued through, surface Adams's ledger: the delay has real costs, and it can also turn a leadership's decision into one the members regard as their own, which holds them together when the costs arrive. Ask which of the two the situation can least afford to lose."
+related: [lex-5gphr, lex-k7m6e]
+scaffolds-from: [lex-5gphr]
+evokes: [adams-1776-letter-to-abigail-3-july, had-a-declaration-been-made-seven-months-ago, adopted-it-as-their-own-act, this-will-cement-the-union, ripen-their-judgments, second-day-of-july, consultation-before-a-vote, slow-is-smooth]
+lineage:
+  - source: primary
+    text: adams-1776-letter-to-abigail-3-july
+    citation: "John Adams to Abigail Adams, Philadelphia, 3 July 1776 ('Had a Declaration...'), Adams Family Papers, Massachusetts Historical Society; transcription from L. H. Butterfield, ed., Adams Family Correspondence, vol. 2 (Belknap Press of Harvard University Press, Cambridge, Mass., 1963). The claim: a declaration of independence made seven months earlier would have won alliances and perhaps Canada, but the delay let the question be debated in every colony until the whole people adopted it as their own act, which will cement the union and avoid the convulsions an early declaration might have caused."
+    quote: "'Had a Declaration of Independency been made seven Months ago, it would have been attended with many great and glorious Effects' [...] 'Time has been given for the whole People, maturely to consider the great Question of Independence and to ripen their judgments, dissipate their Fears, and allure their Hopes, by discussing it in News Papers and Pamphletts, by debating it, in Assemblies, Conventions, Committees of Safety and Inspection, in Town and County Meetings, as well as in private Conversations, so that the whole People in every Colony of the 13, have now adopted it, as their own Act. -- This will cement the Union, and avoid those Heats and perhaps Convulsions which might have been occasioned, by such a Declaration Six Months ago.'"
+canonical-instances:
+  - "Adams's own case: writing the day after Congress voted for independence on 2 July 1776, he lists what the delay cost (alliances, the Canadian campaign) and what it bought (a union that every colony had argued its way into). The same letter predicts the anniversary will be kept 'with Pomp and Parade, with Shews, Games, Sports, Guns, Bells, Bonfires and Illuminations'."
+  - "Hypothetical: a city council could pass a zoning change in one meeting, but holds six neighbourhood hearings first. The change passes in the same form, and when construction begins the residents who spoke at the hearings defend it against newcomers' complaints."
+  - "operationally distinct from lex-5gphr (time an intervention to the material's readiness): lex-5gphr is about acting when the object is ready. This atom is about what the waiting does to the people who will carry the decision: they come to own it."
+critical-questions:
+  - "Did the delay produce ownership, or did the leaders wait for a majority that already existed? Adams credits the debate; part of the shift came from events, such as the King's rejection of petitions. Check what changed minds before crediting the process."
+  - "Who was in 'the whole People'? Loyalists, the enslaved and most women had no seat in the assemblies Adams lists. Ownership spread among those who took part in the arguing, a narrower group than the one the decision bound."
+  - "What did the wait cost, and could the group afford it? Adams names lost alliances and a lost province; a decision under faster threat may not have months to ripen."
+status: active

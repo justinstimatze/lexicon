@@ -1,0 +1,26 @@
+id: lex-xyf9x
+name: a-gratuity-reinstates-the-servility-that-equal-citizenship-forbids
+type-in: situation
+type-out: warning
+_tier: atomic
+part-count: population
+detached: "In a society whose law declares citizens equal, customers hand service workers a discretionary payment on top of the price. A critic observes that the worker's income now depends on pleasing the payer personally, which reproduces a master-and-servant relation that the society's formal rules abolished."
+agent-instruction: "When a society or organisation that professes equality pays some workers through discretionary gifts from the people they serve, surface Scott's charge: the custom may reintroduce by convention the rank the formal rules forbid. Ask who depends on whose goodwill, and whether the professed equality survives that dependence."
+related: [lex-8vcqt, lex-s9dtx, lex-wnmfk, lex-ysh6p]
+scaffolds-from: [lex-ysh6p]
+evokes: [scott-1916-the-itching-palm, flunkyism, tipping-is-un-american, democracys-deadly-foe, unless-a-waiter-can-be-a-gentleman, anti-tipping-laws, pullman-porter, service-with-a-smile]
+lineage:
+  - source: primary
+    text: scott-1916-the-itching-palm
+    citation: "William R. Scott, The Itching Palm: A Study of the Habit of Tipping in America (Penn Publishing Company, Philadelphia, 1916), Chapter I 'Flunkyism in America', Chapter II 'On Personal Liberty' and the chapter on the ethics of tipping. The claim: tipping makes the recipient willing to be servile for a fee, which is compatible with aristocracy but not with democratic citizenship, so the custom reinstates through social convention the class distinctions the law forbids."
+    quote: "'Tipping is the modern form of Flunkyism. Flunkyism may be defined as a willingness to be servile for a consideration. It is democracy's deadly foe.' [...] 'In an aristocracy a waiter may accept a tip and be servile without violating the ideals of the system. In the American democracy to be servile is incompatible with citizenship.' [...] 'that the class distinctions forbidden by our organic law are' [...] 'instituted through social conventions and flourish in spite of our lofty professions.'"
+canonical-instances:
+  - "Scott's own case (The Itching Palm, 1916): he counts more than five million Americans living wholly or partly on tips, and reports that six state legislatures considered tipping bills in 1915, with Mississippi, Arkansas, Tennessee and South Carolina having laws against it at once."
+  - "The US anti-tipping laws: seven states passed them between 1909 and 1918, and all were repealed by 1926 (Segrave 1998, as reported in Azar 2005), while the custom kept spreading."
+  - "Hypothetical: a startup that advertises a flat hierarchy pays its delivery staff a low base rate plus whatever customers add in the app. Couriers learn to linger for small talk at the door, because their rating and their pay now ride on each customer's mood."
+  - "operationally distinct from lex-8vcqt (an ornament loses status if it hints at earning): lex-8vcqt is about the payer's display. This atom is about the dependence the payment creates in the person paid."
+critical-questions:
+  - "Does the recipient experience the tip as servility, or as earned income and a sign of skill? Scott asserts the moral effect without asking them; a worker who earns more from tips than a flat wage would pay may read it differently. Ask the workers, not the critic."
+  - "Is the rank created by the gratuity, or by the job's place in the economy? A worker paid a flat wage can still be expected to defer. Scott's claim is the narrower one: discretion over pay adds a personal dependence the wage does not."
+  - "Scott writes that 'the Negro was servile by law and inheritance', a racial statement that does not hold and is not part of the mechanism. His comparison of tipping to slavery also flattens a difference in kind. Use the dependence claim without either."
+status: active

@@ -1,0 +1,26 @@
+id: lex-d2uq6
+name: a-celebration-of-shared-ideals-sharpens-the-exclusion-it-hides
+type-in: situation
+type-out: warning
+_tier: atomic
+part-count: population
+detached: "A nation or group holds a festival celebrating an ideal such as liberty. People denied that ideal are expected to join in. For them the festival marks their exclusion more sharply than an ordinary day, and its rejoicing is heard as mockery."
+agent-instruction: "When a holiday, anniversary or celebration honours an ideal (freedom, gratitude, family, belonging), ask who it excludes and how the day reads to them. Surface Douglass's point that the celebration can make the exclusion more visible and more painful than on ordinary days, so inviting the excluded to join in is not neutral."
+related: [lex-5xdpb, lex-84hmr, lex-9ppgr, lex-k7m6e, lex-u9e44, lex-zdqdm]
+scaffolds-from: [lex-k7m6e]
+evokes: [douglass-1852-what-to-the-slave-is-the-fourth-of-july, this-fourth-of-july-is-yours-not-mine, independence-day, national-holiday-as-mockery, by-the-rivers-of-babylon, required-of-us-a-song, thanksgiving-as-day-of-mourning]
+lineage:
+  - source: primary
+    text: douglass-1855-my-bondage-and-my-freedom-fourth-of-july-oration
+    citation: "Frederick Douglass, 'What to the Slave Is the Fourth of July?', oration delivered at Rochester, New York, 5 July 1852; extract printed in the appendix of Douglass, My Bondage and My Freedom (Miller, Orton & Mulligan, New York and Auburn, 1855). The claim: the national celebration of independence, offered to the enslaved as a shared day, shows them more than any other day the injustice done to them, and its rejoicing makes their chains more intolerable."
+    quote: "'I am not included within the pale of this glorious anniversary! Your high independence only reveals the immeasurable distance between us.' [...] 'This Fourth of July is yours, not mine. You may rejoice, I must mourn.' [...] 'above your national, tumultous joy, I hear the mournful wail of millions, whose chains, heavy and grievous yesterday, are to-day rendered more intolerable by the jubilant shouts that reach them.' [...] 'What to the American slave is your Fourth of July? I answer, a day that reveals to him, more than all other days in the year, the gross injustice and cruelty to which he is the constant victim.'"
+canonical-instances:
+  - "Douglass's own case: invited to give the Independence Day address to the Rochester Ladies' Anti-Slavery Society in 1852, he turned the occasion into an account of the day from the slave's point of view, quoting Psalm 137, where captors require a song of the captives."
+  - "The National Day of Mourning, held by the United American Indians of New England at Plymouth on the US Thanksgiving holiday since 1970: the day the national holiday celebrates as gratitude and shared origin is marked instead as the start of dispossession."
+  - "Hypothetical: a company's annual 'family day' celebrates its people as one family in the same month it lays off a tenth of staff. The laid-off staff, still on the invitation list, experience the day as a sharper statement of their exclusion than the layoff notice."
+  - "operationally distinct from lex-u9e44 (the group's own celebration masks danger outsiders can see): lex-u9e44 is about what celebrants fail to notice. This atom is about what the celebration does to the people it excludes."
+critical-questions:
+  - "Who is being asked to celebrate an ideal they are denied? The mechanism needs an excluded party who is expected or invited to share the day."
+  - "Does the celebration name the very thing withheld? Douglass's force comes from the day honouring liberty while slavery continues; a festival about something else would not sharpen the exclusion the same way."
+  - "Is the response a request to cancel the day or to fulfil it? Douglass's oration ends in hope that the Declaration's principles will be extended, so the critique can be a claim on the ideal rather than a rejection of it."
+status: active

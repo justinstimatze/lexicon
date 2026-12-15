@@ -1,0 +1,26 @@
+id: lex-8vcqt
+name: an-ornament-loses-status-if-it-hints-at-earning-anything
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "Owners keep a close-cropped lawn, an imitation of pasture, as a mark of taste. A grazing cow would suit the pasture but suggests thrift and income, so it is excluded except where surrounding luxury cancels that suggestion. Costlier animals with no productive use, such as deer, take its place."
+agent-instruction: "When a status object or display is chosen, ask whether its appeal depends on looking unproductive. Surface Veblen's lawn case: an ornament keeps its standing only while it carries no hint of earning, so the useful version is avoided and a costlier useless substitute preferred."
+related: [lex-5kjya, lex-geu6e, lex-s9dtx, lex-suent, lex-vt45b, lex-xehnw, lex-xyf9x]
+scaffolds-from: [lex-5kjya]
+evokes: [veblen-1899-theory-of-the-leisure-class, pecuniary-canons-of-taste, the-lawn-is-a-cow-pasture, suburban-lawn, deer-instead-of-cattle, ornamental-not-productive, hobby-farm]
+lineage:
+  - source: primary
+    text: veblen-1899-theory-of-the-leisure-class
+    citation: "Thorstein Veblen, The Theory of the Leisure Class: An Economic Study in the Evolution of Institutions (Macmillan, New York, 1899; Project Gutenberg ebook #833), Chapter Six, 'Pecuniary Canons of Taste'. The claim, from the lawn and park passage: the lawn is an imitation of pasture, yet the cow that belongs on a pasture is barred from it because it suggests thrift; where a grazing animal is wanted, a costlier and useless one is preferred for its repute."
+    quote: "'For the aesthetic purpose the lawn is a cow pasture; and in some cases today--where the expensiveness of the attendant circumstances bars out any imputation of thrift--the idyl of the dolicho-blond is rehabilitated in the introduction of a cow into a lawn or private ground. In such cases the cow made use of is commonly of an expensive breed. The vulgar suggestion of thrift, which is nearly inseparable from the cow, is a standing objection to the decorative use of this animal.' [...] 'These substitutes, although less beautiful to the pastoral eye of Western man than the cow, are in such cases preferred because of their superior expensiveness or futility, and their consequent repute. They are not vulgarly lucrative either in fact or in suggestion.'"
+canonical-instances:
+  - "Veblen's own case (Theory of the Leisure Class, Ch. Six): the well-to-do keep lawns and parks as imitations of pasture, and stock them with deer or antelope rather than cattle, because cattle suggest income."
+  - "Hypothetical: a suburban homeowners' association bans vegetable beds in front yards while requiring mown turf. The turf is a pasture with nothing grazing on it; the vegetables, which would feed the household, read as thrift."
+  - "Hypothetical: a wealthy family keeps a small herd of a rare heritage cattle breed on an estate, never selling the beef. Veblen's exception: the expense of the setting cancels the cow's suggestion of thrift."
+  - "operationally distinct from lex-5kjya (costly conspicuous waste): lex-5kjya is waste as a signal in general. This atom is the narrower rule that an ornament must carry no hint of productive use, which decides between a useful object and a costlier useless one."
+critical-questions:
+  - "Is the unproductive look doing the status work, or is the object simply liked? Veblen grants the lawn has sensuous beauty; the claim is about why the useful version of the same scene is avoided."
+  - "Veblen ties lawn taste to a 'dolicho-blond' racial temperament. That racial theory is discredited and is not part of the mechanism; cite the thrift-suggestion rule without it."
+  - "Does the rule flip where productive use becomes the status marker, as with kitchen gardens or backyard hens among some affluent households? If so, the mechanism is about what a class reads as earning, which can change."
+status: active
