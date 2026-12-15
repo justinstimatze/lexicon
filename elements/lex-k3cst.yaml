@@ -1,0 +1,25 @@
+id: lex-k3cst
+name: friends-are-ranked-by-how-highly-they-rank-you
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "People asked to order their ten closest friends tend to put first the friends who, they believe, put them first. That belief predicts the order better than similarity, familiarity or benefits received. In a public setting people spread their favour more evenly across friends than in private, hiding part of their ranking."
+agent-instruction: "When someone's loyalties, closeness or support among peers is in question, surface DeScioli and Kurzban's alliance view: people rank friends by their own perceived rank in each friend's list, and hide those rankings in public. Ask who would side with whom in a dispute, since that is what the ranking anticipates."
+related: [lex-yznq8, lex-xtwfg, lex-4ydm6]
+scaffolds-from: [lex-4ydm6]
+evokes: [descioli-kurzban-2009-alliance-hypothesis, best-friend, friend-ranking, who-would-take-my-side, friendship-as-alliance-politics, top-eight, wedding-party-order, mutual-best-friends]
+lineage:
+  - source: primary
+    text: descioli-kurzban-2009-alliance-hypothesis
+    citation: "Peter DeScioli and Robert Kurzban, 'The Alliance Hypothesis for Human Friendship', PLoS ONE 4(6): e5802, 2009. Three studies: participants ranked their ten closest friends and allocated points among them, in private and in a public condition. The claim: friendship works partly as alliance-building for future conflicts, so people rank friends by their own perceived position in those friends' rankings, more than by similarity, contact or benefits, and they conceal ranking in public."
+    quote: "'Friendship is generated, in part, by cognitive systems that function to assemble a support group for potential conflicts. This ‘‘alliance hypothesis’’ proposes that human friendship is less like trade and more like alliance politics.' [...] 'Our main empirical finding, replicated in three studies, was that people’s rankings of their ten closest friends were predicted by their own perceived rank among their partners’ other friends. This relationship remained strong after controlling for a variety of factors such as perceived similarity, familiarity, and benefits.'"
+canonical-instances:
+  - "DeScioli and Kurzban's own studies (2009): participants listed and ranked their ten best friends, rated each friend on similarity, contact and benefits, and guessed their own place in each friend's list. That guess predicted the order better than anything else measured."
+  - "Hypothetical: someone choosing a wedding party puts first the friend who once named them as their own best man, over a friend they see more often and have more in common with."
+  - "operationally distinct from lex-4ydm6 (in-group/out-group ethical dualism): lex-4ydm6 is the line between groups. This atom is the ordering inside one's own circle, kept in readiness for a dispute that has not happened yet."
+critical-questions:
+  - "Is the reciprocal rank real, or only perceived? The authors say participants' sense of their own rank was probably often wrong; the finding concerns what people believe, and they did not manipulate that belief, so the direction of cause is open."
+  - "Does the alliance function explain friendship, or one part of it? The paper says 'in part'. Shared interests and history still predict friendships; the claim is that the ranking tracks expected support."
+  - "Samples were undergraduates at one US university and online volunteers. Check whether ranking and its concealment look the same in societies where alliances are formalised through kin or age-sets."
+status: active

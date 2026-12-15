@@ -1,0 +1,25 @@
+id: lex-5s7r9
+name: being-left-out-even-by-strangers-hurts-at-once
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "A person in a simple group game stops being included: the others pass among themselves and no longer pass to them. The others are strangers, or only a program. The excluded person at once reports lower mood and a weaker sense of belonging, control and self-worth. Other features of the setting can shrink the effect."
+agent-instruction: "When someone is left off a thread, a meeting invite or a group plan, or is ignored rather than refused, surface the ostracism finding: being left out registers at once and strongly even when the excluders are strangers and the stakes are nothing. Ask whether the exclusion was meant, and whether anyone has told the person why."
+related: [lex-uxqdz, lex-9u4qh]
+scaffolds-from: [lex-uxqdz]
+evokes: [hartgerink-etal-2015-ostracism-meta-analysis, cyberball, silent-treatment, left-on-read, frozen-out, not-invited, ghosting, sent-to-coventry]
+lineage:
+  - source: primary
+    text: hartgerink-etal-2015-ostracism-meta-analysis
+    citation: "Chris H. J. Hartgerink, Ilja van Beest, Jelte M. Wicherts and Kipling D. Williams, 'The Ordinal Effects of Ostracism: A Meta-Analysis of 120 Cyberball Studies', PLOS ONE, 2015. A preregistered meta-analysis of 120 between-subjects studies (N = 11,869) using Cyberball, a virtual ball-tossing game in which the other players are part of the program. The claim: being ostracized has a large average effect on mood and need measures, which generalises across the number of players, duration, gender, age, country and kind of measure; contrary to an earlier proposal, the immediate effect can be moderated too."
+    quote: "'Our analyses showed that (1) the average ostracism effect is large (d > |1.4|) and (2) generalizes across structural aspects (number of players, ostracism duration, number of tosses, type of needs scale), sampling aspects (gender, age, country), and types of dependent measure (interpersonal, intrapersonal, fundamental needs).' [...] 'Our findings suggest that (3) both first and last measures are susceptible to moderation'"
+canonical-instances:
+  - "Hartgerink et al. 2015: immediately after the game, ostracized players scored on average 1.36 standard deviations worse than included players on the first measure taken."
+  - "Hypothetical: a new hire sees colleagues arrange lunch in a group chat they were never added to. Nobody meant anything by it, and the new hire spends the afternoon wondering what they did wrong."
+  - "operationally distinct from lex-uxqdz (egalitarianism is actively maintained by reverse dominance): there ostracism is a sanction a group applies to an upstart on purpose. This atom is what being left out does to the person, whether or not anyone intended it."
+critical-questions:
+  - "Most measures are self-report taken minutes after a lab game. How far does a ball-toss effect predict what a real, lasting exclusion does at work or school?"
+  - "The authors found funnel-plot asymmetry; they argue the effect is too large for publication bias to explain, but smaller moderation effects may be inflated."
+  - "Is the person ostracized, rejected or just overlooked? Being told no and being ignored are different events; this finding is about being ignored."
+status: active

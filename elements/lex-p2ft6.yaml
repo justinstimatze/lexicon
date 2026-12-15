@@ -1,0 +1,25 @@
+id: lex-p2ft6
+name: a-neutral-go-between-strips-the-heat-from-each-sides-claims
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "Two parties in a dispute stop speaking directly and put their claims through a third person who takes neither side. Relayed that way, each claim arrives with less of its original feeling. Each party also states its case more plainly, to win the third person over, and the cycle of anger answering anger slows."
+agent-instruction: "When two parties are locked in an escalating quarrel, surface Simmel's nonpartisan: routing claims through a neutral third person drops the emotional charge that provokes the other side, and pushes each side to argue in terms the third person could accept. Ask whether a go-between exists, and whether they are trusted as neutral by both sides."
+related: [lex-amxtt, lex-mc4ns, lex-unbqm]
+scaffolds-from: [lex-amxtt]
+evokes: [simmel-1902-number-of-members, the-nonpartisan-and-the-mediator, board-of-conciliation, shuttle-diplomacy, couples-counsellor, ombudsman, cooling-off, take-it-to-hr]
+lineage:
+  - source: primary
+    text: simmel-1902-number-of-members-part-ii
+    citation: "Georg Simmel, 'The Number of Members as Determining the Sociological Form of the Group. II', American Journal of Sociology 8, 1902, section on the unpartisan and the mediator. The claim: when a nonpartisan relays each party's claims to the other, the feeling attached to them is weakened in the transfer, which breaks the circle in which one side's intensity provokes the other's; and each party, needing to win the mediator over, must state its case more objectively."
+    quote: "'While the nonpartisan holds the claims and the arguments of the one party before the other, they lose the tone of that subjective passion which produces the like on the other side.' [...] 'thus the circle fatal to all conciliation is avoided, viz., that the intensity of the one provokes that of the other, and then the latter reacts to increase the violence of the first, and so on until there is no stopping-place. More than this, each party not merely hears more objective statement, but each must also' [...] 'express himself more objectively than in the case of immediate confronting of the contestant. For now it is an object to each party to win over the mediator also to its standpoint.'"
+canonical-instances:
+  - "Simmel's own case: English boards of conciliation in labour disputes, where employers and workers met under a nonpartisan president and settled quarrels by conference."
+  - "Hypothetical: two co-founders who can no longer talk without shouting agree that every disagreement goes to a board member first. Restated by the board member, each founder's complaint reads as a business problem, and each founder writes it up with figures to get the board member on side."
+  - "operationally distinct from lex-amxtt (a partisan relay escalates a minor disagreement): the mechanism is the same transfer through a third party, and the outcome reverses with the relayer's stance. A partisan relayer sharpens each message; a nonpartisan drops its heat."
+critical-questions:
+  - "Is the third party actually seen as neutral by both sides? If either side suspects a lean, relayed claims are read as the mediator's own position, and the cooling fails."
+  - "Is lost feeling a loss of information? Simmel notes that recommendations passed through several hands lose their force; the same weakening can drop real urgency or real harm along with the heat."
+  - "Does the situation itself favour peace? Simmel says the mediator succeeds only when both parties come to believe the circumstances already justify reconciliation; a go-between cannot manufacture that."
+status: active

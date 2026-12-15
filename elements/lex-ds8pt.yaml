@@ -1,0 +1,22 @@
+id: lex-ds8pt
+name: a-mismatch-explanation-needs-the-exposure-to-be-new
+type-in: claim
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "A harmful appetite is explained as a mismatch: the trait evolved where the substance was absent, so there are no defences against it. If records show long ancestral exposure, with defences against the substance already evolved, the explanation's premise fails, and the appetite needs a different account."
+agent-instruction: "When a craving, habit or vulnerability is explained as an evolutionary mismatch (sugar, screens, drugs), surface Sullivan, Hagen and Hammerstein's test: the explanation assumes the exposure is new. Ask what evidence says ancestors met the thing, and whether the body shows evolved defences against it; if it does, the mismatch story is not enough."
+evokes: [sullivan-hagen-hammerstein-2008-drug-reward, paradox-of-drug-reward, evolutionary-mismatch, plant-neurotoxins, cytochrome-p450, stone-age-brain, nicotine-evolved-to-deter, why-we-like-what-poisons-us]
+lineage:
+  - source: primary
+    text: sullivan-hagen-hammerstein-2008-drug-reward
+    citation: "Roger J. Sullivan, Edward H. Hagen and Peter Hammerstein, 'Revealing the paradox of drug reward in human evolution', Proceedings of the Royal Society B 275, 2008. An argument paper. The claim: most common drugs are plant neurotoxins that evolved to deter herbivores; reward models of drug use rest on a mismatch assumption that drugs are evolutionarily novel; conserved function and selection in human drug-metabolising cytochrome P450 genes indicate long exposure to plant toxins, so the mismatch assumption fails and the attraction to neurotoxins remains a paradox."
+    quote: "'the most commonly used drugs are plant neurotoxins that evolved to punish, not reward, consumption by animal herbivores. Reward models therefore implicitly assume an evolutionary mismatch between recent drug-profligate environments and a relatively drug-free past' [...] 'Specifically, evidence of conserved function, stabilizing selection, and population-specific selection of human cytochrome P450 genes indicate recent evolutionary exposure to plant toxins, including those that affect animal nervous systems.' [...] 'Our rejection of the assumption that drugs are evolutionarily novel, we will argue, leaves the paradox of drug reward unresolved.'"
+canonical-instances:
+  - "Sullivan, Hagen and Hammerstein 2008: nicotine, caffeine, cocaine and morphine are plant defence compounds, and humans carry drug-metabolising liver enzymes under selection, with high frequencies of extra CYP2D6 copies in Ethiopia, Saudi Arabia and Turkey, which they read as long ancestral exposure."
+  - "Hypothetical: a talk blames late-night snacking on a brain built for scarcity. Someone asks whether ancestral humans in fact went through seasons of plenty; if they did, the brain had time to adapt, and the snacking needs another cause."
+critical-questions:
+  - "The paper argues from existing evidence and runs no test of its own. Selection on liver enzymes shows exposure to plant toxins in general; it does not show that ancestors ate the specific drugs in use now, at today's doses and purities."
+  - "Novelty can be partial: the substance old, the dose, purity or delivery route new. A refined mismatch claim may survive where the plain one fails."
+  - "The authors offer no settled resolution; their counter-exploitation idea (using neurotoxins against parasites) is a hypothesis. Use the test, not the proposed answer."
+status: active

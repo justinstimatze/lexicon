@@ -1,0 +1,24 @@
+id: lex-ck29j
+name: plain-looking-workers-earn-less-at-equal-skill
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "Interviewers rate how people look. Comparing workers with the same schooling, experience and other traits, earnings rise with rated looks: plain below average, average below good-looking. The plainness penalty is somewhat larger than the beauty premium, and it holds within an occupation as well as across them."
+agent-instruction: "When pay, hiring or promotion differences are put down to ability alone, surface Hamermesh and Biddle's finding: with schooling and experience held equal, plain-looking workers earn some 5 to 10 percent less, mostly whatever the job. Ask whether looks could be standing in for performance in this decision, and how anyone would know."
+related: [lex-xu94g]
+evokes: [hamermesh-biddle-1994-beauty-labor-market, beauty-premium, plainness-penalty, lookism, pulchronomics, attractiveness-bias, headshot-on-the-cv, looks-discrimination]
+lineage:
+  - source: primary
+    text: hamermesh-biddle-1994-beauty-labor-market
+    citation: "Daniel S. Hamermesh and Jeff E. Biddle, 'Beauty and the Labor Market', NBER Working Paper 4518, 1993; published in American Economic Review 84(5), 1994. Uses the 1977 Quality of Employment and 1971 Quality of American Life surveys and the 1981 Canadian Quality of Life survey, in which interviewers rated respondents' appearance. The claim: holding demographic and labour-market traits constant, plain people earn less than average-looking people, who earn less than good-looking people; better-looking people sort into jobs where looks may pay, but the effect of looks on earnings is mostly independent of occupation."
+    quote: "'Holding constant demographic and labor-market characteristics, plain people earn less than people of average looks, who earn less than the good-looking. The penalty for plainness is 5 to 10 percent, slightly larger than the premium for beauty.' [...] 'Better-looking people sort into occupations where beauty is likely to be more productive; but the impact of individuals' looks on their earnings is mostly independent of occupation.'"
+canonical-instances:
+  - "Hamermesh and Biddle 1994: pooling US and Canadian survey data with interviewer ratings of looks, the effects were slightly larger for men than for women."
+  - "Hypothetical: two engineers with the same record are up for one team-lead post. The panel describes the better-looking one as 'having presence', and no one asks what presence has to do with leading the team."
+  - "operationally distinct from lex-xu94g (a cheap surface appearance detaches from what lies underneath): that atom concerns a signal that can be faked. This atom concerns a trait nobody chose, rewarded in pay where it does not bear on the work."
+critical-questions:
+  - "Looks were rated by one interviewer per respondent. Different raters, cultures and eras rate faces differently; the finding is about the ratings those interviewers gave."
+  - "The authors could not fully separate employer discrimination from looks helping in the job itself, or from confidence and health that come with looks."
+  - "The authors report that plain women were less likely to be in the labour force at all, so the earnings gap for women covers only those working."
+status: active

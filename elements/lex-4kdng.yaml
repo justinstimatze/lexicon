@@ -1,0 +1,25 @@
+id: lex-4kdng
+name: dance-is-read-as-a-display-of-the-dancers-vigour
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: two
+detached: "Observers watch a person dance with face, body shape and clothing hidden, and judge how good a dancer they are. Their judgments agree with each other and follow particular movements: larger, more varied neck and trunk movement and faster knee movement. Researchers propose these movements signal health or strength, which remains unconfirmed."
+agent-instruction: "When a setting such as a party, wedding or club treats dancing as a courtship stage, surface the display reading: watchers judge dancers on specific movement qualities, and researchers propose those qualities advertise vigour. Keep the proposal as a hypothesis, and ask what else the dance is doing in that setting."
+related: [lex-5kjya, lex-pqjyk]
+scaffolds-from: [lex-5kjya]
+evokes: [neave-etal-2011-male-dance-moves, dance-floor, courtship-display, honest-signal, sexual-selection, motion-capture-avatar, good-dancer-bad-dancer, first-dance]
+lineage:
+  - source: primary
+    text: neave-etal-2011-male-dance-moves
+    citation: "Nick Neave, Kristofor McCarty, Jeanette Freynik, Nicholas Caplan, Johannes Hönekopp and Bernhard Fink, 'Male dance moves that catch a woman's eye', Biology Letters 7(2), 2011, 221-224. Nineteen men were recorded with three-dimensional motion capture while dancing to a drum rhythm; their movements were mapped onto featureless avatars and 37 women rated each for dance quality. The claim: ratings were consistent and were predicted by the variability and amplitude of neck and trunk movement and the speed of the right knee; the authors suggest such movements may be honest signals of male quality, while noting this is unconfirmed."
+    quote: "'Here we use advanced three-dimensional motion-capture technology to identify possible biomechanical differences between women's perceptions of ‘good’ and ‘bad’ male dancers.' [...] 'Linear regression subsequently revealed that three movement measures were key predictors of dance quality; these were variability and amplitude of movements of the neck and trunk, and speed of movements of the right knee.' [...] 'We suggest that such movements may form honest signals of male quality in terms of health, vigour or strength, though this remains to be confirmed.'"
+canonical-instances:
+  - "Neave et al. 2011: thirty-seven women rated nineteen male avatars on a seven-point scale; ratings were highly consistent (Cronbach's alpha 0.94)."
+  - "Hypothetical: at a wedding reception, guests who have never met the best man's date form a view of them within one song on the dance floor, and mention it the next day as a judgment about the person, not their dancing."
+  - "operationally distinct from lex-5kjya (costly conspicuous waste as a status signal): lex-5kjya signals through money spent. This atom is a proposed signal carried by the body's movement, which cannot be bought."
+critical-questions:
+  - "Is the honest-signal reading supported? The paper measured perceived dance quality, not health or strength. A widely cited earlier finding linking dance to body symmetry (Brown et al. 2005, Nature) was retracted in 2013; do not lean on it."
+  - "How far does a lab rating generalise? Nineteen dancers, one rhythm, avatars without music, heterosexual female raters of male dancers only. Dance on a real floor carries partner, music, clothing and status cues the study removed on purpose."
+  - "What else is the dance doing? In many settings dance marks membership, celebration or skill training; courtship display is one reading among several."
+status: active

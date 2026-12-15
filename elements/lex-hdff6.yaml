@@ -1,0 +1,24 @@
+id: lex-hdff6
+name: a-slow-reply-is-heard-as-a-no-before-it-is-said
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: two
+detached: "Two people talk, and each answer follows the question with almost no gap or overlap. Confirming answers come fastest; answers that disagree, refuse or fail to answer come later. Because the gap is so regular, a longer one is noticed, and the listener hears trouble in the pause before any words of it arrive."
+agent-instruction: "When a reply, approval or answer comes back late, or a person says a lag ruins their calls, surface the turn-timing norm: across languages answers usually land within a fraction of a second, and refusals and non-answers come slower. Ask whether the delay is being read as reluctance, and whether the medium (a laggy call, an async thread) is adding a delay nobody meant."
+related: [lex-hz6u3]
+evokes: [stivers-etal-2009-turn-taking, minimal-gap-minimal-overlap, conversation-analysis, awkward-pause, dispreferred-response, zoom-lag, left-on-read, a-beat-too-long]
+lineage:
+  - source: primary
+    text: stivers-etal-2009-turn-taking
+    citation: "Tanya Stivers, N. J. Enfield, Penelope Brown, Christina Englert, Makoto Hayashi, Trine Heinemann, Gertie Hoymann, Federico Rossano, Jan Peter de Ruiter, Kyung-Eun Yoon and Stephen C. Levinson, 'Universals and cultural variation in turn-taking in conversation', PNAS 106(26), 2009, 10587-10592. Question-answer pairs from recorded conversation in ten languages, from Danish and Japanese to Tzeltal and Yélî-Dnye. The claim: all ten avoid overlap and minimize silence between turns, with local averages within about 250 ms of the cross-language mean; in all ten, answers come faster than non-answers and confirmations faster than disconfirmations; a regular target makes a deviation meaningful."
+    quote: "'we show that all of the languages tested provide clear evidence for a general avoidance of overlapping talk and a minimization of silence between conversational turns.' [...] 'If a community of speakers shows a highly regular target for the timing of turn transition, deviations will come to have a natural communicative significance (e.g., delays implying problems with the prior utterance)' [...] 'Within the set of answers, those that are confirmations are delivered faster than disconfirmations in all languages, between 100 and 500 ms faster on average'"
+canonical-instances:
+  - "Stivers et al. 2009: across the ten languages the most common reply offset was between 0 and 200 ms. Median offsets ran from 0 ms (English, Japanese, Tzeltal, Yélî-Dnye) to +300 ms (Danish, ‡Ākhoe Hai‖om, Lao)."
+  - "Hypothetical: a manager asks a team member on a video call whether the deadline still holds. The connection adds half a second, the manager hears hesitation in the silence, and follows up about a problem the team member never had."
+  - "operationally distinct from lex-hz6u3 (a messenger's approach signals the outcome before the words): there the cue is a choreographed body moving toward the listener. Here the cue is only time, a gap measured against a norm both speakers hold without knowing it."
+critical-questions:
+  - "Is the delay the speaker's, or the channel's? A laggy line or a text thread adds delay the speaker did not choose, and the listener reads it with the same norm."
+  - "The paper says the local differences between languages are quantitative only, yet speakers notice them. Does a slower-paced speaker sound reluctant to a faster-paced listener, and the reverse sound pushy?"
+  - "The study covered question-answer pairs. Check whether the same timing reading applies to offers, requests or criticism before generalising."
+status: active

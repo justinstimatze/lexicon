@@ -1,0 +1,25 @@
+id: lex-pqjyk
+name: selling-courtship-by-the-dance-sets-market-and-romance-against-each-other
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: population
+detached: "A hall sells dances with young women at a fixed price per dance. Market attitudes soon take over: each side treats the other as a means to money or favours. Romantic attachments keep forming anyway and pull against the business, which proprietors cannot stop. An attachment found to be exploited turns into cynicism."
+agent-instruction: "When a business sells attention, company or intimacy by the unit, surface Cressey's finding: the market attitude tends to take over both sides, yet genuine attachment keeps breaking through and undercutting the trade, and a disappointed attachment hardens into cynicism. Ask which of the two pulls the people involved are under right now."
+related: [lex-4kdng, lex-njj99, lex-xyf9x]
+scaffolds-from: [lex-njj99]
+evokes: [cressey-1932-the-taxi-dance-hall, ten-cents-a-dance, dime-a-dance, chicago-school-sociology, hostess-club, paid-companionship, girlfriend-experience, camming]
+lineage:
+  - source: primary
+    text: cressey-1932-the-taxi-dance-hall
+    citation: "Paul G. Cressey, The Taxi-Dance Hall: A Sociological Study in Commercialized Recreation and City Life (University of Chicago Press, Chicago, 1932), Chapter III, 'The Taxi-Dance Hall as a Social World'. Fieldwork in Chicago halls where patrons bought tickets to dance with hired partners at ten cents a dance. The claim: the hall's commercial structure pushes dancers and patrons toward mutual exploitation, the impersonal attitude of the market place superseding romance, yet the romantic impulse flowers in the setting and cuts across the commercial system, so that proprietors accept it as a handicap; an interest can swing between the romantic and the utilitarian from one day to the next."
+    quote: "'The impersonal attitudes of the market place very soon supersede the romantic impulses which normally might develop.' [...] 'In practice, however, the motive toward exploitation is constantly being checkmated by another force — the romantic impulse. Whether desired or not, the romantic impulse flowers forth with increased vigor in this setting — to such an extent that the proprietors have accepted it as an inevitable handicap in doing business.' [...] 'The romantic interests cut across and negate, quite extensively, the impersonal commercial system'"
+canonical-instances:
+  - "Cressey's own case (Chicago, 1920s): a proprietor reports firing any dancer who met a patron at the foot of the stairs, and finding that the couples simply met on a corner a block away."
+  - "Hypothetical: a livestreamer who earns from paid messages finds some regular subscribers are treated as income and others become real friends, and the friendships cost money, since the streamer now gives those subscribers time without charging."
+  - "operationally distinct from lex-njj99 (emotional labour extracts affect as a paid resource): lex-njj99 is the worker managing feeling for pay. This atom is the two-way pull once the paid contact is itself courtship: market and attachment undercut each other on both sides."
+critical-questions:
+  - "Cressey wrote as a former investigator for a juvenile-protection agency, and his book gives a chapter to Filipino patrons in the terms of its period. Read that framing before citing it, and use the market-versus-romance mechanism without his moral framing of the dancers or the patrons' ethnicity."
+  - "Does the market win in the end? Cressey shows a swing back and forth, with disillusionment following exploited attachment. Check which way a given setting tends to settle before assuming either."
+  - "Is the price per unit doing the work? A flat salary or a tip structure changes who has to be pleased and when; the per-dance ticket makes every minute of contact a sale."
+status: active
