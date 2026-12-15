@@ -1,0 +1,24 @@
+id: lex-m5r4x
+name: a-movement-made-broad-by-vagueness-splits-on-any-outcome
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "A protest begins over one specific complaint, then grows to include people with different and even opposed aims, held together because nothing has been decided. Any concrete resolution gives it one specific meaning again, which disappoints or alienates part of the people who took part."
+agent-instruction: "Use this when a coalition has grown large by staying non-specific, its members united against one thing and wanting different things in its place. Bevins describes the cycle across the protests of 2010 to 2020: a narrow start, an explosion holding many visions, a resolution that imposes one meaning. Expect the size to shrink at the point of decision, and plan for it. Ask which members a likely outcome would lose and whether the group can afford that. If not, settle the core demands while the group is small enough to agree on them."
+related: [lex-sc4uz, lex-qr29j]
+evokes: [bevins-2023-if-we-burn, euromaidan, against-x-not-for-y, big-tent, coalition-of-the-unwilling, the-morning-after-the-revolution, lowest-common-denominator, everyone-hates-the-old-plan]
+lineage:
+  - source: primary
+    text: bevins-2023-if-we-burn
+    citation: "Vincent Bevins, If We Burn: The Mass Protest Decade and the Missing Revolution (PublicAffairs, 2023), ch. 12, 'Eu Maidan'."
+    quote: "'They start over something very specific; then they explode to include all kinds of people, accommodating numerous competing or even contradictory visions; finally, the resolution imposes very specific meaning once more.' [...] 'At the end, any concrete outcome of the days of quick thinking and unpredictable actions and reactions will disappoint or alienate some people.'"
+canonical-instances:
+  - "Ukraine, 2013-2014 (Bevins, ch. 12): a protest over a delayed trade agreement grew into a national uprising, and the government that followed was drawn almost entirely from one half of the country."
+  - "Hypothetical: residents unite against a proposed motorway. Once it is cancelled, the question of what to build instead splits the group between those who want housing, a park and nothing at all."
+  - "operationally distinct from lex-qr29j (an adversary waits for a coalition to fracture): lex-qr29j is the opponent's strategy. This entry is the split that the outcome itself produces, even if no opponent waits."
+critical-questions:
+  - "Is it inevitable? Bevins calls it a pattern that had emerged since 2010. Movements that agreed a programme early may lose fewer members at the end."
+  - "Is disappointment the same as failure? A movement can split and still have won what most members wanted."
+  - "How specific was the start? Where the original demand stays central, the final meaning may still match what most joined for."
+status: active

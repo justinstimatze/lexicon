@@ -1,0 +1,25 @@
+id: lex-6pb66
+name: newcomers-join-the-group-the-press-described-not-the-real-one
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "A small group is suddenly covered in the press. People join in large numbers, expecting the group the coverage described, which differs from the actual one. The group has no way to bring newcomers into its practices, so they act on their own picture of it, and the group fragments or changes into that picture."
+agent-instruction: "Use this when a small team, project or movement gets sudden attention and a wave of people arrives. Bevins traces it twice: Students for a Democratic Society grew threefold in a year in the 1960s, and Brazil's Free Fare Movement met the same flood in 2013. The newcomers wanted the organisation they had read about. Ask what picture the coverage painted, and how it differs from how the group actually works. Before the wave arrives, decide how a newcomer learns the real practices and who teaches them. A group that has kept itself informal on purpose is the most exposed, because it has nobody to do that."
+related: [lex-sc4uz, lex-5d8hm]
+scaffolds-from: [lex-sc4uz]
+evokes: [bevins-2023-if-we-burn, students-for-a-democratic-society, the-organization-they-read-about-in-the-newspaper, eternal-september, hacker-news-hug, the-band-after-the-hit-single, viral-open-source-project, que-loucura]
+lineage:
+  - source: primary
+    text: bevins-2023-if-we-burn
+    citation: "Vincent Bevins, If We Burn: The Mass Protest Decade and the Missing Revolution (PublicAffairs, 2023), ch. 1, 'Learning to Protest' (SDS in 1965), and ch. 11, 'Five Causes, Four Fingers' (the Free Fare Movement after June 2013)."
+    quote: "'SDS was flooded with new members, allowing it to grow at a rate of 300 percent in a single year. But these new arrivals did not want to join SDS—they wanted to join the organization they had read about in the newspaper, which didn’t actually exist.' [...] 'there was no formal process for integrating and educating new members.'"
+canonical-instances:
+  - "Bevins's Brazilian case (2023, ch. 11): told the SDS story, a Free Fare Movement organiser finished his sentences for him and asked whether people had shown up trying to join a movement that existed only in the media."
+  - "Hypothetical: a small open-source library is featured on a popular news site. Within a week the issue tracker fills with feature requests for the framework the article described, and the two maintainers spend the month closing issues instead of writing code."
+  - "operationally distinct from lex-sc4uz (a movement that won't speak for itself is spoken for): lex-sc4uz is outsiders supplying the meaning of an event. This entry is what happens inside the group when the supplied meaning recruits its members."
+critical-questions:
+  - "Is the newcomer wave mismatched, or only large? Growth alone strains a group. The pattern needs the newcomers' expectations to come from coverage that misdescribed it."
+  - "Did the group lack a way in, or choose not to have one? Bevins notes SDS paid little attention to organisation by design. A group with an intake process may absorb the same wave."
+  - "Is the coverage wrong, or the founders' self-image out of date? Sometimes the press describes what the group has become better than its founders do."
+status: active

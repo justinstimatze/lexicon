@@ -1,0 +1,25 @@
+id: lex-3zp4t
+name: a-plan-that-ends-at-the-win-wastes-the-win
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "A group plans every step toward winning one demand, on a set date. It wins on that date. It has no plan for afterward, and its members are exhausted. Others with plans of their own take up the attention and the crowd the win attracted, while the group is still deciding its next step."
+agent-instruction: "Use this when a campaign, launch or negotiation is planned in detail up to the moment of success and stops there. Bevins quotes an organiser of Brazil's Free Fare Movement: they had planned every detail down to the day they would win the fare reversal, and nothing after. The crowd that came out that week was larger than ever, and others gave it its direction. Before the decisive day, write down what the group will do on the day after, and who decides. If the group decides by consensus, settle that ahead of time too; Bevins notes consensus makes it hard to choose a new campaign quickly."
+related: [lex-dy8ha, lex-3n737]
+scaffolds-from: [lex-dy8ha]
+evokes: [bevins-2023-if-we-burn, movimento-passe-livre, twenty-cents, the-dog-that-caught-the-car, day-after-plan, phase-iv-planning, launch-day-and-then-what, victory-disease]
+lineage:
+  - source: primary
+    text: bevins-2023-if-we-burn
+    citation: "Vincent Bevins, If We Burn: The Mass Protest Decade and the Missing Revolution (PublicAffairs, 2023), ch. 10, 'The Giant Awakens', and ch. 11, 'Five Causes, Four Fingers'."
+    quote: "'They had gotten the day exactly right. There was only one problem, Lucas “Vegetable” Monteiro said. “We had planned every single detail, down to the moment we would succeed. But we had absolutely no plan for what came after that.”'"
+canonical-instances:
+  - "São Paulo, June 2013 (Bevins, ch. 10): the fare rise was reversed on 19 June, the date the movement had predicted. The movement called a celebration for the next day, and by then the street belonged to a much larger, different crowd."
+  - "Hypothetical: a team works for months to get a feature into a big product launch. It ships on launch day. The team has no answer for the wave of users who arrive, and a competitor's onboarding guide becomes the way they learn it."
+  - "operationally distinct from lex-dy8ha (a toppled power passes to whoever is ready): lex-dy8ha is about outsiders who were ready. This entry is the winners' own blind spot, which is why they were not the ones ready."
+critical-questions:
+  - "Could the group have planned further? Some wins are uncertain enough that planning past them looks wasteful. The cost of a short sketch is small next to the cost Bevins describes."
+  - "Was the group meant to last beyond the demand? A single-issue group that disbands after winning has not failed. The pattern bites when the win draws attention the group then cannot use."
+  - "Was exhaustion the cause rather than the plan? A plan for the next day also needs people rested enough to carry it out."
+status: active

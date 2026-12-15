@@ -1,0 +1,24 @@
+id: lex-p8vyn
+name: a-protest-that-costs-no-one-is-only-a-head-count
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "Supporters gather to show their numbers and impose no cost on anyone in power. Their numbers are already known from elections and polls, so the gathering adds little. Once both sides stage such rallies routinely, each reads as predictable support for a party and loses its claim to speak for the public."
+agent-instruction: "Use this when a petition, rally, open letter or show of hands is expected to change a decision. Bevins watched rival rallies outside Brazil's Congress on the day of the 2016 impeachment vote and noted that nobody was imposing costs on anyone in power; they were showing up to be counted. Ask whether the action costs the decision-makers anything, or only tells them what they could already find out. If it is a count, expect it to matter only where the count was in doubt. Repeated on a schedule, it becomes routine and is reported as such."
+related: [lex-rk87u, lex-hggjq]
+evokes: [bevins-2023-if-we-burn, manifestacoes, showing-up-to-be-counted, petition-fatigue, slacktivism, red-versus-green-and-yellow, strike-versus-march, the-march-on-a-sunday]
+lineage:
+  - source: primary
+    text: bevins-2023-if-we-burn
+    citation: "Vincent Bevins, If We Burn: The Mass Protest Decade and the Missing Revolution (PublicAffairs, 2023), ch. 16, 'A Tale of Two Impeachments'."
+    quote: "'This is not civil disobedience or direct action. No one is imposing any costs on anyone in power. They are showing up to be counted.' [...] 'These red rallies did not count as History; they were seen as predictable manifestations of support for a particular party.'"
+canonical-instances:
+  - "Brasília, April 2016 (Bevins, ch. 16): supporters and opponents of the impeachment stood on either side of a fence outside Congress. Bevins asks how both could be protests when one side was about to get what it wanted."
+  - "Hypothetical: staff sign an open letter against a reorganisation that management has already announced. Leadership notes the number of signatures, which matches its own survey, and the reorganisation goes ahead on schedule."
+  - "operationally distinct from lex-rk87u (tight interdependence confers leverage on any single link): lex-rk87u explains where leverage comes from. This entry is the case where an action has none, and what that makes of it."
+critical-questions:
+  - "Was the count in doubt? A rally can matter where officials do not know how many people care, or misjudge their intensity."
+  - "Does visibility have other uses? A show of numbers can recruit, embolden members or shift what the press covers, even without imposing a cost."
+  - "Is it Bevins's reading of the media? Whether a rally counted as history is partly a matter of how outlets chose to report it."
+status: active

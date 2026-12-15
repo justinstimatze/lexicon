@@ -1,0 +1,24 @@
+id: lex-3papx
+name: the-same-spark-catches-only-where-organisers-are-waiting
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "The same dramatic act happens in two places. In one, nothing follows. In the other, it sets off a national movement, because organised people, a relative with a camera and a channel that will broadcast the footage are positioned to carry it forward. The outcome depends on who is in place around the act."
+agent-instruction: "Use this when an outcome is credited to a single spark: a viral post, a resignation letter, one dramatic incident. Bevins notes that a street vendor had set himself on fire in Monastir months before Mohamed Bouazizi did in Sidi Bouzid, and nothing happened. In Sidi Bouzid, trained activists, video and a satellite channel turned the act into a movement. Before copying the spark or blaming it, look for who was ready to carry it and through what channel. To predict whether a similar act will spread, map those carriers first."
+related: [lex-6wha5, lex-9ybfn]
+evokes: [bevins-2023-if-we-burn, sidi-bouzid, bouazizi, monastir, the-straw-that-broke, dry-tinder, who-had-the-camera, tunisian-revolution]
+lineage:
+  - source: primary
+    text: bevins-2023-if-we-burn
+    citation: "Vincent Bevins, If We Burn: The Mass Protest Decade and the Missing Revolution (PublicAffairs, 2023), ch. 4, 'More Than an Uprising'."
+    quote: "'A few months earlier in the breezy seaside town of Monastir, another street food vendor had set himself on fire. But there, nothing happened. His death had occurred in a different place within the very specific structure of this society.' [...] 'Watad and the PCOT once more activated their Leninist cadres, most crucially the youngest ones.'"
+canonical-instances:
+  - "Bevins's contrast (ch. 4): Monastir and Sidi Bouzid in 2010, the same act by a street vendor, one forgotten and one remembered as the start of the Arab Spring."
+  - "Hypothetical: two employees at different firms post the same angry resignation thread. One is ignored. The other is shared by an organiser who has been building a staff group for a year, and becomes the first item on its agenda."
+  - "operationally distinct from lex-9ybfn (regimes fall when enforcers doubt payment): lex-9ybfn is about why a regime gives way. This entry is about why a trigger spreads at all, before any regime is tested."
+critical-questions:
+  - "How firm is the contrast? It is one pair of cases, as Bevins tells it. He also reports that Bouazizi's story was embellished as it spread."
+  - "Were the carriers decisive, or the timing? Unrest across the region and economic conditions also changed between the two dates."
+  - "Can carriers be identified in advance? Organised networks are often visible only after they act."
+status: active

@@ -1,0 +1,25 @@
+id: lex-e4dmw
+name: a-borrowed-grassroots-form-hides-a-sponsored-campaign
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "A campaign copies the look, language and claimed leaderlessness of an earlier spontaneous movement. Observers read the form as evidence that it arose from below, and discount reports of who is behind it. Its funders and aims become clear to many participants only later."
+agent-instruction: "Use this when a campaign's grassroots look is offered as proof of where it came from. Bevins reports two cases: Egypt's Tamarod petition of 2013, presented as youth-led and later revealed to be funded by Gulf states, the military and businessmen; and Brazil's Free Brazil Movement, which took the style of the 2013 protests while funded by some of the country's richest people. Look past the form to the money, the organisers and who benefits from the outcome. The same form is also used by unsponsored movements, so it shows nothing in either direction."
+related: [lex-94b62, lex-vac6e]
+scaffolds-from: [lex-94b62]
+evokes: [bevins-2023-if-we-burn, tamarod, movimento-brasil-livre, astroturf, sock-puppet-campaign, grassroots-in-name-only, vem-pra-rua, the-protest-with-a-sponsor]
+lineage:
+  - source: primary
+    text: bevins-2023-if-we-burn
+    citation: "Vincent Bevins, If We Burn: The Mass Protest Decade and the Missing Revolution (PublicAffairs, 2023), ch. 8, 'Minority Report', ch. 11, 'Five Causes, Four Fingers', and ch. 13, 'The Free Brazil Movement'."
+    quote: "'they presented themselves as a youth-led, grassroots, digitally coordinated uprising' [...] 'As it turned out, Tamarod was never as grassroots as it seemed.' [...] 'The MBL and Vem Pra Rua were clearly appropriating the language, posture, and repertoire of contention that entered the national consciousness in 2013.'"
+canonical-instances:
+  - "Cairo, 30 June 2013 (Bevins, ch. 11): at the Tamarod demonstrations police supported the crowd and protesters took selfies with them. Days later the army took power."
+  - "Hypothetical: a neighbourhood 'residents' group' with a hand-drawn logo campaigns against a bike lane. Its website is registered to a parking operator."
+  - "operationally distinct from lex-94b62 (collective action draws on a culturally transmitted repertoire): lex-94b62 explains why movements look alike. This entry is the use of that resemblance as cover by those who did not arise the same way."
+critical-questions:
+  - "Is the funding established? For Tamarod, Bevins reports what participants learned afterwards; the full backing is still disputed. The Brazilian funding is better documented."
+  - "Does sponsorship make the participants insincere? Many who joined believed in the cause. The pattern concerns how the form misleads observers, not the motives of each member."
+  - "Is borrowing a form always cover? Movements copy each other openly too. The question is whether the form is used to imply an origin it does not have."
+status: active

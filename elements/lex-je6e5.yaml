@@ -1,0 +1,25 @@
+id: lex-je6e5
+name: leverage-must-be-cashed-in-while-the-pressure-lasts
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "A mass mobilisation creates pressure on those in power. The pressure lasts only while people keep turning out. If nobody negotiates and secures the demands at the peak, those in power can wait until the energy fades and then decline to act. Securing anything requires someone accepted as speaking for the crowd."
+agent-instruction: "Use this when a strike, boycott, campaign or public outcry has those in power worried, and the plan is to keep the pressure up until they give in. Bevins reports the lesson Chilean students drew in 2006, when reforms promised at the peak died in Congress later: negotiate while the movement is still alive. In his closing chapter he adds that someone must represent the group to negotiate the victory. Ask who can sign for the group today, what exactly they would accept, and how long turnout will last. If no one can sign, the pressure will be spent without a deal."
+related: [lex-dy8ha, lex-rk87u]
+scaffolds-from: [lex-rk87u]
+evokes: [bevins-2023-if-we-burn, penguin-revolution, negotiate-while-the-movement-is-still-alive, strike-while-the-iron-is-hot, who-signs-for-the-union, bargaining-at-the-peak, waiting-out-the-protesters, the-moment-has-passed]
+lineage:
+  - source: primary
+    text: bevins-2023-if-we-burn
+    citation: "Vincent Bevins, If We Burn: The Mass Protest Decade and the Missing Revolution (PublicAffairs, 2023), ch. 5, 'Around the World' (Chile's 2006 student protests), and ch. 21, 'Building the Future'."
+    quote: "'Many students learned a lesson that year—you have to negotiate while the movement is still alive. If the energy has already dissipated, elites have no reason to do anything they don’t want to do.' [...] 'If enough leverage is created to make demands—that is, to enact reform—then someone must represent the group causing problems and negotiate the victories.'"
+canonical-instances:
+  - "Chile, 2006, as Bevins tells it (ch. 5): public support for the secondary-school protesters reached 87 per cent and the president formed a commission whose reforms went to Congress. Lawmakers did not pass them once the protests had ended."
+  - "Hypothetical: residents' complaints about a landlord go viral and the company promises a review. Nobody among the tenants is named to follow it up, and six weeks later the review has quietly concluded that nothing needs to change."
+  - "operationally distinct from lex-dy8ha (toppling a power hands it to whoever is ready): lex-dy8ha is about removal and who fills the gap. This entry is about reform, where the old holders stay and something has to be agreed with them in time."
+critical-questions:
+  - "Can the other side outwait the pressure? Where the cost to them is high and immediate, time may favour the crowd."
+  - "Would a spokesperson be accepted by the crowd? A negotiator seen as unauthorised can be repudiated, which splits the movement as badly as no deal."
+  - "Is a settlement at the peak always better? An early deal can lock in less than a later one would have won. The rule is about not letting the window close unused."
+status: active

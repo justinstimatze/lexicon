@@ -1,0 +1,24 @@
+id: lex-ajr6a
+name: threatening-mutual-ruin-fails-if-the-target-can-absorb-it
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: two
+detached: "A weaker side escalates disruption, expecting the stronger side to concede because it cannot tolerate the damage. The stronger side can tolerate it and waits. The disruption continues, moderate supporters drift away, and those who remain are more radical, unable to negotiate and with no way to stop."
+agent-instruction: "Use this when a weaker party's plan depends on making things so costly that the stronger one gives in: a strike with no fund, a boycott, a threat to quit, a scorched-earth campaign. In Hong Kong in 2019 the slogan was 'if we burn, you burn', on the belief that Beijing could not tolerate chaos in the city. Bevins reports that the slogan's author came to see it could and did. Before escalating, compare the weekly losses on each side, and ask whose supporters tire first. Decide in advance what would count as a win, so there is something to accept when an offer comes."
+related: [lex-q5grg, lex-qr29j]
+evokes: [bevins-2023-if-we-burn, if-we-burn-you-burn, lam-chau, mutually-assured-destruction, war-of-attrition, game-of-chicken, burning-the-boats, hong-kong-2019]
+lineage:
+  - source: primary
+    text: bevins-2023-if-we-burn
+    citation: "Vincent Bevins, If We Burn: The Mass Protest Decade and the Missing Revolution (PublicAffairs, 2023), ch. 19, 'A Tale of Two Explosions'."
+    quote: "'When Finn Lau came up with “If we burn, you burn,” he thought that Beijing could not tolerate chaos in as important a city as Hong Kong. He began to realize that he was wrong. They definitely could, and they did.' [...] 'The mass, broad-based movement was now in the past, and a more radical minority was eager to act but unable and unwilling to negotiate with the people in power.'"
+canonical-instances:
+  - "Hong Kong, 2019 (Bevins, ch. 19): Bevins suggests Beijing could let the movement spend its energy and bleed support over the year, while noting nobody knows what officials actually decided."
+  - "Hypothetical: a supplier tells its largest customer that it will stop deliveries unless prices rise. The customer has three months of stock and a second source to call on. By the second month the supplier's own staff are leaving."
+  - "operationally distinct from lex-q5grg (a tactic that destroys the prize is not a win): lex-q5grg is about wrecking what both sides want. This entry is about misjudging the other side's tolerance for damage, whatever is wrecked."
+critical-questions:
+  - "Did the escalation impose real costs? The airport takeover and strikes in Hong Kong did. The question is whether those costs outweighed what conceding would cost the target."
+  - "Is the target one actor? A divided target may have members who cannot absorb the cost, and splitting them is a different strategy."
+  - "Is it Bevins's reading or a known decision? He hedges on what Beijing chose, so treat the waiting strategy as an inference."
+status: active

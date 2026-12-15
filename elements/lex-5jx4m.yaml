@@ -1,0 +1,25 @@
+id: lex-5jx4m
+name: a-deal-among-insiders-drains-the-crowd-that-forced-it
+type-in: situation
+type-out: claim
+_tier: atomic
+part-count: group
+detached: "A crowd's pressure pushes those in power to settle. They make the deal among themselves, and one figure from the crowd's side signs it, which lets it be presented as including the crowd. Moderates are satisfied and stop turning out. The pressure falls, and those still protesting call the signer a traitor."
+agent-instruction: "Use this when a dispute driven by public pressure is settled by people inside the institution, with one person from the protesters' side present. Bevins describes Chile in November 2019: the political parties agreed a referendum on a new constitution, Gabriel Boric was the one young leftist who signed, and the crowd's leaders soon saw attendance fall. Ask whether the people under pressure negotiated with the crowd or only among themselves, and what the crowd can still do once turnout drops. If you are the go-between, expect to be blamed by those who wanted more, and decide in advance what you must get to justify signing."
+related: [lex-sc4uz, lex-dy8ha]
+scaffolds-from: [lex-sc4uz]
+evokes: [bevins-2023-if-we-burn, acuerdo-por-la-paz, chilean-estallido-2019, cabildos, signed-over-our-heads, the-sellout, tokenism, pressure-valve]
+lineage:
+  - source: primary
+    text: bevins-2023-if-we-burn
+    citation: "Vincent Bevins, If We Burn: The Mass Protest Decade and the Missing Revolution (PublicAffairs, 2023), ch. 19, 'A Tale of Two Explosions'."
+    quote: "'This was not a deal, un acuerdo , made between the political class and the streets. This was a deal made within the political class.' [...] 'he gave the political class a way to pretend that the youth and the streets were part of the deal.' [...] 'However, the (informal) leaders of the cabildos began to notice that attendance was down.'"
+canonical-instances:
+  - "Chile, 15 November 2019 (Bevins, ch. 19): the parties' agreement for a constitutional referendum. Many in the plaza called it a betrayal; Boric, the only one of the 2011 student generation to sign, was later elected president."
+  - "Hypothetical: after a week of staff protests over pay, the board and one well-liked union representative announce a new review process in a joint statement. Most staff return to normal work. The handful still demanding raises now argue mainly with the representative."
+  - "operationally distinct from lex-sc4uz (a movement that won't speak for itself is spoken for): lex-sc4uz is about the meaning given to the crowd. This entry is about a concrete settlement and the fall in turnout that follows it."
+critical-questions:
+  - "Was the deal a loss? In Chile the referendum passed overwhelmingly, so the crowd's main demand of that moment was met in part. The pattern concerns how the deal was made and what it did to the pressure, which can coincide with a real gain."
+  - "Is the drop in turnout caused by the deal? Fatigue, holidays and repression also cut attendance. Bevins reports the decline without measuring its cause."
+  - "Did the go-between have a mandate? Where the crowd had a way to authorise someone, the same deal would not read as made over its head."
+status: active
