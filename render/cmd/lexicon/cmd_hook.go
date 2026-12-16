@@ -562,8 +562,7 @@ func resolveHookTopK() int {
 // instead of being killed by the harness and discarded. The prototype BUILD is
 // no longer on this path (Score is warm-only), so the prior multi-minute tail
 // is gone regardless of these budgets — they guard the remaining variable costs.
-const embedGateBudget = 6 * time.Second // local-embed stage (ollama)
-const lensBudget = 12 * time.Second     // Haiku lens stage; backstop above lens's own inner timeout
+const lensBudget = 12 * time.Second // Haiku lens stage; backstop above lens's own inner timeout
 // elementsLoadBudget bounds loader.LoadAll — a plain sequential
 // ReadDir+ReadFile+YAML-parse loop that should run well under a second
 // locally but has been observed taking 20-117s on this host under disk
@@ -577,8 +576,8 @@ const lensBudget = 12 * time.Second     // Haiku lens stage; backstop above lens
 // 10s outer timeout has already discarded the whole invocation by the
 // time loader+embed+lens could plausibly finish past that point (p50
 // load is 499ms; the embed gate and lens stages still need their own
-// few seconds after it). Matches embedGateBudget's value on the same
-// reasoning. This budget stops the pathological (20s+) tail from
+// few seconds after it). The embed stage's own budget is
+// pkglexicon.EmbedGateBudget, on the same reasoning. This budget stops the pathological (20s+) tail from
 // burning CPU/disk in the background after Claude Code has already
 // moved on — it isn't trying to rescue borderline-slow-but-real loads,
 // since those were already lost to the outer timeout regardless.
@@ -940,12 +939,34 @@ func snippet(s string, n int) string {
 // before any embed/lens work, since they're noise that the gate would
 // otherwise score against the user-prompt-tuned prototype corpus.
 //
-// Current signatures (extend as new system event shapes appear):
-//   - <task-notification> ... </task-notification>
-//     (background TaskCreate completions; observed firing lex-mjav2 at sim ~0.60)
+// Signatures, matched as prefixes of the trimmed prompt. Each one opens a
+// prompt that a program, not the person, put there: a background task
+// finishing, a message from another agent or session, a timer tick, a plugin
+// asking for something. The list is the set of openings that reached the gate
+// most often in a month of fires.jsonl, Nov-Dec 2026; extend it the same way.
+var systemEventPrefixes = []string{
+	"<task-notification>",
+	"<agent-message ",
+	"<artifact-content",
+	"[Subagent hand-back]",
+	"[wanigan-save]",
+	"Here is a note offered by a side agent:",
+	"# Autonomous loop",
+	"You're being invoked on a timer",
+	"Run the autonomous",
+	"/loop ",
+	"> Heads up ·",
+	"saturday-cockpit resumed this session",
+}
+
 func isSystemEventPrompt(prompt string) bool {
 	t := strings.TrimSpace(prompt)
-	return strings.HasPrefix(t, "<task-notification>")
+	for _, p := range systemEventPrefixes {
+		if strings.HasPrefix(t, p) {
+			return true
+		}
+	}
+	return false
 }
 
 // choreWords are the words session-steering prompts are made of ("continue",
@@ -1266,12 +1287,19 @@ func reactionSteering(e *types.LexEntry, pool map[string]*types.LexEntry) string
 	return b.String()
 }
 
-func emitHookResponse(context string) {
+func emitHookResponse(context string) { emitHookResponseWithMessage(context, "") }
+
+// emitHookResponseWithMessage adds systemMessage, which Claude Code shows to
+// the person rather than to the model.
+func emitHookResponseWithMessage(context, userMessage string) {
 	resp := map[string]any{
 		"hookSpecificOutput": map[string]any{
 			"hookEventName":     "UserPromptSubmit",
 			"additionalContext": context,
 		},
+	}
+	if userMessage != "" {
+		resp["systemMessage"] = userMessage
 	}
 	data, err := json.Marshal(resp)
 	if err != nil {

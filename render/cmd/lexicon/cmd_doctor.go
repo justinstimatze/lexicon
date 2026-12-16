@@ -34,14 +34,33 @@ const (
 	doctorAlertDegradedPct   = 10 // alert when hook --defer paused matching in more than this share of calls
 	doctorCostWindowDuration = 30 * 24 * time.Hour
 
-	// Haiku 4.5 pricing as of 2025/2026 (per-token, USD).
-	// Source: https://www.anthropic.com/pricing — Haiku 4.5 = $1/MTok in / $5/MTok out;
-	// ephemeral 5min cache = 1.25x input (write) and 0.10x input (read).
-	priceHaikuInput        = 1.0 / 1_000_000  // $0.000001 per input token
-	priceHaikuOutput       = 5.0 / 1_000_000  // $0.000005 per output token
-	priceHaikuCacheWrite5m = 1.25 / 1_000_000 // $0.00000125 per cache-creation token
-	priceHaikuCacheRead    = 0.10 / 1_000_000 // $0.00000010 per cache-read token
+	// A 5-minute cache write costs 1.25x the input price and a read 0.10x.
+	cacheWriteFactor = 1.25
+	cacheReadFactor  = 0.10
 )
+
+// lensPrices is USD per million tokens, input and output, for the models the
+// lens has run on (https://www.anthropic.com/pricing). The spend line names
+// the model it priced, and says so when the model is not in this table rather
+// than pricing it as something else.
+var lensPrices = map[string][2]float64{
+	"claude-haiku-5-5": {0.10, 0.50},
+	"claude-haiku-4-5": {1.00, 5.00},
+}
+
+// lensExpected reports whether a hook outcome is one where the lens should
+// have run. Skipped prompts and gate misses never call it by design, so
+// counting them would read as an outage.
+func lensExpected(outcome string) bool {
+	if strings.HasPrefix(outcome, "skipped-") {
+		return false
+	}
+	switch outcome {
+	case "silence-threshold", "silence-internal-conversation":
+		return false
+	}
+	return true
+}
 
 func cmdDoctor(renderDir string, args []string) {
 	fl := flag.NewFlagSet("doctor", flag.ExitOnError)
@@ -238,9 +257,11 @@ func rollupMetrics(records []metricsRecord, stats *doctorStats) {
 	gateLat := []int64{}
 	for _, r := range records {
 		stats.Outcomes[r.Outcome]++
-		stats.LensTotal++
-		if r.LensCalled {
-			stats.LensCalledN++
+		if lensExpected(r.Outcome) {
+			stats.LensTotal++
+			if r.LensCalled {
+				stats.LensCalledN++
+			}
 		}
 		if r.TotalMs > 0 {
 			totals = append(totals, r.TotalMs)
@@ -314,14 +335,19 @@ func estimateCost(path string, window time.Duration) doctorCostEstimate {
 		out.CacheReadTotal += r.CacheReadTokens
 		out.CacheCreationTotal += r.CacheCreationTokens
 	}
-	if tokensSeen {
-		out.USD = float64(out.InputTokensTotal)*priceHaikuInput +
-			float64(out.OutputTokensTotal)*priceHaikuOutput +
-			float64(out.CacheReadTotal)*priceHaikuCacheRead +
-			float64(out.CacheCreationTotal)*priceHaikuCacheWrite5m
+	price, known := lensPrices[client.LensModel]
+	switch {
+	case tokensSeen && known:
+		in, outp := price[0]/1e6, price[1]/1e6
+		out.USD = float64(out.InputTokensTotal)*in +
+			float64(out.OutputTokensTotal)*outp +
+			float64(out.CacheReadTotal)*in*cacheReadFactor +
+			float64(out.CacheCreationTotal)*in*cacheWriteFactor
 		out.USDExact = true
-		out.Note = "exact (computed from per-call token counts)"
-	} else {
+		out.Note = "computed from per-call token counts at " + client.LensModel + " prices"
+	case tokensSeen:
+		out.Note = "no price on file for " + client.LensModel + "; token counts only"
+	default:
 		out.USD = float64(out.LensCalls) * doctorCostPerCall
 		out.Note = "estimate (no token data in window; pre-TASK-4 calls)"
 	}
