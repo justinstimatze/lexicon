@@ -67,31 +67,25 @@ Two use an LLM-backed semantic lens by default (skip it with
 tier, status — useful for orientation before a targeted call, not a
 reasoning primitive itself.
 
-## The Claude Code hook
+## The Claude Code hook (optional)
 
-`lexicon hook` is the same `read` mechanism wired as a
-`UserPromptSubmit` hook, so it runs automatically on every prompt in
-a session rather than waiting to be called. Add to
-`~/.claude/settings.json`:
+`lexicon hook --defer` and `lexicon deliver` wire the same `read`
+mechanism into Claude Code as a pair of `UserPromptSubmit` hooks, so
+patterns arrive without anyone asking: the first half matches each
+prompt in the background, the second prints the match on the next
+prompt. Setup, the services it needs and the tuning knobs are in
+[`render/README.md`](render/README.md#claude-code-hook-use-loop-integration).
 
-```json
-{
-  "hooks": {
-    "UserPromptSubmit": [
-      {"hooks": [{"type": "command", "command": "lexicon hook"}]}
-    ]
-  }
-}
-```
-
-It reads a JSON envelope from stdin and emits an `additionalContext`
-injection when a matched atom clears the relevance threshold —
-otherwise it's silent. Every error path swallows quietly (logged to
-`~/.claude/lexicon/hook.log`) so a broken lexicon install never blocks
-a turn. Tuning knobs (threshold, top-k, lens on/off) are environment
-variables documented at the top of `render/cmd/lexicon/cmd_hook.go` —
-read that file directly rather than this page for the current list;
-it changes faster than this doc would stay accurate.
+Treat it as optional. Each match costs an embedding plus a Haiku call,
+it arrives one prompt late, and whether its suggestions help has not
+been measured: on the author's machine it fired about twenty times a day
+in December 2026, and a sample read by hand was often off topic. Calling
+`lexicon_read` on a passage you choose gives you the same matching where
+you want it. Prompts a program wrote (timer ticks, subagent reports,
+messages from other sessions) are skipped before matching, and when
+matching pauses because the embedding host or the lens is down, the
+next prompt says so to you as well as to the model. `lexicon doctor`
+reports outcomes, latency and spend.
 
 ## Higher-level tools
 

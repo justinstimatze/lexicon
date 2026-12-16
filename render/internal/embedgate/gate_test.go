@@ -126,7 +126,8 @@ func TestNormalize(t *testing.T) {
 }
 
 func TestProtoHash_Stable(t *testing.T) {
-	if protoHash("alpha") != protoHash("alpha") {
+	first, second := protoHash("alpha"), protoHash("alpha")
+	if first != second {
 		t.Errorf("protoHash should be stable for identical input")
 	}
 }

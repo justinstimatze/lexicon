@@ -116,6 +116,8 @@ a fake client.Client implementation).
 The `UserPromptSubmit` hook matches every Claude Code prompt against
 the catalog and adds the best-matching patterns to Claude's context,
 so nobody has to remember to run the CLI mid-conversation.
+It is optional, and its usefulness is unmeasured; see
+[USAGE.md](../USAGE.md#the-claude-code-hook-optional).
 
 A match takes several seconds: load the elements, embed the prompt,
 run the lens. That is too long to hold a prompt for, so the hook runs

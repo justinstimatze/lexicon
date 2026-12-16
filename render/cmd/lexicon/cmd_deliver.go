@@ -115,7 +115,9 @@ func cmdDeliver(args []string) {
 		return
 	}
 	if notice := takeDegradedNotice(in.SessionID); notice != "" {
-		emitHookResponse(notice)
+		// The person sees it too: an outage told only to the model ran for
+		// nine days in December 2026 before anyone noticed.
+		emitHookResponseWithMessage(notice, notice)
 		return
 	}
 	p, ok := takePendingInjection(in.SessionID, resolveDeliverMaxAge(), time.Now().UTC())
