@@ -25,7 +25,7 @@ import (
 // Model is the canonical render-function model id (used by narrative,
 // introspection, etc — quality-sensitive paths). Pinned here so per-mode
 // renderers don't each pick a different one.
-const Model = "claude-sonnet-5-5"
+const Model = "claude-sonnet-5-6"
 
 // LensModel is the fast/cheap model used by the production hook's lens
 // layer. Latency-sensitive (sub-second on every UserPromptSubmit), so
@@ -227,14 +227,24 @@ func buildParams(req MessageRequest) anthropic.MessageNewParams {
 	return p
 }
 
+// thinkingHeadroom keeps a low-effort thinking block from using up a small
+// max_tokens. It raises a cap; unused tokens cost nothing.
+const thinkingHeadroom = 1024
+
 // quietThinking turns thinking off where the model allows it. The 5.5
 // models run adaptive thinking when the field is absent, which spends a
 // small max_tokens budget and adds latency to the hook's lens call.
 // Sonnet 5.5 returns a 400 for "disabled" and takes "between_tools"
 // instead; this SDK version has no type for it, so it goes in as an
 // extra field. Older models get no field.
+//
+// Sonnet 5.6 returns a 400 for both, so it runs at low effort, with
+// thinkingHeadroom added to max_tokens because it can still think.
 func quietThinking(model string, p *anthropic.MessageNewParams) {
 	switch {
+	case strings.HasPrefix(model, "claude-sonnet-5-6"):
+		p.OutputConfig.Effort = anthropic.OutputConfigEffortLow
+		p.MaxTokens += thinkingHeadroom
 	case strings.HasPrefix(model, "claude-sonnet-5-5"):
 		p.SetExtraFields(map[string]any{"thinking": map[string]any{"type": "between_tools"}})
 	case strings.HasPrefix(model, "claude-haiku-5-5"), strings.HasPrefix(model, "claude-sonnet-5"):
